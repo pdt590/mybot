@@ -123,6 +123,8 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
     collapsedSidebarSectionIds,
     mutateSidebarLayout,
     toggleSidebarSection,
+    sidebarTabIds,
+    setSidebarTabIds,
     pinnedSidebarItems,
     sidebarPeopleOrder,
     pinSidebarItem,
@@ -241,6 +243,8 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
         layoutMutable={activeServerSupportsCapability("sidebar-layout")}
         chatOrder={layout.sidebarChatOrder()}
         onChatOrderChange={layout.setSidebarChatOrder}
+        tabIds={sidebarTabIds()}
+        onTabIdsChange={setSidebarTabIds}
         foldersSupported={activeServerSupportsCapability("sidebar-folders-v1")}
         collapsedSectionIds={collapsedSidebarSectionIds()}
         onMutateLayout={mutateSidebarLayout}
@@ -301,7 +305,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
               members={teamPresence().members}
               onOpenStorage={(serverId) => openServerSettings(serverId, null, "storage")}
             />
-            {/* MyBot: no mobile app card and no community (Discord/X) card. */}
+            {/* MyBot: no promo deck (mobile app, Chrome extension) and no community (Discord/X) card. */}
             <SidebarUpdateIsland />
           </>
         }

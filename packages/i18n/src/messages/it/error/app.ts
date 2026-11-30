@@ -11,4 +11,6 @@ export const messages = {
   "error.app.remoteIdentityUnavailable": "L'identità dell'host remoto non è disponibile.",
   "error.app.iceServersMissing": "Remote Signal non ha ancora fornito i server ICE.",
   "error.app.finishLocalTest": "Termina il test locale prima di cambiare schermo.",
+  "error.app.windowBlockedBySecuritySoftware":
+    "Probabilmente un software di sicurezza su questo computer ha fermato la finestra di MyBot. Nel tuo software di sicurezza, ad esempio Kaspersky, aggiungi MyBot.exe come applicazione attendibile. Poi avvia di nuovo MyBot.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1,3 +1,4 @@
+import type { CreditMediaModel } from "@openbot/contracts/credit-media";
 import { CircleQuestionMark, DropdownMenu, Gift, MotionTooltip } from "@openbot/ui";
 import { createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
@@ -20,6 +21,7 @@ export interface HelpMenuProps {
   onSendFeedback?: () => void;
   onOpenCreditsExplainer?: () => void;
   onOpenCreditPrices?: () => void;
+  creditModels?: readonly CreditMediaModel[] | undefined;
 }
 
 function releaseDate(value: string): Date {

@@ -175,7 +175,7 @@ class TelegramBotAdapter implements MessagingAdapter {
     return this.#chat(target).post(target, body);
   }
 
-  edit(target: MessageTarget, messageId: string, body: MessageBody): Effect.Effect<void, MessagingAdapterError> {
+  edit(target: MessageTarget, messageId: string, body: MessageBody): Effect.Effect<string, MessagingAdapterError> {
     return this.#chat(target).edit(target, messageId, body);
   }
 

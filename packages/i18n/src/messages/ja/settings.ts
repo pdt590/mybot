@@ -113,7 +113,8 @@ export const messages = {
   "settings.quitGuard.always": "常に",
   "settings.quitGuard.never": "しない",
   "settings.externalLinks.title": "外部リンクの開き方",
-  "settings.externalLinks.description": "チャット、サインインページ、請求ページのリンクをここで開きます。",
+  "settings.externalLinks.description":
+    "チャット、サインインページ、請求ページのリンクをここで開きます。MyBot を選ぶと、MyBot で開くのはメインウィンドウで、このコンピューターのエージェントとのチャットにあるリンクだけです。その他のリンクは既定のブラウザーで開きます。",
   "settings.externalLinks.defaultBrowser": "既定のブラウザー",
   "settings.externalLinks.openbot": "MyBot",
   "settings.externalLinks.defaultBrowserNamed": "既定のブラウザー（{name}）",
@@ -245,7 +246,7 @@ export const messages = {
   "settings.notch.xwayland.description":
     "Wayland では、ほかのアプリの上に Dynamic Island を表示するために MyBot が XWayland を使う必要があります。それまでは、アイランドは表示されません。",
   "settings.notch.xwayland.unsupported":
-    "XWayland のない Wayland では、Dynamic Island をほかのアプリの上に表示できません。",
+    "この Wayland デスクトップでは、Dynamic Island をほかのアプリの上に表示できません。",
   "settings.notch.xwayland.restart": "再起動",
   "settings.notch.idle.title": "待機中のアイランドを表示する",
   "settings.notch.idle.description": "表示する状況がないときに MyBot のロゴとあいさつを表示します。",
@@ -275,7 +276,7 @@ export const messages = {
   "settings.agentDock.xwayland.description":
     "Wayland では、ほかのアプリの上にドックを表示するために MyBot が XWayland を使う必要があります。それまでは、ドックは MyBot のウィンドウ内に表示されます。",
   "settings.agentDock.xwayland.unsupported":
-    "XWayland のない Wayland では、ドックをほかのアプリの上に表示できません。MyBot のウィンドウ内に表示されます。",
+    "この Wayland デスクトップでは、ドックをほかのアプリの上に表示できません。MyBot のウィンドウ内に表示されます。",
   "settings.agentDock.xwayland.restart": "再起動",
   "settings.agentDock.noCompositor.title": "MyBot のウィンドウ内に表示",
   "settings.agentDock.noCompositor.description":
