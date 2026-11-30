@@ -8,6 +8,7 @@
 import { stat } from "node:fs/promises";
 import { ZALO_PERSONAL_PLATFORM } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
+import { createOpenBotLogger } from "@openbot/logging";
 import { Effect } from "effect";
 import type { MessagingAnswerFile } from "../messaging-threads";
 import {
@@ -52,8 +53,22 @@ const GROUP_NOT_ADDED =
 const SAVED_HISTORY_NOTE =
   "Zalo gives no older messages to MyBot. MyBot has only the messages that it saw since it started, in the chats that the owner allows. Fewer messages here does not mean that the connection has a problem: tell the user what MyBot can read.";
 
+const logger = createOpenBotLogger("zalo-personal");
+
 function failure(cause: unknown): MessagingAdapterError {
   return new MessagingAdapterError({ cause });
+}
+
+/** MessagingService does not log a failed post, so the driver says why Zalo refused it. No text. */
+function sendFailure(cause: unknown, isGroup: boolean | null): MessagingAdapterError {
+  if (!(cause instanceof MessagingRefusal))
+    logger.warn("Zalo did not take a message.", {
+      group: isGroup,
+      error: cause instanceof Error ? cause.name : "unknown",
+      message: cause instanceof Error ? cause.message.slice(0, 200) : "",
+      ...(cause instanceof Error && "code" in cause ? { code: String(cause.code) } : {}),
+    });
+  return failure(cause);
 }
 
 class ZaloPersonalAdapter implements MessagingAdapter {
@@ -120,10 +135,11 @@ class ZaloPersonalAdapter implements MessagingAdapter {
   #send(target: MessageTarget, message: ZaloOutgoing, quote = true): Effect.Effect<string, MessagingAdapterError> {
     const account = this.#account;
     const threadId = target.platformChannelId;
+    let isGroup: boolean | null = null;
     return Effect.tryPromise({
       try: async () => {
         await this.#checkPlace(threadId);
-        const isGroup = this.#isGroup(threadId);
+        isGroup = this.#isGroup(threadId);
         const quoted = quote && isGroup ? quoteId(target) : null;
         const raw = quoted ? account.raw(quoted)?.raw : undefined;
         const client = await account.client();
@@ -135,6 +151,9 @@ class ZaloPersonalAdapter implements MessagingAdapter {
         if (outgoing.attachments?.length) for (const _ of outgoing.attachments) account.sending(ZALO_FILE_ECHO);
         if (outgoing.text) account.sending(outgoing.text);
         const sent = await client.send(threadId, isGroup, outgoing);
+        if (!sent.msgId && !sent.attachmentIds.length)
+          logger.warn("Zalo gave no message id for a post.", { group: isGroup });
+        else logger.info("Zalo took a message.", { group: isGroup, own: threadId === account.uid });
         const ids = [sent.msgId, ...sent.attachmentIds].filter((id): id is string => Boolean(id));
         for (const id of ids) account.rememberOwnPost(id);
         const first = ids[0] ?? "";
@@ -148,7 +167,7 @@ class ZaloPersonalAdapter implements MessagingAdapter {
           });
         return first;
       },
-      catch: failure,
+      catch: (cause) => sendFailure(cause, isGroup),
     });
   }
 
