@@ -48,6 +48,7 @@ import {
   decodeHostBrowsingMemory,
   decodeHostMemoryReview,
   decodeHostPersonality,
+  decodeHostRemoteChatContent,
   decodeHostSignalHomeSettings,
   decodeHostSkillLearning,
   decodeHostTimezoneSettings,
@@ -88,6 +89,7 @@ import {
   decodeRegistryInstallations,
   decodeRegistryInstallResult,
   decodeRegistryOperations,
+  decodeRemoteChatContentChange,
   decodeRemovableRuntimes,
   decodeSaveAgentProfileResult,
   decodeSaveSkillSuggestionResult,
@@ -122,6 +124,7 @@ import {
   decodeWebhookTestResult,
 } from "@openbot/contracts/ipc-events";
 import { decodeAcceptedOwnerTransfer, decodeOwnerTransfer } from "@openbot/contracts/owner-transfer";
+import { decodeChannelCompactAvailability } from "@openbot/contracts/team-protocol/channel-compact-availability-v1";
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import {
   decodeAccountUsageFromMain,
@@ -168,7 +171,7 @@ import {
   decodeAgentDockOffset,
   decodeAgentDockPresentation,
 } from "./agent-dock-decoding";
-import { decodeScopedAgentEvent } from "./agent-event-decoding";
+import { decodeAgentSyncChangedEvent, decodeScopedAgentEvent } from "./agent-event-decoding";
 import {
   decodeAccountSessions,
   decodeAgentDefaults,
@@ -190,6 +193,7 @@ import {
   decodeCentralAuthState,
   decodeChatWindowTargets,
   decodeCreditActivity,
+  decodeCreditMediaCatalog,
   decodeCreditRedeemResult,
   decodeCreditsState,
   decodeCustomAgentCheckResult,
@@ -220,6 +224,8 @@ import {
   decodeMobileConnectedDevices,
   decodeMobileConnectLink,
   decodeMobileConnectTicket,
+  decodeNearDepositAddress,
+  decodeNearWalletStatus,
   decodeNotificationOpenedEvent,
   decodeNotificationPreference,
   decodeNullablePath,
@@ -249,6 +255,7 @@ import {
   decodeVoiceServerProbe,
   decodeVoiceServerSettings,
   decodeVoiceSettings,
+  decodeVoiceSettingsState,
   decodeVoiceStream,
   decodeVoiceStreamTranscript,
   decodeVoiceTranscriptionResult,
@@ -362,6 +369,7 @@ import {
   decodeInstalledSkillsFromMain,
   decodeMarketplaceAgentDetail,
   decodeMarketplaceAgentPage,
+  decodeNullablePluginCatalog,
   decodeSkillDetail,
   decodeSkillDetails,
   decodeSkillPage,
@@ -651,6 +659,7 @@ const agentGroup = bridgeGroup(IPC_ENDPOINTS.agent, {
   clearChannelContext: decodeVoid,
   deleteChannelHistory: decodeVoid,
   compactChannelContext: decodeVoid,
+  channelCompactAvailability: decodeChannelCompactAvailability,
   getSidebarLayout: decodeSidebarLayout,
   mutateSidebarLayout: decodeSidebarLayout,
   getSidebarPins: decodeSidebarPinsFromMain,
@@ -723,6 +732,7 @@ const agentGroup = bridgeGroup(IPC_ENDPOINTS.agent, {
   respondToBrowserSecret: decodeVoid,
   respondToBrowserTakeover: decodeVoid,
   scopedEvent: decodeScopedAgentEvent,
+  syncChanged: decodeAgentSyncChangedEvent,
 });
 
 const agentFoldersGroup = bridgeGroup(IPC_ENDPOINTS.agentFolders, {
@@ -956,6 +966,7 @@ const openbotApi: OpenBotDesktopApi = {
     mediaPrice: decodeWorkflowMediaPrice,
     folders: decodeWorkflowFoldersSnapshotFromMain,
     folderAction: decodeWorkflowFoldersSnapshotFromMain,
+    setSpot: decodeVoid,
   }),
   crm: bridgeGroup(IPC_ENDPOINTS.crm, {
     overview: decodeCrmOverview,
@@ -982,7 +993,7 @@ const openbotApi: OpenBotDesktopApi = {
     downloadModel: decodeVoiceModelStatus,
     cancelModelDownload: decodeVoiceModelStatus,
     removeModel: decodeVoiceModelStatus,
-    getSettings: decodeVoiceSettings,
+    getSettings: decodeVoiceSettingsState,
     setSettings: decodeVoiceSettings,
     prepareModel: decodeVoiceModelStatus,
     transcribe: decodeVoiceTranscriptionResult,
@@ -1053,6 +1064,7 @@ const openbotApi: OpenBotDesktopApi = {
     list: decodeSkillPage,
     get: decodeSkillDetail,
     getBySlug: decodeSkillDetail,
+    pluginCatalog: decodeNullablePluginCatalog,
     listMine: decodeSubmissions,
     choosePackage: decodeSkillPreview,
     submit: decodeSubmission,
@@ -1091,6 +1103,24 @@ const openbotApi: OpenBotDesktopApi = {
     cancel: decodeLinkAccountStatus,
     disconnect: decodeLinkAccountStatus,
     changed: decodeLinkAccountStatus,
+  }),
+  nearWallet: bridgeGroup(IPC_ENDPOINTS.nearWallet, {
+    status: decodeNearWalletStatus,
+    create: decodeNearWalletStatus,
+    setBudget: decodeNearWalletStatus,
+    setAgents: decodeNearWalletStatus,
+    renewGrant: decodeNearWalletStatus,
+    freeze: decodeNearWalletStatus,
+    unfreeze: decodeNearWalletStatus,
+    deposit: decodeNearDepositAddress,
+    saveRule: decodeNearWalletStatus,
+    removeRule: decodeNearWalletStatus,
+    allowPayment: decodeNearWalletStatus,
+    openSigning: decodeVoid,
+    cancelSigning: decodeNearWalletStatus,
+    checkBackup: decodeNearWalletStatus,
+    disconnect: decodeNearWalletStatus,
+    changed: decodeNearWalletStatus,
   }),
   passwordManagers: bridgeGroup(IPC_ENDPOINTS.passwordManagers, {
     list: decodePasswordManagerResponses,
@@ -1177,6 +1207,7 @@ const openbotApi: OpenBotDesktopApi = {
   credits: bridgeGroup(IPC_ENDPOINTS.credits, {
     getState: decodeCreditsState,
     getActivity: decodeCreditActivity,
+    getCatalog: decodeCreditMediaCatalog,
     openCheckout: decodeVoid,
     transfer: decodeCreditsState,
     redeem: decodeCreditRedeemResult,
@@ -1375,6 +1406,9 @@ const openbotApi: OpenBotDesktopApi = {
     setSkillLearning: decodeHostSkillLearning,
     getBrowsingMemory: decodeHostBrowsingMemory,
     setBrowsingMemory: decodeHostBrowsingMemory,
+    getRemoteChatContent: decodeHostRemoteChatContent,
+    setRemoteChatContent: decodeHostRemoteChatContent,
+    remoteChatContent: decodeRemoteChatContentChange,
     getMachineAlerts: decodeMachineAlertSettings,
     setMachineAlerts: decodeMachineAlertSettings,
     getPromptCacheTtl: decodePromptCacheTtlSetting,
@@ -1601,6 +1635,7 @@ const openbotApi: OpenBotDesktopApi = {
       navigate: decodeVoid,
       reload: decodeVoid,
       stop: decodeVoid,
+      answerPermission: decodeVoid,
       close: decodeVoid,
       takeControl: decodeVoid,
       releaseControl: decodeVoid,
@@ -1631,6 +1666,7 @@ const openbotApi: OpenBotDesktopApi = {
       windowEvent: decodeBrowserWindowEvent,
       openLocalSignIn: decodeBrowserLocalSignInEnd,
       finishLocalSignIn: decodeBrowserLocalSignInResult,
+      answerHttpSignIn: decodeVoid,
     }),
     sendLiveViewInput: (input) =>
       ipcRenderer.invoke(IPC_ENDPOINTS.browserInput.sendLiveViewInput.channel, input).then(decodeVoid),

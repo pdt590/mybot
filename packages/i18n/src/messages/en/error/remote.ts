@@ -15,6 +15,8 @@ export const messages = defineMessages("error.remote", {
   "error.remote.testPanelFailed": "The host could not open the test panel.",
   "error.remote.sessionCapacity": "The host already has four active sessions.",
   "error.remote.linuxNeedsX11": "Remote desktop on Linux needs an X11 session. Wayland is not supported.",
+  "error.remote.macosUpdateRequired":
+    "Remote desktop needs macOS {version} or later on the host. Update macOS on the host, then try again.",
   "error.remote.runtimeMissing":
     "The Sunshine and Moonlight Web runtime is missing or is not supported on this host. Install the full MyBot release on a Mac, a Windows x64 host or a Linux x64 host, then restart MyBot.",
   "error.remote.testActive": "A remote desktop test is active. Try again when it ends.",
@@ -94,6 +96,8 @@ export const messages = defineMessages("error.remote", {
     "MyBot could not start the connection to this server. If this continues, quit MyBot and open it again.",
   "error.remote.connectionServiceUnreachable":
     "This computer cannot reach the MyBot connection service. Check its internet connection. MyBot connects again automatically.",
+  "error.remote.deviceConnectionServiceUnreachable":
+    "This device cannot reach the MyBot connection service. Check its internet connection and VPN. MyBot connects again automatically.",
   "error.remote.serverAnswerTimeout": "The server did not answer in time. MyBot connects again automatically.",
   "error.remote.signInConnectionClosed":
     "The connection to the server closed during sign-in. If this continues, make sure that the date and time are correct on the server and on this device.",

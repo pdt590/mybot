@@ -116,7 +116,8 @@ export const messages = {
   "settings.quitGuard.always": "Immer",
   "settings.quitGuard.never": "Nie",
   "settings.externalLinks.title": "Externe Links öffnen in",
-  "settings.externalLinks.description": "Links in Chats, Anmeldeseiten und Abrechnungsseiten öffnen sich hier.",
+  "settings.externalLinks.description":
+    "Links in Chats, Anmeldeseiten und Abrechnungsseiten öffnen sich hier. Mit MyBot öffnen sich nur Links aus Chats im Hauptfenster mit Agenten auf diesem Computer in MyBot. Andere Links öffnen sich im Standardbrowser.",
   "settings.externalLinks.defaultBrowser": "Standardbrowser",
   "settings.externalLinks.openbot": "MyBot",
   "settings.externalLinks.defaultBrowserNamed": "Standardbrowser ({name})",
@@ -250,7 +251,7 @@ export const messages = {
   "settings.notch.xwayland.description":
     "Unter Wayland muss MyBot XWayland verwenden, um die Dynamic Island über anderen Apps zu zeigen. Bis dahin erscheint die Island nicht.",
   "settings.notch.xwayland.unsupported":
-    "Unter Wayland ohne XWayland kann die Dynamic Island nicht über anderen Apps erscheinen.",
+    "Auf diesem Wayland-Desktop kann die Dynamic Island nicht über anderen Apps erscheinen.",
   "settings.notch.xwayland.restart": "Neu starten",
   "settings.notch.idle.title": "Insel im Ruhezustand anzeigen",
   "settings.notch.idle.description": "MyBot-Logo und Begrüßung anzeigen, wenn kein Status aktiv ist.",
@@ -280,7 +281,7 @@ export const messages = {
   "settings.agentDock.xwayland.description":
     "Unter Wayland muss MyBot XWayland verwenden, um das Dock über anderen Apps zu zeigen. Bis dahin erscheint das Dock im MyBot-Fenster.",
   "settings.agentDock.xwayland.unsupported":
-    "Unter Wayland ohne XWayland kann das Dock nicht über anderen Apps erscheinen. Es erscheint im MyBot-Fenster.",
+    "Auf diesem Wayland-Desktop kann das Dock nicht über anderen Apps erscheinen. Es erscheint im MyBot-Fenster.",
   "settings.agentDock.xwayland.restart": "Neu starten",
   "settings.agentDock.noCompositor.title": "Im MyBot-Fenster",
   "settings.agentDock.noCompositor.description":

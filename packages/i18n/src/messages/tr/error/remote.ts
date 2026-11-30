@@ -16,6 +16,8 @@ export const messages = {
   "error.remote.testPanelFailed": "Ana makine test panelini açamadı.",
   "error.remote.sessionCapacity": "Ana makinede zaten dört etkin oturum var.",
   "error.remote.linuxNeedsX11": "Linux'ta uzak masaüstü bir X11 oturumuna ihtiyaç duyar. Wayland desteklenmez.",
+  "error.remote.macosUpdateRequired":
+    "Uzak masaüstü için ana bilgisayarda macOS {version} veya sonrası gerekir. Ana bilgisayarda macOS'i güncelleyin, sonra yeniden deneyin.",
   "error.remote.runtimeMissing":
     "Sunshine ve Moonlight Web çalışma zamanı eksik veya bu ana makinede desteklenmiyor. Mac, Windows x64 veya Linux x64 ana makinesine tam MyBot sürümünü yükleyin, ardından MyBot'u yeniden başlatın.",
   "error.remote.testActive": "Bir uzak masaüstü testi etkin. Bittiğinde tekrar deneyin.",
@@ -96,6 +98,8 @@ export const messages = {
     "MyBot bu sunucuyla bağlantıyı başlatamadı. Sorun devam ederse MyBot'tan çıkın ve yeniden açın.",
   "error.remote.connectionServiceUnreachable":
     "Bu bilgisayar MyBot bağlantı hizmetine ulaşamıyor. İnternet bağlantısını kontrol edin. MyBot otomatik olarak yeniden bağlanır.",
+  "error.remote.deviceConnectionServiceUnreachable":
+    "Bu cihaz MyBot bağlantı hizmetine ulaşamıyor. İnternet bağlantısını ve VPN'i kontrol edin. MyBot otomatik olarak yeniden bağlanır.",
   "error.remote.serverAnswerTimeout": "Sunucu zamanında yanıt vermedi. MyBot otomatik olarak yeniden bağlanır.",
   "error.remote.signInConnectionClosed":
     "Oturum açılırken sunucu bağlantısı kapandı. Bu devam ederse sunucuda ve bu cihazda tarih ve saatin doğru olduğundan emin olun.",

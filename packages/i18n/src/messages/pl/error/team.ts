@@ -211,4 +211,7 @@ export const messages = {
   "error.team.mediaApprovalChoiceUnsupported":
     "Ten serwer nie obsługuje wyboru modelu w zatwierdzeniach multimediów. Zaktualizuj MyBot na serwerze.",
   "error.team.mediaApprovalChoiceInvalid": "Wybór w zatwierdzeniu multimediów jest nieprawidłowy.",
+  "error.team.remoteChatContentUnsupported":
+    "To połączenie nie obsługuje ustawienia treści zdalnych. Zaktualizuj MyBot na serwerze.",
+  "error.team.remoteChatContentRequired": "Ustawienie treści zdalnych musi być włączone lub wyłączone.",
 } as const satisfies PartialTranslation<typeof source>;

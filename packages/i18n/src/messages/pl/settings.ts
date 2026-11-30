@@ -112,7 +112,8 @@ export const messages = {
   "settings.quitGuard.always": "Zawsze",
   "settings.quitGuard.never": "Nigdy",
   "settings.externalLinks.title": "Otwieraj linki zewnętrzne w",
-  "settings.externalLinks.description": "Tu otwierają się linki z czatów, stron logowania i płatności.",
+  "settings.externalLinks.description":
+    "Tu otwierają się linki z czatów, stron logowania i płatności. Gdy wybierzesz MyBot, w MyBot otwierają się tylko linki z czatów w głównym oknie z agentami na tym komputerze. Inne linki otwierają się w domyślnej przeglądarce.",
   "settings.externalLinks.defaultBrowser": "Przeglądarka",
   "settings.externalLinks.openbot": "MyBot",
   "settings.externalLinks.defaultBrowserNamed": "Przeglądarka ({name})",
@@ -249,7 +250,7 @@ export const messages = {
   "settings.notch.xwayland.title": "Wymagane ponowne uruchomienie",
   "settings.notch.xwayland.description":
     "W Wayland MyBot musi używać XWayland, aby pokazać Dynamic Island nad innymi aplikacjami. Do tego czasu wyspa się nie pokazuje.",
-  "settings.notch.xwayland.unsupported": "W Wayland bez XWayland Dynamic Island nie może być nad innymi aplikacjami.",
+  "settings.notch.xwayland.unsupported": "Na tym pulpicie Wayland Dynamic Island nie może być nad innymi aplikacjami.",
   "settings.notch.xwayland.restart": "Uruchom ponownie",
   "settings.notch.idle.title": "Pokazuj bezczynną wyspę",
   "settings.notch.idle.description": "Pokazuj logo MyBot i powitanie, gdy żaden status nie jest aktywny.",
@@ -279,7 +280,7 @@ export const messages = {
   "settings.agentDock.xwayland.description":
     "W Wayland MyBot musi używać XWayland, aby pokazać dok nad innymi aplikacjami. Do tego czasu dok jest w oknie MyBot.",
   "settings.agentDock.xwayland.unsupported":
-    "W Wayland bez XWayland dok nie może być nad innymi aplikacjami. Jest w oknie MyBot.",
+    "Na tym pulpicie Wayland dok nie może być nad innymi aplikacjami. Jest w oknie MyBot.",
   "settings.agentDock.xwayland.restart": "Uruchom ponownie",
   "settings.agentDock.noCompositor.title": "W oknie MyBot",
   "settings.agentDock.noCompositor.description":

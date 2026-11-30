@@ -16,6 +16,8 @@ export const messages = {
   "error.remote.testPanelFailed": "主机无法打开测试面板。",
   "error.remote.sessionCapacity": "主机已有四个活跃会话。",
   "error.remote.linuxNeedsX11": "Linux 上的远程桌面需要 X11 会话，不支持 Wayland。",
+  "error.remote.macosUpdateRequired":
+    "远程桌面需要主机运行 macOS {version} 或更高版本。请在主机上更新 macOS，然后重试。",
   "error.remote.runtimeMissing":
     "缺少 Sunshine 与 Moonlight Web 运行时，或该主机不受支持。请在 Mac、Windows x64 主机或 Linux x64 主机上安装完整的 MyBot 正式版，然后重启 MyBot。",
   "error.remote.testActive": "远程桌面测试正在进行，请等它结束后重试。",
@@ -83,6 +85,8 @@ export const messages = {
   "error.remote.hostKeyMissing": "此服务器的安全密钥缺失或已更改，MyBot 无法验证此服务器。请让服务器所有者检查服务器。",
   "error.remote.connectionNotStarted": "MyBot 无法开始连接此服务器。如果问题持续，请退出 MyBot 并重新打开。",
   "error.remote.connectionServiceUnreachable": "此电脑无法连接 MyBot 连接服务。请检查网络连接。MyBot 会自动重新连接。",
+  "error.remote.deviceConnectionServiceUnreachable":
+    "此设备无法连接 MyBot 连接服务。请检查网络连接和 VPN。MyBot 会自动重新连接。",
   "error.remote.serverAnswerTimeout": "服务器未及时响应。MyBot 会自动重新连接。",
   "error.remote.signInConnectionClosed":
     "登录时与服务器的连接已关闭。如果反复出现，请确认服务器和此设备的日期和时间正确。",

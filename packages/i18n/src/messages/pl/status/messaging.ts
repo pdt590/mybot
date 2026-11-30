@@ -57,6 +57,9 @@ export const messages = {
     "Z tym numerem WhatsApp jest połączony inny MyBot, więc możesz dostać dwie odpowiedzi. Aby to naprawić, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj MyBot, którego nie używasz.",
   "status.messaging.whatsappPaused":
     "MyBot przestał tu odpowiadać na 10 minut: w krótkim czasie przyszło za dużo wiadomości. Jeśli z tym numerem jest połączony inny MyBot, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj MyBot, którego nie używasz.",
+  "status.messaging.whatsappNotDelivered": "WhatsApp nie przyjął tej odpowiedzi, więc ta osoba jej nie dostała.",
+  "status.messaging.whatsappPartlyDelivered":
+    "WhatsApp nie przyjął całej tej odpowiedzi, więc ta osoba dostała tylko jej część.",
   "status.messaging.whatsappOrchestratorName": "WhatsApp Orchestrator",
   "status.messaging.whatsappOrchestratorTitle": "Odpowiada w WhatsApp i pyta zespół",
 } as const satisfies PartialTranslation<typeof source>;

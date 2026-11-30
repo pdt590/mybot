@@ -119,6 +119,8 @@ mac:
     CFBundleIconName: Icon
     ElectronTeamID: ZTRDTUL87R
     NSMicrophoneUsageDescription: MyBot uses the microphone to transcribe voice prompts locally on this Mac.
+    NSLocationUsageDescription: MyBot shares the location of this Mac with a page in the MyBot browser only when you allow it.
+    NSLocationWhenInUseUsageDescription: MyBot shares the location of this Mac with a page in the MyBot browser only when you allow it.
     NSScreenCaptureUsageDescription: MyBot captures the screen so an agent can see the app windows you ask it to control.
     NSAppleEventsUsageDescription: MyBot sends Automation events so an agent can control the apps you ask it to control.
     NSCalendarsFullAccessUsageDescription: MyBot lets the commands that an agent runs read and change your calendar events.

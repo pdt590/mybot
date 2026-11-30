@@ -512,6 +512,7 @@ export interface OpenBotToolRouterOptions {
   localSkillTools?: (() => LocalSkillTools) | undefined;
   routineFlowTools?: (() => RoutineFlowTools) | undefined;
   workflowTools?: (() => WorkflowTools) | undefined;
+  chosenTimezone?: (() => string | null) | undefined;
   approvalAutomation?: ApprovalAutomationPolicy | undefined;
   visualPreview?: ChatVisualPreviewHost | null | undefined;
   setCommitCoAuthor?: SetCommitCoAuthor | undefined;
@@ -569,6 +570,7 @@ export class OpenBotToolRouter {
   readonly #localSkillTools: (() => LocalSkillTools) | undefined;
   readonly #routineFlowTools: (() => RoutineFlowTools) | undefined;
   readonly #workflowTools: (() => WorkflowTools) | undefined;
+  readonly #chosenTimezone: (() => string | null) | undefined;
   readonly #approvalAutomation: ApprovalAutomationPolicy;
   readonly #visualPreview: ChatVisualPreviewHost | null;
   readonly #setCommitCoAuthor: SetCommitCoAuthor | null;
@@ -640,6 +642,7 @@ export class OpenBotToolRouter {
     this.#localSkillTools = options.localSkillTools;
     this.#routineFlowTools = options.routineFlowTools;
     this.#workflowTools = options.workflowTools;
+    this.#chosenTimezone = options.chosenTimezone;
     this.#approvalAutomation = options.approvalAutomation ?? NO_APPROVAL_AUTOMATION;
     this.#visualPreview = options.visualPreview ?? null;
     this.#setCommitCoAuthor = options.setCommitCoAuthor ?? null;
@@ -930,6 +933,15 @@ export class OpenBotToolRouter {
               if (result && client.running) client.respond(toolRequest.id, result);
               return;
             }
+            if (toolRequest.params.tool === "request_near_payment") {
+              const result = yield* this.#attention.requestNearPayment(client, toolRequest, {
+                ...toolRequest.params,
+                threadId: this.#conversation.publicThreadId(agentId, toolRequest.params.threadId),
+                ownerAgentId: agentId,
+              });
+              if (client.running && !toolRequest.signal?.aborted) client.respond(toolRequest.id, result);
+              return;
+            }
             const params = {
               ...toolRequest.params,
               threadId: this.#conversation.publicThreadId(agentId, toolRequest.params.threadId),
@@ -1064,6 +1076,7 @@ export class OpenBotToolRouter {
               tool === "send_message" ||
               tool === "messaging_post" ||
               tool === "web_search" ||
+              tool === "list_sites" ||
               tool === "create_server_install_command";
             const correctable = (cause: unknown) =>
               correctableTool ||
@@ -2422,6 +2435,7 @@ export class OpenBotToolRouter {
         senderAgentId,
         `${params.threadId}:${params.turnId}:${params.callId}`,
         new Set(this.#hooks.listAgents().map((agent) => agent.id)),
+        this.#chosenTimezone?.() ?? this.#routines.turnSenderTimezone(senderAgentId, params.turnId),
         (title) =>
           this.#attention
             .awaitToolApproval(
