@@ -284,6 +284,7 @@ import { createMockVoice, type MockVoiceOptions } from "./mock-voice";
 // MyBot: the app's own webhook server.
 import { createMockWebhookServer } from "./mock-webhook-server";
 import { type MockWorkflowSeed, mockWorkflows } from "./mock-workflows";
+import { createMockZaloPersonal } from "./mock-zalo-personal";
 
 export interface MockOpenBotOptions
   extends MockProviderRuntimeOptions,
@@ -1919,6 +1920,8 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     },
     messaging: createMockMessaging(() => agents[0]?.id ?? "preview-agent"),
     telegramBot: createMockTelegramBot(),
+    // MyBot: each agent's own Zalo account.
+    zaloPersonal: createMockZaloPersonal(),
     providerAdmin: {
       startCodeLogin: (provider) => api.startProviderCodeLogin(provider),
       submitCodeLogin: async () => clone(agentStatus),

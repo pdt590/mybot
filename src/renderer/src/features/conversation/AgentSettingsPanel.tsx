@@ -11,7 +11,19 @@ import {
   type TestRoutineInput,
   userAssignedSkills,
 } from "@openbot/contracts/ipc";
-import { Blocks, BookMarked, CalendarClock, FileText, Folder, Gauge, Puzzle, Send, Table2, Upload } from "@openbot/ui";
+import {
+  Blocks,
+  BookMarked,
+  CalendarClock,
+  FileText,
+  Folder,
+  Gauge,
+  MessageCircle,
+  Puzzle,
+  Send,
+  Table2,
+  Upload,
+} from "@openbot/ui";
 import { SettingsLinkGroup, SettingsLinkRow } from "@openbot/ui/components/SettingsPanel";
 import type { AgentProfile } from "@openbot/ui/data";
 import type { BrowserProfileSelectProfile } from "@openbot/ui/features/browser/BrowserProfileSelect";
@@ -47,6 +59,8 @@ import { AgentRoutinesSettings, type DetailLeaveGuard, type RoutineSelectionRequ
 import { AgentSkillsModal, type AgentSkillsMode, type SkillDetail } from "./AgentSkillsModal";
 // MyBot: the agent's own Telegram bot.
 import { AgentTelegramBotView, telegramBotPort } from "./AgentTelegramBotView";
+// MyBot: the agent's own Zalo account.
+import { AgentZaloPersonalView, zaloPersonalPort } from "./AgentZaloPersonalView";
 import { conversationPort, type SharedTableCalls } from "./conversation-port";
 import type { AgentNotificationLevelCalls, ConversationRuntime } from "./conversation-runtime";
 import { type AgentMemoriesApi, agentMemoriesPort, type MemoriesPort } from "./memories-port";
@@ -235,6 +249,27 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
         .then((bot) => {
           if (props.agent.id === agentId)
             setTelegramName(bot.connection && bot.botUsername ? `@${bot.botUsername}` : null);
+        })
+        .catch(() => undefined);
+    },
+  );
+  // MyBot: a Zalo account is logged in on the computer that runs the agent only.
+  const zaloShown = () =>
+    props.localHost === true &&
+    !props.remoteClient &&
+    typeof window !== "undefined" &&
+    Boolean(window.openbot?.zaloPersonal);
+  const [zaloOpen, setZaloOpen] = createSignal(false);
+  const [zaloName, setZaloName] = createSignal<string | null>(null);
+  createEffect(
+    () => (zaloShown() ? props.agent.id : null),
+    (agentId) => {
+      setZaloName(null);
+      if (!agentId) return;
+      zaloPersonalPort()
+        .status({ agentId })
+        .then((account) => {
+          if (props.agent.id === agentId) setZaloName(account.connection ? account.displayName : null);
         })
         .catch(() => undefined);
     },
@@ -517,7 +552,12 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
         })
       }
       detailOpen={
-        draft.routines.open || draft.files.open || draft.memories.open || draft.instructions.open || telegramOpen()
+        draft.routines.open ||
+        draft.files.open ||
+        draft.memories.open ||
+        draft.instructions.open ||
+        telegramOpen() ||
+        zaloOpen()
       }
       links={
         <>
@@ -601,7 +641,16 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
               </Show>
             </SettingsLinkGroup>
           </Show>
-          <Show when={routinesShown() || telegramShown() || props.onOpenUsage || props.onOpenApps || props.onPublish}>
+          <Show
+            when={
+              routinesShown() ||
+              telegramShown() ||
+              zaloShown() ||
+              props.onOpenUsage ||
+              props.onOpenApps ||
+              props.onPublish
+            }
+          >
             <SettingsLinkGroup inset title={t("agentSettings.groups.does")}>
               <Show when={telegramShown()}>
                 <SettingsLinkRow
@@ -609,6 +658,14 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                   label={t("agentSettings.links.telegram")}
                   value={telegramName() ?? t("agentSettings.telegram.notConnected")}
                   onClick={() => setTelegramOpen(true)}
+                />
+              </Show>
+              <Show when={zaloShown()}>
+                <SettingsLinkRow
+                  icon={<MessageCircle aria-hidden="true" />}
+                  label={t("agentSettings.links.zalo")}
+                  value={zaloName() ?? t("agentSettings.zalo.notConnected")}
+                  onClick={() => setZaloOpen(true)}
                 />
               </Show>
               <Show when={routinesShown()}>
@@ -714,6 +771,15 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
           onBack={() => setTelegramOpen(false)}
           onClose={props.onClose}
           onStatusChange={setTelegramName}
+        />
+      </Show>
+      {/* MyBot: the agent's own Zalo account, a page of the panel like the Telegram bot. */}
+      <Show when={zaloOpen() && zaloShown()}>
+        <AgentZaloPersonalView
+          agentId={props.agent.id}
+          onBack={() => setZaloOpen(false)}
+          onClose={props.onClose}
+          onStatusChange={setZaloName}
         />
       </Show>
       <Show when={props.tablesVisible !== false}>

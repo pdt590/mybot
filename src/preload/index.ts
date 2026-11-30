@@ -100,6 +100,9 @@ import {
   // MyBot: the answers of the app's own webhook server.
   decodeWebhookServerStatus,
   decodeWorkspaceDirectory,
+  // MyBot: the answers of an agent's own Zalo account.
+  decodeZaloPersonalGroups,
+  decodeZaloPersonalStatus,
   type EventEndpoint,
   type GroupApi,
   groupApiMethodName,
@@ -1312,6 +1315,19 @@ const openbotApi: OpenBotDesktopApi = {
     open: decodeVoid,
     removeSender: decodeVoid,
     answerRequest: decodeVoid,
+  }),
+  // MyBot: the own Zalo account of each agent of this computer.
+  zaloPersonal: bridgeGroup(IPC_ENDPOINTS.zaloPersonal, {
+    status: decodeZaloPersonalStatus,
+    startLogin: decodeZaloPersonalStatus,
+    cancelLogin: decodeVoid,
+    disconnect: decodeVoid,
+    reconnect: decodeVoid,
+    removeSender: decodeVoid,
+    answerRequest: decodeVoid,
+    groups: decodeZaloPersonalGroups,
+    addGroup: decodeVoid,
+    setWhoCanWrite: decodeVoid,
   }),
   messaging: bridgeGroup(IPC_ENDPOINTS.messaging, {
     getSlackOverview: decodeMessagingOverviewReply,

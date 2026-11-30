@@ -160,6 +160,7 @@ import {
   DEFAULT_PROVIDER_ACCOUNT_ID,
   DEFAULT_RESPONSE_STYLE,
   GITHUB_CONNECTOR_MCP_SERVER_NAME,
+  isAgentOwnedPlatform,
   isContextResetMarker,
   isCustomProviderHarness,
   type MacPermissionId,
@@ -1465,6 +1466,18 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       mcpProxiedServerIds: (configs) => this.#mcp.proxiedServerIds(configs),
       ...(credentials.agentEnvironment ? { agentEnvironment: credentials.agentEnvironment } : {}),
       passwordVaultConnected: () => options.passwordVault?.connected() ?? false,
+      // MyBot: the agent's own Telegram bot and Zalo account, named in its instructions.
+      ownMessaging: (agentId) =>
+        (this.messaging?.store.connections() ?? [])
+          .filter(
+            (record) =>
+              record.enabled && isAgentOwnedPlatform(record.platform) && record.orchestratorAgentId === agentId,
+          )
+          .map((record) => ({
+            platform: record.platform === "zalo_personal" ? "Zalo account" : "Telegram bot",
+            name: record.workspaceName,
+            connection: record.connectionId,
+          })),
       vaultItems: (agentId) => ({
         available: options.vaultItems?.ready() ?? false,
         cards: options.vaultItems?.hasCards(agentId) ?? false,

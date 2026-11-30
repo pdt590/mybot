@@ -5,8 +5,25 @@ import { isBoolean, isDynamicRecord, isOneOf } from "./runtime-values";
 import { TELEGRAM_ROUTE_CHATS_LIMIT } from "./signal-protocol/telegram-route";
 
 // MyBot: `telegram_bot` is an agent's own Telegram bot, which this computer polls itself (ipc-telegram-bot.ts).
-export const MESSAGING_PLATFORMS = ["slack", "discord", "telegram", "whatsapp", "telegram_bot"] as const;
+// `zalo_personal` is an agent's own Zalo account, which this computer keeps logged in (ipc-zalo-personal.ts).
+export const MESSAGING_PLATFORMS = [
+  "slack",
+  "discord",
+  "telegram",
+  "whatsapp",
+  "telegram_bot",
+  "zalo_personal",
+] as const;
 export type MessagingPlatform = (typeof MESSAGING_PLATFORMS)[number];
+/**
+ * MyBot: the platforms whose every connection belongs to one agent (its `orchestratorAgentId`): no
+ * orchestrator, no route, no status post, and only that agent's `messaging_*` tools see it.
+ */
+export const AGENT_OWNED_PLATFORMS = ["telegram_bot", "zalo_personal"] as const;
+export type AgentOwnedPlatform = (typeof AGENT_OWNED_PLATFORMS)[number];
+export function isAgentOwnedPlatform(platform: string | null | undefined): platform is AgentOwnedPlatform {
+  return platform === "telegram_bot" || platform === "zalo_personal";
+}
 export const CONNECTOR_MESSAGING_PLATFORMS = ["slack", "discord", "telegram"] as const;
 export type ConnectorMessagingPlatform = (typeof CONNECTOR_MESSAGING_PLATFORMS)[number];
 

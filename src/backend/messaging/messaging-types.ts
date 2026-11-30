@@ -272,6 +272,17 @@ export class TelegramCallError extends Error {
   }
 }
 
+/**
+ * MyBot: a post that the adapter refuses before it reaches the platform. Its message is the text that
+ * the agent gets from `messaging_post`, so it says what to do.
+ */
+export class MessagingRefusal extends Error {
+  constructor(agentText: string) {
+    super(agentText);
+    this.name = "MessagingRefusal";
+  }
+}
+
 export class WhatsAppRefusedError extends Error {
   readonly code: string;
   constructor(errorCode: string) {

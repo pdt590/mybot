@@ -108,6 +108,10 @@ import { TelegramBotAccess } from "../backend/messaging/telegram-bot/telegram-bo
 import { telegramBotDriver } from "../backend/messaging/telegram-bot/telegram-bot-driver";
 import { whatsAppDriver } from "../backend/messaging/whatsapp/whatsapp-driver";
 import { WhatsAppRuntime } from "../backend/messaging/whatsapp/whatsapp-runtime";
+import { ZaloPersonalAccess } from "../backend/messaging/zalo-personal/zalo-personal-access";
+import { ZaloAccounts } from "../backend/messaging/zalo-personal/zalo-personal-account";
+import { zcaLogin } from "../backend/messaging/zalo-personal/zalo-personal-client";
+import { zaloPersonalDriver } from "../backend/messaging/zalo-personal/zalo-personal-driver";
 import { OpenBotDatabase } from "../backend/openbot-database";
 import { PASSWORD_MANAGER_BRANDS } from "../backend/password-vault";
 import { passwordVaultRouter } from "../backend/password-vault-router";
@@ -935,6 +939,9 @@ async function createMessagingServices({
   // Chromium's network stack: Node's fetch gives up on a connection after 10 s, and a network that
   // slows Telegram down takes longer than that. It also follows the system proxy.
   const telegramFetch = (input: string, init?: RequestInit) => net.fetch(input, init);
+  // MyBot: each agent's own Zalo account: who can reach it, and its logged-in session.
+  const zaloAccess = new ZaloPersonalAccess(service.messaging.store);
+  const zaloAccounts = new ZaloAccounts(zcaLogin);
   const messaging = new MessagingService({
     threads: service.messaging,
     agents: {
@@ -959,12 +966,15 @@ async function createMessagingServices({
       whatsAppDriver({ runtime: whatsapp }),
       // MyBot: each agent's own Telegram bot, which this computer polls itself.
       telegramBotDriver({ access: telegramBots, fetch: telegramFetch }),
+      // MyBot: each agent's own Zalo account, which this computer keeps logged in itself.
+      zaloPersonalDriver({ accounts: zaloAccounts, access: zaloAccess, fetch: telegramFetch }),
     ],
     downloadsRoot: join(app.getPath("userData"), "messaging-downloads"),
     statusPath: join(app.getPath("userData"), "openbot-messaging-status-v1.json"),
     ingress: signalIngress,
     whatsapp,
     telegramBots: { access: telegramBots, openExternal: openLink, fetch: telegramFetch },
+    zaloPersonal: { access: zaloAccess, accounts: zaloAccounts },
     sidebar: sidebarLayout,
     slackApp: {
       authorize: (input) =>

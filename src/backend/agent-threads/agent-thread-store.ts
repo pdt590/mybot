@@ -116,7 +116,7 @@ export class AgentThreadStore {
   }
 
   /**
-   * MyBot: the conversations of this agent's own Telegram bot, the newest first, as side threads that
+   * MyBot: the conversations of this agent's own Telegram bot or Zalo account, the newest first, as side threads that
    * take no message here. Each is the execution thread of a messaging link, not a side thread row, so
    * nothing that changes a side thread reaches it.
    */
@@ -125,12 +125,12 @@ export class AgentThreadStore {
     return databaseRows(
       this.#database.connection
         .prepare(
-          `SELECT link.thread_id, link.title, link.created_at, link.updated_at,
+          `SELECT link.thread_id, link.title, link.created_at, link.updated_at, connection.platform,
              CASE WHEN archive.archived_at >= link.updated_at THEN archive.archived_at END AS archived_at
            FROM projection_messaging_threads AS link
            JOIN projection_messaging_connections AS connection ON connection.connection_id = link.connection_id
            LEFT JOIN mybot_archived_chats AS archive ON archive.thread_id = link.thread_id
-           WHERE link.agent_id = ? AND connection.platform = 'telegram_bot'
+           WHERE link.agent_id = ? AND connection.platform IN ('telegram_bot', 'zalo_personal')
            ORDER BY archived_at IS NOT NULL, link.updated_at DESC, link.thread_id LIMIT ?`,
         )
         .all(agentId, INPUT_LIMITS.agentTasks),
@@ -142,7 +142,11 @@ export class AgentThreadStore {
         agentId,
         threadId,
         origin: "agent" as const,
-        title: `Telegram · ${title}`.slice(0, INPUT_LIMITS.agentTaskTitle),
+        // MyBot: the app that the conversation is in, such as "Zalo · Minh".
+        title: `${requiredStringColumn(row, "platform") === "zalo_personal" ? "Zalo" : "Telegram"} · ${title}`.slice(
+          0,
+          INPUT_LIMITS.agentTaskTitle,
+        ),
         titleSource: "auto" as const,
         outcome: null,
         error: null,
@@ -189,7 +193,7 @@ export class AgentThreadStore {
         .prepare(
           `SELECT link.agent_id FROM projection_messaging_threads AS link
            JOIN projection_messaging_connections AS connection ON connection.connection_id = link.connection_id
-           WHERE link.thread_id = ? AND connection.platform = 'telegram_bot'`,
+           WHERE link.thread_id = ? AND connection.platform IN ('telegram_bot', 'zalo_personal')`,
         )
         .get(threadId),
     );

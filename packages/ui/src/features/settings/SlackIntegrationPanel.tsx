@@ -78,8 +78,8 @@ export interface SlackIntegrationPanelProps extends IntegrationPageSlots {
   access?: DiscordAccessControl | undefined;
 }
 
-// MyBot: an agent's own Telegram bot has its own page.
-export type WorkspacePlatform = Exclude<MessagingPlatform, "telegram" | "whatsapp" | "telegram_bot">;
+// MyBot: an agent's own Telegram bot or Zalo account has its own page.
+export type WorkspacePlatform = Exclude<MessagingPlatform, "telegram" | "whatsapp" | "telegram_bot" | "zalo_personal">;
 
 const STATE_HELP: Record<WorkspacePlatform, Partial<Record<MessagingConnection["state"], AppTextKey>>> = {
   slack: {

@@ -124,6 +124,8 @@ export * from "./ipc-workflow-slack";
 export * from "./ipc-workflow-telegram";
 export * from "./ipc-workflow-trigger-fields";
 export * from "./ipc-workflows";
+// MyBot: an agent's own Zalo account.
+export * from "./ipc-zalo-personal";
 export * from "./marketplace-suggestion-events";
 export * from "./mcp-sign-in-events";
 export * from "./message-link-source";

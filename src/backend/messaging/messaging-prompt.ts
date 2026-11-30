@@ -32,6 +32,8 @@ const PLATFORM_WORDS: Record<MessagingPlatform, { name: string; workspace: strin
   whatsapp: { name: "WhatsApp", workspace: "WhatsApp number", conversation: "in a reply chain" },
   // MyBot: an agent's own Telegram bot.
   telegram_bot: { name: "Telegram", workspace: "Telegram bot", conversation: "in a reply chain" },
+  // MyBot: an agent's own Zalo account.
+  zalo_personal: { name: "Zalo", workspace: "Zalo account", conversation: "in a chat" },
 };
 const MENTION_GUIDANCE: Partial<Record<MessagingPlatform, string>> = {
   telegram:
@@ -40,6 +42,9 @@ const MENTION_GUIDANCE: Partial<Record<MessagingPlatform, string>> = {
     "To mention a person so that Telegram notifies them, write their @username, or @ and their Telegram user id, such as @123456789.",
   whatsapp:
     "To mention a person so that WhatsApp notifies them, write @ and their WhatsApp user id, such as @15551234567.",
+  // MyBot: an agent's own Zalo account.
+  zalo_personal:
+    "To mention a person in a Zalo group so that Zalo notifies them, write @ and their Zalo user id, such as @1234567890123456789. Zalo shows only plain text: no Markdown formatting, no tables.",
 };
 export const QUIET_ANSWER = "NO_REPLY";
 const CONTEXT_MESSAGES = 30;

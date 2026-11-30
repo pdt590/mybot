@@ -137,6 +137,8 @@ import { voiceIpcHandlers } from "./ipc/voice-handlers";
 // MyBot: the app's own webhook server.
 import { webhookServerIpcHandlers } from "./ipc/webhook-server-handlers";
 import { workflowIpcHandlers } from "./ipc/workflow-handlers";
+// MyBot: each agent's own Zalo account.
+import { zaloPersonalIpcHandlers } from "./ipc/zalo-personal-handlers";
 import { KeepAwake } from "./keep-awake";
 import { stopAppImageCrashpadHandlerAtExit } from "./linux-appimage-crashpad";
 import { relaunchApp } from "./linux-appimage-relaunch";
@@ -1114,6 +1116,7 @@ function registerIpcHandlers({
       openExternal: openLink,
     }),
     ...telegramBotIpcHandlers({ messaging }),
+    ...zaloPersonalIpcHandlers({ messaging }),
     ...mcpServerIpcHandlers({
       service,
       mcpAccess,
