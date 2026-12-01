@@ -103,7 +103,9 @@ const WhatsNew = createSimpleContext({
     function start(): void {
       if (started || !state.version) return;
       started = true;
-      if (state.previousVersion !== null) void load(true, state.version, state.previousVersion);
+      // MyBot: What's new never opens by itself after an update. Record the version as seen; the
+      // Help menu "What's new" item still opens it through reopen().
+      claimWhatsNewVersion(storage, state.version);
     }
 
     function reopen(): void {
