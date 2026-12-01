@@ -10,31 +10,7 @@
   -webkit-app-region: drag;
 }
 
-.window-rail-logo {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  display: flex;
-  height: var(--left-header-height, 38px);
-  align-items: center;
-  justify-content: center;
-  padding-top: 2px;
-}
-
-.window-rail-logo .app-logo {
-  display: block;
-  width: var(--openbot-icon-lg);
-  height: var(--openbot-icon-lg);
-}
-
-/* MyBot: the round logo image. */
-.window-rail-logo .mybot-rail-logo {
-  width: 26px;
-  height: 26px;
-  border-radius: var(--openbot-radius-pill);
-  object-fit: cover;
-}
+/* MyBot: the rail logo and its rules are removed; the rail shows no logo. */
 
 .window-rail-group {
   display: flex;
