@@ -30,7 +30,6 @@ import { type AccountUsageProviderRow, accountUsageRowKey } from "@openbot/ui/fe
 import { useText } from "@openbot/ui/text";
 import { Dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";
-import mybotLogo from "../../assets/mybot-logo.png";
 import { CreditIcon } from "../credits/CreditIcon";
 import { CreditsRailChip } from "../credits/CreditsRailChip";
 
@@ -661,15 +660,6 @@ function RailItemsMenu(props: {
   );
 }
 
-function RailLogo(props: { variant: AppLogoVariant; href: string | undefined }) {
-  return (
-    <div class="window-rail-logo">
-      {/* MyBot: the logo is not a link to the website, and it is the MyBot logo image. */}
-      <img class="app-logo mybot-rail-logo" src={mybotLogo} alt="" draggable={false} data-variant={props.variant} />
-    </div>
-  );
-}
-
 export function PageRail(props: PageRailProps) {
   const { t } = useText();
   const rings = createMemo((): UsageRing[] => {
@@ -783,7 +773,7 @@ export function PageRail(props: PageRailProps) {
           rail = element;
         }}
       >
-        <Show when={props.logo}>{(logo) => <RailLogo variant={logo().variant} href={logo().href} />}</Show>
+        {/* MyBot: the rail shows no logo at the top. */}
         <div
           class="window-rail-group"
           ref={(element) => {
