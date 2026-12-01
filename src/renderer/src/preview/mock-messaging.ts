@@ -13,8 +13,8 @@ import {
 import { sourceText } from "@openbot/i18n/source";
 import { clone } from "./mock-support";
 
-// MyBot: an agent's own Telegram bot has its own page.
-type WorkspacePlatform = Exclude<MessagingPlatform, "telegram" | "whatsapp" | "telegram_bot">;
+// MyBot: an agent's own Telegram bot or Zalo account has its own page.
+type WorkspacePlatform = Exclude<MessagingPlatform, "telegram" | "whatsapp" | "telegram_bot" | "zalo_personal">;
 
 const PREVIEW_WORKSPACE = {
   slack: (count: number) => ({

@@ -103,6 +103,7 @@ const postSchema = z
     "Give text, files, embeds, or more than one.",
   );
 
+// MyBot: the list and post descriptions name Zalo, so that a tool search for Zalo finds them.
 const MESSAGING_OUTBOUND_TOOLS = new Set(["messaging_list_places", "messaging_post"]);
 
 export function isMessagingOutboundCall(tool: string, args: unknown): boolean {
@@ -136,12 +137,12 @@ export const MESSAGING_TOOL_DEFINITIONS: readonly { name: string; description: s
   {
     name: "messaging_list_places",
     description:
-      "List the connected Slack workspaces, Discord servers, Telegram and WhatsApp chats, with their connection ids. Give connection to list the channels and threads of one connection that OpenBot can post in. Works in any turn.",
+      "List the connected Slack workspaces, Discord servers, Telegram and WhatsApp chats, your own Telegram bot and Zalo account, with their connection ids. Give connection to list the channels and threads of one connection that OpenBot can post in. Works in any turn.",
     shape: listPlacesShape,
   },
   {
     name: "messaging_post",
-    description: `Post markdown as OpenBot to a place of a connected Slack workspace, Discord server, Telegram or WhatsApp chat, such as a report from a routine. Get connection and place ids from messaging_list_places. files: local files from your workspace or the OpenBot shared directory, sent after any text. replyTo puts the post in a thread: a Slack thread ts, a Discord or Telegram message id, or t<topic id> for a Telegram forum topic. embeds: Discord only, up to ${DISCORD_EMBEDS_LIMIT} Discord embed objects; text is then optional. Everyone in the place sees the post. A Slack or Discord <@user id>, Telegram @username, or Telegram or WhatsApp @<user id> pings that person. Your final answer still goes only to the conversation you answer. Works in any turn.`,
+    description: `Post markdown as OpenBot to a place of a connected Slack workspace, Discord server, Telegram, WhatsApp or Zalo chat, such as a message to a person or a report from a routine. Get connection and place ids from messaging_list_places. files: local files from your workspace or the OpenBot shared directory, sent after any text. replyTo puts the post in a thread: a Slack thread ts, a Discord or Telegram message id, or t<topic id> for a Telegram forum topic. embeds: Discord only, up to ${DISCORD_EMBEDS_LIMIT} Discord embed objects; text is then optional. Everyone in the place sees the post. A Slack or Discord <@user id>, Telegram @username, or Telegram or WhatsApp @<user id> pings that person. Your final answer still goes only to the conversation you answer. Works in any turn.`,
     shape: postShape,
   },
 ];

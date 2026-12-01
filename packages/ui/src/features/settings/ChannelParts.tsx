@@ -1,5 +1,6 @@
 import type {
   AgentModelId,
+  AgentOwnedPlatform,
   AgentProviderId,
   AgentStatus,
   AvatarHue,
@@ -71,15 +72,15 @@ export interface ChannelText {
   title: AppTextKey;
   description: AppTextKey;
   connect: AppTextKey;
-  // MyBot: an agent's own Telegram bot has no connector page.
-  attentionTitle: `connector.${Exclude<MessagingPlatform, "telegram_bot">}.attentionTitle`;
+  // MyBot: an agent's own Telegram bot or Zalo account has no connector page.
+  attentionTitle: `connector.${Exclude<MessagingPlatform, AgentOwnedPlatform>}.attentionTitle`;
   attentionDescription: AppTextKey;
   disconnectAllTitle: AppTextKey;
   disconnect: AppTextKey;
   reconnect: AppTextKey;
   pause: AppTextKey;
   resume: AppTextKey;
-  rowAction: `connector.${Exclude<MessagingPlatform, "telegram_bot">}.rowAction`;
+  rowAction: `connector.${Exclude<MessagingPlatform, AgentOwnedPlatform>}.rowAction`;
   addAgent: AppTextKey;
   orchestratorTitle: AppTextKey;
   orchestratorDescription: AppTextKey;

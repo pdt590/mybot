@@ -717,6 +717,15 @@ import type {
   WorkflowWebhookSecret,
 } from "./ipc-workflows";
 import type {
+  AddZaloPersonalGroupInput,
+  AnswerZaloPersonalRequestInput,
+  SetZaloPersonalWhoCanWriteInput,
+  ZaloPersonalAgentInput,
+  ZaloPersonalGroup,
+  ZaloPersonalSenderInput,
+  ZaloPersonalStatus,
+} from "./ipc-zalo-personal";
+import type {
   LicenseCheckoutRequest,
   LicensePlanRequest,
   LicenseRenewalRequest,
@@ -1353,6 +1362,19 @@ export const IPC_ENDPOINTS = {
     open: request<OpenTelegramBotInput, void>()("telegram-bot:open"),
     removeSender: request<RemoveTelegramBotSenderInput, void>()("telegram-bot:remove-sender"),
     answerRequest: request<AnswerTelegramBotRequestInput, void>()("telegram-bot:answer-request"),
+  },
+  // MyBot: the own Zalo account of each agent of this computer.
+  zaloPersonal: {
+    status: request<ZaloPersonalAgentInput, ZaloPersonalStatus>()("zalo-personal:status"),
+    startLogin: request<ZaloPersonalAgentInput, ZaloPersonalStatus>()("zalo-personal:start-login"),
+    cancelLogin: request<ZaloPersonalAgentInput, void>()("zalo-personal:cancel-login"),
+    disconnect: request<ZaloPersonalAgentInput, void>()("zalo-personal:disconnect"),
+    reconnect: request<ZaloPersonalAgentInput, void>()("zalo-personal:reconnect"),
+    removeSender: request<ZaloPersonalSenderInput, void>()("zalo-personal:remove-sender"),
+    answerRequest: request<AnswerZaloPersonalRequestInput, void>()("zalo-personal:answer-request"),
+    groups: request<ZaloPersonalAgentInput, ZaloPersonalGroup[]>()("zalo-personal:groups"),
+    addGroup: request<AddZaloPersonalGroupInput, void>()("zalo-personal:add-group"),
+    setWhoCanWrite: request<SetZaloPersonalWhoCanWriteInput, void>()("zalo-personal:set-who-can-write"),
   },
   githubConnector: {
     status: request<undefined, GitHubConnectorStatus>()("github-connector:status"),
@@ -2175,6 +2197,7 @@ export const IPC_GROUP_PATHS = {
   messaging: "messaging",
   // MyBot: an agent's own Telegram bot.
   telegramBot: "telegramBot",
+  zaloPersonal: "zaloPersonal",
   hostAdmin: "hostAdmin",
   githubConnector: "githubConnector",
   onePasswordConnector: "onePasswordConnector",

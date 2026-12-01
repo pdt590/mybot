@@ -220,6 +220,8 @@ export const messages = defineMessages("agentSettings", {
   "agentSettings.links.routinesCount": { one: "{count} configured", other: "{count} configured" },
   // MyBot: the own Telegram bot of the agent.
   "agentSettings.links.telegram": "Telegram",
+  // MyBot: the agent's own Zalo account.
+  "agentSettings.links.zalo": "Zalo",
   "agentSettings.telegram.title": "Telegram bot",
   "agentSettings.telegram.description": "Talk to this agent in Telegram through a bot of your own.",
   "agentSettings.telegram.notConnected": "Not connected",
@@ -261,9 +263,61 @@ export const messages = defineMessages("agentSettings", {
   "agentSettings.telegram.disconnect": "Disconnect",
   "agentSettings.telegram.disconnectHint":
     "Disconnect stops the bot and deletes its token on this computer. The agent and its conversations stay.",
-  "agentSettings.telegram.threadReadOnly": "This conversation is in Telegram. People write to the agent there.",
+  "agentSettings.telegram.threadReadOnly": "This conversation is in Telegram or Zalo. People write to the agent there.",
   "agentSettings.telegram.permissionsNote":
     "People who write to the bot give this agent work with its permissions. Keep the agent off Full access unless you trust them.",
+  // MyBot: the page of the agent's own Zalo account.
+  "agentSettings.zalo.title": "Zalo account",
+  "agentSettings.zalo.description":
+    "Talk to this agent in Zalo through a personal Zalo account. The agent answers as that account.",
+  "agentSettings.zalo.notConnected": "Not connected",
+  "agentSettings.zalo.steps":
+    "Select Log in with QR, then in the Zalo app on your phone open the QR scanner and scan the code. Confirm the login on the phone.",
+  "agentSettings.zalo.login": "Log in with QR",
+  "agentSettings.zalo.qrAlt": "Zalo login QR code",
+  "agentSettings.zalo.scanHint": "Scan this code with the Zalo app. It changes after a while.",
+  "agentSettings.zalo.scanned": "{name} scanned the code. Confirm the login on the phone.",
+  "agentSettings.zalo.loadFailed": "MyBot cannot read the Zalo account.",
+  "agentSettings.zalo.actionFailed": "MyBot cannot change the Zalo account.",
+  "agentSettings.zalo.stateConnected": "Connected",
+  "agentSettings.zalo.stateConnecting": "Connecting…",
+  "agentSettings.zalo.stateReconnecting": "Reconnecting…",
+  "agentSettings.zalo.stateConflict":
+    "Zalo Web is open somewhere else. Zalo allows one web session: close it, then select Reconnect.",
+  "agentSettings.zalo.stateLoggedOut": "Logged out. Log in with QR again.",
+  "agentSettings.zalo.statePaused": "Paused",
+  "agentSettings.zalo.stateError": "Not connected",
+  "agentSettings.zalo.reconnect": "Reconnect",
+  "agentSettings.zalo.ownChatHint":
+    "Write to the agent in your own My Cloud chat in Zalo. People you allow can write to this account, and the agent answers them.",
+  "agentSettings.zalo.requests": "Waiting for you",
+  "agentSettings.zalo.approve": "Approve",
+  "agentSettings.zalo.deny": "Deny",
+  "agentSettings.zalo.allowed": "Who can write",
+  "agentSettings.zalo.modeApproved": "Approved people",
+  "agentSettings.zalo.modeEveryone": "Everyone",
+  "agentSettings.zalo.modeApprovedHint":
+    "A person you have not approved gets no answer. Their first message waits here for you.",
+  "agentSettings.zalo.modeEveryoneHint":
+    "Anyone who writes to this account in a direct chat gets an answer from the agent. Groups still need to be added.",
+  "agentSettings.zalo.allowedEmpty": "No people or groups yet. You can always write in My Cloud.",
+  "agentSettings.zalo.contact": "Person",
+  "agentSettings.zalo.group": "Group",
+  "agentSettings.zalo.remove": "Remove {name}",
+  "agentSettings.zalo.addGroup": "Add a group",
+  "agentSettings.zalo.groupHint":
+    "In a group, the agent answers a message that mentions this account or replies to it.",
+  "agentSettings.zalo.chooseGroup": "Choose",
+  "agentSettings.zalo.groupsEmpty": "This account has no other groups.",
+  "agentSettings.zalo.members": { one: "{count} member", other: "{count} members" },
+  "agentSettings.zalo.add": "Add",
+  "agentSettings.zalo.loginAgain": "Log in again",
+  "agentSettings.zalo.loginAgainHint": "Scan a new QR code, such as for another account.",
+  "agentSettings.zalo.disconnect": "Disconnect",
+  "agentSettings.zalo.disconnectHint":
+    "Stops the agent's Zalo and deletes the login from this computer. The conversations and the allowed people stay.",
+  "agentSettings.zalo.riskNote":
+    "MyBot uses an unofficial Zalo Web client. Zalo can restrict or lock an account that it sees as automated: an account only for the agent is safer than your own. People who write to it give this agent work with its permissions.",
 
   "agentSettings.runtime.workspaceNote":
     "Workspace only limits writes to this agent's workspace, the shared folder and the temporary folders. Reads and network stay available.",

@@ -11,6 +11,7 @@ import type {
 import {
   CONVERSATION_PLAN_ITEM_TYPE,
   CONVERSATION_SUBAGENTS_ITEM_TYPE,
+  isAgentOwnedPlatform,
   MESSAGING_LIMITS,
   NO_ANSWER_NOTICE_ITEM_TYPE,
 } from "@openbot/contracts/ipc";
@@ -249,6 +250,8 @@ export const PLATFORM_NAMES: Record<MessagingPlatform, string> = {
   whatsapp: "WhatsApp",
   // MyBot: an agent's own Telegram bot.
   telegram_bot: "Telegram",
+  // MyBot: an agent's own Zalo account.
+  zalo_personal: "Zalo",
 };
 
 export class MessagingThreads {
@@ -430,7 +433,8 @@ export class MessagingThreads {
     const enabled = this.store
       .connections()
       .filter(
-        (record) => record.enabled && (record.platform !== "telegram_bot" || record.orchestratorAgentId === agentId),
+        (record) =>
+          record.enabled && (!isAgentOwnedPlatform(record.platform) || record.orchestratorAgentId === agentId),
       );
     if (call.tool === "messaging_list_places" && !call.connection)
       return openBotToolResult({
@@ -512,8 +516,8 @@ export class MessagingThreads {
     markdown: string,
   ): Effect.fn.Return<{ posted: true } | { failure: MessagingPostFailure }> {
     const record = this.store.connection(connectionId);
-    // MyBot: a routine result names no agent, so it never goes to an agent's own Telegram bot.
-    if (!record?.enabled || record.platform === "telegram_bot") return { failure: "gone" };
+    // MyBot: a routine result names no agent, so it never goes to an agent's own Telegram bot or Zalo account.
+    if (!record?.enabled || isAgentOwnedPlatform(record.platform)) return { failure: "gone" };
     const outbound = this.#outbound;
     if (!outbound) return { failure: "not-running" };
     const answer = yield* outbound.post(
@@ -530,8 +534,9 @@ export class MessagingThreads {
   ): Effect.fn.Return<RoutineResultConnectionOption[]> {
     const outbound = this.#outbound;
     return yield* Effect.forEach(
-      // MyBot: an agent's own Telegram bot is not a routine destination; its agent posts with messaging_post.
-      this.store.connections().filter((record) => record.enabled && record.platform !== "telegram_bot"),
+      // MyBot: an agent's own Telegram bot or Zalo account is not a routine destination; its agent posts
+      // with messaging_post.
+      this.store.connections().filter((record) => record.enabled && !isAgentOwnedPlatform(record.platform)),
       (record) =>
         (outbound
           ? outbound.places(record.connectionId).pipe(

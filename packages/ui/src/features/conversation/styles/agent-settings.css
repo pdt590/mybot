@@ -1597,3 +1597,30 @@
   line-height: var(--openbot-leading-sm);
   text-align: center;
 }
+
+/* MyBot: the QR login and the group list of an agent's own Zalo account. */
+.agent-zalo-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.agent-zalo-qr img {
+  width: 220px;
+  height: 220px;
+  padding: 8px;
+  border-radius: var(--openbot-radius-md);
+  background: var(--openbot-qr-background);
+  image-rendering: pixelated;
+}
+
+.agent-zalo-groups {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.agent-zalo-mode {
+  display: flex;
+  gap: 6px;
+}

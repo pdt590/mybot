@@ -247,6 +247,46 @@ messages by long polling, so no OpenBot service, no account and no public addres
 The code is in `src/backend/messaging/telegram-bot/`. It reuses the upstream Telegram adapter, update
 parser and chat memory through `telegramDriver` with a gateway that calls the Bot API directly.
 
+## An agent's own Zalo account (MyBot)
+
+Each agent can also have a personal Zalo account of its own. This computer logs the account in as Zalo
+Web does, with the unofficial [`zca-js`](https://github.com/RFS-ADRENO/zca-js) client, and keeps its
+websocket to Zalo. No MyBot or OpenBot service and no public address take part. Zalo can restrict or
+lock an account that it sees as automated: an account only for the agent is safer than your own.
+
+1. In MyBot, open the agent's settings, select **Zalo**, and select **Log in with QR**.
+2. In the Zalo app on your phone, open the QR scanner, scan the code, and confirm the login.
+3. Write to the agent in your own **My Cloud** chat of that account.
+4. Optional: under **Add a group**, select **Choose** and add groups of the account.
+
+- One account belongs to one agent, and one agent has one account. Every conversation goes to that
+  agent; there is no orchestrator.
+- The owner of the account always reaches the agent in **My Cloud**. The agent's own answers there never
+  come back to it as requests.
+- A person who is not allowed gets **no answer**: it is a personal account, and friends write to it as
+  usual. Their first message shows under **Waiting for you** for a day, at most three people at a time.
+  **Approve** allows the person; their next message reaches the agent.
+- In an allowed group, only a message that mentions the account, or that replies to one of its
+  messages, reaches the agent. The agent quotes that message in its answer. The other messages of the
+  group are kept in memory as context, and the agent can read them with `messaging_history`.
+- A direct chat or a group is one conversation. `/new` starts a new one, as for the Telegram bot.
+- Zalo shows plain text: MyBot removes the Markdown marks. A long answer is sent in more than one
+  message. Zalo cannot edit a message: an approval asks for `1` (approve) or `2` (deny), and a changed
+  post is sent again and the old one taken back. `stop` stops the request.
+- Files up to 25 MB go both ways.
+- Zalo allows one web session per account. When Zalo Web is opened in a browser, Zalo closes MyBot's
+  session and the settings say so: close Zalo Web, then select **Reconnect**. When the owner logs the
+  session out on the phone, select **Log in with QR** again.
+- Only the account's own agent can post, read or list places through it, and a routine result never
+  goes to it.
+- **Disconnect** stops the account and deletes its login on this computer. The agent, its
+  conversations and the allowed people stay. Deleting the agent disconnects its account within a minute.
+- An account is set up on the computer that runs the agent. A joined server and the phone app show no
+  Zalo page for it.
+
+The code is in `src/backend/messaging/zalo-personal/`. `zalo-personal-client.ts` is the only file that
+imports `zca-js`.
+
 ## Test Telegram locally
 
 Telegram must reach Signal over public HTTPS.
@@ -433,6 +473,7 @@ core changes:
 | Discord | The Gateway in Signal (`@discordjs/ws`), which passes mentions to the host; calls go through Signal | The id of the first message of a reply chain | Implemented. No privileged intent. |
 | Telegram | The webhook of the one OpenBot bot through Signal, which holds the token | `message_thread_id`, the topic in a forum, `dm` in a direct chat | Implemented. No history API: the host keeps what the bot sees, in memory. |
 | Telegram bot (MyBot, `telegram_bot`) | Long polling of the agent's own bot, with its token on this computer | As for Telegram, one connection per bot | Implemented. One agent per bot. Allowed people and groups in `projection_messaging_allowed_senders`. |
+| Zalo account (MyBot, `zalo_personal`) | The Zalo Web websocket of `zca-js`, logged in by QR on this computer | `dm` in a direct chat, `g` in a group | Implemented. One agent per account. No history: the host keeps what it sees, in memory. Allowed people and groups in `projection_messaging_allowed_senders`. |
 | WhatsApp | A linked device: this computer's own socket to WhatsApp (vendored Baileys, `packages/whatsapp`) | `dm` in a direct chat; in a group, the id of the message that mentioned the number | Implemented. No history: the host saves what it saw for 90 days (`projection_messaging_history`). Sender rules in `whatsapp-senders.ts`. |
 
 Then add the platform to `MESSAGING_PLATFORMS`, a page in Marketplace → Apps, and its i18n

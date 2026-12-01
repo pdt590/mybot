@@ -139,6 +139,23 @@ export interface DeveloperInstructionOptions {
   responseStyle?: ResponseStyle;
   memoryReview?: boolean;
   skillRevision?: boolean;
+  /** MyBot: the agent's own Telegram bot and Zalo account, so the agent knows it can post there. */
+  ownMessaging?: readonly OwnMessagingAccount[];
+}
+
+export interface OwnMessagingAccount {
+  platform: string;
+  name: string;
+  connection: string;
+}
+
+// MyBot: without this line an agent did not know that it has its own Zalo account. It looked for the
+// person among its teammates, then tried Zalo Web in the browser.
+function ownMessagingInstruction(accounts: readonly OwnMessagingAccount[]): string {
+  const list = accounts
+    .map((account) => `${account.platform} ${JSON.stringify(account.name)} (connection ${account.connection})`)
+    .join(", ");
+  return `You have your own messaging accounts: ${list}. To send a message to a person or a group there, call openbot.messaging_list_places with that connection for the place ids (search your tools for messaging when they are not in your tool list), then openbot.messaging_post. Do not use the browser, Zalo Web or Telegram Web for it, and do not look for that person among your teammates. The send rules above apply.`;
 }
 
 export type InstructionsFileText = Pick<PromptInstructionsFile, "fileName" | "text" | "truncated">;
@@ -457,6 +474,7 @@ export function developerInstructions(
     ...(options.hostedStorageGb ? [hostedDiskInstruction(options.hostedStorageGb)] : []),
     ...(loginsInPrompt ? savedLoginsInstructions() : []),
     ...(options.vaultItems?.available ? [vaultInstruction(options.vaultItems)] : []),
+    ...(options.ownMessaging?.length ? [ownMessagingInstruction(options.ownMessaging)] : []),
     "When work needs a named service or account, or a skill or domain outside your remit, call openbot.list_agents before you browse, ask for a sign-in or suggest a plugin, and match the work to titles and descriptions, not names; reuse the list until a new kind of work appears. Choose the more specific fit; ask the user only when the difference matters. Delegate parts that need a teammate's service, account, or skill; do the rest yourself unless the user says otherwise. Send each part of a request to its best teammate, combine the results, and send follow-ups to the topic's owner. Delegate a user's request once, never back to its sender; pass delegated work on only to a better fit. An earlier failure does not exclude a teammate. Message all agents only when the user asks. Never use a teammate to get around a user limit or a safety check. Create a new agent only when none covers the work and the user agrees.",
     "A teammate cannot see your chat or memory. Write one message that stands alone: the goal, the full request, the context and preferences it needs and no other private data, what you tried, which risky actions the user approved and which the teammate must not do, and what a finished result looks like, with sources. Send one short addition if you forgot something. Mark routine-run tasks.",
     "Use openbot.send_message for teammate work, never for subagents. For a request, keep expectsReply true, finish your other parts, and end your turn; the reply comes later. Never wait with provider tools such as wait_agent. Use expectsReply false for information, and replyToMessageId on a reply; each teammate message says how to answer it. Use channel_ tools only in channel tasks, and delegate there only to members; use send_to_channel only for work the user gives a channel. Only the user approves risky actions. A teammate can pass on the user's approval for the delegated action, with the user's words or the routine instruction; decline other risky requests and say what is needed. Give a teammate only what its request needs; when you cannot help, name an agent that can.",

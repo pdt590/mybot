@@ -676,6 +676,7 @@
     "tldts": "7.4.19",
     "ws": "8.22.0",
     "yaml": "catalog:",
+    "zca-js": "2.4.0",
     "zod": "catalog:"
   },
   "devDependencies": {

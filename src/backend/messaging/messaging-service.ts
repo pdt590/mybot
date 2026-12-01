@@ -27,8 +27,16 @@ import type {
   WhatsAppLinkState,
   WhatsAppOverview,
   WhatsAppSender,
+  ZaloPersonalGroup,
+  ZaloPersonalStatus,
+  ZaloPersonalWhoCanWrite,
 } from "@openbot/contracts/ipc";
-import { MESSAGING_CONNECTION_STATES, MESSAGING_LIMITS } from "@openbot/contracts/ipc";
+import {
+  IDLE_ZALO_PERSONAL_LOGIN,
+  isAgentOwnedPlatform,
+  MESSAGING_CONNECTION_STATES,
+  MESSAGING_LIMITS,
+} from "@openbot/contracts/ipc";
 import { isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
 import type { DiscordEmbed } from "@openbot/contracts/signal-protocol/discord-api";
 import { TELEGRAM_LINK_CODE_TTL_SECONDS } from "@openbot/contracts/signal-protocol/telegram-route";
@@ -79,6 +87,7 @@ import {
   MessagingConnectionError,
   type MessagingDriver,
   type MessagingIngress,
+  MessagingRefusal,
   type MessagingTransport,
   NEW_CONVERSATION_TEXT,
   type RecentMessages,
@@ -101,6 +110,9 @@ import { WHATSAPP_HISTORY_KEEP_MS } from "./whatsapp/whatsapp-archive";
 import { WhatsAppConnect } from "./whatsapp/whatsapp-connect";
 import { whatsAppOrchestratorMemories, whatsAppOrchestratorProfile } from "./whatsapp/whatsapp-orchestrator";
 import type { WhatsAppRuntime } from "./whatsapp/whatsapp-runtime";
+import type { ZaloPersonalAccess } from "./zalo-personal/zalo-personal-access";
+import type { ZaloAccounts } from "./zalo-personal/zalo-personal-account";
+import { ZaloPersonalConnect } from "./zalo-personal/zalo-personal-connect";
 
 const logger = createOpenBotLogger("messaging");
 
@@ -151,6 +163,11 @@ export interface MessagingServiceOptions {
     access: TelegramBotAccess;
     openExternal: (url: string) => Promise<void>;
     fetch?: TelegramFetch;
+  };
+  /** MyBot: the agents' own Zalo accounts. Without it, no account can log in. */
+  zaloPersonal?: {
+    access: ZaloPersonalAccess;
+    accounts: ZaloAccounts;
   };
   sidebar?: Pick<SidebarLayoutStore, "getSnapshot" | "mutate" | "removeAgent">;
   statusPath?: string;
@@ -230,6 +247,8 @@ export class MessagingService {
   readonly #whatsappRuntime: WhatsAppRuntime | null;
   /** MyBot: each agent's own Telegram bot. */
   readonly #telegramBots: TelegramBotConnect | null;
+  /** MyBot: each agent's own Zalo account. */
+  readonly #zaloPersonal: ZaloPersonalConnect | null;
   /** MyBot: the "typing…" of each request that runs, by `linkId:platformMessageId`. */
   readonly #typing = new Map<string, ReturnType<typeof setInterval>>();
   readonly #sidebar: Pick<SidebarLayoutStore, "getSnapshot" | "mutate" | "removeAgent"> | null;
@@ -276,6 +295,22 @@ export class MessagingService {
             summary: (record) => this.#summary(record),
             agentIds: () => new Set(this.#agents.listAgents().map((agent) => agent.id)),
             openExternal: telegramBots.openExternal,
+          },
+        })
+      : null;
+    const zaloPersonal = options.zaloPersonal;
+    this.#zaloPersonal = zaloPersonal
+      ? new ZaloPersonalConnect({
+          store: options.threads.store,
+          credentials: options.credentials,
+          access: zaloPersonal.access,
+          accounts: zaloPersonal.accounts,
+          hooks: {
+            start: (connectionId) => this.#restart(connectionId),
+            stop: (connectionId) => this.#stopConnection(connectionId),
+            summary: (record) => this.#summary(record),
+            agentIds: () => new Set(this.#agents.listAgents().map((agent) => agent.id)),
+            dispatch: (effect) => this.#dispatch(effect),
           },
         })
       : null;
@@ -337,11 +372,15 @@ export class MessagingService {
       { concurrency: "unbounded", discard: true },
     );
     this.#connectionsStarted = true;
-    // MyBot: a bot whose agent was deleted stops; agent deletion does not tell this service.
+    // MyBot: a bot or a Zalo account whose agent was deleted stops; agent deletion does not tell this
+    // service.
     const telegramBots = this.#telegramBots;
-    if (telegramBots)
+    const zaloPersonal = this.#zaloPersonal;
+    if (telegramBots || zaloPersonal)
       yield* Effect.forkIn(
-        telegramBots.sweep().pipe(
+        Effect.all([telegramBots?.sweep() ?? Effect.void, zaloPersonal?.sweep() ?? Effect.void], {
+          discard: true,
+        }).pipe(
           Effect.catch((failure) => Effect.sync(() => this.#warn(failure.cause))),
           Effect.repeat(Schedule.spaced(TELEGRAM_BOT_SWEEP_INTERVAL)),
         ),
@@ -511,6 +550,100 @@ export class MessagingService {
     return this.#telegramBots;
   }
 
+  /** MyBot: the own Zalo account of one agent. */
+  zaloPersonalStatus(agentId: string): ZaloPersonalStatus {
+    return (
+      this.#zaloPersonal?.status(agentId) ?? {
+        agentId,
+        connection: null,
+        displayName: null,
+        problem: null,
+        allowedSenders: [],
+        pendingRequests: [],
+        whoCanWrite: "approved",
+        login: IDLE_ZALO_PERSONAL_LOGIN,
+      }
+    );
+  }
+
+  readonly startZaloPersonalLogin = Effect.fn("MessagingService.startZaloPersonalLogin")(function* (
+    this: MessagingService,
+    agentId: string,
+  ) {
+    const zalo = yield* messagingStep(() => this.#requireZaloPersonal());
+    return yield* zalo.startLogin(agentId).pipe(toMessagingOperationFailed);
+  }).bind(this);
+
+  cancelZaloPersonalLogin(agentId: string): void {
+    this.#zaloPersonal?.cancelLogin(agentId);
+  }
+
+  readonly disconnectZaloPersonal = Effect.fn("MessagingService.disconnectZaloPersonal")(function* (
+    this: MessagingService,
+    agentId: string,
+  ) {
+    const zalo = yield* messagingStep(() => this.#requireZaloPersonal());
+    yield* zalo.disconnect(agentId).pipe(toMessagingOperationFailed);
+  }).bind(this);
+
+  readonly reconnectZaloPersonal = Effect.fn("MessagingService.reconnectZaloPersonal")(function* (
+    this: MessagingService,
+    agentId: string,
+  ) {
+    const zalo = yield* messagingStep(() => this.#requireZaloPersonal());
+    yield* zalo.reconnect(agentId).pipe(toMessagingOperationFailed);
+  }).bind(this);
+
+  readonly removeZaloPersonalSender = Effect.fn("MessagingService.removeZaloPersonalSender")(function* (
+    this: MessagingService,
+    agentId: string,
+    senderId: string,
+  ) {
+    const zalo = yield* messagingStep(() => this.#requireZaloPersonal());
+    yield* zalo.removeSender(agentId, senderId).pipe(toMessagingOperationFailed);
+  }).bind(this);
+
+  readonly answerZaloPersonalRequest = Effect.fn("MessagingService.answerZaloPersonalRequest")(function* (
+    this: MessagingService,
+    agentId: string,
+    senderId: string,
+    approve: boolean,
+  ) {
+    const zalo = yield* messagingStep(() => this.#requireZaloPersonal());
+    yield* zalo.answerRequest(agentId, senderId, approve).pipe(toMessagingOperationFailed);
+  }).bind(this);
+
+  readonly zaloPersonalGroups = Effect.fn("MessagingService.zaloPersonalGroups")(function* (
+    this: MessagingService,
+    agentId: string,
+  ): Effect.fn.Return<ZaloPersonalGroup[], MessagingOperationFailed> {
+    const zalo = yield* messagingStep(() => this.#requireZaloPersonal());
+    return yield* zalo.groups(agentId).pipe(toMessagingOperationFailed);
+  }).bind(this);
+
+  readonly addZaloPersonalGroup = Effect.fn("MessagingService.addZaloPersonalGroup")(function* (
+    this: MessagingService,
+    agentId: string,
+    groupId: string,
+  ) {
+    const zalo = yield* messagingStep(() => this.#requireZaloPersonal());
+    yield* zalo.addGroup(agentId, groupId).pipe(toMessagingOperationFailed);
+  }).bind(this);
+
+  readonly setZaloPersonalWhoCanWrite = Effect.fn("MessagingService.setZaloPersonalWhoCanWrite")(function* (
+    this: MessagingService,
+    agentId: string,
+    whoCanWrite: ZaloPersonalWhoCanWrite,
+  ) {
+    const zalo = yield* messagingStep(() => this.#requireZaloPersonal());
+    yield* zalo.setWhoCanWrite(agentId, whoCanWrite).pipe(toMessagingOperationFailed);
+  }).bind(this);
+
+  #requireZaloPersonal(): ZaloPersonalConnect {
+    if (!this.#zaloPersonal) throw new Error(sourceText("error.messaging.zaloPersonalNotConnected"));
+    return this.#zaloPersonal;
+  }
+
   readonly startWhatsAppLink = Effect.fn("MessagingService.startWhatsAppLink")(function* (
     this: MessagingService,
     input: StartWhatsAppLinkInput,
@@ -650,9 +783,10 @@ export class MessagingService {
   }, Effect.uninterruptible);
 
   #withoutStatusPost(connectionId: string): boolean {
-    // MyBot: an agent's own Telegram bot shows "typing…" instead, and posts only the answer. Its slow
-    // network made each post and edit of the status line wait, and its progress lines read as logs.
-    if (this.#threads.store.connection(connectionId)?.platform === "telegram_bot") return true;
+    // MyBot: an agent's own Telegram bot or Zalo account shows "typing…" instead, and posts only the
+    // answer. Its slow network made each post and edit of the status line wait, and its progress lines
+    // read as logs. Zalo cannot edit a message at all.
+    if (isAgentOwnedPlatform(this.#threads.store.connection(connectionId)?.platform)) return true;
     return this.#whatsapp?.workingMessage(connectionId) === false;
   }
 
@@ -666,7 +800,8 @@ export class MessagingService {
     if (on && this.#whatsapp?.statusReactions(live.record.connectionId) === false) return Effect.void;
     // MyBot: "typing…" and the answer show an own Telegram bot's request; only a failure or a stop
     // gets a reaction.
-    if (live.record.platform === "telegram_bot" && (reaction === "received" || reaction === "done")) return Effect.void;
+    if (isAgentOwnedPlatform(live.record.platform) && (reaction === "received" || reaction === "done"))
+      return Effect.void;
     return live.adapter.react(target, messageId, reaction, on).pipe(Effect.catch(() => Effect.void));
   }
 
@@ -1378,8 +1513,8 @@ export class MessagingService {
       const unlink:
         | Effect.Effect<void, DiscordConnectFailed | SlackConnectFailed | MessagingOperationFailed>
         | undefined =
-        // MyBot: an own Telegram bot has no route either.
-        live.record.platform === "whatsapp" || live.record.platform === "telegram_bot"
+        // MyBot: an own Telegram bot or Zalo account has no route either.
+        live.record.platform === "whatsapp" || isAgentOwnedPlatform(live.record.platform)
           ? undefined
           : live.record.platform === "telegram"
             ? this.#telegramApp?.unlink(live.record.workspaceId)
@@ -1459,7 +1594,7 @@ export class MessagingService {
     // own running request stops, and the next message starts a new execution thread, so the agent
     // answers it in a fresh session. The new link reads the chat only after this message.
     if (
-      live.record.platform === "telegram_bot" &&
+      isAgentOwnedPlatform(live.record.platform) &&
       NEW_CONVERSATION_TEXT.test(message.text.trim()) &&
       message.files.length === 0
     ) {
@@ -1481,7 +1616,7 @@ export class MessagingService {
         .post(message.target, { text: sourceText("status.messaging.telegramBotNewConversation") })
         .pipe(
           Effect.asVoid,
-          Effect.catch(() => Effect.sync(() => logger.warn("A Telegram bot notice was not sent."))),
+          Effect.catch(() => Effect.sync(() => logger.warn("A new conversation notice was not sent."))),
         );
       return;
     }
@@ -1511,8 +1646,9 @@ export class MessagingService {
         // that a person posted without a mention just before this message. The agent gets them with
         // this message. Slack is not asked: before Marketplace approval it allows one thread read a
         // minute, which the prompt needs.
-        // MyBot: an own Telegram bot keeps the same chat memory as the OpenBot bot.
-        (adapter.platform === "discord" || adapter.platform === "telegram" || adapter.platform === "telegram_bot") &&
+        // MyBot: an own Telegram bot keeps the same chat memory as the OpenBot bot, and an own Zalo
+        // account keeps what it saw of its groups.
+        (adapter.platform === "discord" || adapter.platform === "telegram" || isAgentOwnedPlatform(adapter.platform)) &&
         !message.isDirect
           ? adapter
               .history(
@@ -1597,8 +1733,8 @@ export class MessagingService {
     const agentId = existing?.agentId ?? this.#orchestrator(live.record) ?? poster;
     if (!agentId) {
       if (live.record.platform === "whatsapp" && message.authorId !== live.identity.botUserId) return;
-      // MyBot: a bot whose agent was deleted says nothing; the sweep disconnects it.
-      if (live.record.platform === "telegram_bot") return;
+      // MyBot: a bot or a Zalo account whose agent was deleted says nothing; the sweep disconnects it.
+      if (isAgentOwnedPlatform(live.record.platform)) return;
       const noAgent =
         live.record.platform === "discord"
           ? "status.messaging.discordNoAgent"
@@ -2681,6 +2817,8 @@ function telegramNotReady(state: IngressState, failure: IngressFailure | null): 
 
 function refusal(failure: MessagingAdapterError): string {
   const cause = failure.cause;
+  // MyBot: an own Zalo account says why it refused a place.
+  if (cause instanceof MessagingRefusal) return cause.message;
   if (cause instanceof WhatsAppRefusedError)
     return `WhatsApp refused the message: ${cause.code}. It was not delivered. Do not post it again: tell the user that WhatsApp did not deliver it.`;
   const local = cause instanceof Error ? WHATSAPP_LOCAL_REFUSALS.get(cause.message) : undefined;

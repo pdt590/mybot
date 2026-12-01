@@ -48,6 +48,8 @@ export const messages = defineMessages("status.messaging", {
   "status.messaging.telegramBotNewConversation":
     "New conversation started. The agent answers your next message in a fresh session.",
   "status.messaging.whatsappNoAgent": "No agent can answer here yet. Add the WhatsApp Orchestrator in MyBot.",
+  // MyBot: the name of the owner's own chat of an agent's own Zalo account.
+  "status.messaging.zaloOwnChat": "My Cloud",
   "status.messaging.whatsappApprovalMenu": "Reply 1 to approve or 2 to deny.",
   "status.messaging.whatsappStopMenu": "Reply stop to stop.",
   "status.messaging.whatsappPairingCode":

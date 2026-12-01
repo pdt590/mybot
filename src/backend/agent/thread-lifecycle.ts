@@ -64,6 +64,7 @@ import { agentNamesById } from "./delivery-content";
 import {
   developerInstructions,
   memoryContext,
+  type OwnMessagingAccount,
   type SectionTeammates,
   type VaultContents,
 } from "./developer-instructions";
@@ -178,6 +179,8 @@ export interface ThreadLifecycleOptions {
   mcpProxiedServerIds?: (configs: readonly McpServerConfig[]) => readonly string[];
   agentEnvironment?: (inherited?: NodeJS.ProcessEnv) => Readonly<Record<string, string>>;
   passwordVaultConnected?: () => boolean;
+  /** MyBot: the agent's own Telegram bot and Zalo account, for its instructions. */
+  ownMessaging?: (agentId: string) => readonly OwnMessagingAccount[];
   vaultItems?: (agentId: string) => VaultContents;
   serverHost?: boolean;
   hostedStorageGb?: () => number | null;
@@ -213,6 +216,7 @@ export class ThreadLifecycle {
   readonly #mcpProxiedServerIds: (configs: readonly McpServerConfig[]) => readonly string[];
   readonly #agentEnvironment: () => Readonly<Record<string, string>>;
   readonly #passwordVaultConnected: () => boolean;
+  readonly #ownMessaging: (agentId: string) => readonly OwnMessagingAccount[];
   readonly #vaultItems: (agentId: string) => VaultContents;
   readonly #serverHost: boolean;
   readonly #hostedStorageGb: () => number | null;
@@ -257,6 +261,7 @@ export class ThreadLifecycle {
     this.#mcpProxiedServerIds = options.mcpProxiedServerIds ?? (() => []);
     this.#agentEnvironment = options.agentEnvironment ?? (() => ({}));
     this.#passwordVaultConnected = options.passwordVaultConnected ?? (() => false);
+    this.#ownMessaging = options.ownMessaging ?? (() => []);
     this.#vaultItems = options.vaultItems ?? (() => ({ available: false, cards: false, contacts: false }));
     this.#serverHost = options.serverHost ?? false;
     this.#hostedStorageGb = options.hostedStorageGb ?? (() => null);
@@ -1020,6 +1025,8 @@ export class ThreadLifecycle {
     return JSON.stringify([
       this.#sectionTeammates(agent.id),
       this.#passwordVaultConnected(),
+      // MyBot: a new or removed own Telegram bot or Zalo account changes the instructions.
+      this.#ownMessaging(agent.id),
       file && [file.fileName, file.text, file.truncated],
     ]);
   }).bind(this);
@@ -1206,6 +1213,7 @@ export class ThreadLifecycle {
         agentComputerUseEnabled(agent) && !mcpServers.some((config) => config.id === COMPUTER_USE_MCP_SERVER_ID),
       sideThread,
       passwordVault: this.#passwordVaultConnected(),
+      ownMessaging: this.#ownMessaging(agent.id),
       vaultItems: this.#vaultItems(agent.id),
       serverHost: this.#serverHost,
       hostedStorageGb: this.#hostedStorageGb(),
