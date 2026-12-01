@@ -64,7 +64,8 @@ On each sync:
 
 Keep these hidden. Look for new upstream UI of the same kind and hide it too:
 - The Help menu shows only What's new: no changelog, guides, Discord, problem report or feedback links.
-  There is also no changelog button in the What's new dialog.
+  There is also no changelog button in the What's new dialog. The dialog never opens by itself after an
+  update (`start()` in `whats-new-context.tsx` only records the version as seen); only the Help menu opens it.
 - The rail logo is not a link.
 - The GitHub star prompt and the social follow prompt are off.
 - Upstream promotional cards and dialogs are removed completely, not only dismissed. They are not
