@@ -298,7 +298,8 @@ export const messages = {
   "connector.telegram.chatsTitle": "Czaty",
   "connector.telegram.groupDescription": "Ludzie oznaczają bota lub odpowiadają na jego wiadomości.",
   "connector.telegram.directDescription": "Każda wiadomość w tym czacie trafia do Telegram Orchestrator.",
-  "connector.telegram.helpRemoved": "Bota MyBot nie ma już w tym czacie. Odłącz czat, a potem dodaj bota ponownie.",
+  "connector.telegram.helpRemoved":
+    "Bot został usunięty albo grupa stała się supergrupą. Połącz ją ponownie przez „Połącz czat”.",
   "connector.telegram.helpRelayUnavailable":
     "MyBot nie może odbierać wiadomości z Telegram na tym komputerze. Zaloguj się, nadaj temu komputerowi nazwę w ustawieniach serwera i nie zamykaj MyBot.",
   "connector.telegram.helpRelayUnavailableHost":
@@ -495,6 +496,8 @@ export const messages = {
   "connector.whatsapp.senderAccess": "Dostęp: {name}",
   "connector.whatsapp.senderReplies": "Może zlecać pracę",
   "connector.whatsapp.senderReadOnly": "Tylko odczyt",
+  "connector.whatsapp.senderMentions": "Tylko wzmianki",
+  "connector.whatsapp.senderEveryMessage": "Każda wiadomość",
   "connector.whatsapp.addContact": "Dodaj kontakt",
   "connector.whatsapp.addGroup": "Dodaj grupę",
   "connector.whatsapp.contactTitle": "Dodaj kontakt",

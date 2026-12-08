@@ -15,6 +15,7 @@ export const messages = {
   "error.workflow.newerSteps":
     "Bu iş akışında daha yeni bir MyBot sürümünden adımlar var. Değiştirmek için MyBot'u güncelleyin.",
   "error.workflow.nodeUnsupported": "MyBot'un bu sürümü görsel, dosya ve mesaj adımlarını henüz çalıştıramaz.",
+  "error.workflow.approvalAlone": "Onay adımı tek başına çalışamaz. İş akışını çalıştırın veya bu adımdan başlatın.",
   "error.workflow.interrupted": "Bu adım çalışırken MyBot durdu. Adımı yeniden çalıştırın.",
   "error.workflow.agentMissing": "Bu adım için bir ajan seçin.",
   "error.workflow.handoffFailed": "MyBot bu adımı ajanına gönderemedi.",

@@ -37,4 +37,7 @@ export const messages = {
   "startup.recoveryQuit": "Beenden",
   "startup.recoveryDiagnosticsSaved": "Die Diagnosedatei ist gespeichert.",
   "startup.recoveryActionFailed": "MyBot konnte diese Aktion nicht ausführen.",
+  "startup.databaseCheckTitle": "Datenbank wird geprüft",
+  "startup.databaseCheckBody":
+    "MyBot prüft deine Daten, bevor es sich öffnet. Bei einer großen Datenbank kann das einige Minuten dauern.",
 } as const satisfies PartialTranslation<typeof source>;

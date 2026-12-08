@@ -7,6 +7,8 @@ export const messages = {
   "error.mcp.redirectRefused": "Oturum açma reddedildi. MyBot'a geri dönün ve tekrar deneyin.",
   "error.mcp.redirectNoSignIn":
     "Bu oturum açma işlemi artık etkin değil. MyBot'a dönün ve oturum açmayı yeniden başlatın.",
+  "error.mcp.redirectNotWaiting":
+    "Bu bilgisayardaki MyBot bu oturum açma işlemini beklemiyor. İşlemi MyBot web uygulamasında, telefon uygulamasında veya başka bir bilgisayarda başlattıysanız, bu sayfanın tam adresini adres çubuğundan kopyalayın ve oradaki oturum açma penceresine yapıştırın. İşlemi bu bilgisayarda başlattıysanız, MyBot'a dönün ve oturum açmayı yeniden başlatın.",
   "error.mcp.redirectSignedIn": "MyBot oturumu açıldı. Bu pencereyi kapatabilirsiniz.",
   "error.mcp.redirectNotSaved": "Oturum açma tamamlanmadı. Nedenini görmek için MyBot'a dönün.",
   "error.mcp.signInFileUnreadable": "MCP oturum açma dosyası okunamıyor.",

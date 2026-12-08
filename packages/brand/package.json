@@ -10,6 +10,7 @@
     "./mybot-photo-avatars": "./src/mybot-photo-avatars.ts",
     "./mybot-logo-image": "./src/mybot-logo-image.ts",
     "./chat-colors": "./src/chat-colors.ts",
+    "./email-designs": "./src/email-designs.ts",
     "./chat-backdrop-scenes": "./src/chat-backdrop-scenes.ts",
     "./logo.css": "./src/logo.css",
     "./tokens.css": "./src/tokens.css",

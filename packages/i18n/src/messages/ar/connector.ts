@@ -314,7 +314,7 @@ export const messages = {
   "connector.telegram.chatsTitle": "الدردشات",
   "connector.telegram.groupDescription": "يذكر الأشخاص البوت أو يردّون على رسائله.",
   "connector.telegram.directDescription": "تذهب كل رسالة في هذه الدردشة إلى Telegram Orchestrator.",
-  "connector.telegram.helpRemoved": "لم يعد بوت MyBot في هذه الدردشة. اقطع اتصال الدردشة، ثم أضف البوت مرة أخرى.",
+  "connector.telegram.helpRemoved": "أُزيل البوت، أو أصبحت المجموعة مجموعة خارقة. اربطها مجددًا عبر “ربط دردشة”.",
   "connector.telegram.helpRelayUnavailable":
     "لا يستطيع MyBot استقبال رسائل Telegram على هذا الحاسوب. سجّل الدخول، وأعطِ هذا الحاسوب اسمًا في إعدادات الخادم، وأبقِ MyBot مفتوحًا.",
   "connector.telegram.helpRelayUnavailableHost":
@@ -505,6 +505,8 @@ export const messages = {
   "connector.whatsapp.senderAccess": "صلاحية {name}",
   "connector.whatsapp.senderReplies": "يمكنه إسناد العمل",
   "connector.whatsapp.senderReadOnly": "للقراءة فقط",
+  "connector.whatsapp.senderMentions": "الإشارات فقط",
+  "connector.whatsapp.senderEveryMessage": "كل رسالة",
   "connector.whatsapp.addContact": "إضافة جهة اتصال",
   "connector.whatsapp.addGroup": "إضافة مجموعة",
   "connector.whatsapp.contactTitle": "إضافة جهة اتصال",

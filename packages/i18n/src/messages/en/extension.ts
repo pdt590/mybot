@@ -2,13 +2,22 @@ import { defineMessages } from "../../message";
 
 export const messages = defineMessages("extension", {
   "extension.signIn.title": "Sign in to MyBot",
-  "extension.signIn.description": "Sign in on openbot.run, then allow the extension to use your account.",
   "extension.signIn.withWeb": "Sign in with openbot.run",
   "extension.signIn.waiting": "Finish in the openbot.run window…",
   "extension.signIn.withCode": "Use an email code instead",
   "extension.signIn.cancelled": "The sign-in was cancelled.",
   "extension.signIn.failed": "Sign-in failed.",
   "extension.signIn.sessionFailed": "Could not check this session.",
+  "extension.signIn.unreachable":
+    "MyBot cannot connect to {host} from this browser. Make sure that the extension can access {host} in its Site access settings, and that no firewall, VPN or company policy blocks it. Then try again.",
+  "extension.signIn.accessOff": "Chrome blocks MyBot",
+  "extension.signIn.accessOffDetail": "Access to {host} is off.",
+  "extension.signIn.allow": "Allow",
+  "extension.signIn.cannotReach": "Cannot reach MyBot",
+  "extension.signIn.tipVpn": "Turn off your VPN or proxy.",
+  "extension.signIn.tipIt": "Ask IT to allow {host}.",
+  "extension.signIn.tipFirewall": "Let Chrome through your firewall.",
+  "extension.signIn.connected": "Connected to MyBot",
   "extension.signIn.companyUnsupported":
     "This email signs in through your company. Go back and use Sign in with openbot.run.",
   "extension.connection.connecting": "Connecting to {server}…",
@@ -18,7 +27,8 @@ export const messages = defineMessages("extension", {
   "extension.connection.identityChanged": "{server} has a new identity. Sign out and sign in again to trust it.",
   "extension.connection.updateExtension": "Update the MyBot extension to use {server}.",
   "extension.connection.updateServer": "{server} needs an update to work with this extension.",
-  "extension.connection.noServers": "Your account has no servers yet. Set one up in the MyBot app.",
+  "extension.connection.noServers":
+    "Open MyBot on your computer with this account, and turn on Publish this server in Server settings → Members. Or join a server in the MyBot app.",
   "extension.connection.noServersTitle": "No servers available",
   "extension.connection.servers": "Servers",
   "extension.connection.remote": "Remote",
@@ -129,4 +139,17 @@ export const messages = defineMessages("extension", {
   "extension.microphone.blocked":
     "The microphone is blocked. Allow it in the site settings of your browser, then try again.",
   "extension.microphone.retry": "Try again",
+  "extension.signIn.withApp": "Send to my MyBot apps",
+  "extension.signIn.appDescription": "We send a sign-in request to MyBot on your computer and your phone.",
+  "extension.signIn.email": "Email",
+  "extension.signIn.approveTitle": "Approve on your device",
+  "extension.signIn.approveBody": "Open MyBot on one of your devices and pick this number.",
+  "extension.signIn.number": "Number {value}",
+  "extension.signIn.deniedTitle": "Request denied",
+  "extension.signIn.deniedBody": "Someone denied it in the MyBot app. Nobody signed in.",
+  "extension.signIn.blockedTitle": "Wrong number",
+  "extension.signIn.blockedBody": "Someone picked another number in the MyBot app. Nobody signed in.",
+  "extension.signIn.expiredTitle": "Request expired",
+  "extension.signIn.expiredBody": "Nobody answered in 5 minutes. Nobody signed in.",
+  "extension.signIn.rateLimited": "Too many sign-in requests. Try again in {minutes} min.",
 });

@@ -117,6 +117,7 @@ interface AgentSettingsPanelProps
   routines?: AgentRoutinesApi | undefined;
   routineRunPlace?: boolean | undefined;
   routinesOnce?: boolean | undefined;
+  routineCheckScripts?: boolean | undefined;
   routineRunCommand?: ((input: TestRoutineInput) => Promise<string>) | undefined;
   routineResultsServerId?: string | RoutineResultsCalls | undefined;
   memoriesApi?: AgentMemoriesApi | undefined;
@@ -289,6 +290,7 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
       props.localHost === true || props.routineRunPlace === true,
       props.routineResultsServerId,
       props.localHost === true || props.routinesOnce === true,
+      props.localHost === true || props.routineCheckScripts === true,
     ),
   );
   const routinesPort = createMemo(() => {

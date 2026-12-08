@@ -7,6 +7,8 @@ export const messages = {
   "error.mcp.redirectRefused": "Die Anmeldung wurde abgelehnt. Kehre zu MyBot zurück und versuche es erneut.",
   "error.mcp.redirectNoSignIn":
     "Diese Anmeldung ist nicht mehr aktiv. Geh zurück zu MyBot und starte die Anmeldung erneut.",
+  "error.mcp.redirectNotWaiting":
+    "MyBot auf diesem Computer wartet nicht auf diese Anmeldung. Wenn du sie in der MyBot-Web-App, in der Handy-App oder auf einem anderen Computer gestartet hast, kopiere die vollständige Adresse dieser Seite aus der Adressleiste und füge sie dort im Anmeldefenster ein. Wenn du sie auf diesem Computer gestartet hast, geh zurück zu MyBot und starte die Anmeldung erneut.",
   "error.mcp.redirectSignedIn": "MyBot ist angemeldet. Du kannst dieses Fenster schließen.",
   "error.mcp.redirectNotSaved": "Die Anmeldung wurde nicht abgeschlossen. Gehe zurück zu MyBot, um den Grund zu sehen.",
   "error.mcp.signInFileUnreadable": "Die MCP-Anmeldedatei ist nicht lesbar.",

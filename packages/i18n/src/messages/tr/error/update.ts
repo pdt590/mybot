@@ -6,8 +6,14 @@ export const messages = {
   "error.update.notReady": "Bir güncelleme yüklenmeye hazır değil.",
   "error.update.restartFailed": "MyBot güncellemeyi yüklemek için yeniden başlatılamadı.",
   "error.update.downloadStalled": "Güncelleme indirmesi yanıt vermeyi durdurdu. Tekrar deneyin.",
+  "error.update.downloadStopped":
+    "Güncelleme indirmesi durdu. İnternet bağlantısını kontrol edin, ardından yeniden deneyin.",
   "error.update.installFailed": "Güncelleme yüklenemedi. MyBot'tan çıkıp yeniden açın, ardından tekrar deneyin.",
   "error.update.notInstalled": "Son yeniden başlatma güncellemeyi yüklemedi. Tekrar denemek için yeniden başlatın.",
+  "error.update.notInstalledAgain":
+    "Güncelleme yine yüklenmedi. İndirme sayfasını açmak için yeniden başlatın ve MyBot'u oradan yükleyin.",
+  "error.update.needsAdministrator":
+    "macOS, MyBot'u değiştirmek için yönetici parolası istediğinden MyBot güncellemeyi kendisi yükleyemedi. Bu bilgisayarda Yeniden başlat'a tıklayın, ardından parolayı girin.",
   "error.update.downloadFailed": "Güncelleme indirilemedi. Tekrar deneyin.",
   "error.update.signatureNotConfirmed": "MyBot güncellemeyi doğrulayamadı. Tekrar deneyin.",
   "error.update.checkFailed": "Güncellemeler denetlenemedi. Tekrar deneyin.",

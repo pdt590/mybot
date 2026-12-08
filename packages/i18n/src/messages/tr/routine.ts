@@ -115,10 +115,13 @@ export const messages = {
   "routine.history.ignored.eventType": "Yok sayıldı: başka olay türü",
   "routine.history.ignored.filter": "Yok sayıldı: filtreler eşleşmedi",
   "routine.history.ignored.inactive": "Yok sayıldı: rutin duraklatıldı",
-  "routine.history.skipped": { one: "Atlandı: MyBot kapalıydı", other: "{count} atlandı: MyBot kapalıydı" },
+  "routine.history.skipped": {
+    one: "Atlandı: planlanan saatte çalışmadı",
+    other: "{count} atlandı: planlanan saatte çalışmadı",
+  },
   "routine.history.skippedMore": {
-    one: "{count} taneden fazla atlandı: MyBot kapalıydı",
-    other: "{count} taneden fazla atlandı: MyBot kapalıydı",
+    one: "{count} taneden fazla atlandı: planlanan saatte çalışmadı",
+    other: "{count} taneden fazla atlandı: planlanan saatte çalışmadı",
   },
   "routine.history.ranLate": "Geç çalıştı: {time}",
   "routine.history.range": "{from} – {until}",
@@ -287,6 +290,10 @@ export const messages = {
   "routine.webhook.urlPendingOffline": "Webhook sunucusu başladığında gösterilir.",
   "routine.webhook.relayOffline":
     "Webhook sunucusu çalışmıyor. Başlayana kadar bu uç noktaya gelen istekler başarısız olur.",
+  "routine.webhook.hostRemoved":
+    "Bu MyBot hesabınızdan kaldırıldı, bu yüzden bu uç nokta artık çalışmıyor. Yeni bir uç nokta almak için yeniden bağlayın ve onu gönderene verin.",
+  "routine.webhook.connectAgain": "Yeniden bağla",
+  "routine.webhook.connectAgainFailed": "Bu MyBot yeniden bağlanamadı. Tekrar deneyin.",
   "routine.webhook.events": "Olaylar",
   "routine.webhook.filterEvents": "Olayları filtrele",
   "routine.webhook.eventsAll": "Tüm olaylar",
@@ -342,6 +349,11 @@ export const messages = {
   "routine.settings.missedPolicy.runOnce": "MyBot açıldığında bir kez çalıştır",
   "routine.settings.runInThread": "Ayrı bir dizide çalıştır",
   "routine.settings.runInSaveFailed": "Rutin kaydedildi ama ayrı dizi ayarı kaydedilmedi. Tekrar deneyin.",
+  "routine.settings.checkScript.label": "Kontrol betiği",
+  "routine.settings.checkScript.help":
+    "MyBot, planlanan her çalıştırmadan önce bu betiği ajanın betik klasöründen çalıştırır. Betik yeni bir şey bulmazsa çalıştırma model olmadan biter.",
+  "routine.settings.checkScript.remove": "Betiği kaldır",
+  "routine.settings.checkScript.removeFailed": "Kontrol betiği kaldırılmadı. Tekrar deneyin.",
   "routine.settings.resultDestination": "Yanıtları şuraya gönder",
   "routine.settings.resultDestination.none": "Yalnızca bu sohbet",
   "routine.settings.resultDestination.place": "{connection} · {place}",

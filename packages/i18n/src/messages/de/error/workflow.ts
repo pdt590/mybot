@@ -17,6 +17,8 @@ export const messages = {
     "Dieser Workflow hat Schritte aus einer neueren MyBot-Version. Aktualisiere MyBot, um ihn zu ändern.",
   "error.workflow.nodeUnsupported":
     "Diese Version von MyBot kann Bild-, Datei- und Nachrichtenschritte noch nicht ausführen.",
+  "error.workflow.approvalAlone":
+    "Ein Genehmigungsschritt kann nicht allein laufen. Führe den Workflow aus oder starte ihn ab diesem Schritt.",
   "error.workflow.interrupted": "MyBot wurde beendet, während dieser Schritt lief. Führe ihn erneut aus.",
   "error.workflow.agentMissing": "Wähle einen Agenten für diesen Schritt.",
   "error.workflow.handoffFailed": "MyBot konnte diesen Schritt nicht an seinen Agenten senden.",

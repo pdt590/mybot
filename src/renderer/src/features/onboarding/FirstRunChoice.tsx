@@ -13,6 +13,7 @@ export interface FirstRunChoiceProps {
   onStartFree: () => void;
   onUsePlan: () => void;
   analytics: boolean;
+  analyticsAsked: boolean;
   onAnalyticsChange: (enabled: boolean) => void;
   onOpenTerms: () => void;
   onOpenPrivacy: () => void;

@@ -7,6 +7,8 @@ export const messages = {
   "error.mcp.redirectRefused": "サインインが拒否されました。MyBot に戻って、もう一度お試しください。",
   "error.mcp.redirectNoSignIn":
     "このサインインは有効ではなくなりました。MyBot に戻って、もう一度サインインを開始してください。",
+  "error.mcp.redirectNotWaiting":
+    "このコンピューターの MyBot は、このサインインを待っていません。MyBot の Web アプリ、スマートフォンのアプリ、または別のコンピューターで開始した場合は、アドレスバーからこのページの完全なアドレスをコピーし、そちらのサインイン画面に貼り付けてください。このコンピューターで開始した場合は、MyBot に戻って、もう一度サインインを開始してください。",
   "error.mcp.redirectSignedIn": "MyBot にサインインしました。このウィンドウは閉じてもかまいません。",
   "error.mcp.redirectNotSaved": "サインインは完了しませんでした。MyBot に戻って理由を確認してください。",
   "error.mcp.signInFileUnreadable": "MCP のサインインファイルを読み取れません。",

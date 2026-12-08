@@ -5,8 +5,13 @@ export const messages = defineMessages("error.update", {
   "error.update.notReady": "An update is not ready to install.",
   "error.update.restartFailed": "MyBot could not restart to install the update.",
   "error.update.downloadStalled": "The update download stopped responding. Try again.",
+  "error.update.downloadStopped": "The update download stopped. Check the internet connection, then try again.",
   "error.update.installFailed": "Could not install the update. Quit and reopen MyBot, then try again.",
   "error.update.notInstalled": "The last restart did not install the update. Restart to try again.",
+  "error.update.notInstalledAgain":
+    "The update did not install again. Restart to open the download page, and install MyBot from there.",
+  "error.update.needsAdministrator":
+    "MyBot could not install the update by itself, because macOS asks for an administrator password to replace MyBot. Click Restart on this computer, then enter the password.",
   "error.update.downloadFailed": "Could not download the update. Try again.",
   "error.update.signatureNotConfirmed": "MyBot could not verify the update. Try again.",
   "error.update.checkFailed": "Could not check for updates. Try again.",

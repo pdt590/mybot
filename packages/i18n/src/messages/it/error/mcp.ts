@@ -6,6 +6,8 @@ export const messages = {
   "error.mcp.redirectNotSignIn": "Questo indirizzo non fa parte di un accesso.",
   "error.mcp.redirectRefused": "L'accesso è stato rifiutato. Torna a MyBot e riprova.",
   "error.mcp.redirectNoSignIn": "Questo accesso non è più attivo. Torna su MyBot e avvia di nuovo l'accesso.",
+  "error.mcp.redirectNotWaiting":
+    "MyBot su questo computer non sta aspettando questo accesso. Se l'hai avviato nell'app web di MyBot, nell'app per telefono o su un altro computer, copia l'indirizzo completo di questa pagina dalla barra degli indirizzi e incollalo lì, nella finestra di accesso. Se l'hai avviato su questo computer, torna su MyBot e avvia di nuovo l'accesso.",
   "error.mcp.redirectSignedIn": "MyBot ha effettuato l'accesso. Puoi chiudere questa finestra.",
   "error.mcp.redirectNotSaved": "L'accesso non è stato completato. Torna su MyBot per vedere il motivo.",
   "error.mcp.signInFileUnreadable": "Il file di accesso MCP non è leggibile.",

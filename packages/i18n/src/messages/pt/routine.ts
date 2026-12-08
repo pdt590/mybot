@@ -103,12 +103,12 @@ export const messages = {
   "routine.history.ignored.filter": "Ignorada: os filtros não corresponderam",
   "routine.history.ignored.inactive": "Ignorada: rotina pausada",
   "routine.history.skipped": {
-    one: "Pulada: o MyBot estava fechado",
-    other: "{count} puladas: o MyBot estava fechado",
+    one: "Pulada: não executada no horário agendado",
+    other: "{count} puladas: não executadas no horário agendado",
   },
   "routine.history.skippedMore": {
-    one: "Mais de {count} pulada: o MyBot estava fechado",
-    other: "Mais de {count} puladas: o MyBot estava fechado",
+    one: "Mais de {count} pulada: não executadas no horário agendado",
+    other: "Mais de {count} puladas: não executadas no horário agendado",
   },
   "routine.history.ranLate": "Executada com atraso às {time}",
   "routine.history.range": "{from} – {until}",
@@ -274,6 +274,10 @@ export const messages = {
   "routine.webhook.urlPendingOffline": "Aparece quando o servidor de webhooks iniciar.",
   "routine.webhook.relayOffline":
     "O servidor de webhooks não está em execução. As solicitações para este endpoint falham até ele iniciar.",
+  "routine.webhook.hostRemoved":
+    "Este MyBot foi removido da sua conta, então este endpoint parou de funcionar. Conecte-o novamente para obter um endpoint novo e passe-o ao remetente.",
+  "routine.webhook.connectAgain": "Conectar de novo",
+  "routine.webhook.connectAgainFailed": "Não foi possível conectar este MyBot de novo. Tente novamente.",
   "routine.webhook.events": "Eventos",
   "routine.webhook.filterEvents": "Filtrar eventos",
   "routine.webhook.eventsAll": "Todos os eventos",
@@ -326,6 +330,11 @@ export const messages = {
   "routine.settings.missedPolicy.runOnce": "Executar uma vez quando o MyBot abrir",
   "routine.settings.runInThread": "Executar em um tópico separado",
   "routine.settings.runInSaveFailed": "A rotina foi salva, mas a configuração de tópico separado não. Tente de novo.",
+  "routine.settings.checkScript.label": "Script de verificação",
+  "routine.settings.checkScript.help":
+    "Antes de cada execução agendada, o MyBot executa este script da pasta de scripts do agente. Quando o script não encontra nada novo, a execução termina sem o modelo.",
+  "routine.settings.checkScript.remove": "Remover script",
+  "routine.settings.checkScript.removeFailed": "O script de verificação não foi removido. Tente de novo.",
   "routine.settings.resultDestination": "Enviar respostas para",
   "routine.settings.resultDestination.none": "Somente este chat",
   "routine.settings.resultDestination.place": "{connection} · {place}",

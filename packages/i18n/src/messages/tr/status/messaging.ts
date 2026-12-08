@@ -9,6 +9,11 @@ export const messages = {
   "status.messaging.noAnswer": "MyBot yazılı bir yanıt olmadan tamamlandı.",
   "status.messaging.noAgent": "Henüz burada yanıt verebilecek bir ajan yok. MyBot'ta Slack Düzenleyicisini ekleyin.",
   "status.messaging.delegated": "Bir ekip arkadaşı üzerinde çalışıyor. Yanıt buraya gelecek.",
+  "status.messaging.delegatedBehindOtherWork":
+    "Bir ekip arkadaşı mevcut işini bitirince buna başlayacak. Yanıt buraya gelecek.",
+  "status.messaging.delegatedTo": "Ekip arkadaşı {agent} üzerinde çalışıyor. Yanıt buraya gelecek.",
+  "status.messaging.delegatedToBusy":
+    "Ekip arkadaşı {agent} mevcut işini bitirince buna başlayacak. Yanıt buraya gelecek.",
   "status.messaging.stopped": "Durduruldu.",
   "status.messaging.stop": "Durdur",
   "status.messaging.approvalTitle": "MyBot devam etmek için onay istiyor.",
@@ -40,6 +45,16 @@ export const messages = {
     "MyBot bu sohbete bağlandı. Ajanlara sormak için {bot} adını anın veya MyBot'un bir mesajını yanıtlayın.",
   "status.messaging.telegramNotLinked":
     'MyBot bu sohbete bağlı değil. Bağlamak için MyBot uygulamasını açın, Pazaryeri → Uygulamalar → Telegram\'a gidin ve "Bir gruba ekle" veya "Doğrudan sohbet aç" seçeneğini seçin.',
+  "status.messaging.telegramLinkTaken":
+    'Bu sohbete başka bir MyBot hesabı bağlı. Sohbeti kendi MyBot\'unuza bağlamak için önce diğer hesapta bağlantısını kesin: Pazaryeri → Uygulamalar → Telegram → "Bağlantıyı kes".',
+  "status.messaging.telegramLinkLimit":
+    "Bu MyBot sunucusu en fazla Telegram sohbeti sayısına ulaştı. Bu sohbeti bağlamak için MyBot'ta başka bir sohbetin bağlantısını kesin: Pazaryeri → Uygulamalar → Telegram.",
+  "status.messaging.telegramLinkExpired":
+    'Bu bağlantının süresi doldu veya bağlantı zaten kullanıldı. MyBot\'ta Pazaryeri → Uygulamalar → Telegram\'a gidin ve yeniden "Doğrudan sohbet aç" veya "Bir gruba ekle" seçeneğini seçin.',
+  "status.messaging.telegramLinkFailed":
+    'MyBot bu sohbeti bağlayamadı. Birkaç dakika bekleyin. Ardından MyBot\'ta Pazaryeri → Uygulamalar → Telegram\'a gidin ve yeniden "Bir gruba ekle" veya "Doğrudan sohbet aç" seçeneğini seçin.',
+  "status.messaging.telegramLinkRefusedGroup":
+    "MyBot bu grubu bağlayamadı. Olası nedenler: bağlantının süresi doldu, MyBot sunucusu en fazla sohbet sayısına ulaştı veya bu gruba başka bir MyBot hesabı bağlı. MyBot'ta Pazaryeri → Uygulamalar → Telegram'a gidin ve yeniden \"Bir gruba ekle\" seçeneğini seçin.",
   "status.messaging.telegramOrchestratorName": "Telegram Düzenleyicisi",
   "status.messaging.telegramOrchestratorTitle": "Telegram'da yanıt verir ve ekibe sorar",
   "status.messaging.whatsappNoAgent":

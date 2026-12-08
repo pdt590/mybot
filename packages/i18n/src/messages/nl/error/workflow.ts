@@ -16,6 +16,8 @@ export const messages = {
   "error.workflow.newerSteps": "Deze workflow heeft stappen uit een nieuwere MyBot. Werk MyBot bij om hem te wijzigen.",
   "error.workflow.nodeUnsupported":
     "Deze versie van MyBot kan nog geen stappen voor afbeeldingen, bestanden en berichten uitvoeren.",
+  "error.workflow.approvalAlone":
+    "Een goedkeuringsstap kan niet alleen worden uitgevoerd. Voer de workflow uit, of voer hem uit vanaf deze stap.",
   "error.workflow.interrupted": "MyBot is gestopt terwijl deze stap liep. Voer hem opnieuw uit.",
   "error.workflow.agentMissing": "Kies een agent voor deze stap.",
   "error.workflow.handoffFailed": "MyBot kon deze stap niet naar de agent sturen.",

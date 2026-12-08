@@ -9,6 +9,11 @@ export const messages = {
   "status.messaging.noAnswer": "MyBot завершил работу без письменного ответа.",
   "status.messaging.noAgent": "Пока нет агента, который мог бы здесь ответить. Добавьте Оркестратора Slack в MyBot.",
   "status.messaging.delegated": "Над этим работает один из агентов. Ответ придёт сюда.",
+  "status.messaging.delegatedBehindOtherWork":
+    "Один из агентов возьмётся за это, когда закончит текущую работу. Ответ придёт сюда.",
+  "status.messaging.delegatedTo": "Агент {agent} работает над этим. Ответ придёт сюда.",
+  "status.messaging.delegatedToBusy":
+    "Агент {agent} возьмётся за это, когда закончит текущую работу. Ответ придёт сюда.",
   "status.messaging.stopped": "Остановлено.",
   "status.messaging.stop": "Остановить",
   "status.messaging.approvalTitle": "MyBot просит подтверждения, чтобы продолжить.",
@@ -40,6 +45,16 @@ export const messages = {
     "MyBot подключён к этому чату. Упомяните {bot} или ответьте на сообщение MyBot, чтобы обратиться к агентам.",
   "status.messaging.telegramNotLinked":
     "MyBot не подключён к этому чату. Чтобы подключить его, откройте приложение MyBot, перейдите в Каталог → Приложения → Telegram и выберите «Добавить в группу» или «Открыть личный чат».",
+  "status.messaging.telegramLinkTaken":
+    "К этому чату подключён другой аккаунт MyBot. Чтобы подключить его к вашему MyBot, сначала отключите его в другом аккаунте: Каталог → Приложения → Telegram → «Отключить».",
+  "status.messaging.telegramLinkLimit":
+    "На этом сервере MyBot уже максимальное число чатов Telegram. Чтобы подключить этот чат, отключите другой чат в MyBot: Каталог → Приложения → Telegram.",
+  "status.messaging.telegramLinkExpired":
+    "Срок действия этой ссылки истёк, или она уже использована. В MyBot перейдите в Каталог → Приложения → Telegram и снова выберите «Открыть личный чат» или «Добавить в группу».",
+  "status.messaging.telegramLinkFailed":
+    "MyBot не удалось подключить этот чат. Подождите несколько минут. Затем в MyBot перейдите в Каталог → Приложения → Telegram и снова выберите «Добавить в группу» или «Открыть личный чат».",
+  "status.messaging.telegramLinkRefusedGroup":
+    "MyBot не удалось подключить эту группу. Возможные причины: срок действия ссылки истёк, на сервере MyBot уже максимальное число чатов, или к этой группе подключён другой аккаунт MyBot. В MyBot перейдите в Каталог → Приложения → Telegram и снова выберите «Добавить в группу».",
   "status.messaging.telegramOrchestratorName": "Оркестратор Telegram",
   "status.messaging.telegramOrchestratorTitle": "Отвечает в Telegram и обращается к команде",
   "status.messaging.whatsappNoAgent":

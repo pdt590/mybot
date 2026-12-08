@@ -115,12 +115,12 @@ export const messages = {
   "routine.history.ignored.filter": "Ignoriert: Filter stimmen nicht überein",
   "routine.history.ignored.inactive": "Ignoriert: Routine pausiert",
   "routine.history.skipped": {
-    one: "Übersprungen: MyBot war geschlossen",
-    other: "{count} übersprungen: MyBot war geschlossen",
+    one: "Übersprungen: nicht zur geplanten Zeit ausgeführt",
+    other: "{count} übersprungen: nicht zur geplanten Zeit ausgeführt",
   },
   "routine.history.skippedMore": {
-    one: "Mehr als {count} übersprungen: MyBot war geschlossen",
-    other: "Mehr als {count} übersprungen: MyBot war geschlossen",
+    one: "Mehr als {count} übersprungen: nicht zur geplanten Zeit ausgeführt",
+    other: "Mehr als {count} übersprungen: nicht zur geplanten Zeit ausgeführt",
   },
   "routine.history.ranLate": "Verspätet ausgeführt um {time}",
   "routine.history.range": "{from} – {until}",
@@ -290,6 +290,10 @@ export const messages = {
   "routine.webhook.urlPendingOffline": "Wird angezeigt, sobald der Webhook-Server läuft.",
   "routine.webhook.relayOffline":
     "Der Webhook-Server läuft nicht. Anfragen an diesen Endpunkt schlagen fehl, bis er startet.",
+  "routine.webhook.hostRemoved":
+    "Dieser MyBot wurde aus deinem Konto entfernt, daher funktioniert dieser Endpunkt nicht mehr. Verbinde ihn erneut, um einen neuen Endpunkt zu erhalten, und gib ihn dem Absender.",
+  "routine.webhook.connectAgain": "Neu verbinden",
+  "routine.webhook.connectAgainFailed": "Dieser MyBot konnte nicht neu verbunden werden. Versuche es erneut.",
   "routine.webhook.events": "Ereignisse",
   "routine.webhook.filterEvents": "Ereignisse filtern",
   "routine.webhook.eventsAll": "Alle Ereignisse",
@@ -346,6 +350,11 @@ export const messages = {
   "routine.settings.runInThread": "In einem eigenen Thread ausführen",
   "routine.settings.runInSaveFailed":
     "Die Routine ist gespeichert, die Einstellung für den eigenen Thread aber nicht. Versuche es erneut.",
+  "routine.settings.checkScript.label": "Prüfskript",
+  "routine.settings.checkScript.help":
+    "Vor jedem geplanten Lauf führt MyBot dieses Skript aus dem Skriptordner des Agenten aus. Findet das Skript nichts Neues, endet der Lauf ohne das Modell.",
+  "routine.settings.checkScript.remove": "Skript entfernen",
+  "routine.settings.checkScript.removeFailed": "Das Prüfskript wurde nicht entfernt. Versuche es erneut.",
   "routine.settings.resultDestination": "Antworten senden an",
   "routine.settings.resultDestination.none": "Nur dieser Chat",
   "routine.settings.resultDestination.place": "{connection} · {place}",

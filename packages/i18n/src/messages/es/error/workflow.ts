@@ -15,6 +15,8 @@ export const messages = {
   "error.workflow.newerSteps":
     "Este flujo de trabajo tiene pasos de una versión más reciente de MyBot. Actualiza MyBot para cambiarlo.",
   "error.workflow.nodeUnsupported": "Esta versión de MyBot aún no puede ejecutar pasos de imagen, archivo ni mensaje.",
+  "error.workflow.approvalAlone":
+    "Un paso de aprobación no se puede ejecutar solo. Ejecuta el flujo de trabajo o ejecútalo desde este paso.",
   "error.workflow.interrupted": "MyBot se detuvo mientras se ejecutaba este paso. Ejecútalo de nuevo.",
   "error.workflow.agentMissing": "Elige un agente para este paso.",
   "error.workflow.handoffFailed": "MyBot no pudo enviar este paso a su agente.",

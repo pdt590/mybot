@@ -271,6 +271,7 @@ const PLATFORM_MARKS: Record<MessagingPlatform, (props: { class?: string }) => J
   discord: DiscordMark,
   telegram: TelegramMark,
   whatsapp: WhatsAppMark,
+  "whatsapp-agent": WhatsAppMark,
   // MyBot: an agent's own Telegram bot.
   telegram_bot: TelegramMark,
   // MyBot: an agent's own Zalo account.

@@ -10,6 +10,11 @@ export const messages = {
   "status.messaging.noAnswer": "O MyBot terminou sem uma resposta por escrito.",
   "status.messaging.noAgent": "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do Slack no MyBot.",
   "status.messaging.delegated": "Um colega está trabalhando nisso. A resposta chegará aqui.",
+  "status.messaging.delegatedBehindOtherWork":
+    "Um colega vai começar assim que terminar o trabalho atual. A resposta chegará aqui.",
+  "status.messaging.delegatedTo": "O colega {agent} está trabalhando nisso. A resposta chegará aqui.",
+  "status.messaging.delegatedToBusy":
+    "O colega {agent} vai começar assim que terminar o trabalho atual. A resposta chegará aqui.",
   "status.messaging.stopped": "Interrompido.",
   "status.messaging.stop": "Parar",
   "status.messaging.approvalTitle": "O MyBot pede aprovação para continuar.",
@@ -43,6 +48,16 @@ export const messages = {
     "O MyBot está conectado a este chat. Mencione {bot} ou responda a uma mensagem do MyBot para falar com os agentes.",
   "status.messaging.telegramNotLinked":
     "O MyBot não está conectado a este chat. Para conectá-lo, abra o app MyBot, vá em Loja → Apps → Telegram e selecione “Adicionar a um grupo” ou “Abrir um chat direto”.",
+  "status.messaging.telegramLinkTaken":
+    "Outra conta do MyBot está conectada a este chat. Para conectá-lo ao seu MyBot, primeiro desconecte-o na outra conta: Loja → Apps → Telegram → “Desconectar”.",
+  "status.messaging.telegramLinkLimit":
+    "Este servidor do MyBot tem o número máximo de chats do Telegram. Para conectar este chat, desconecte outro chat no MyBot: Loja → Apps → Telegram.",
+  "status.messaging.telegramLinkExpired":
+    "Este link expirou ou já foi usado. No MyBot, vá em Loja → Apps → Telegram e selecione de novo “Abrir um chat direto” ou “Adicionar a um grupo”.",
+  "status.messaging.telegramLinkFailed":
+    "O MyBot não conseguiu conectar este chat. Aguarde alguns minutos. Depois, no MyBot, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo” ou “Abrir um chat direto”.",
+  "status.messaging.telegramLinkRefusedGroup":
+    "O MyBot não conseguiu conectar este grupo. Causas possíveis: o link expirou, o servidor do MyBot tem o número máximo de chats ou outra conta do MyBot está conectada a este grupo. No MyBot, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo”.",
   "status.messaging.telegramOrchestratorName": "Orquestrador do Telegram",
   "status.messaging.telegramOrchestratorTitle": "Responde no Telegram e consulta a equipe",
   "status.messaging.whatsappNoAgent":
