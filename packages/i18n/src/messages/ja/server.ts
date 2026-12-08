@@ -7,6 +7,7 @@ export const messages = {
   "server.connection.startTimeout": "{name} が時間内に起動しませんでした",
   "server.connection.sleeping": "{name} はスリープ中です",
   "server.connection.waking": "{name} を起動しています",
+  "server.connection.moving": "{name} を {plan} に移行中",
   "server.connection.startProgress": "{step} · {time}",
   "server.connection.providerLimit":
     "クラウドプロバイダーが現在新しい起動を制限しています。MyBot はまもなく再試行します。",
@@ -14,6 +15,9 @@ export const messages = {
   "server.connection.loading": "{name} を読み込んでいます",
   "server.connection.connecting": "{name} に接続しています",
   "server.connection.reconnecting": "{name} に再接続しています",
+  "server.connection.unreachable": "{name} に接続できません",
+  "server.connection.unreachableHint":
+    "そのコンピューターの電源が入っていて MyBot が開いていることを確認してください。問題がなければ、別のネットワークを試してください。",
   "server.connection.blocked": "{name} で対応が必要です",
   "server.connection.nextRetry": "{seconds} 秒後に再試行します。",
   "server.connection.wakeHint": "このワークスペースを使用するか、「再試行」を選択してサーバーを起動してください。",
@@ -168,6 +172,8 @@ export const messages = {
   "server.hosted.detail.create.key": "一度だけ使えるサインインキーを追加しています",
   "server.hosted.detail.start.boot": "マシンの電源を入れています",
   "server.hosted.detail.start.restore": "データを復元中",
+  "server.hosted.detail.start.moveSave": "データを保存中",
+  "server.hosted.detail.start.moveCopy": "新しいマシンにデータをコピー中",
   "server.hosted.detail.start.app": "MyBot を起動しています",
   "server.hosted.detail.start.wait": "MyBot の応答を待っています",
   "server.hosted.detail.connect.signIn": "あなたのアカウントでサインインしています",
@@ -373,6 +379,9 @@ export const messages = {
   "server.settings.experimentalCrm": "CRM",
   "server.settings.experimentalCrmDescription":
     "オーナーと管理者に CRM ページを表示し、エージェントが CRM を読めるようにして、Stripe と同期します。オフにしてもデータは残ります。",
+  "server.settings.experimentalEmail": "メール",
+  "server.settings.experimentalEmailDescription":
+    "すべてのメンバーにメールページを表示し、メールボックスの新着メールを確認します。オフにしてもアカウントは残ります。",
   "server.settings.agentDefaultsTitle": "エージェントのデフォルト",
   "server.settings.threadsCard": "スレッドとタイムゾーン",
   "server.settings.creditsCard": "クレジット",
@@ -430,9 +439,11 @@ export const messages = {
   "server.settings.signalHomeNoAnswer": "応答なし",
   "server.settings.signalHomePlaceHelsinki1": "ヘルシンキ 1",
   "server.settings.signalHomePlaceHelsinki2": "ヘルシンキ 2",
-  "server.settings.signalHomePlaceSanJose": "サンノゼ",
+  "server.settings.signalHomePlaceSanJose1": "サンノゼ 1",
+  "server.settings.signalHomePlaceSanJose2": "サンノゼ 2",
   "server.settings.signalHomePlaceSydney": "シドニー",
   "server.settings.signalHomePlaceSingapore": "シンガポール",
+  "server.settings.signalHomePlaceTokyo": "東京",
   "server.settings.voiceModel.section": "音声認識",
   "server.settings.voiceModel.description":
     "このサーバーのエージェントは、字幕のない動画の音声をこのモデルで文字起こしします。",
@@ -449,6 +460,14 @@ export const messages = {
   "server.settings.agentTaskLimit": "エージェントごとの並列スレッド",
   "server.settings.agentTaskLimitDescription": "独自の上限がない各エージェントが同時に実行できるスレッド数です。",
   "server.settings.agentTaskLimitDefault": "デフォルト ({count})",
+  "server.settings.agentLimit": "このサーバーのエージェント",
+  "server.settings.agentLimitDescription": {
+    other: "このサーバーに置けるエージェントの数です。現在は {count} 個あります。",
+  },
+  "server.settings.agentLimitDefault": "デフォルト ({count})",
+  "server.settings.agentLimitOldApps":
+    "このサーバーのエージェントが {count} 個を超えると、最新ではない MyBot アプリは更新するまでこのサーバーに接続できません。",
+  "server.settings.agentLimitLoadFailed": "このサーバーのエージェント上限を読み込めませんでした。",
   "server.settings.mediaApprovalCredits": "次の値を超えたら確認",
   "server.settings.mediaApprovalCreditsUnit": "クレジット",
   "server.settings.mediaApprovalCreditsLoadFailed": "このサーバーのクレジット確認の上限を読み込めませんでした。",
@@ -674,6 +693,10 @@ export const messages = {
   "server.update.autoInstallTitle": "アップデートを自動的にインストールする",
   "server.update.autoInstallDescription":
     "{name} は、エージェントがアイドル状態になると、ダウンロードしたアップデートを適用して再起動します。メンバーの接続は短時間切れ、自動的に再接続されます。",
+  "server.update.earlyAccessTitle": "早期アクセス",
+  "server.update.earlyAccessDescription":
+    "{name} は各リリースを段階的な配信中に、ほとんどのサーバーより先に受け取ります。",
+  "server.update.earlyAccessUnstable": "不安定な場合があります",
   "server.update.waitingFor": "{reasons} を待っています。",
   "server.update.disabledTitle": "リモートアップデートはオフです",
   "server.update.disabledDescription":
@@ -741,6 +764,7 @@ export const messages = {
   "server.update.reason.browserControl": "エージェントによるブラウザー操作",
   "server.update.reason.updateOperation": "別のアップデート手順",
   "server.update.reason.initialization": "MyBot の起動",
+  "server.update.reason.openQuestion": "エージェントの質問への回答",
   "server.update.reason.other": "その他の作業",
   "server.restartNotice.waitingTitle": "{name} はアップデートをインストールするため再起動します",
   "server.restartNotice.waitingVersionTitle": "{name} は MyBot {version} をインストールするため再起動します",

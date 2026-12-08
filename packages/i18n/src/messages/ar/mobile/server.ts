@@ -130,18 +130,7 @@ export const messages = {
   "mobile.server.hosted.intro.title": "وكلاؤك يعملون دائمًا",
   "mobile.server.hosted.intro.description":
     "يشغّل الخادم السحابي وكلاءك ومهامك الدورية عندما يكون حاسوبك مطفأً. يُعدّه MyBot ويُبقيه قيد التشغيل.",
-  "mobile.server.hosted.planFacts": "{members} · {storage} · {sites} · {speed}",
-  "mobile.server.hosted.steps.title": "أضِفه على حاسوبك",
-  "mobile.server.hosted.steps.open": "افتح MyBot على حاسوبك.",
-  "mobile.server.hosted.steps.settings": "انتقل إلى الإعدادات ← الخوادم المستضافة.",
-  "mobile.server.hosted.steps.add": "اختر إضافة خادم ثم اختر خطة.",
-  "mobile.server.hosted.plansToggle": "ما تتضمنه كل خطة",
-  "mobile.server.hosted.computer.add": "إضافة خادم سحابي",
-  "mobile.server.hosted.computer.addHint": "في MyBot، افتح الإعدادات ← الخوادم المستضافة واختر إضافة خادم.",
-  "mobile.server.hosted.computer.change": "تغيير خطة",
-  "mobile.server.hosted.computer.changeHint": "في MyBot، افتح الإعدادات ← الفوترة.",
   "mobile.server.hosted.yourServers": "خوادمك",
-  "mobile.server.hosted.currentPlan": "خطتك",
   "mobile.server.hosted.soldOut": "نفدت الكمية",
   "mobile.server.hosted.serverPlan": "{plan} · {interval}",
   "mobile.server.hosted.serverPlanEnds": "{plan} · {interval} · تنتهي في {date}",
@@ -149,6 +138,7 @@ export const messages = {
   "mobile.server.hosted.state.payment": "في انتظار الدفع",
   "mobile.server.hosted.state.setup": "جارٍ الإعداد",
   "mobile.server.hosted.state.restoring": "جارٍ استعادة البيانات",
+  "mobile.server.hosted.state.moving": "جارٍ النقل",
   "mobile.server.hosted.state.starting": "جارٍ التشغيل",
   "mobile.server.hosted.state.running": "قيد التشغيل",
   "mobile.server.hosted.state.stopped": "متوقف",
@@ -571,9 +561,11 @@ export const messages = {
   "mobile.server.settings.signalHomeNoAnswer": "لا استجابة",
   "mobile.server.settings.signalHomePlaceHelsinki1": "هلسنكي 1",
   "mobile.server.settings.signalHomePlaceHelsinki2": "هلسنكي 2",
-  "mobile.server.settings.signalHomePlaceSanJose": "سان خوسيه",
+  "mobile.server.settings.signalHomePlaceSanJose1": "سان خوسيه 1",
+  "mobile.server.settings.signalHomePlaceSanJose2": "سان خوسيه 2",
   "mobile.server.settings.signalHomePlaceSydney": "سيدني",
   "mobile.server.settings.signalHomePlaceSingapore": "سنغافورة",
+  "mobile.server.settings.signalHomePlaceTokyo": "طوكيو",
   "mobile.server.settings.voiceModelDescription":
     "يستخدم الوكلاء على هذا الخادم هذا النموذج لتفريغ صوت مقاطع الفيديو التي لا تحتوي على ترجمة نصية.",
   "mobile.server.settings.voiceModelLoading": "جارٍ تحميل التعرّف على الكلام…",
@@ -616,6 +608,21 @@ export const messages = {
   "mobile.server.settings.agentTaskLimitDescription":
     "عدد السلاسل التي يمكن لكل وكيل ليس له حد خاص تشغيلها في الوقت نفسه.",
   "mobile.server.settings.agentTaskLimitDefault": "افتراضي ({count})",
+  "mobile.server.settings.agentLimit": "الوكلاء على هذا الخادم",
+  "mobile.server.settings.agentLimitDescription": {
+    zero: "عدد الوكلاء الذي يمكن أن يضمه هذا الخادم. لا يضم أي وكيل الآن.",
+    one: "عدد الوكلاء الذي يمكن أن يضمه هذا الخادم. يضم وكيلًا واحدًا الآن.",
+    two: "عدد الوكلاء الذي يمكن أن يضمه هذا الخادم. يضم وكيلين الآن.",
+    few: "عدد الوكلاء الذي يمكن أن يضمه هذا الخادم. يضم {count} وكلاء الآن.",
+    many: "عدد الوكلاء الذي يمكن أن يضمه هذا الخادم. يضم {count} وكيلًا الآن.",
+    other: "عدد الوكلاء الذي يمكن أن يضمه هذا الخادم. يضم {count} وكيل الآن.",
+  },
+  "mobile.server.settings.agentLimitDefault": "افتراضي ({count})",
+  "mobile.server.settings.agentLimitOldApps":
+    "عندما يضم هذا الخادم أكثر من {count} وكيل، لا يمكن لتطبيقات MyBot غير المحدّثة الاتصال به حتى يتم تحديثها.",
+  "mobile.server.settings.agentLimitLoadFailed": "تعذّر تحميل حد الوكلاء لهذا الخادم.",
+  "mobile.server.settings.agentLimitSaveFailed": "تعذّر حفظ حد الوكلاء. أعد المحاولة.",
+  "mobile.server.settings.agentLimitUnsupported": "حدّث MyBot على هذا الخادم لتغيير حد الوكلاء من هنا.",
   "mobile.server.settings.memoryLimit": "الذكريات لكل وكيل",
   "mobile.server.settings.memoryLimitDescription": "عدد الذكريات التي يمكن لكل وكيل على هذا الخادم الاحتفاظ بها.",
   "mobile.server.settings.memoryLimitLoadFailed": "تعذّر تحميل حد الذاكرة لهذا الخادم.",
@@ -1225,7 +1232,7 @@ export const messages = {
   "mobile.server.connectors.telegram.groupDescription": "يذكر الأشخاص البوت أو يردون على رسائله.",
   "mobile.server.connectors.telegram.directDescription": "تذهب كل رسالة في هذه الدردشة إلى Telegram Orchestrator.",
   "mobile.server.connectors.telegram.helpRemoved":
-    "لم يعد بوت MyBot في هذه الدردشة. اقطع اتصال الدردشة، ثم أضف البوت مجددًا.",
+    "أُزيل البوت، أو أصبحت المجموعة مجموعة خارقة. اربطها مجددًا عبر “ربط دردشة أخرى”.",
   "mobile.server.connectors.telegram.helpRelay":
     "لا يستطيع MyBot على {host} تلقي رسائل Telegram. على {host}، سجّل الدخول، وامنح الخادم اسمًا في إعدادات الخادم، وأبقِ MyBot مفتوحًا.",
   "mobile.server.connectors.telegram.helpError":
@@ -1348,6 +1355,11 @@ export const messages = {
   "mobile.server.connectors.whatsapp.allowWork": "اسمح له بإسناد العمل",
   "mobile.server.connectors.whatsapp.readOnlyDetail":
     "للقراءة فقط: يمكن للوكلاء قراءة هذه المحادثة، ولا يكتب MyBot فيها أبدًا.",
+  "mobile.server.connectors.whatsapp.senderEveryMessageRow": "{kind} · كل رسالة",
+  "mobile.server.connectors.whatsapp.answerEveryMessage": "الرد على كل رسالة",
+  "mobile.server.connectors.whatsapp.answerMentionsOnly": "الرد على الإشارات فقط",
+  "mobile.server.connectors.whatsapp.everyMessageDetail":
+    "كل رسالة: يقرأ الوكيل كل رسالة في هذه المجموعة، ويرد فقط عندما تكون الرسالة موجهة إليه.",
   "mobile.server.connectors.whatsapp.addContact": "إضافة جهة اتصال",
   "mobile.server.connectors.whatsapp.addGroup": "إضافة مجموعة",
   "mobile.server.connectors.whatsapp.contactTitle": "إضافة جهة اتصال",
@@ -1404,6 +1416,7 @@ export const messages = {
   "mobile.server.providers.relayHint":
     "يفتح MyBot صفحة تسجيل الدخول للمزوّد على هذا الهاتف. إذا كان عليك نسخ شيء وإعادته، فسيعرض MyBot الخطوات أولًا.",
   "mobile.server.providers.connectOnComputer": "اربط هذا المزوّد في MyBot على حاسوب.",
+  "mobile.server.providers.turnOnOnComputer": "شغّل هذا المزوّد في MyBot على حاسوب.",
   "mobile.server.providers.signInTo": "تسجيل الدخول إلى {name}",
   "mobile.server.providers.starting": "جارٍ بدء تسجيل الدخول على الخادم…",
   "mobile.server.providers.openPage": "فتح صفحة تسجيل الدخول",
@@ -1472,6 +1485,7 @@ export const messages = {
   "mobile.server.providers.status.ready": "مثبّت",
   "mobile.server.providers.status.notInstalled": "غير مثبّت",
   "mobile.server.providers.status.checking": "جارٍ التحقق",
+  "mobile.server.providers.status.off": "متوقف",
   "mobile.server.providers.accounts": "الحسابات",
   "mobile.server.providers.accountsHint":
     "يستخدم كل وكيل حسابًا واحدًا. اختره في إعدادات الوكيل. يسجّل الحساب الجديد الدخول في صفحته على هذا الهاتف.",
@@ -1479,6 +1493,7 @@ export const messages = {
     "يستخدم كل وكيل حسابًا واحدًا. اختره في إعدادات الوكيل. أضف حسابًا في MyBot على حاسوب.",
   "mobile.server.providers.addAccount": "إضافة حساب",
   "mobile.server.providers.addAccountWithCode": "إضافة حساب برمز",
+  "mobile.server.providers.addAccountWithKey": "إضافة حساب بمفتاح API",
   "mobile.server.providers.accountGone": "لم يعد هذا الحساب على هذا الخادم.",
   "mobile.server.providers.accountFailed": "تعذّر تغيير هذا الحساب. أعد المحاولة.",
   "mobile.server.providers.accountName": "الاسم",
@@ -1490,6 +1505,12 @@ export const messages = {
   "mobile.server.providers.accountChangeKey": "تغيير المفتاح",
   "mobile.server.providers.accountKeyHint":
     "الصق مفتاح API لحساب {provider}. يُرسل المفتاح إلى الخادم. لا يحتفظ به هذا الهاتف.",
+  "mobile.server.providers.codexAccountKeyHint":
+    "الصق مفتاح OpenAI API. يحفظه الخادم لهذا الحساب فقط. تحتسب OpenAI كل طلب على المفتاح، لا على خطة ChatGPT. لا يحتفظ هذا الهاتف بالمفتاح.",
+  "mobile.server.providers.claudeAccountKeyHint":
+    "الصق مفتاح Anthropic API. يحفظه الخادم لهذا الحساب فقط. تحتسب Anthropic كل طلب على المفتاح، لا على خطة Claude. لا يحتفظ هذا الهاتف بالمفتاح.",
+  "mobile.server.providers.geminiAccountKeyHint":
+    "الصق مفتاح Gemini API. يحفظه الخادم لهذا الحساب فقط. تحتسب Google كل طلب على المفتاح، لا على خطة Google AI. لا يحتفظ هذا الهاتف بالمفتاح.",
   "mobile.server.providers.accountKeyChecking": "جارٍ التحقق من المفتاح…",
   "mobile.server.providers.accountKeyAddFailed": "تعذّرت إضافة الحساب. أعد المحاولة.",
   "mobile.server.providers.removeAccount": "إزالة الحساب",
@@ -1536,12 +1557,15 @@ export const messages = {
   "mobile.server.providers.promptCacheLoadFailed": "تعذّر تحميل مدة ذاكرة التخزين المؤقت للمطالبات لهذا الخادم.",
   "mobile.server.providers.cacheExpiryCompaction": "الضغط قبل انتهاء ذاكرة التخزين المؤقت",
   "mobile.server.providers.cacheExpiryCompactionHint":
-    "عندما تكون محادثة ذات سياق من 200 ألف رمز أو أكثر خاملة مع ذاكرة تخزين مؤقت لمدة ساعة، يضغط الوكيل السياق قبل انتهاء ذاكرة التخزين المؤقت. عندها لا تقرأ الرسالة التالية السياق الكامل مرة أخرى بدون ذاكرة تخزين مؤقت.",
+    "عندما تكون محادثة ذات سياق من 100 ألف رمز أو أكثر خاملة مع ذاكرة تخزين مؤقت لمدة ساعة، يضغط الوكيل السياق قبل انتهاء ذاكرة التخزين المؤقت. عندها لا تقرأ الرسالة التالية السياق الكامل مرة أخرى بدون ذاكرة تخزين مؤقت.",
   "mobile.server.providers.cacheExpiryCompactionLoadFailed": "تعذّر تحميل إعداد الضغط لهذا الخادم.",
   "mobile.server.providers.compactWindow": "ضغط المحادثات عند",
   "mobile.server.providers.compactWindowHint":
     "يلخّص Claude Code الأدوار الأقدم في المحادثة عندما تصل إلى هذا الحجم. القيمة الأقل تبقي الأدوار سريعة ورخيصة. القيمة الأعلى تحتفظ بتفاصيل أكثر. النموذج ذو النافذة الأصغر يضغط عند حده الخاص.",
+  "mobile.server.providers.compactWindowOpenBotHint":
+    "يلخّص MyBot الأدوار الأقدم في المحادثة عندما تصل إلى هذا الحجم. القيمة الأقل تبقي الأدوار سريعة ورخيصة. القيمة الأعلى تحتفظ بتفاصيل أكثر. النموذج ذو النافذة الأصغر يضغط عند حده الخاص.",
   "mobile.server.providers.compactWindowDefault": "الافتراضي في Claude Code",
+  "mobile.server.providers.compactWindowModelLimit": "حد النموذج",
   "mobile.server.providers.compactWindowTokens": "{size} رمز",
   "mobile.server.providers.compactWindowLoadFailed": "تعذّر تحميل حجم الضغط لهذا الخادم.",
   "mobile.server.environment.row": "المتغيرات",
@@ -1593,6 +1617,8 @@ export const messages = {
   "mobile.server.providers.museKeyInUse":
     "يستخدم Muse هذا المفتاح، لا تسجيل دخولك. لاستخدام تسجيل الدخول، أزل المفتاح.",
   "mobile.server.providers.sectionUse": "الاستخدام",
+  "mobile.server.providers.useProvider": "استخدام {name}",
+  "mobile.server.providers.turnOnToUse": "شغّل {name} لاستخدامه.",
   "mobile.server.providers.unused": "لا يستخدمه أي وكيل",
   "mobile.server.providers.usedByCount": {
     zero: "لا يستخدمه أي وكيل",
@@ -1829,10 +1855,14 @@ export const messages = {
     many: "متصل · {count} أداة",
     other: "متصل · {count} أداة",
   },
+  "mobile.server.mcp.noTools":
+    "متصل، لكن الخادم لا يعرض أي أدوات. تحقّق من الأدوات المفعّلة في إعدادات الخدمة نفسها، ثم اختبر مجددًا.",
   "mobile.server.mcp.signInOnComputer":
     "يطلب منك خادم MCP هذا تسجيل الدخول. سجّل الدخول من MyBot على حاسوب، ثم اختبر مجددًا.",
   "mobile.server.mcp.signIn": "تسجيل الدخول",
   "mobile.server.mcp.signInHere": "يطلب خادم MCP هذا تسجيل الدخول. اضغط تسجيل الدخول، ثم اختبر مرة أخرى.",
+  "mobile.server.mcp.signInNotOffered":
+    "لا يسمح هذا الخادم لـ MyBot بتسجيل الدخول. لا يحتاج الخادم الذي يقبل مفتاحًا في عنوانه أو في الرؤوس إلى تسجيل الدخول: اضغط اختبار الاتصال لمعرفة ما إذا كان يجد الأدوات. إذا لم يجد أي أدوات، فاستخدم طريقة أخرى للاتصال، مثل خادم MCP محلي.",
   "mobile.server.mcp.signedInDescription": "{server} مسجّل الدخول إلى خادم MCP هذا.",
   "mobile.server.mcp.signOut": "تسجيل الخروج",
   "mobile.server.mcp.saveFailed": "تعذّر حفظ التغيير. أعد المحاولة.",
@@ -1896,6 +1926,9 @@ export const messages = {
   },
   "mobile.server.planLimits.window.minutes": "{minutes} دقيقة",
   "mobile.server.planLimits.window.group": "{group} · {window}",
+  "mobile.server.planLimits.window.total": "الإجمالي",
+  "mobile.server.planLimits.window.cursorModels": "نماذج Cursor",
+  "mobile.server.planLimits.window.otherModels": "نماذج أخرى",
   "mobile.server.settings.updates": "التحديثات",
   "mobile.server.settings.updateAvailable": "يتوفر تحديث",
   "mobile.server.route.updates": "التحديثات",
@@ -1942,6 +1975,8 @@ export const messages = {
   "mobile.server.update.autoInstallTitle": "تثبيت التحديثات تلقائيًا",
   "mobile.server.update.autoInstallDescription":
     "يُعاد تشغيل {name} على التحديث المنزّل عندما يكون وكلاؤه في وضع الخمول. ينقطع اتصال الأعضاء لوقت قصير ثم يتصلون مجددًا تلقائيًا.",
+  "mobile.server.update.earlyAccessTitle": "الوصول المبكر",
+  "mobile.server.update.earlyAccessDescription": "يتلقى {name} كل إصدار أثناء طرحه، قبل أن تحصل عليه معظم الخوادم.",
   "mobile.server.update.waitingFor": "في انتظار {reasons}.",
   "mobile.server.update.disabledTitle": "التحديثات عن بُعد معطّلة",
   "mobile.server.update.disabledDescription":

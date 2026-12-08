@@ -773,7 +773,7 @@ export function AccountLogin(props: AccountLoginProps) {
         <div class="account-login-page-footer-start">{/* MyBot: no invite (referral) code corner. */}</div>
         <div class="account-login-legal">
           <p class="account-login-local-data">
-            <Lock size={13} aria-hidden="true" />
+            <Lock size={14} aria-hidden="true" />
             {t("account.login.localData")}
           </p>
           {props.notice}

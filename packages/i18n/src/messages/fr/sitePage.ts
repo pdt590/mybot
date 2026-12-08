@@ -479,7 +479,7 @@ export const messages = {
   "sitePage.site.plugins.summary": "Les apps et compétences qu’un agent peut utiliser.",
   "sitePage.site.plugins.index": "Parcourir les plugins",
   "sitePage.site.resources": "Ressources",
-  "sitePage.site.resources.summary": "Le code source d’MyBot est ouvert.",
+  "sitePage.site.resources.summary": "Le code source d’MyBot est disponible sur GitHub.",
   "sitePage.site.sourceCode": "Code source",
   "sitePage.site.download.description": "macOS, Windows et Linux",
   "sitePage.site.changelog": "Notes de version",

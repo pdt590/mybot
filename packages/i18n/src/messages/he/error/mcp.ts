@@ -6,6 +6,8 @@ export const messages = {
   "error.mcp.redirectNotSignIn": "הכתובת הזו אינה חלק מהתחברות.",
   "error.mcp.redirectRefused": "ההתחברות נדחתה. יש לחזור אל MyBot ולנסות שוב.",
   "error.mcp.redirectNoSignIn": "ההתחברות הזו כבר לא פעילה. אפשר לחזור ל-MyBot ולהתחיל את ההתחברות מחדש.",
+  "error.mcp.redirectNotWaiting":
+    "MyBot במחשב הזה לא מחכה להתחברות הזו. אם התחלתם אותה באפליקציית הרשת של MyBot, באפליקציה בטלפון או במחשב אחר, העתיקו את הכתובת המלאה של הדף הזה משורת הכתובת והדביקו אותה בחלון ההתחברות שם. אם התחלתם אותה במחשב הזה, חזרו ל-MyBot והתחילו את ההתחברות מחדש.",
   "error.mcp.redirectSignedIn": "MyBot מחובר. אפשר לסגור את החלון הזה.",
   "error.mcp.redirectNotSaved": "ההתחברות לא הסתיימה. חזרו ל-MyBot כדי לראות למה.",
   "error.mcp.signInFileUnreadable": "לא ניתן לקרוא את קובץ ההתחברות של MCP.",

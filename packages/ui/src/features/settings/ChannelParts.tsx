@@ -73,14 +73,14 @@ export interface ChannelText {
   description: AppTextKey;
   connect: AppTextKey;
   // MyBot: an agent's own Telegram bot or Zalo account has no connector page.
-  attentionTitle: `connector.${Exclude<MessagingPlatform, AgentOwnedPlatform>}.attentionTitle`;
+  attentionTitle: `connector.${Exclude<MessagingPlatform, AgentOwnedPlatform | "whatsapp-agent">}.attentionTitle`;
   attentionDescription: AppTextKey;
   disconnectAllTitle: AppTextKey;
   disconnect: AppTextKey;
   reconnect: AppTextKey;
   pause: AppTextKey;
   resume: AppTextKey;
-  rowAction: `connector.${Exclude<MessagingPlatform, AgentOwnedPlatform>}.rowAction`;
+  rowAction: `connector.${Exclude<MessagingPlatform, AgentOwnedPlatform | "whatsapp-agent">}.rowAction`;
   addAgent: AppTextKey;
   orchestratorTitle: AppTextKey;
   orchestratorDescription: AppTextKey;
@@ -144,6 +144,7 @@ export function ChannelPage(
     onRetry?: (() => void) | undefined;
     onConnect: () => void;
     headerAction?: JSX.Element;
+    lead?: JSX.Element;
     disconnectAllSummary: string;
     onDisconnectAll: () => void;
     sections: JSX.Element;
@@ -169,6 +170,7 @@ export function ChannelPage(
           </Show>
         </Show>
       }
+      lead={props.lead}
       readError={props.loadError}
       onRetry={props.onRetry}
       alert={

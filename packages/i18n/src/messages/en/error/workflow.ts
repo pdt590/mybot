@@ -12,6 +12,7 @@ export const messages = defineMessages("error.workflow", {
   "error.workflow.serverTooOld": "This server does not support workflows. Update MyBot on the computer that runs it.",
   "error.workflow.newerSteps": "This workflow has steps from a newer MyBot. Update MyBot to change it.",
   "error.workflow.nodeUnsupported": "This version of MyBot cannot run image, file and message steps yet.",
+  "error.workflow.approvalAlone": "An approval step cannot run alone. Run the workflow, or run it from this step.",
   "error.workflow.interrupted": "MyBot stopped while this step ran. Run it again.",
   "error.workflow.agentMissing": "Choose an agent for this step.",
   "error.workflow.handoffFailed": "MyBot could not send this step to its agent.",

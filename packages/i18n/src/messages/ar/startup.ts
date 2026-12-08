@@ -39,4 +39,6 @@ export const messages = {
   "startup.recoveryQuit": "إنهاء",
   "startup.recoveryDiagnosticsSaved": "تم حفظ ملف التشخيص.",
   "startup.recoveryActionFailed": "تعذّر على MyBot تنفيذ هذا الإجراء.",
+  "startup.databaseCheckTitle": "جارٍ فحص قاعدة البيانات",
+  "startup.databaseCheckBody": "يفحص MyBot بياناتك قبل أن يفتح. مع قاعدة بيانات كبيرة، قد يستغرق ذلك بضع دقائق.",
 } as const satisfies PartialTranslation<typeof source>;

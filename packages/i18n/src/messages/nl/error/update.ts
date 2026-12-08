@@ -6,9 +6,15 @@ export const messages = {
   "error.update.notReady": "Er is geen update klaar om te installeren.",
   "error.update.restartFailed": "MyBot kon niet herstarten om de update te installeren.",
   "error.update.downloadStalled": "De download van de update reageert niet meer. Probeer het opnieuw.",
+  "error.update.downloadStopped":
+    "De download van de update is gestopt. Controleer de internetverbinding en probeer het opnieuw.",
   "error.update.installFailed": "Kan de update niet installeren. Stop MyBot, open het opnieuw en probeer het nog eens.",
   "error.update.notInstalled":
     "Bij de laatste herstart is de update niet geïnstalleerd. Start opnieuw om het nog eens te proberen.",
+  "error.update.notInstalledAgain":
+    "De update is opnieuw niet geïnstalleerd. Start opnieuw om de downloadpagina te openen en installeer MyBot vanaf daar.",
+  "error.update.needsAdministrator":
+    "MyBot kon de update niet zelf installeren, omdat macOS om een beheerderswachtwoord vraagt om MyBot te vervangen. Klik op deze computer op Herstarten en voer dan het wachtwoord in.",
   "error.update.downloadFailed": "Kan de update niet downloaden. Probeer het opnieuw.",
   "error.update.signatureNotConfirmed": "MyBot kan de update niet verifiëren. Probeer het opnieuw.",
   "error.update.checkFailed": "Kan niet controleren op updates. Probeer het opnieuw.",

@@ -9,6 +9,11 @@ export const messages = {
   "status.messaging.noAnswer": "MyBot zakończył pracę bez odpowiedzi tekstowej.",
   "status.messaging.noAgent": "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Slack Orchestrator w MyBot.",
   "status.messaging.delegated": "Członek zespołu nad tym pracuje. Odpowiedź pojawi się tutaj.",
+  "status.messaging.delegatedBehindOtherWork":
+    "Członek zespołu zajmie się tym po zakończeniu bieżącej pracy. Odpowiedź pojawi się tutaj.",
+  "status.messaging.delegatedTo": "Członek zespołu {agent} nad tym pracuje. Odpowiedź pojawi się tutaj.",
+  "status.messaging.delegatedToBusy":
+    "Członek zespołu {agent} zajmie się tym po zakończeniu bieżącej pracy. Odpowiedź pojawi się tutaj.",
   "status.messaging.stopped": "Zatrzymano.",
   "status.messaging.stop": "Zatrzymaj",
   "status.messaging.approvalTitle": "MyBot prosi o zatwierdzenie, aby kontynuować.",
@@ -39,6 +44,16 @@ export const messages = {
     "MyBot jest połączony z tym czatem. Oznacz {bot} lub odpowiedz na wiadomość MyBot, aby zapytać agentów.",
   "status.messaging.telegramNotLinked":
     "MyBot nie jest połączony z tym czatem. Aby go połączyć, otwórz aplikację MyBot, przejdź do Marketplace → Aplikacje → Telegram i wybierz „Dodaj do grupy” lub „Otwórz czat prywatny”.",
+  "status.messaging.telegramLinkTaken":
+    "Inne konto MyBot jest połączone z tym czatem. Aby połączyć go z Twoim MyBot, najpierw odłącz go na tamtym koncie: Marketplace → Aplikacje → Telegram → „Odłącz”.",
+  "status.messaging.telegramLinkLimit":
+    "Ten serwer MyBot ma maksymalną liczbę czatów Telegram. Aby połączyć ten czat, odłącz inny czat w MyBot: Marketplace → Aplikacje → Telegram.",
+  "status.messaging.telegramLinkExpired":
+    "Ten link wygasł lub został już użyty. W MyBot przejdź do Marketplace → Aplikacje → Telegram i ponownie wybierz „Otwórz czat prywatny” lub „Dodaj do grupy”.",
+  "status.messaging.telegramLinkFailed":
+    "MyBot nie mógł połączyć tego czatu. Poczekaj kilka minut. Następnie w MyBot przejdź do Marketplace → Aplikacje → Telegram i ponownie wybierz „Dodaj do grupy” lub „Otwórz czat prywatny”.",
+  "status.messaging.telegramLinkRefusedGroup":
+    "MyBot nie mógł połączyć tej grupy. Możliwe przyczyny: link wygasł, serwer MyBot ma maksymalną liczbę czatów albo inne konto MyBot jest połączone z tą grupą. W MyBot przejdź do Marketplace → Aplikacje → Telegram i ponownie wybierz „Dodaj do grupy”.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Odpowiada w Telegramie i pyta zespół",
   "status.messaging.whatsappNoAgent":

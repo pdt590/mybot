@@ -54,7 +54,7 @@ let
         # MyBot: the AppImage names its entry by `desktopName` in package.json.
         install -Dm444 ${contents}/mybot.desktop $out/share/applications/mybot.desktop
         substituteInPlace $out/share/applications/mybot.desktop \
-          --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=openbot %U'
+          --replace-fail 'Exec=AppRun' 'Exec=openbot'
         # The AppImage has only a 1600x1600 icon, a size that no icon theme lists.
         install -Dm444 ${contents}/openbot.png $out/share/pixmaps/openbot.png
       '';

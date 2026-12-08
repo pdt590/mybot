@@ -37,4 +37,7 @@ export const messages = {
   "startup.recoveryQuit": "Çık",
   "startup.recoveryDiagnosticsSaved": "Tanılama dosyası kaydedildi.",
   "startup.recoveryActionFailed": "MyBot bu işlemi yapamadı.",
+  "startup.databaseCheckTitle": "Veritabanı denetleniyor",
+  "startup.databaseCheckBody":
+    "MyBot açılmadan önce verilerinizi denetliyor. Büyük bir veritabanında bu birkaç dakika sürebilir.",
 } as const satisfies PartialTranslation<typeof source>;

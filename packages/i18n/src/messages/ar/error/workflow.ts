@@ -13,6 +13,7 @@ export const messages = {
   "error.workflow.serverTooOld": "لا يدعم هذا الخادم مسارات العمل. حدّث MyBot على الحاسوب الذي يشغّله.",
   "error.workflow.newerSteps": "يحتوي سير العمل هذا على خطوات من إصدار أحدث من MyBot. حدّث MyBot لتغييره.",
   "error.workflow.nodeUnsupported": "لا يستطيع هذا الإصدار من MyBot تشغيل خطوات الصور والملفات والرسائل بعد.",
+  "error.workflow.approvalAlone": "لا يمكن تشغيل خطوة الموافقة وحدها. شغّل سير العمل، أو شغّله من هذه الخطوة.",
   "error.workflow.interrupted": "توقف MyBot أثناء تشغيل هذه الخطوة. شغّلها مرة أخرى.",
   "error.workflow.agentMissing": "اختر وكيلًا لهذه الخطوة.",
   "error.workflow.handoffFailed": "تعذّر على MyBot إرسال هذه الخطوة إلى وكيلها.",

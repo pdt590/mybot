@@ -16,6 +16,8 @@ export const messages = {
     "В этом рабочем процессе есть шаги из более новой версии MyBot. Обновите MyBot, чтобы изменить его.",
   "error.workflow.nodeUnsupported":
     "Эта версия MyBot пока не может выполнять шаги с изображениями, файлами и сообщениями.",
+  "error.workflow.approvalAlone":
+    "Шаг одобрения нельзя запустить отдельно. Запустите процесс целиком или запустите его с этого шага.",
   "error.workflow.interrupted": "MyBot остановился во время этого шага. Запустите его снова.",
   "error.workflow.agentMissing": "Выберите агента для этого шага.",
   "error.workflow.handoffFailed": "MyBot не смог отправить этот шаг агенту.",

@@ -115,12 +115,12 @@ export const messages = {
   "routine.history.ignored.filter": "Ignorée : les filtres ne correspondent pas",
   "routine.history.ignored.inactive": "Ignorée : routine en pause",
   "routine.history.skipped": {
-    one: "Non exécutée : MyBot était fermé",
-    other: "{count} non exécutées : MyBot était fermé",
+    one: "Non exécutée à l'heure prévue",
+    other: "{count} non exécutées à l'heure prévue",
   },
   "routine.history.skippedMore": {
-    one: "Plus de {count} non exécutée : MyBot était fermé",
-    other: "Plus de {count} non exécutées : MyBot était fermé",
+    one: "Plus de {count} non exécutée à l'heure prévue",
+    other: "Plus de {count} non exécutées à l'heure prévue",
   },
   "routine.history.ranLate": "Exécutée en retard à {time}",
   "routine.history.range": "{from} – {until}",
@@ -290,6 +290,10 @@ export const messages = {
   "routine.webhook.urlPendingOffline": "Affiché quand le serveur de webhooks démarre.",
   "routine.webhook.relayOffline":
     "Le serveur de webhooks ne tourne pas. Les requêtes vers ce point de terminaison échouent jusqu’à son démarrage.",
+  "routine.webhook.hostRemoved":
+    "Cet MyBot a été retiré de votre compte, ce point de terminaison ne fonctionne donc plus. Reconnectez-le pour obtenir un nouveau point de terminaison, puis donnez-le à l’expéditeur.",
+  "routine.webhook.connectAgain": "Reconnecter",
+  "routine.webhook.connectAgainFailed": "Impossible de reconnecter cet MyBot. Réessayez.",
   "routine.webhook.events": "Événements",
   "routine.webhook.filterEvents": "Filtrer les événements",
   "routine.webhook.eventsAll": "Tous les événements",
@@ -342,6 +346,11 @@ export const messages = {
   "routine.settings.missedPolicy.runOnce": "Exécuter une fois à l’ouverture d’MyBot",
   "routine.settings.runInThread": "Exécuter dans un fil séparé",
   "routine.settings.runInSaveFailed": "La routine est enregistrée, mais pas son réglage de fil séparé. Réessayez.",
+  "routine.settings.checkScript.label": "Script de vérification",
+  "routine.settings.checkScript.help":
+    "Avant chaque exécution planifiée, MyBot exécute ce script du dossier de scripts de l’agent. Si le script ne trouve rien de nouveau, l’exécution se termine sans le modèle.",
+  "routine.settings.checkScript.remove": "Retirer le script",
+  "routine.settings.checkScript.removeFailed": "Le script de vérification n’a pas été retiré. Réessayez.",
   "routine.settings.resultDestination": "Envoyer les réponses à",
   "routine.settings.resultDestination.none": "Seulement cette discussion",
   "routine.settings.resultDestination.place": "{connection} · {place}",

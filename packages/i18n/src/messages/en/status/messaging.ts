@@ -8,6 +8,11 @@ export const messages = defineMessages("status.messaging", {
   "status.messaging.noAnswer": "MyBot finished without a written answer.",
   "status.messaging.noAgent": "No agent can answer here yet. Add the Slack Orchestrator in MyBot.",
   "status.messaging.delegated": "A teammate is working on it. The answer comes here.",
+  "status.messaging.delegatedBehindOtherWork":
+    "A teammate starts on it after it finishes its current work. The answer comes here.",
+  "status.messaging.delegatedTo": "Teammate {agent} is working on it. The answer comes here.",
+  "status.messaging.delegatedToBusy":
+    "Teammate {agent} starts on it after it finishes its current work. The answer comes here.",
   "status.messaging.stopped": "Stopped.",
   "status.messaging.stop": "Stop",
   "status.messaging.approvalTitle": "MyBot asks for approval to continue.",
@@ -38,6 +43,16 @@ export const messages = defineMessages("status.messaging", {
     "MyBot is connected to this chat. Mention {bot} or reply to a message of MyBot to ask the agents.",
   "status.messaging.telegramNotLinked":
     "MyBot is not connected to this chat. To connect it, open the MyBot app, go to Marketplace → Apps → Telegram, and select Add to a group or Open a direct chat.",
+  "status.messaging.telegramLinkTaken":
+    "Another MyBot account is connected to this chat. To connect it to your MyBot, first disconnect it in the other account: Marketplace → Apps → Telegram → Disconnect.",
+  "status.messaging.telegramLinkLimit":
+    "This MyBot server has the maximum number of Telegram chats. To connect this chat, disconnect a different chat in MyBot: Marketplace → Apps → Telegram.",
+  "status.messaging.telegramLinkExpired":
+    "This link expired or was already used. In MyBot, go to Marketplace → Apps → Telegram and select Open a direct chat or Add to a group again.",
+  "status.messaging.telegramLinkFailed":
+    "MyBot could not connect this chat. Wait a few minutes. Then, in MyBot, go to Marketplace → Apps → Telegram and select Add to a group or Open a direct chat again.",
+  "status.messaging.telegramLinkRefusedGroup":
+    "MyBot could not connect this group. Possible causes: the link expired, the MyBot server has the maximum number of chats, or a different MyBot account is connected to this group. In MyBot, go to Marketplace → Apps → Telegram and select Add to a group again.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Answers in Telegram and asks the team",
   // MyBot: text that an agent's own Telegram bot posts. Telegram users read it.

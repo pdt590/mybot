@@ -13,6 +13,7 @@ export const messages = {
   "error.workflow.serverTooOld": "השרת הזה אינו תומך בתהליכי עבודה. יש לעדכן את MyBot במחשב שמפעיל אותו.",
   "error.workflow.newerSteps": "בתהליך העבודה הזה יש שלבים מ-MyBot חדש יותר. יש לעדכן את MyBot כדי לשנות אותו.",
   "error.workflow.nodeUnsupported": "הגרסה הזו של MyBot עדיין לא יכולה להריץ שלבי תמונה, קובץ והודעה.",
+  "error.workflow.approvalAlone": "אי אפשר להריץ שלב אישור לבד. הרץ את תהליך העבודה, או הרץ אותו מהשלב הזה.",
   "error.workflow.interrupted": "MyBot נעצר בזמן שהשלב הזה רץ. יש להריץ אותו שוב.",
   "error.workflow.agentMissing": "יש לבחור סוכן לשלב הזה.",
   "error.workflow.handoffFailed": "MyBot לא הצליח לשלוח את השלב הזה לסוכן שלו.",

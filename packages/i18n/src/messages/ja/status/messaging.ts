@@ -10,6 +10,9 @@ export const messages = {
   "status.messaging.noAgent":
     "ここで回答できるエージェントはまだいません。MyBot で Slack Orchestrator を追加してください。",
   "status.messaging.delegated": "チームメイトが対応しています。回答はここに届きます。",
+  "status.messaging.delegatedBehindOtherWork": "チームメイトが今の作業を終えたら対応します。回答はここに届きます。",
+  "status.messaging.delegatedTo": "チームメイトの {agent} が対応しています。回答はここに届きます。",
+  "status.messaging.delegatedToBusy": "チームメイトの {agent} が今の作業を終えたら対応します。回答はここに届きます。",
   "status.messaging.stopped": "停止しました。",
   "status.messaging.stop": "停止",
   "status.messaging.approvalTitle": "MyBot が続行の承認を求めています。",
@@ -42,6 +45,16 @@ export const messages = {
     "MyBot はこのチャットに接続されています。エージェントに依頼するには、{bot} をメンションするか、MyBot のメッセージに返信してください。",
   "status.messaging.telegramNotLinked":
     "MyBot はこのチャットに接続されていません。接続するには、MyBot アプリを開き、マーケットプレイス → アプリ → Telegram で「グループに追加」または「ダイレクトチャットを開く」を選択してください。",
+  "status.messaging.telegramLinkTaken":
+    "別の MyBot アカウントがこのチャットに接続されています。あなたの MyBot に接続するには、まず別のアカウントで切断してください: マーケットプレイス → アプリ → Telegram →「切断」。",
+  "status.messaging.telegramLinkLimit":
+    "この MyBot サーバーの Telegram チャット数は上限に達しています。このチャットを接続するには、MyBot で別のチャットを切断してください: マーケットプレイス → アプリ → Telegram。",
+  "status.messaging.telegramLinkExpired":
+    "このリンクは期限切れか、すでに使用されています。MyBot でマーケットプレイス → アプリ → Telegram を開き、もう一度「ダイレクトチャットを開く」または「グループに追加」を選択してください。",
+  "status.messaging.telegramLinkFailed":
+    "MyBot はこのチャットを接続できませんでした。数分待ってから、MyBot でマーケットプレイス → アプリ → Telegram を開き、もう一度「グループに追加」または「ダイレクトチャットを開く」を選択してください。",
+  "status.messaging.telegramLinkRefusedGroup":
+    "MyBot はこのグループを接続できませんでした。考えられる原因: リンクの期限切れ、MyBot サーバーのチャット数が上限に達している、または別の MyBot アカウントがこのグループに接続されている。MyBot でマーケットプレイス → アプリ → Telegram を開き、もう一度「グループに追加」を選択してください。",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Telegram で回答し、チームに依頼します",
   "status.messaging.whatsappNoAgent":

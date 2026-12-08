@@ -7,7 +7,7 @@ export const messages = {
   "messaging.help.secret_storage_unavailable":
     "MyBot はこのコンピューターに保存されたトークンを読み取れません。ワークスペースの接続を解除してから、もう一度接続してください。",
   "messaging.help.relay_unavailable":
-    "MyBot はこのコンピューターで Slack のイベントを受信できません。サインインし、サーバー設定でこのコンピューターに名前を付けて、MyBot を開いたままにしてください。",
+    "MyBot はこのコンピューターで Slack のイベントを受信できません。サインインし、サーバーの設定でこのコンピューターに名前を付けて、MyBot を開いたままにしてください。",
   "messaging.help.not_linked":
     "このワークスペースはこのサーバーにリンクされていません。リンクするには「再接続」を選択してください。",
   "messaging.discordHelp.invalid_token":
@@ -15,7 +15,7 @@ export const messages = {
   "messaging.discordHelp.secret_storage_unavailable":
     "MyBot はこのコンピューターに保存されたトークンを読み取れません。Discord サーバーの接続を解除してから、もう一度接続してください。",
   "messaging.discordHelp.relay_unavailable":
-    "MyBot はこのコンピューターで Discord のイベントを受信できません。サインインし、サーバー設定でこのコンピューターに名前を付けて、MyBot を開いたままにしてください。",
+    "MyBot はこのコンピューターで Discord のイベントを受信できません。サインインし、サーバーの設定でこのコンピューターに名前を付けて、MyBot を開いたままにしてください。",
   "messaging.discordHelp.not_linked":
     "この Discord サーバーはこの MyBot サーバーにリンクされていません。リンクするには「再接続」を選択してください。",
 } as const satisfies PartialTranslation<typeof source>;

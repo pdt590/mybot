@@ -246,6 +246,7 @@ interface HistoryMessage {
   sentAt: string;
   text: string;
   files?: { name: string; path?: string }[];
+  direction?: "incoming" | "outgoing";
 }
 
 export function boundedHistory(messages: readonly ContextEntry[]): HistoryMessage[] {
@@ -265,6 +266,7 @@ export function boundedHistory(messages: readonly ContextEntry[]): HistoryMessag
       sentAt: message.sentAt,
       text,
       ...(files.length ? { files } : {}),
+      ...(message.direction ? { direction: message.direction } : {}),
     });
   }
   return kept;

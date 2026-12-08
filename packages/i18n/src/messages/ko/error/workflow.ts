@@ -14,6 +14,8 @@ export const messages = {
     "이 서버는 워크플로를 지원하지 않아요. 서버를 실행하는 컴퓨터에서 MyBot을 업데이트하세요.",
   "error.workflow.newerSteps": "이 워크플로에는 최신 버전 MyBot의 단계가 있어요. 변경하려면 MyBot을 업데이트하세요.",
   "error.workflow.nodeUnsupported": "이 버전의 MyBot은 아직 이미지, 파일, 메시지 단계를 실행할 수 없어요.",
+  "error.workflow.approvalAlone":
+    "승인 단계는 단독으로 실행할 수 없습니다. 워크플로를 실행하거나 이 단계부터 실행하세요.",
   "error.workflow.interrupted": "이 단계가 실행되는 동안 MyBot이 중지됐어요. 다시 실행해 주세요.",
   "error.workflow.agentMissing": "이 단계의 에이전트를 선택하세요.",
   "error.workflow.handoffFailed": "MyBot이 이 단계를 에이전트에 보내지 못했어요.",

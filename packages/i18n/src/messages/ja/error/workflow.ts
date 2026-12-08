@@ -17,6 +17,8 @@ export const messages = {
     "このワークフローには新しいバージョンの MyBot のステップがあります。変更するには MyBot を更新してください。",
   "error.workflow.nodeUnsupported":
     "このバージョンの MyBot では、画像、ファイル、メッセージのステップはまだ実行できません。",
+  "error.workflow.approvalAlone":
+    "承認ステップは単独で実行できません。ワークフローを実行するか、このステップから実行してください。",
   "error.workflow.interrupted": "このステップの実行中に MyBot が停止しました。もう一度実行してください。",
   "error.workflow.agentMissing": "このステップのエージェントを選択してください。",
   "error.workflow.handoffFailed": "MyBot はこのステップをエージェントに送信できませんでした。",

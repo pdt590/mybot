@@ -136,16 +136,16 @@ export const messages = {
   "routine.history.ignored.filter": "Пропущено: фильтры не совпали",
   "routine.history.ignored.inactive": "Пропущено: регулярная задача приостановлена",
   "routine.history.skipped": {
-    one: "Пропущено {count}: MyBot был закрыт",
-    few: "Пропущено {count}: MyBot был закрыт",
-    many: "Пропущено {count}: MyBot был закрыт",
-    other: "Пропущено {count}: MyBot был закрыт",
+    one: "Пропущено {count}: не запущено в запланированное время",
+    few: "Пропущено {count}: не запущено в запланированное время",
+    many: "Пропущено {count}: не запущено в запланированное время",
+    other: "Пропущено {count}: не запущено в запланированное время",
   },
   "routine.history.skippedMore": {
-    one: "Пропущено более {count}: MyBot был закрыт",
-    few: "Пропущено более {count}: MyBot был закрыт",
-    many: "Пропущено более {count}: MyBot был закрыт",
-    other: "Пропущено более {count}: MyBot был закрыт",
+    one: "Пропущено более {count}: не запущено в запланированное время",
+    few: "Пропущено более {count}: не запущено в запланированное время",
+    many: "Пропущено более {count}: не запущено в запланированное время",
+    other: "Пропущено более {count}: не запущено в запланированное время",
   },
   "routine.history.ranLate": "Запущено с опозданием в {time}",
   "routine.history.range": "{from} – {until}",
@@ -330,6 +330,10 @@ export const messages = {
   "routine.webhook.urlPendingOffline": "Появится, когда запустится сервер вебхуков.",
   "routine.webhook.relayOffline":
     "Сервер вебхуков не запущен. Запросы к этому эндпоинту не проходят, пока он не запустится.",
+  "routine.webhook.hostRemoved":
+    "Этот MyBot удалён из вашего аккаунта, поэтому этот эндпоинт больше не работает. Подключите его снова, чтобы получить новый эндпоинт, и передайте его отправителю.",
+  "routine.webhook.connectAgain": "Подключить снова",
+  "routine.webhook.connectAgainFailed": "Не удалось снова подключить этот MyBot. Попробуйте ещё раз.",
   "routine.webhook.events": "События",
   "routine.webhook.filterEvents": "Фильтр событий",
   "routine.webhook.eventsAll": "Все события",
@@ -389,6 +393,11 @@ export const messages = {
   "routine.settings.runInThread": "Запускать в отдельной ветке",
   "routine.settings.runInSaveFailed":
     "Регулярная задача сохранена, но настройка отдельной ветки — нет. Повторите попытку.",
+  "routine.settings.checkScript.label": "Скрипт проверки",
+  "routine.settings.checkScript.help":
+    "Перед каждым запуском по расписанию MyBot выполняет этот скрипт из папки скриптов агента. Если скрипт не находит ничего нового, запуск завершается без модели.",
+  "routine.settings.checkScript.remove": "Удалить скрипт",
+  "routine.settings.checkScript.removeFailed": "Скрипт проверки не удален. Повторите попытку.",
   "routine.settings.resultDestination": "Отправлять ответы в",
   "routine.settings.resultDestination.none": "Только этот чат",
   "routine.settings.resultDestination.place": "{connection} · {place}",

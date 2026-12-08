@@ -36,6 +36,8 @@ describe("MyBot Linux desktop entry", () => {
         platform: "linux",
         environment: { APPIMAGE: appImage, XDG_DATA_HOME: join(root, "data") },
         iconPath,
+        isPackaged: true,
+        executablePath: appImage,
       }),
     );
     expect(path).toBe(join(applications, "mybot.desktop"));
@@ -55,6 +57,8 @@ describe("MyBot Linux desktop entry", () => {
         platform: "linux",
         environment: { APPIMAGE: appImage, XDG_DATA_HOME: join(root, "data") },
         iconPath,
+        isPackaged: true,
+        executablePath: appImage,
       }),
     );
     expect(readFileSync(join(applications, "openbot.desktop"), "utf8")).toBe(openBot);

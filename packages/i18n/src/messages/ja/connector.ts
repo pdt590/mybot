@@ -264,11 +264,11 @@ export const messages = {
   "connector.telegram.groupDescription": "ボットをメンションするか、ボットのメッセージに返信します。",
   "connector.telegram.directDescription": "このチャットのすべてのメッセージが Telegram Orchestrator に届きます。",
   "connector.telegram.helpRemoved":
-    "MyBot ボットはこのチャットにいません。チャットを切断してから、ボットをもう一度追加してください。",
+    "ボットが削除されたか、グループがスーパーグループになりました。「チャットをリンク」でもう一度リンクしてください。",
   "connector.telegram.helpRelayUnavailable":
-    "このコンピューターでは MyBot が Telegram のメッセージを受信できません。サインインし、サーバー設定でこのコンピューターに名前を付けて、MyBot を開いたままにしてください。",
+    "このコンピューターでは MyBot が Telegram のメッセージを受信できません。サインインし、サーバーの設定でこのコンピューターに名前を付けて、MyBot を開いたままにしてください。",
   "connector.telegram.helpRelayUnavailableHost":
-    "{host} の MyBot は Telegram のメッセージを受信できません。{host} でサインインし、サーバー設定でサーバーに名前を付けて、MyBot を開いたままにしてください。",
+    "{host} の MyBot は Telegram のメッセージを受信できません。{host} でサインインし、サーバーの設定でサーバーに名前を付けて、MyBot を開いたままにしてください。",
   "connector.telegram.helpError": "MyBot はこのチャットに接続できません。再接続するか、チャットを切断してください。",
   "connector.telegram.helpNotLinked":
     "このチャットはこのサーバーにリンクされていません。リンクするには「再接続」を選択してください。",
@@ -454,6 +454,8 @@ export const messages = {
   "connector.whatsapp.senderAccess": "{name} のアクセス",
   "connector.whatsapp.senderReplies": "仕事を頼める",
   "connector.whatsapp.senderReadOnly": "読み取り専用",
+  "connector.whatsapp.senderMentions": "メンションのみ",
+  "connector.whatsapp.senderEveryMessage": "すべてのメッセージ",
   "connector.whatsapp.addContact": "連絡先を追加",
   "connector.whatsapp.addGroup": "グループを追加",
   "connector.whatsapp.contactTitle": "連絡先を追加",

@@ -14,6 +14,8 @@ export const messages = {
     "Ten serwer nie obsługuje przepływów pracy. Zaktualizuj MyBot na komputerze, na którym działa.",
   "error.workflow.newerSteps": "Ten przepływ ma kroki z nowszej wersji MyBot. Zaktualizuj MyBot, aby go zmienić.",
   "error.workflow.nodeUnsupported": "Ta wersja MyBot nie może jeszcze uruchamiać kroków obrazu, pliku i wiadomości.",
+  "error.workflow.approvalAlone":
+    "Krok zatwierdzenia nie może działać sam. Uruchom przepływ pracy albo uruchom go od tego kroku.",
   "error.workflow.interrupted": "MyBot zatrzymał się podczas tego kroku. Uruchom go ponownie.",
   "error.workflow.agentMissing": "Wybierz agenta dla tego kroku.",
   "error.workflow.handoffFailed": "MyBot nie mógł wysłać tego kroku do jego agenta.",

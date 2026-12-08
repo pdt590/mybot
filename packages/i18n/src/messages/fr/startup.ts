@@ -37,4 +37,7 @@ export const messages = {
   "startup.recoveryQuit": "Quitter",
   "startup.recoveryDiagnosticsSaved": "Le fichier de diagnostic est enregistré.",
   "startup.recoveryActionFailed": "MyBot n’a pas pu effectuer cette action.",
+  "startup.databaseCheckTitle": "Vérification de la base de données",
+  "startup.databaseCheckBody":
+    "MyBot vérifie vos données avant de s’ouvrir. Avec une base de données volumineuse, cela peut prendre quelques minutes.",
 } as const satisfies PartialTranslation<typeof source>;

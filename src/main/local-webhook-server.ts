@@ -238,6 +238,15 @@ export class LocalWebhookServer implements HostWebhookRelay {
 
   refresh(): void {}
 
+  /** MyBot: no account can remove this computer, so the listener is never "removed". */
+  removed(): boolean {
+    return false;
+  }
+
+  connectAgain(): Effect.Effect<void, { readonly cause: unknown }> {
+    return Effect.tryPromise({ try: () => this.#apply(), catch: (cause) => ({ cause }) });
+  }
+
   ensureHost(): Effect.Effect<void> {
     return Effect.void;
   }

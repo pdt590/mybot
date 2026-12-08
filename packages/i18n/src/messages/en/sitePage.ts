@@ -485,7 +485,7 @@ export const messages = defineMessages("sitePage", {
   "sitePage.site.plugins.summary": "Apps and skills an agent can use.",
   "sitePage.site.plugins.index": "Browse plugins",
   "sitePage.site.resources": "Resources",
-  "sitePage.site.resources.summary": "The source code of MyBot is open.",
+  "sitePage.site.resources.summary": "MyBot’s source code is available on GitHub.",
   "sitePage.site.sourceCode": "Source code",
   "sitePage.site.download.description": "macOS, Windows and Linux",
   "sitePage.site.changelog": "Changelog",

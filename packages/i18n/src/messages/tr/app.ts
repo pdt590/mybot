@@ -58,6 +58,8 @@ export const messages = {
   "app.rail.library": "Kitaplık",
   "app.rail.providers": "Sağlayıcılar",
   "app.rail.crm": "CRM",
+  "app.rail.email": "E-posta",
+  "app.rail.dashboard": "Pano",
   "app.rail.marketplace": "Pazar yeri",
   "app.rail.settings": "Ayarlar",
   "app.rail.hideItem": "{name} öğesini gizle",

@@ -6,8 +6,12 @@ export const messages = {
   "error.update.notReady": "لا يوجد تحديث جاهز للتثبيت.",
   "error.update.restartFailed": "تعذّر على MyBot إعادة التشغيل لتثبيت التحديث.",
   "error.update.downloadStalled": "توقف تنزيل التحديث عن الاستجابة. حاول مرة أخرى.",
+  "error.update.downloadStopped": "توقف تنزيل التحديث. تحقق من الاتصال بالإنترنت، ثم حاول مرة أخرى.",
   "error.update.installFailed": "تعذّر تثبيت التحديث. أغلق MyBot وأعد فتحه، ثم حاول مرة أخرى.",
   "error.update.notInstalled": "لم تُثبِّت إعادة التشغيل الأخيرة التحديث. أعد التشغيل للمحاولة مرة أخرى.",
+  "error.update.notInstalledAgain": "لم يُثبَّت التحديث مرة أخرى. أعد التشغيل لفتح صفحة التنزيل، ثم ثبِّت MyBot منها.",
+  "error.update.needsAdministrator":
+    "لم يتمكن MyBot من تثبيت التحديث بنفسه، لأن macOS يطلب كلمة مرور المسؤول لاستبدال MyBot. انقر على «إعادة التشغيل» على هذا الكمبيوتر، ثم أدخل كلمة المرور.",
   "error.update.downloadFailed": "تعذّر تنزيل التحديث. حاول مرة أخرى.",
   "error.update.signatureNotConfirmed": "تعذّر على MyBot التحقق من التحديث. حاول مرة أخرى.",
   "error.update.checkFailed": "تعذّر التحقق من وجود تحديثات. حاول مرة أخرى.",
