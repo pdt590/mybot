@@ -35,7 +35,7 @@ export const messages = {
   "sitePage.connect.failure.exchange": "{name} bağlantıyı onaylamadı. Tekrar deneyin.",
   "sitePage.connect.failure.enterprise": "Tüm kuruluşu değil, tek bir Slack çalışma alanını bağlayın.",
   "sitePage.connect.failure.takenSlack":
-    "Başka bir MyBot sunucusu bu Slack çalışma alanında zaten yanıt veriyor. O sunucuda bağlantısını kesin, sonra tekrar deneyin.",
+    "Başka bir MyBot sunucusu bu Slack çalışma alanında zaten yanıt veriyor. O sunucuda bağlantısını kesin veya bir Slack yöneticisinden MyBot uygulamasını çalışma alanından kaldırmasını isteyin. Sonra tekrar deneyin.",
   "sitePage.connect.failure.takenDiscord":
     "Başka bir MyBot sunucusu bu Discord sunucusunda zaten yanıt veriyor. O sunucuda bağlantısını kesin, sonra tekrar deneyin.",
   "sitePage.connect.failure.unavailable": "MyBot şu anda {name} ile bağlantı kuramıyor. Daha sonra tekrar deneyin.",

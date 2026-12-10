@@ -1230,6 +1230,7 @@ function registerIpcHandlers({
       modelVisibility,
       closeChatNotifications,
       creditAsks,
+      recapTimeZone: () => serverTimezone.get().timezone ?? "UTC",
     }),
     ...browserIpcHandlers({
       browserPictureInPicture,

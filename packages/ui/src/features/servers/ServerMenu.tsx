@@ -20,6 +20,7 @@ import { createEffect, createSignal, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { CreditAmount, CreditIcon } from "../credits/CreditIcon";
 import { CREDITS_HIDDEN, type CreditsMenu } from "../credits/credits-store";
+import { type WrappedEntryProps, WrappedMenuCard } from "../wrapped/WrappedEntry";
 import { type ServerActionCallbacks, ServerActionItems } from "./ServerActionItems";
 import {
   ServerPlanBanner,
@@ -71,6 +72,7 @@ export interface ServerMenuProps extends ServerActionCallbacks {
   compact?: boolean;
   rail?: boolean;
   credits?: CreditsMenu | undefined;
+  wrapped?: WrappedEntryProps | undefined;
 }
 
 function isContextMenuKey(event: KeyboardEvent): boolean {
@@ -154,6 +156,11 @@ export function ServerMenu(props: ServerMenuProps) {
           onOpen={() => openCredits(null)}
         />
       )}
+    </Show>
+  );
+  const wrappedCard = () => (
+    <Show when={props.wrapped}>
+      {(wrapped) => <WrappedMenuCard year={wrapped().year} onOpen={() => wrapped().onOpen()} />}
     </Show>
   );
   function changeMenuOpen(open: boolean): void {
@@ -288,6 +295,7 @@ export function ServerMenu(props: ServerMenuProps) {
               fallback={
                 <>
                   {creditsCard()}
+                  {wrappedCard()}
                   <Show when={props.onOpenSettings ? activeServer() : undefined}>
                     {(server) => (
                       <ServerActionItems
@@ -318,6 +326,7 @@ export function ServerMenu(props: ServerMenuProps) {
                 )}
               </Show>
               {creditsCard()}
+              {wrappedCard()}
               <div class="ui-menu-label" aria-hidden="true">
                 {t("server.rail.label")}
               </div>

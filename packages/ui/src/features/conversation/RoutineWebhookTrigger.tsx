@@ -6,6 +6,7 @@ import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, Show } from "solid-js";
 import { useText } from "../../text";
 import { CodeBlock } from "./CodeBlock";
+import type { RoutineWebhookDomain } from "./RoutineWebhookDomainField";
 import {
   type RoutineWebhookAgentSecret,
   RoutineWebhookSecretField,
@@ -28,6 +29,7 @@ export interface RoutineWebhookTriggerProps {
   onRegenerateSecret: () => Promise<void>;
   onUseSenderSecret?: ((secret: string) => Promise<void>) | undefined;
   agentSecret?: RoutineWebhookAgentSecret | undefined;
+  domain?: RoutineWebhookDomain | undefined;
   menu?: JSX.Element;
   onSave?: (() => void) | undefined;
   saving?: boolean | undefined;
@@ -269,6 +271,7 @@ export function RoutineWebhookTrigger(props: RoutineWebhookTriggerProps) {
                   )}
                 </Show>
               </Show>
+              {/* MyBot: no custom webhook domain field. The domain forwarded to upstream's Signal relay. */}
             </Show>
           </div>
         </li>
