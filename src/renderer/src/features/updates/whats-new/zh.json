@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "从市场添加 Gmail、Google Drive、Docs、Sheets、Slides 和 Calendar。使用你的 Google 账号登录，无需设置 Google Cloud。",
-          "新话题现在会由助手的模型生成简短标题。"
-        ]
+        "items": ["新话题现在会由助手的模型生成简短标题。"]
       },
       {
         "type": "changed",

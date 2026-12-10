@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "마켓플레이스에서 Gmail, Google Drive, Docs, Sheets, Slides, Calendar를 추가할 수 있어요. Google 계정으로 로그인하면 되고 Google Cloud를 설정할 필요가 없어요.",
-          "이제 새 스레드는 에이전트의 모델이 만든 짧은 제목을 받아요."
-        ]
+        "items": ["이제 새 스레드는 에이전트의 모델이 만든 짧은 제목을 받아요."]
       },
       {
         "type": "changed",

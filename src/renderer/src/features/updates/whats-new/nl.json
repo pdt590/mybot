@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "Voeg Gmail, Google Drive, Docs, Sheets, Slides en Calendar toe vanuit de Marktplaats. Meld je aan met je Google-account; je hoeft Google Cloud niet in te stellen.",
-          "Een nieuwe thread krijgt nu een korte titel van het model van de agent."
-        ]
+        "items": ["Een nieuwe thread krijgt nu een korte titel van het model van de agent."]
       },
       {
         "type": "changed",

@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "マーケットプレイスから Gmail、Google Drive、Docs、Sheets、Slides、Calendar を追加できます。Google アカウントでサインインするだけで、Google Cloud を設定する必要はありません。",
-          "新しいスレッドには、エージェントのモデルから短いタイトルが付くようになりました。"
-        ]
+        "items": ["新しいスレッドには、エージェントのモデルから短いタイトルが付くようになりました。"]
       },
       {
         "type": "changed",

@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "Añade Gmail, Google Drive, Docs, Sheets, Slides y Calendar desde Marketplace. Inicia sesión con tu cuenta de Google; no necesitas configurar Google Cloud.",
-          "Un hilo nuevo ahora recibe un título corto del modelo del agente."
-        ]
+        "items": ["Un hilo nuevo ahora recibe un título corto del modelo del agente."]
       },
       {
         "type": "changed",

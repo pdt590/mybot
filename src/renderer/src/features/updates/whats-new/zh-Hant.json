@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "從市場新增 Gmail、Google Drive、Docs、Sheets、Slides 和 Calendar。使用你的 Google 帳號登入，無需設定 Google Cloud。",
-          "新討論串現在會由助手的模型生成簡短標題。"
-        ]
+        "items": ["新討論串現在會由助手的模型生成簡短標題。"]
       },
       {
         "type": "changed",
