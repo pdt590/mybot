@@ -37,7 +37,7 @@ export const messages = {
   "sitePage.connect.failure.exchange": "{name} не подтвердил подключение. Попробуйте снова.",
   "sitePage.connect.failure.enterprise": "Подключите одно рабочее пространство Slack, а не всю организацию.",
   "sitePage.connect.failure.takenSlack":
-    "Другой сервер MyBot уже отвечает в этом рабочем пространстве Slack. Отключите его на том сервере и попробуйте снова.",
+    "Другой сервер MyBot уже отвечает в этом рабочем пространстве Slack. Отключите его на том сервере или попросите администратора Slack удалить приложение MyBot из рабочего пространства. Затем попробуйте снова.",
   "sitePage.connect.failure.takenDiscord":
     "Другой сервер MyBot уже отвечает на этом сервере Discord. Отключите его на том сервере и попробуйте снова.",
   "sitePage.connect.failure.unavailable": "MyBot сейчас не может подключиться к {name}. Попробуйте позже.",

@@ -21,7 +21,12 @@ import { useAgentThreads } from "../agent-threads/agent-threads-context";
 import { sidebarAgentThreads } from "../agent-threads/sidebar-agent-threads";
 import { useAgentActions } from "../agents/agent-actions";
 import { createAgentActivity } from "../agents/agent-activity";
-import { createSideThreadWaitLoading, sideThreadToOpen, threadWaitsOf } from "../agents/agent-thread-attention";
+import {
+  createNewestThreadLoading,
+  createSideThreadWaitLoading,
+  sideThreadToOpen,
+  threadWaitsOf,
+} from "../agents/agent-thread-attention";
 import { useAgents } from "../agents/agents-context";
 import { useChannels } from "../channels/channels-context";
 import { useConversation } from "../conversation/conversation-context";
@@ -36,6 +41,7 @@ import { useSettings } from "../settings/settings-context";
 import { usePresence } from "../team/team-context";
 import { SidebarUpdateIsland } from "../updates/SidebarUpdateIsland";
 import { useWindowPage } from "../window/window-page-context";
+import { useWrapped } from "../wrapped/wrapped-context";
 import { DevWorktreeLabel } from "./DevWorktreeLabel";
 import { createSidebarAlertCards, SidebarAlertCards } from "./SidebarAlertCards";
 import { ServerUpgradeOffer } from "./server-upgrade-offer";
@@ -137,6 +143,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
     reorderSidebarPeople,
   } = useSidebar();
   const folderPinsSupported = () => activeServerSupportsCapability(SIDEBAR_FOLDER_PINS_CAPABILITY);
+  const wrapped = useWrapped();
   const alertCards = createSidebarAlertCards(activeServer);
   createEffect(serverSettingsOpen, (open, wasOpen) => {
     if (!open && wasOpen) alertCards.refresh();
@@ -155,6 +162,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
 
   const waits = createMemo(() => threadWaitsOf(pendingPrompts(), approvals()));
   createSideThreadWaitLoading({ tasks: () => agentTasks, agents: agentList, waits });
+  createNewestThreadLoading({ tasks: () => agentTasks, agents: agentList });
   const channelWaits = createMemo(() => sidebarChannelWaits({ channels: visibleChannels(), ...waits() }));
   const activeAgentId = () => (activeDirectMember() || channels.state.selectedId ? "" : (activeAgent()?.id ?? ""));
   const agentChatShown = (agentId: string) => agentId === activeAgentId() && !windowPage.conversationCovered();
@@ -224,6 +232,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
                 addCreatesServer: serverActions.addCreatesServer(),
                 hiddenServers: serverActions.hiddenServers(),
                 credits: windowPage.creditsMenu(),
+                wrapped: wrapped.entry(),
                 ...serverActions.callbacks,
               }
             : undefined

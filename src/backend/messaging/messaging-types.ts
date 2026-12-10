@@ -110,6 +110,7 @@ export interface ConnectionIdentity {
   workspaceId: string;
   workspaceName: string;
   botUserId: string;
+  botId?: string;
   appId: string;
   missingScopes: string[];
 }

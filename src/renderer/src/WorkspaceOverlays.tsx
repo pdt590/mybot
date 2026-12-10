@@ -82,8 +82,9 @@ import { createLinkAccountStore } from "./features/vault/stores/link-account-sto
 import { createVaultStore } from "./features/vault/stores/vault-store";
 import { desktopVaultCalls, hostVaultCalls } from "./features/vault/vault-port";
 import { useWindowPage } from "./features/window/window-page-context";
+import { useWrapped } from "./features/wrapped/wrapped-context";
 import { useGlobalSearchSources } from "./global-search-sources";
-import { CreateLocalServerDialog, RemoteDesktopWorkspace, SettingsModal } from "./lazy-views";
+import { CreateLocalServerDialog, RemoteDesktopWorkspace, SettingsModal, WrappedDialog } from "./lazy-views";
 import { useNavigation } from "./navigation";
 import { usePlatform } from "./platform";
 import { useProviders } from "./providers";
@@ -128,7 +129,42 @@ export function WorkspaceOverlays(props: AccountProps) {
       <ChannelCreateOverlay />
       <OwnerTransfers />
       <ExtensionSignIns account={props.account} />
+      <WrappedRecap />
     </>
+  );
+}
+
+function WrappedRecap() {
+  const wrapped = useWrapped();
+  const windowPage = useWindowPage();
+  const { activeServer } = useServers();
+  const { signedInAccount } = useAuth();
+  const { agentList } = useAgents();
+  const [mounted, setMounted] = createSignal(false);
+  createEffect(wrapped.open, (open) => {
+    if (open) setMounted(true);
+  });
+  return (
+    <Show when={mounted() ? activeServer() : undefined}>
+      {(server) => (
+        <Loading>
+          <WrappedDialog
+            open={wrapped.open()}
+            recap={wrapped.recap()}
+            failed={wrapped.failed()}
+            server={server()}
+            user={signedInAccount()}
+            agents={agentList()}
+            onClose={wrapped.close}
+            onRetry={wrapped.retry}
+            onStartChat={() => {
+              wrapped.close();
+              windowPage.showAgents();
+            }}
+          />
+        </Loading>
+      )}
+    </Show>
   );
 }
 
@@ -1100,6 +1136,7 @@ function AppSettings(props: AccountProps) {
         chatWindow={platform.secondaryWindow}
         builtInDisplayGeometry={builtInDisplayGeometry()}
         servers={servers()}
+        activeServer={activeServer()}
         agentDock={agentDockSettings()}
         updateStatus={updates.status()}
         onUpdateAction={updates.runAction}

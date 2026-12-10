@@ -18,14 +18,9 @@ export const messages = {
   "mobile.auth.scanner.keepCentered": "Houd de QR-code in het midden van het kader.",
   "mobile.auth.scanner.connectFallback": "MyBot kan deze telefoon niet verbinden.",
   "mobile.auth.scanner.cameraFailed": "Kan de camera niet starten. Probeer opnieuw.",
-  "mobile.auth.camera.title": "Cameratoegang nodig",
   "mobile.auth.camera.pairingReason":
     "MyBot gebruikt de camera alleen om de eenmalige QR-code uit de desktop-app te scannen.",
   "mobile.auth.camera.invitationReason": "MyBot gebruikt de camera alleen om de QR-code van de uitnodiging te scannen.",
-  "mobile.auth.camera.blocked":
-    "Cameratoegang is geblokkeerd. Zet deze aan voor MyBot in de instellingen van je apparaat en kom dan terug om de code te scannen.",
-  "mobile.auth.camera.allow": "Sta cameratoegang toe",
-  "mobile.auth.camera.openSettings": "Open instellingen",
   "mobile.auth.signIn.title": "Je agents, overal.",
   "mobile.auth.signIn.subtitle": "Maak verbinding met MyBot op je computer.",
   "mobile.auth.signIn.helpTitle": "Waar is de QR-code?",
@@ -72,6 +67,8 @@ export const messages = {
   "mobile.auth.email.error.tooManyAttempts": "Te veel onjuiste codes. Stuur een nieuwe code.",
   "mobile.auth.email.error.verifyFailed": "MyBot kan de code niet controleren. Probeer opnieuw.",
   "mobile.auth.error.sessionEnded": "Je sessie is beëindigd. Log opnieuw in.",
+  "mobile.auth.sessionEnded.title": "Je bent uitgelogd",
+  "mobile.auth.sessionEnded.signIn": "Inloggen",
   "mobile.auth.error.connectionInProgress": "Er loopt al een andere verbinding. Wacht tot die klaar is.",
   "mobile.auth.error.invalidCode": "Dit is geen geldige MyBot Mobile Connect-code.",
   "mobile.auth.error.codeOutdated": "Maak een nieuwe Mobile Connect-code in een bijgewerkte desktop-app.",

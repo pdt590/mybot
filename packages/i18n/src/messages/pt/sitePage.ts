@@ -37,7 +37,7 @@ export const messages = {
   "sitePage.connect.failure.exchange": "O {name} não confirmou a conexão. Tente novamente.",
   "sitePage.connect.failure.enterprise": "Conecte um workspace do Slack, não uma organização inteira.",
   "sitePage.connect.failure.takenSlack":
-    "Outro servidor do MyBot já responde neste workspace do Slack. Desconecte-o nesse servidor e tente novamente.",
+    "Outro servidor do MyBot já responde neste workspace do Slack. Desconecte-o nesse servidor ou peça a um administrador do Slack para remover o app do MyBot do workspace. Depois, tente novamente.",
   "sitePage.connect.failure.takenDiscord":
     "Outro servidor do MyBot já responde neste servidor do Discord. Desconecte-o nesse servidor e tente novamente.",
   "sitePage.connect.failure.unavailable":

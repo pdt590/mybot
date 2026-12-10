@@ -33,7 +33,7 @@ export const messages = {
   "sitePage.connect.failure.exchange": "{name} לא אישר את החיבור. יש לנסות שוב.",
   "sitePage.connect.failure.enterprise": "יש לחבר סביבת עבודה אחת של Slack, לא ארגון שלם.",
   "sitePage.connect.failure.takenSlack":
-    "שרת MyBot אחר כבר משיב בסביבת העבודה הזו של Slack. יש לנתק אותה בשרת ההוא ולנסות שוב.",
+    "שרת MyBot אחר כבר משיב בסביבת העבודה הזו של Slack. יש לנתק אותה בשרת ההוא, או לבקש ממנהל Slack להסיר את אפליקציית MyBot מסביבת העבודה. לאחר מכן יש לנסות שוב.",
   "sitePage.connect.failure.takenDiscord":
     "שרת MyBot אחר כבר משיב בשרת ה-Discord הזה. יש לנתק אותו בשרת ההוא ולנסות שוב.",
   "sitePage.connect.failure.unavailable": "MyBot אינו יכול להתחבר אל {name} כעת. יש לנסות שוב מאוחר יותר.",

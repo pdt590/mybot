@@ -97,6 +97,7 @@ export interface AgentTask {
    * message, rename, archive or delete here: people write in Telegram. Absent for every other thread.
    */
   readOnly?: boolean;
+  naming?: boolean;
 }
 
 export interface AgentTaskBranch {
@@ -238,7 +239,8 @@ export function isAgentTask(value: unknown): value is AgentTask {
     (value.closedAt === null || isBoundedString(value.closedAt, 160)) &&
     (value.branch === undefined || value.branch === null || isAgentTaskBranch(value.branch)) &&
     (value.routineId === undefined || value.routineId === null || isIdentifier(value.routineId)) &&
-    (value.readOnly === undefined || typeof value.readOnly === "boolean")
+    (value.readOnly === undefined || typeof value.readOnly === "boolean") &&
+    (value.naming === undefined || typeof value.naming === "boolean")
   );
 }
 

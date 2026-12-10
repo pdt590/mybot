@@ -99,6 +99,7 @@ export const messages = {
   "app.socialFollow.redditTitle": "كيف أستخدم MyBot",
   "app.rail.usageRings": "استخدام {name}: {windows}. فتح الاستخدام",
   "app.rail.usageUnavailable": "استخدام {name} غير متاح. فتح الاستخدام",
+  "app.rail.usageVerifyAccount": "يجب أن تتحقق Google من {name}. فتح الاستخدام",
   "app.rail.customAgentUsage": "استخدام {name}. فتح الاستخدام",
   "app.rail.moreUsage": {
     zero: "لا حسابات أخرى. فتح الاستخدام",
