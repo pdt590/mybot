@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "Dodaj Gmail, Google Drive, Docs, Sheets, Slides i Calendar z Marketplace. Zaloguj się swoim kontem Google; nie musisz konfigurować Google Cloud.",
-          "Nowy wątek dostaje teraz krótki tytuł od modelu agenta."
-        ]
+        "items": ["Nowy wątek dostaje teraz krótki tytuł od modelu agenta."]
       },
       {
         "type": "changed",

@@ -8,10 +8,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "Ajoutez Gmail, Google Drive, Docs, Sheets, Slides et Calendar depuis la Marketplace. Connectez-vous avec votre compte Google. Vous n’avez pas besoin de configurer Google Cloud.",
-          "Un nouveau fil reçoit désormais un titre court généré par le modèle de l’agent."
-        ]
+        "items": ["Un nouveau fil reçoit désormais un titre court généré par le modèle de l’agent."]
       },
       {
         "type": "changed",

@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "Adicione Gmail, Google Drive, Docs, Sheets, Slides e Calendar pela Loja. Entre com a sua conta do Google; você não precisa configurar o Google Cloud.",
-          "Um novo tópico agora recebe um título curto do modelo do agente."
-        ]
+        "items": ["Um novo tópico agora recebe um título curto do modelo do agente."]
       },
       {
         "type": "changed",

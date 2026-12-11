@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "Pazaryeri'nden Gmail, Google Drive, Docs, Sheets, Slides ve Calendar ekleyin. Google hesabınızla oturum açın; Google Cloud kurmanız gerekmez.",
-          "Yeni bir mesaj dizisi artık ajanın modelinden kısa bir başlık alır."
-        ]
+        "items": ["Yeni bir mesaj dizisi artık ajanın modelinden kısa bir başlık alır."]
       },
       {
         "type": "changed",

@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "אפשר להוסיף מהחנות את Gmail, Google Drive, Docs, Sheets, Slides ו-Calendar. מתחברים עם חשבון Google שלכם, ואין צורך להגדיר את Google Cloud.",
-          "שרשור חדש מקבל עכשיו כותרת קצרה מהמודל של הסוכן."
-        ]
+        "items": ["שרשור חדש מקבל עכשיו כותרת קצרה מהמודל של הסוכן."]
       },
       {
         "type": "changed",

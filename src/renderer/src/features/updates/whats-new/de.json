@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "Füge Gmail, Google Drive, Docs, Sheets, Slides und Calendar aus dem Marketplace hinzu. Melde dich mit deinem Google-Konto an; du musst Google Cloud nicht einrichten.",
-          "Ein neuer Thread bekommt jetzt einen kurzen Titel vom Modell des Agenten."
-        ]
+        "items": ["Ein neuer Thread bekommt jetzt einen kurzen Titel vom Modell des Agenten."]
       },
       {
         "type": "changed",

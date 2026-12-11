@@ -6,10 +6,7 @@
     "groups": [
       {
         "type": "added",
-        "items": [
-          "أضف Gmail وGoogle Drive وDocs وSheets وSlides وCalendar من المتجر. سجّل الدخول بحساب Google الخاص بك، ولا تحتاج إلى إعداد Google Cloud.",
-          "تحصل السلسلة الجديدة الآن على عنوان قصير من نموذج الوكيل."
-        ]
+        "items": ["تحصل السلسلة الجديدة الآن على عنوان قصير من نموذج الوكيل."]
       },
       {
         "type": "changed",
