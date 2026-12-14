@@ -22,6 +22,7 @@ export const messages = {
     "MyBot を終了すると、エージェントは止まります。終わるまで MyBot を実行したままにしてください。ウィンドウをもう一度表示するには、MyBot を開きます。",
   "menu.closeKeepRunning": "実行を続ける",
   "menu.trayOpen": "MyBot を開く",
+  "menu.trayToggle": "MyBotの表示を切り替える",
   "menu.trayQuit": "MyBot を終了",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "Computer Use",

@@ -27,6 +27,7 @@ export const messages = {
     "Jeśli zamkniesz MyBot, agenci się zatrzymają. Zostaw go uruchomionego, aby skończyli. Aby znowu pokazać okno, otwórz MyBot.",
   "menu.closeKeepRunning": "Nie zamykaj",
   "menu.trayOpen": "Otwórz MyBot",
+  "menu.trayToggle": "Pokaż lub ukryj MyBot",
   "menu.trayQuit": "Zamknij MyBot",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "Sterowanie komputerem",

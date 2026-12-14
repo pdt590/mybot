@@ -22,6 +22,7 @@ export const messages = {
     "หากคุณออกจาก MyBot เอเจนต์จะหยุดทำงาน ให้ MyBot ทำงานต่อเพื่อให้เอเจนต์ทำงานเสร็จ หากต้องการแสดงหน้าต่างอีกครั้ง ให้เปิด MyBot",
   "menu.closeKeepRunning": "ให้ทำงานต่อ",
   "menu.trayOpen": "เปิด MyBot",
+  "menu.trayToggle": "แสดงหรือซ่อน MyBot",
   "menu.trayQuit": "ออกจาก MyBot",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "ควบคุมคอมพิวเตอร์",

@@ -22,6 +22,7 @@ export const messages = {
     "Als je MyBot stopt, stoppen de agents. Laat MyBot draaien, zodat ze klaar worden. Open MyBot om het venster weer te tonen.",
   "menu.closeKeepRunning": "Laat draaien",
   "menu.trayOpen": "Open MyBot",
+  "menu.trayToggle": "MyBot tonen of verbergen",
   "menu.trayQuit": "Stop MyBot",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "Computerbesturing",

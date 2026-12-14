@@ -22,6 +22,7 @@ export const messages = {
     "Si sales de MyBot, los agentes se detienen. Déjalo abierto para que terminen. Para ver la ventana de nuevo, abre MyBot.",
   "menu.closeKeepRunning": "Seguir",
   "menu.trayOpen": "Abrir MyBot",
+  "menu.trayToggle": "Mostrar u ocultar MyBot",
   "menu.trayQuit": "Salir de MyBot",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "Uso del equipo",

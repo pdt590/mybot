@@ -245,6 +245,14 @@ export const messages = {
   "error.remote.serverNotLoaded": "MyBot konnte den Server nicht laden. Versuche es erneut.",
   "error.remote.localServerNotStarted":
     "Der Server auf diesem Computer wurde nicht gestartet. Versuche es erneut. Wenn er nicht startet, starte MyBot auf diesem Computer neu.",
+  "error.remote.restoreConflict":
+    "Einige Serverdateien fehlen oder wurden geändert. MyBot kann den Server nicht sicher wiederherstellen.",
+  "error.remote.localServerShared":
+    "Ein anderes Konto nutzt diesen lokalen Arbeitsbereich. MyBot kann ihn mit diesem Konto nicht löschen.",
+  "error.remote.localServerCleanupPending":
+    "MyBot konnte nicht alle Serverdateien verschieben und versucht es beim nächsten Start erneut.",
+  "error.remote.localServerBusy":
+    "Warte, bis die Agenten, Workflows und Dateiübertragungen auf diesem Computer fertig sind. Versuche es dann erneut.",
   "error.remote.localServerAccountRemovalFailed":
     "Der Server ist auf seinem Computer gelöscht, aber das Konto führt ihn noch. Lösche ihn erneut, um ihn aus dem Konto zu entfernen.",
 } as const satisfies PartialTranslation<typeof source>;

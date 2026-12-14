@@ -2,9 +2,11 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/startup";
 
 export const messages = {
-  "startup.failedTitle": "MyBot non è riuscito ad avviarsi",
+  "startup.failedTitle": "Non è stato possibile avviare MyBot",
   "startup.failedBody":
-    "{message}\n\nI tuoi dati locali non sono stati reimpostati né sovrascritti. Consulta la guida alla risoluzione dei problemi per i passaggi di ripristino.",
+    "{message}\n\nI tuoi dati locali non sono stati reimpostati né sovrascritti. Per i passaggi di ripristino, consulta la guida alla risoluzione dei problemi.",
+  "startup.damagedDataBody":
+    "I dati di MyBot su questo computer sono danneggiati e MyBot non riesce ad aprirli. I tuoi dati locali non sono stati reimpostati né sovrascritti.\n\nNon eliminare la cartella dati di MyBot. Fanne una copia prima di riprovare. Se MyBot non si apre dopo alcuni tentativi, mostra una finestra di ripristino. Lì puoi esportare la diagnostica e inviare il file con la tua segnalazione.",
   "startup.archiveChangedTitle": "I file di MyBot sono stati modificati",
   "startup.archiveChangedBody":
     "Un altro programma ha modificato il file app.asar di MyBot. MyBot ora funziona, ma non si aprirà più dopo la chiusura.\n\nPer ripararlo, installa di nuovo MyBot. I tuoi dati locali restano.",
@@ -31,6 +33,8 @@ export const messages = {
     "Riprova, oppure installa l’ultima versione che si è aperta. Per ricevere aiuto, esporta la diagnostica e invia il file con la tua segnalazione.",
   "startup.recoveryHintLatest":
     "MyBot non ha trovato una versione precedente che possa aprire i tuoi dati. Riprova, oppure installa l’ultima versione. Per ricevere aiuto, esporta la diagnostica e invia il file con la tua segnalazione.",
+  "startup.recoveryHintDamagedData":
+    "I dati di MyBot su questo computer sono danneggiati. Anche un’altra versione di MyBot non riesce ad aprirli. Non eliminare la cartella dati: aprila e fanne una copia. Poi esporta la diagnostica e invia il file con la tua segnalazione.",
   "startup.recoveryRetry": "Riprova",
   "startup.recoveryExportDiagnostics": "Esporta diagnostica",
   "startup.recoveryOpenDataFolder": "Apri cartella dati",

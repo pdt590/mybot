@@ -16,6 +16,7 @@ import { VAULT_V3_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v3";
 import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@openbot/team-client/remote-directory";
 import { classifyFailure } from "@openbot/telemetry";
 import { isAgentAccount } from "@openbot/ui/components/provider-accounts";
+import { creditsRailWallet } from "@openbot/ui/features/credits/credits-store";
 import type { AcpRegistrySettingsApi } from "@openbot/ui/features/custom-providers/AcpRegistrySettings";
 import type { CustomAgentSettingsApi } from "@openbot/ui/features/custom-providers/CustomAgentSettings";
 import { providerDiagnosticsText } from "@openbot/ui/features/provider-diagnostics/provider-diagnostics";
@@ -57,6 +58,7 @@ import {
 import { InstallServerOverlay } from "./features/servers/InstallServerOverlay";
 import { mcpToolRuntimeNote } from "./features/servers/mcp-servers";
 import { OwnerTransferPrompt } from "./features/servers/OwnerTransferPrompt";
+import type { ServerGoogleAppsOptions } from "./features/servers/ServerGoogleAppsPanel";
 import { ServerPlanReminder } from "./features/servers/ServerPlanReminder";
 import type { ServerCopyOptions } from "./features/servers/ServerTransferPanel";
 import { useServerActions } from "./features/servers/server-actions";
@@ -73,6 +75,7 @@ import { serversPort } from "./features/servers/servers-port";
 import type { HostProviderSettings } from "./features/settings/ProviderSettingsSection";
 import { useSettings } from "./features/settings/settings-context";
 import { settingsPort } from "./features/settings/settings-port";
+import { endpointWaitAgentNames } from "./features/settings/stores/general-store";
 import { useSidebar } from "./features/sidebar/sidebar-context";
 import { codexLiveAccess as codexLiveAccessOf } from "./features/speech/codex-live-access";
 import { useUpdates } from "./features/updates/updates-context";
@@ -256,6 +259,7 @@ export function SkillsMarketplace() {
   const connectors = useConnectors();
   const platform = usePlatform();
   const { remoteDesktopWorkspaceVisible, hideRemoteDesktopWorkspace } = useRemoteDesktop();
+  const windowPage = useWindowPage();
   const mcpRuntimeNote = () => {
     const server = activeServer();
     if (!server) return null;
@@ -272,6 +276,7 @@ export function SkillsMarketplace() {
     <MarketplaceOverlay
       open={skillsMarketplaceOpen()}
       onOpenChange={setSkillsMarketplaceOpen}
+      onBack={windowPage.setMarketplaceBack}
       server={activeServer()}
       agents={agentList()}
       activeAgentId={activeAgent()?.id ?? ""}
@@ -519,7 +524,7 @@ function LeaveServer() {
     <LeaveServerDialog
       server={leaveConfirmServer()}
       removeOwned={leaveConfirmServer()?.role === "owner"}
-      deleteLocal={leaveConfirmServer()?.thisComputer === true}
+      deleteLocal={leaveConfirmServer()?.kind === "local" || leaveConfirmServer()?.thisComputer === true}
       onClose={cancelLeaveServer}
       onLeave={leaveConfirmedServer}
       restoreFocusTarget={leaveRestoreTarget()}
@@ -810,6 +815,9 @@ function ServerSettings() {
           ]),
         );
       },
+      get providerEndpointWaits() {
+        return endpointWaitAgentNames(agentStatus(), agentList());
+      },
       get providerAccountUsers() {
         return Object.fromEntries(
           (agentStatus().providers ?? []).map((provider) => [
@@ -917,6 +925,20 @@ function ServerSettings() {
       openOnServer(server, agentId, () => selectGlobalSearchMessage(agentId, messageId)),
   });
 
+  function serverCreditWallet(server: ServerSummary) {
+    const menu = windowPage.creditsMenu();
+    const wallet = creditsRailWallet(menu.state, server, menu.localServerId);
+    return wallet?.serverId ? wallet : null;
+  }
+  function googleAppsOptions(server: ServerSummary): ServerGoogleAppsOptions {
+    return {
+      balance: () => serverCreditWallet(server)?.balance ?? null,
+      onBuy: windowPage.creditsAvailable()
+        ? () => windowPage.openCredits(serverCreditWallet(server)?.serverId ?? null)
+        : undefined,
+    };
+  }
+
   return (
     <Show when={serverSettingsTarget()}>
       {(server) => (
@@ -966,7 +988,13 @@ function ServerSettings() {
           onRemoveMember={removeServerMember}
           onRevokeInvite={revokeServerInvite}
           onLeaveServer={leaveServer}
-          onRemoveServer={hostedServersLoaded() && !hostedServerIds().has(server().id) ? leaveServer : undefined}
+          onRemoveServer={
+            server().kind === "local" ||
+            server().thisComputer ||
+            (hostedServersLoaded() && !hostedServerIds().has(server().id))
+              ? leaveServer
+              : undefined
+          }
           onOpenScreenRecordingSettings={() => appPort().openExternal("mac-screen-recording")}
           onRecheckScreenRecording={recheckScreenRecording}
           storage={storageOptions(server())}
@@ -989,17 +1017,21 @@ function ServerSettings() {
           hostUpdate={{}}
           hostTimezone={{}}
           hostVoiceModel={{}}
+          geminiLiveKey={{}}
           hostSignalHome={{}}
           hostTurnLimits={{}}
           hostAgentLimit={{}}
           mediaApprovalCredits={{}}
+          googleApps={googleAppsOptions(server())}
           hostPersonality={{}}
+          hostSharedInstructions={{}}
           hostMemoryLimit={{}}
           memoryReview={{}}
           skillLearning={{}}
           browsingMemory={{}}
           hostPromptCacheTtl={{}}
           claudeUserSetup={{}}
+          promptSuggestions={{}}
           compactionSizes={{}}
           providerEnvironment={{}}
           hostModelVisibility={{}}

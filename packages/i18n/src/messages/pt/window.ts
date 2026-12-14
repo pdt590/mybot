@@ -2,9 +2,9 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/window";
 
 export const messages = {
-  "window.localHostTitle": "Computador anfitrião local do MyBot",
-  "window.localClientTitle": "Cliente local do MyBot",
-  "window.computerUsePermissionTitle": "Ativar Uso do computador",
+  "window.localHostTitle": "Anfitrião local do MyBot",
+  "window.localClientTitle": "MyBot · Cliente local",
+  "window.computerUsePermissionTitle": "Ativar o Uso do computador",
   "window.rendererStoppedTitle": "O MyBot parou de funcionar",
   "window.rendererStoppedBody":
     "A janela parou várias vezes. Suas conversas estão salvas e seus agentes continuam trabalhando.",

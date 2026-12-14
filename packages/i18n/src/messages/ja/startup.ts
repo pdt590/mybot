@@ -5,6 +5,8 @@ export const messages = {
   "startup.failedTitle": "MyBot を起動できませんでした",
   "startup.failedBody":
     "{message}\n\nお使いのデータは初期化も上書きもされていません。復旧の手順はトラブルシューティングガイドをご覧ください。",
+  "startup.damagedDataBody":
+    "このコンピューターの MyBot のデータが破損しているため、MyBot はデータを開けません。お使いのデータは初期化も上書きもされていません。\n\nOpenBot のデータフォルダーは削除しないでください。もう一度試す前に、フォルダーのコピーを作成してください。何度か試しても MyBot が開かない場合は、復旧ウィンドウが表示されます。そこで診断情報を書き出し、そのファイルをレポートと一緒に送ってください。",
   "startup.archiveChangedTitle": "MyBot のファイルが変更されました",
   "startup.archiveChangedBody":
     "別のプログラムが MyBot のファイル app.asar を変更しました。MyBot は今は動作していますが、終了すると次は起動しません。\n\n修復するには、MyBot をもう一度インストールしてください。ローカルのデータはそのまま残ります。",
@@ -30,6 +32,8 @@ export const messages = {
     "もう一度試すか、最後に開けたバージョンをインストールしてください。サポートが必要な場合は、診断情報を書き出し、そのファイルをレポートと一緒に送ってください。",
   "startup.recoveryHintLatest":
     "データを開ける以前のバージョンが見つかりませんでした。もう一度試すか、最新バージョンをインストールしてください。サポートが必要な場合は、診断情報を書き出し、そのファイルをレポートと一緒に送ってください。",
+  "startup.recoveryHintDamagedData":
+    "このコンピューターの MyBot のデータが破損しています。別のバージョンの MyBot でも開けません。データフォルダーは削除せず、開いてコピーを作成してください。その後、診断情報を書き出し、そのファイルをレポートと一緒に送ってください。",
   "startup.recoveryRetry": "再試行",
   "startup.recoveryExportDiagnostics": "診断情報を書き出す",
   "startup.recoveryOpenDataFolder": "データフォルダを開く",

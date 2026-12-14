@@ -122,7 +122,7 @@ export function openStartRecoveryWindow(options: StartRecoveryOptions): StartRec
   contents.on("will-navigate", (event) => {
     event.preventDefault();
     if (!event.isMainFrame || event.frame !== contents.mainFrame) return;
-    const action = readAction(event.url, options.previousRelease);
+    const action = readAction(event.url, options);
     if (!action || busy || settled) return;
     if (action === "retry" || action === "quit") {
       if (action === "retry") window.hide();
@@ -161,8 +161,7 @@ type Notice = "diagnosticsSaved" | "actionFailed";
 
 async function runRecoveryDialog(options: StartRecoveryOptions): Promise<RecoveryChoice> {
   const t = options.translate;
-  // MyBot: no previous- or latest-version button, so the dialog does not link to upstream releases.
-  const actions: ShownAction[] = ["retry", "export-diagnostics", "open-data-folder", "quit"];
+  const actions = shownActions(options);
   let notice: Notice | null = null;
   for (;;) {
     const { body, hint } = recoveryText(options);
@@ -190,8 +189,18 @@ function recoveryText(options: StartRecoveryOptions): { body: string; hint: stri
       version: options.summary.appVersion,
       count: options.summary.consecutiveFailures,
     }),
-    hint: t(options.previousRelease ? "startup.recoveryHint" : "startup.recoveryHintLatest"),
+    hint: t(recoveryHint(options)),
   };
+}
+
+function recoveryHint({ summary, previousRelease }: StartRecoveryOptions): AppTextKey {
+  if (summary.damagedDatabase) return "startup.recoveryHintDamagedData";
+  return previousRelease ? "startup.recoveryHint" : "startup.recoveryHintLatest";
+}
+
+// MyBot: no previous- or latest-version button, so the dialog does not link to upstream releases.
+function shownActions(_options: StartRecoveryOptions): ShownAction[] {
+  return ["retry", "export-diagnostics", "open-data-folder", "quit"];
 }
 
 function noticeText(t: AppTranslate, notice: Notice | null): string | null {
@@ -229,12 +238,8 @@ async function runAction(
   }
 }
 
-function readAction(url: string, _previousRelease: string | null): RecoveryAction | null {
-  for (const action of ACTIONS) {
-    if (action === "previous-version" || action === "latest-version") continue;
-    if (url === actionUrl(action)) return action;
-  }
-  return null;
+function readAction(url: string, options: StartRecoveryOptions): RecoveryAction | null {
+  return shownActions(options).find((action) => url === actionUrl(action)) ?? null;
 }
 
 function actionUrl(action: RecoveryAction): string {
@@ -287,10 +292,9 @@ ${plush ?? ""}
 <p class="muted">${text(hint)}</p>
 ${shownNotice ? `<p class="notice" role="status">${text(shownNotice)}</p>` : ""}
 <div class="actions">
-${link("retry", true)}
-${link("export-diagnostics")}
-${link("open-data-folder")}
-${link("quit")}
+${shownActions(options)
+  .map((action) => link(action, action === "retry"))
+  .join("\n")}
 </div>
 </body>
 </html>`;

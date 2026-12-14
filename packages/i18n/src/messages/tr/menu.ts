@@ -2,15 +2,15 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/menu";
 
 export const messages = {
-  "menu.stopAllAgents": "Tüm ajanları durdur",
-  "menu.checkForUpdates": "Güncellemeleri Denetle…",
-  "menu.preferences": "Ayarlar…",
+  "menu.stopAllAgents": "Bütün ajanları durdur",
+  "menu.checkForUpdates": "Güncellemeleri Kontrol Et…",
+  "menu.preferences": "Tercihler…",
   "menu.actualSize": "Gerçek Boyut",
   "menu.zoomIn": "Yakınlaştır",
   "menu.zoomOut": "Uzaklaştır",
   "menu.closeDeveloperTools": "Geliştirici araçlarını kapat",
   "menu.copyEmailAddress": "E-posta Adresini Kopyala",
-  "menu.copyLink": "Bağlantıyı Kopyala",
+  "menu.copyLink": "Linki Kopyala",
   "menu.copyImage": "Görüntüyü Kopyala",
   "menu.quit": "MyBot'tan çık",
   "menu.quitConfirmTitle": "MyBot'tan çıkılsın mı?",
@@ -22,6 +22,7 @@ export const messages = {
     "MyBot'tan çıkarsanız ajanlar durur. Bitirmeleri için çalışır bırakın. Pencereyi yeniden göstermek için MyBot'u açın.",
   "menu.closeKeepRunning": "Çalışsın",
   "menu.trayOpen": "MyBot'u aç",
+  "menu.trayToggle": "MyBot’u göster veya gizle",
   "menu.trayQuit": "MyBot'tan çık",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "Bilgisayar Kullanımı",

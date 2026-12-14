@@ -1,7 +1,7 @@
 import { serverPlushHex } from "@openbot/brand/bloub-avatar";
 import type { ServerAppearance, ServerAppearanceShape } from "@openbot/contracts/team-protocol/host-appearance-v1";
 import type { JSX } from "@solidjs/web";
-import { createEffect, createSignal } from "solid-js";
+import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import capsule from "./assets/plush/server/flat/capsule.webp";
 import carre from "./assets/plush/server/flat/carre.webp";
 import cercle from "./assets/plush/server/flat/cercle.webp";
@@ -117,12 +117,23 @@ export function ServerPlushLogo(props: ServerPlushLogoProps): JSX.Element {
       live = false;
     };
   });
-  const source = () => {
+  const readySource = () => {
     const current = drawn();
     if (current?.key !== chosen().key) return undefined;
     return current.url ?? SILHOUETTES[chosen().shape];
   };
+  const shownSource = createMemo<string | undefined>((lastShown) => readySource() ?? lastShown);
   return (
-    <img class={cx("ui-server-plush-logo", props.class)} src={source()} alt="" draggable={false} aria-hidden="true" />
+    <Show when={shownSource()} fallback={<span class={cx("ui-server-plush-logo", props.class)} aria-hidden="true" />}>
+      {(source) => (
+        <img
+          class={cx("ui-server-plush-logo", props.class)}
+          src={source()}
+          alt=""
+          draggable={false}
+          aria-hidden="true"
+        />
+      )}
+    </Show>
   );
 }

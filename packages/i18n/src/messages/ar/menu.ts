@@ -29,6 +29,7 @@ export const messages = {
     "إذا أنهيت MyBot، يتوقف الوكلاء. أبقه قيد التشغيل ليُكملوا عملهم. لإظهار النافذة مرة أخرى، افتح MyBot.",
   "menu.closeKeepRunning": "إبقاء التشغيل",
   "menu.trayOpen": "فتح MyBot",
+  "menu.trayToggle": "إظهار MyBot أو إخفاؤه",
   "menu.trayQuit": "إنهاء MyBot",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "التحكم في الحاسوب",

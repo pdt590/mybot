@@ -2,15 +2,15 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/menu";
 
 export const messages = {
-  "menu.stopAllAgents": "Parar todos os agentes",
-  "menu.checkForUpdates": "Buscar atualizações…",
+  "menu.stopAllAgents": "Interromper todos os agentes",
+  "menu.checkForUpdates": "Verificar atualizações…",
   "menu.preferences": "Configurações…",
   "menu.actualSize": "Tamanho real",
   "menu.zoomIn": "Ampliar",
   "menu.zoomOut": "Reduzir",
   "menu.closeDeveloperTools": "Fechar ferramentas de desenvolvedor",
   "menu.copyEmailAddress": "Copiar endereço de e-mail",
-  "menu.copyLink": "Copiar link",
+  "menu.copyLink": "Copiar o link",
   "menu.copyImage": "Copiar imagem",
   "menu.quit": "Sair do MyBot",
   "menu.quitConfirmTitle": "Sair do MyBot?",
@@ -25,6 +25,7 @@ export const messages = {
     "Se você sair do MyBot, os agentes param. Mantenha-o aberto para que terminem. Para mostrar a janela de novo, abra o MyBot.",
   "menu.closeKeepRunning": "Continuar",
   "menu.trayOpen": "Abrir o MyBot",
+  "menu.trayToggle": "Mostrar ou ocultar o MyBot",
   "menu.trayQuit": "Sair do MyBot",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "Uso do computador",

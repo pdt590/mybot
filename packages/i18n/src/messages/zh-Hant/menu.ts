@@ -3,10 +3,10 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/menu";
 
 export const messages = {
-  "menu.stopAllAgents": "停止所有助手",
-  "menu.checkForUpdates": "檢查更新…",
+  "menu.stopAllAgents": "停止所有智慧體",
+  "menu.checkForUpdates": "檢查是否有更新…",
   "menu.preferences": "設定…",
-  "menu.actualSize": "實際大小",
+  "menu.actualSize": "原始大小",
   "menu.zoomIn": "放大",
   "menu.zoomOut": "縮小",
   "menu.closeDeveloperTools": "關閉開發者工具",
@@ -23,6 +23,7 @@ export const messages = {
     "退出 MyBot 後，智慧體會停止。請讓它繼續執行，以便它們完成工作。要再次顯示視窗，請開啟 MyBot。",
   "menu.closeKeepRunning": "繼續執行",
   "menu.trayOpen": "開啟 MyBot",
+  "menu.trayToggle": "顯示或隱藏 MyBot",
   "menu.trayQuit": "退出 MyBot",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "Computer Use",

@@ -4,6 +4,8 @@ export const messages = defineMessages("startup", {
   "startup.failedTitle": "MyBot couldn’t start",
   "startup.failedBody":
     "{message}\n\nYour local data was not reset or overwritten. See the troubleshooting guide for recovery steps.",
+  "startup.damagedDataBody":
+    "The MyBot data on this computer is damaged, and MyBot cannot open it. Your local data was not reset or overwritten.\n\nDo not delete the MyBot data folder. Make a copy of it before you try again. If MyBot does not open after several tries, it shows a recovery window. There you can export the diagnostics and send the file with your report.",
   "startup.archiveChangedTitle": "MyBot files were changed",
   "startup.archiveChangedBody":
     "Another program changed the MyBot file app.asar. MyBot runs now, but it will not open after you quit it.\n\nTo repair MyBot, install it again. Your local data stays.",
@@ -30,6 +32,8 @@ export const messages = defineMessages("startup", {
     "Try again, or install the last version that opened. To get help, export the diagnostics and send the file with your report.",
   "startup.recoveryHintLatest":
     "MyBot found no earlier version that can open your data. Try again, or install the latest version. To get help, export the diagnostics and send the file with your report.",
+  "startup.recoveryHintDamagedData":
+    "The MyBot data on this computer is damaged. Another version of MyBot cannot open it. Do not delete the data folder: open it and make a copy. Then export the diagnostics and send the file with your report.",
   "startup.recoveryRetry": "Try again",
   "startup.recoveryExportDiagnostics": "Export diagnostics",
   "startup.recoveryOpenDataFolder": "Open data folder",

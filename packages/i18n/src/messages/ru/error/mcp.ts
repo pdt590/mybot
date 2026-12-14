@@ -2,17 +2,17 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/mcp";
 
 export const messages = {
-  "error.mcp.redirectByName": "Этот адрес недоступен по имени.",
-  "error.mcp.redirectNotSignIn": "Этот адрес не относится ко входу.",
-  "error.mcp.redirectRefused": "Вход отклонён. Вернитесь в MyBot и повторите попытку.",
+  "error.mcp.redirectByName": "К этому адресу нельзя обратиться по имени.",
+  "error.mcp.redirectNotSignIn": "Этот адрес не относится к входу.",
+  "error.mcp.redirectRefused": "Вход отклонён. Вернитесь в MyBot и попробуйте ещё раз.",
   "error.mcp.redirectNoSignIn": "Этот вход больше не активен. Вернитесь в MyBot и начните вход заново.",
   "error.mcp.redirectNotWaiting":
     "MyBot на этом компьютере не ждёт этот вход. Если вы начали его в веб-приложении MyBot, в приложении на телефоне или на другом компьютере, скопируйте полный адрес этой страницы из адресной строки и вставьте его там в окне входа. Если вы начали его на этом компьютере, вернитесь в MyBot и начните вход заново.",
   "error.mcp.redirectSignedIn": "MyBot выполнил вход. Это окно можно закрыть.",
   "error.mcp.redirectNotSaved": "Вход не завершён. Вернитесь в MyBot, чтобы узнать причину.",
-  "error.mcp.signInFileUnreadable": "Файл входа MCP не читается.",
-  "error.mcp.signInFileTooLarge": "Файл входа MCP слишком большой.",
-  "error.mcp.unsupported": "Этот сервер не поддерживает серверы MCP.",
+  "error.mcp.signInFileUnreadable": "Файл входа MCP нельзя прочитать.",
+  "error.mcp.signInFileTooLarge": "Файл входа MCP слишком велик.",
+  "error.mcp.unsupported": "Этот сервер не поддерживает MCP-серверы.",
   "error.mcp.signInOnHost": "Войти в сервер MCP можно только в MyBot на компьютере-хосте.",
   "error.mcp.signInPageOnServer":
     "Эта страница входа открывается только на сервере. Попросите владельца или администратора сервера выполнить вход.",

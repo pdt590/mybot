@@ -21,6 +21,7 @@ export const messages = defineMessages("menu", {
     "If you quit MyBot, the agents stop. Keep it running to let them finish. To show the window again, open MyBot.",
   "menu.closeKeepRunning": "Keep Running",
   "menu.trayOpen": "Open MyBot",
+  "menu.trayToggle": "Toggle MyBot",
   "menu.trayQuit": "Quit MyBot",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "Computer Use",
