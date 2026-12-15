@@ -84,6 +84,9 @@ Keep these hidden. Look for new upstream UI of the same kind and hide it too:
   - `shouldEnableDesktopAnalytics` and `configureWeb` in `src/renderer/src/analytics.ts`
   - `configureDesktopReports` in `src/renderer/src/error-reports.ts`
   - the CSP `connect-src`
+  - mobile: `MYBOT_ANALYTICS` in `apps/mobile/src/features/analytics/mobile-analytics.ts` and
+    `MYBOT_FAILURE_REPORTS` in `failure-reports.ts`. The mobile Settings has no Privacy page (its only
+    setting was the analytics switch).
   Only a development capture URL can turn them on. The app has no analytics switch in Settings and no
   analytics question in the onboarding. When upstream adds a telemetry endpoint or a new event
   sender, turn it off too.
