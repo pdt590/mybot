@@ -39,12 +39,16 @@ const storage: ReportStorage = {
     }),
 };
 
+// MyBot: off, so the app sends no failure reports to upstream's analytics.openbot.run.
+const MYBOT_FAILURE_REPORTS: boolean = false;
+
 let reports: ReportQueue | undefined;
 export function mobileReportQueue(): ReportQueue | undefined {
   if (reports) return reports;
   const clientId = process.env.EXPO_PUBLIC_OPENPANEL_CLIENT_ID;
   const clientSecret = process.env.EXPO_PUBLIC_OPENPANEL_CLIENT_SECRET;
   if (
+    !MYBOT_FAILURE_REPORTS ||
     __DEV__ ||
     process.env.EXPO_PUBLIC_APP_ENV !== "production" ||
     !clientId ||

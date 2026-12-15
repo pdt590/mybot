@@ -42,10 +42,14 @@ function filterMobilePayload(event: TrackHandlerPayload): boolean {
   return true;
 }
 
+// MyBot: off, so the app sends no analytics to upstream's analytics.openbot.run.
+const MYBOT_ANALYTICS: boolean = false;
+
 export const mobileAnalytics = new MobileAnalytics(() => {
   const clientId = process.env.EXPO_PUBLIC_OPENPANEL_CLIENT_ID;
   const clientSecret = process.env.EXPO_PUBLIC_OPENPANEL_CLIENT_SECRET;
   if (
+    !MYBOT_ANALYTICS ||
     __DEV__ ||
     process.env.EXPO_PUBLIC_APP_ENV !== "production" ||
     !clientId ||

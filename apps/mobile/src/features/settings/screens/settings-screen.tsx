@@ -12,7 +12,6 @@ import MessageCircleQuestionMark from "lucide-react-native/icons/message-circle-
 import MessagesSquare from "lucide-react-native/icons/messages-square";
 import Mic from "lucide-react-native/icons/mic";
 import Palette from "lucide-react-native/icons/palette";
-import Shield from "lucide-react-native/icons/shield";
 import SquareMenu from "lucide-react-native/icons/square-menu";
 import Vibrate from "lucide-react-native/icons/vibrate";
 import WandSparkles from "lucide-react-native/icons/wand-sparkles";
@@ -141,9 +140,7 @@ export function SettingsScreen() {
         ) : null}
       </SettingsSection>
       <SettingsSection>
-        <SettingsRow leading={<RowIcon icon={Shield} />} onPress={() => router.push("/settings/privacy")}>
-          <Typography.Paragraph>{t("mobile.settings.privacy.title")}</Typography.Paragraph>
-        </SettingsRow>
+        {/* MyBot: no Privacy page. Its only setting is the analytics switch, and the app sends no analytics. */}
         <SettingsRow leading={<RowIcon icon={Lock} />} onPress={() => router.push("/settings/app-lock")}>
           <Typography.Paragraph>{t("mobile.appLock.title")}</Typography.Paragraph>
         </SettingsRow>
