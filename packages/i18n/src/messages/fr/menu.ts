@@ -22,6 +22,7 @@ export const messages = {
     "Si vous quittez MyBot, les agents s’arrêtent. Laissez-le tourner pour qu’ils terminent. Pour revoir la fenêtre, ouvrez MyBot.",
   "menu.closeKeepRunning": "Continuer",
   "menu.trayOpen": "Ouvrir MyBot",
+  "menu.trayToggle": "Afficher ou masquer MyBot",
   "menu.trayQuit": "Quitter MyBot",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "Computer Use",

@@ -5,6 +5,8 @@ export const messages = {
   "startup.failedTitle": "Nie udało się uruchomić MyBot",
   "startup.failedBody":
     "{message}\n\nTwoje lokalne dane nie zostały zresetowane ani nadpisane. Kroki przywracania znajdziesz w przewodniku rozwiązywania problemów.",
+  "startup.damagedDataBody":
+    "Dane MyBot na tym komputerze są uszkodzone i MyBot nie może ich otworzyć. Twoje lokalne dane nie zostały zresetowane ani nadpisane.\n\nNie usuwaj folderu danych MyBot. Zrób jego kopię, zanim spróbujesz ponownie. Jeśli MyBot nie otworzy się po kilku próbach, pokaże okno odzyskiwania. Tam możesz wyeksportować diagnostykę i wysłać plik ze zgłoszeniem.",
   "startup.archiveChangedTitle": "Pliki MyBot zostały zmienione",
   "startup.archiveChangedBody":
     "Inny program zmienił plik app.asar MyBot. MyBot działa teraz, ale nie uruchomi się po zamknięciu.\n\nAby naprawić MyBot, zainstaluj go ponownie. Twoje lokalne dane zostaną zachowane.",
@@ -33,6 +35,8 @@ export const messages = {
     "Spróbuj ponownie albo zainstaluj ostatnią wersję, która się otwierała. Aby uzyskać pomoc, wyeksportuj diagnostykę i wyślij plik ze zgłoszeniem.",
   "startup.recoveryHintLatest":
     "MyBot nie znalazł wcześniejszej wersji, która może otworzyć Twoje dane. Spróbuj ponownie albo zainstaluj najnowszą wersję. Aby uzyskać pomoc, wyeksportuj diagnostykę i wyślij plik ze zgłoszeniem.",
+  "startup.recoveryHintDamagedData":
+    "Dane MyBot na tym komputerze są uszkodzone. Inna wersja MyBot też ich nie otworzy. Nie usuwaj folderu danych: otwórz go i zrób kopię. Potem wyeksportuj diagnostykę i wyślij plik ze zgłoszeniem.",
   "startup.recoveryRetry": "Spróbuj ponownie",
   "startup.recoveryExportDiagnostics": "Eksportuj diagnostykę",
   "startup.recoveryOpenDataFolder": "Otwórz folder danych",

@@ -5,7 +5,11 @@ export const messages = {
   "status.messaging.working": "Wird bearbeitet…",
   "status.messaging.queued": "Wartet, bis eine frühere Anfrage fertig ist. Die Antwort erscheint hier.",
   "status.messaging.busy": "Zu viele Anfragen warten. Versuche es später erneut.",
+  "status.messaging.requestRefused":
+    "Eine Nachricht von {name} hat den Agenten nicht erreicht, weil zu viele Anfragen warteten. Sende sie erneut, wenn der Agent frei ist.",
   "status.messaging.failed": "MyBot konnte diese Anfrage nicht abschließen. Der MyBot-Host hat die Details.",
+  "status.messaging.stalled":
+    "Der Agent zeigte lange keinen Fortschritt, deshalb hat MyBot diese Anfrage beendet. Sende die Nachricht erneut.",
   "status.messaging.noAnswer": "MyBot wurde ohne schriftliche Antwort fertig.",
   "status.messaging.noAgent": "Hier kann noch kein Agent antworten. Füge den Slack Orchestrator in MyBot hinzu.",
   "status.messaging.delegated": "Ein Teamkollege arbeitet daran. Die Antwort erscheint hier.",

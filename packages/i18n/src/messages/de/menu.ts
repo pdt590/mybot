@@ -22,6 +22,7 @@ export const messages = {
     "Wenn du MyBot beendest, stoppen die Agenten. Lass MyBot laufen, damit sie fertig werden. Öffne MyBot, um das Fenster wieder zu zeigen.",
   "menu.closeKeepRunning": "Weiterlaufen",
   "menu.trayOpen": "MyBot öffnen",
+  "menu.trayToggle": "MyBot ein- oder ausblenden",
   "menu.trayQuit": "MyBot beenden",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "Computersteuerung",

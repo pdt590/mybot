@@ -26,6 +26,7 @@ export const messages = {
     "יציאה מ-MyBot עוצרת את הסוכנים. אפשר להשאיר אותו פועל כדי שיסיימו. כדי להציג שוב את החלון, יש לפתוח את MyBot.",
   "menu.closeKeepRunning": "להמשיך לפעול",
   "menu.trayOpen": "פתיחת MyBot",
+  "menu.trayToggle": "הצגה או הסתרה של MyBot",
   "menu.trayQuit": "יציאה מ-MyBot",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "שליטה במחשב",

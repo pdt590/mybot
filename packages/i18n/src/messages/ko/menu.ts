@@ -22,6 +22,7 @@ export const messages = {
     "MyBot을 종료하면 에이전트가 멈춰요. 작업이 끝나도록 계속 실행해 두세요. 창을 다시 보려면 MyBot을 여세요.",
   "menu.closeKeepRunning": "계속 실행",
   "menu.trayOpen": "MyBot 열기",
+  "menu.trayToggle": "MyBot 표시 또는 숨기기",
   "menu.trayQuit": "MyBot 종료",
   "menu.trayTooltip": "MyBot",
   "menu.trayComputerUse": "컴퓨터 제어",

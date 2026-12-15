@@ -2,17 +2,17 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/mcp";
 
 export const messages = {
-  "error.mcp.redirectByName": "Este endereço não pode ser acessado pelo nome.",
+  "error.mcp.redirectByName": "Não é possível acessar este endereço pelo nome.",
   "error.mcp.redirectNotSignIn": "Este endereço não faz parte de um login.",
   "error.mcp.redirectRefused": "O login foi recusado. Volte ao MyBot e tente novamente.",
   "error.mcp.redirectNoSignIn": "Este login não está mais ativo. Volte ao MyBot e inicie o login novamente.",
   "error.mcp.redirectNotWaiting":
     "O MyBot neste computador não está aguardando este login. Se você o iniciou no app web do MyBot, no app do celular ou em outro computador, copie o endereço completo desta página na barra de endereços e cole-o na janela de login de lá. Se você o iniciou neste computador, volte ao MyBot e inicie o login novamente.",
-  "error.mcp.redirectSignedIn": "O MyBot está conectado. Você pode fechar esta janela.",
+  "error.mcp.redirectSignedIn": "Login do MyBot concluído. Você pode fechar esta janela.",
   "error.mcp.redirectNotSaved": "O login não foi concluído. Volte ao MyBot para ver o motivo.",
   "error.mcp.signInFileUnreadable": "O arquivo de login MCP não pode ser lido.",
   "error.mcp.signInFileTooLarge": "O arquivo de login MCP é muito grande.",
-  "error.mcp.unsupported": "Este servidor não oferece suporte a servidores MCP.",
+  "error.mcp.unsupported": "Os servidores MCP não são compatíveis com este servidor.",
   "error.mcp.signInOnHost": "O login em um servidor MCP só funciona no MyBot do computador anfitrião.",
   "error.mcp.signInPageOnServer":
     "Esta página de login abre apenas no servidor. Peça a um proprietário ou administrador do servidor para fazer login.",
