@@ -68,7 +68,6 @@ export const messages = {
     "MyBot {version} artık desteklenmiyor. Devam etmek için {minimum} veya daha yeni bir sürüme güncelleyin.",
   "mobile.app.update.notesFailed": "Sürüm notları yüklenemedi.",
   "mobile.app.update.notesEmpty": "Bu sürüm için henüz sürüm notu yok.",
-  "mobile.app.update.fullChangelog": "Tüm değişiklikler",
   "mobile.app.update.quickTitle": "Hızlı güncelleme hazır",
   "mobile.app.update.restart": "Yeniden başlat",
   "mobile.app.update.showAll": {

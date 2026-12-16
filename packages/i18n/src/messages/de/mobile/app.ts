@@ -68,7 +68,6 @@ export const messages = {
     "MyBot {version} wird nicht mehr unterstützt. Aktualisiere auf {minimum} oder neuer, um fortzufahren.",
   "mobile.app.update.notesFailed": "Die Versionshinweise konnten nicht geladen werden.",
   "mobile.app.update.notesEmpty": "Für diese Version gibt es noch keine Versionshinweise.",
-  "mobile.app.update.fullChangelog": "Ganzes Änderungsprotokoll",
   "mobile.app.update.quickTitle": "Schnelles Update bereit",
   "mobile.app.update.restart": "Neu starten",
   "mobile.app.update.showAll": { one: "Alle {count} zeigen", other: "Alle {count} zeigen" },

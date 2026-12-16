@@ -68,7 +68,6 @@ export const messages = {
     "MyBot {version} n’est plus pris en charge. Passez à la version {minimum} ou plus récente pour continuer.",
   "mobile.app.update.notesFailed": "Impossible de charger les notes de version.",
   "mobile.app.update.notesEmpty": "Aucune note de version pour cette version.",
-  "mobile.app.update.fullChangelog": "Journal complet",
   "mobile.app.update.quickTitle": "Mise à jour rapide prête",
   "mobile.app.update.restart": "Redémarrer",
   "mobile.app.update.showAll": { one: "Voir les {count}", other: "Voir les {count}" },

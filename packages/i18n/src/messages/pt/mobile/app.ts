@@ -68,7 +68,6 @@ export const messages = {
     "O MyBot {version} não é mais compatível. Atualize para a versão {minimum} ou mais recente para continuar.",
   "mobile.app.update.notesFailed": "Não foi possível carregar as notas da versão.",
   "mobile.app.update.notesEmpty": "Ainda não há notas para esta versão.",
-  "mobile.app.update.fullChangelog": "Changelog completo",
   "mobile.app.update.quickTitle": "Atualização rápida pronta",
   "mobile.app.update.restart": "Reiniciar",
   "mobile.app.update.showAll": { one: "Mostrar todas as {count}", other: "Mostrar todas as {count}" },

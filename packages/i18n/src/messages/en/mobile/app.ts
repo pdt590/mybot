@@ -66,7 +66,6 @@ export const messages = defineMessages("mobile.app", {
   "mobile.app.update.requiredBody": "MyBot {version} is no longer supported. Update to {minimum} or newer to continue.",
   "mobile.app.update.notesFailed": "The release notes could not load.",
   "mobile.app.update.notesEmpty": "There are no release notes for this version yet.",
-  "mobile.app.update.fullChangelog": "Full changelog",
   "mobile.app.update.quickTitle": "Quick update ready",
   "mobile.app.update.restart": "Restart",
   "mobile.app.update.showAll": { one: "Show all {count}", other: "Show all {count}" },

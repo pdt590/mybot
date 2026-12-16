@@ -67,7 +67,6 @@ export const messages = {
   "mobile.app.update.requiredBody": "MyBot {version} 已不再受支持。请更新到 {minimum} 或更高版本以继续使用。",
   "mobile.app.update.notesFailed": "无法加载版本说明。",
   "mobile.app.update.notesEmpty": "此版本暂无版本说明。",
-  "mobile.app.update.fullChangelog": "完整更新日志",
   "mobile.app.update.quickTitle": "快速更新已就绪",
   "mobile.app.update.restart": "重启",
   "mobile.app.update.showAll": { other: "显示全部 {count} 项" },
