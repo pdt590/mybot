@@ -57,7 +57,6 @@ export const messages = {
   "mobile.appLock.lock.signOutTitle": "Sair do MyBot?",
   "mobile.appLock.lock.signOutBody":
     "Isso remove o bloqueio do app e desconecta você neste celular. Reconecte-se lendo um novo código do MyBot no computador.",
-  "mobile.appLock.lock.signedOut": "Muitos PINs incorretos. O MyBot desconectou você neste celular.",
   "mobile.appLock.lock.delete": "Apagar dígito",
   "mobile.appLock.lock.progress": {
     one: "{count} de 4 dígitos digitados",

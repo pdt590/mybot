@@ -35,6 +35,13 @@ export const messages = {
   "onboarding.setup.chooseProvider": "اختر مزوّدًا",
   "onboarding.setup.providerList": "{providers}، أو {last}",
   "onboarding.setup.providerSeparator": "، ",
+  "onboarding.provider.freeName": "MyBot Free",
+  "onboarding.provider.chatGPTPlan": "خطة ChatGPT Plus أو Pro",
+  "onboarding.provider.claudePlan": "خطة Claude Pro أو Max",
+  "onboarding.provider.installing": "جارٍ التثبيت…",
+  "onboarding.provider.waiting": "في انتظار تسجيل الدخول",
+  "onboarding.provider.useCode": "استخدام رمز",
+  "onboarding.provider.rowAction": "{name}، {action}",
   "onboarding.provider.freeModels": "نماذج مجانية، دون الحاجة إلى حساب",
   "onboarding.provider.googlePlan": "خطة Google AI Pro أو Ultra",
   "onboarding.provider.cursorPlan": "خطة Cursor أو مفتاح API",
@@ -109,6 +116,6 @@ export const messages = {
   "onboarding.server.description":
     "لا يتضمن MyBot اشتراكًا في الذكاء الاصطناعي. اربط مزوّدك الخاص بهذا الخادم قبل إنشاء وكيل.",
   "onboarding.server.label": "اختر مزوّد الذكاء الاصطناعي لهذا الخادم",
-  "onboarding.server.hint": "يبقى تسجيل الدخول على الخادم. يمكنك تغيير مزوّد كل وكيل لاحقًا.",
+  "onboarding.server.hint": "يبقى تسجيل الدخول على هذا الخادم.",
   "onboarding.server.continue": "متابعة",
 } as const satisfies PartialTranslation<typeof source>;

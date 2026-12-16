@@ -80,7 +80,6 @@ export const messages = {
   "mobile.appLock.lock.signOutTitle": "تسجيل الخروج من MyBot؟",
   "mobile.appLock.lock.signOutBody":
     "يزيل هذا قفل التطبيق ويسجّل خروجك على هذا الهاتف. أعد الاتصال بمسح رمز جديد من MyBot على حاسوبك المكتبي.",
-  "mobile.appLock.lock.signedOut": "رموز PIN غير صحيحة كثيرة جدًا. سجّل MyBot خروجك على هذا الهاتف.",
   "mobile.appLock.lock.delete": "حذف رقم",
   "mobile.appLock.lock.progress": {
     zero: "لم يُدخل أي رقم من 4",

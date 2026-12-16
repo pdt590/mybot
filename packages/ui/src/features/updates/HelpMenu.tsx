@@ -1,7 +1,8 @@
 import type { CreditMediaModel } from "@openbot/contracts/credit-media";
-import { CircleQuestionMark, DropdownMenu, Gift, MotionTooltip } from "@openbot/ui";
+import { DropdownMenu, Gift, MotionTooltip } from "@openbot/ui";
 import { createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
+import { RailIcon } from "../window/RailIcon";
 
 export interface HelpMenuNews {
   headline: string;
@@ -44,7 +45,7 @@ export function HelpMenu(props: HelpMenuProps) {
     >
       <MotionTooltip content={t("app.help.label")} suppressed={open()}>
         <DropdownMenu.Trigger class={props.triggerClass} aria-label={t("app.help.label")}>
-          <CircleQuestionMark aria-hidden="true" />
+          <RailIcon name="help" />
         </DropdownMenu.Trigger>
       </MotionTooltip>
       <DropdownMenu.Portal>

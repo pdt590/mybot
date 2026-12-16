@@ -83,6 +83,12 @@ export interface WorkflowSlackWorkspace {
   channels: readonly { id: string; name: string }[];
 }
 
+export interface WorkflowEmailMailbox {
+  accountId: string;
+  address: string;
+  folders: readonly { path: string; name: string }[];
+}
+
 export interface WorkflowChannel {
   id: string;
   name: string;
@@ -118,6 +124,7 @@ export interface WorkflowCatalogs {
   discord?: readonly WorkflowDiscordServer[] | undefined;
   telegram?: readonly WorkflowTelegramChat[] | undefined;
   slack?: readonly WorkflowSlackWorkspace[] | undefined;
+  email?: readonly WorkflowEmailMailbox[] | undefined;
   channels?: readonly WorkflowChannel[] | undefined;
   imageModels: readonly WorkflowImageModel[];
   imageModelsReady?: boolean | undefined;
