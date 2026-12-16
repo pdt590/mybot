@@ -22,6 +22,22 @@ two steps on the incoming code **before** you merge it into `main`:
 Do the sync on a branch, never directly on `main`. Every fork change has a `MyBot:` comment. Run
 `rg -n "MyBot:"` to find them, and check that each one is still in place after the merge.
 
+### Do not sync the mobile app
+
+When the user asks for an upstream sync, leave the mobile app (`apps/mobile/**`) out of it. MyBot keeps its own version.
+Sync it only when the user asks for the mobile app by name.
+
+- Before you commit the merge, put the folder back as it is on `main`, including the files that upstream added or deleted:
+  `git restore --source=main --staged --worktree -- apps/mobile`. Then `git diff --cached main -- apps/mobile` must show nothing.
+- The app uses shared code that does sync (`packages/**`). Run `bun install`, `bun run typecheck:mobile` and
+  `bun run i18n:check`. If a shared change breaks the mobile app, make only the smallest fix that it needs. Do not delete
+  locale keys that the mobile app still uses.
+- In the pull request, say that the mobile app was not synced, and from which upstream version. Git records the skipped
+  changes as merged, so a later merge does not bring them back: to sync the mobile app later, take `apps/mobile` from the
+  upstream tag and apply the `MyBot:` changes again.
+
+The mobile rules below still apply to the current code, and to a sync that the user asks for.
+
 ### Step 1: brand name
 
 - Change user-visible text only:
