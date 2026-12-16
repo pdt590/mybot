@@ -78,7 +78,11 @@ Keep these hidden. Look for new upstream UI of the same kind and hide it too:
   `apps/mobile/src/features/settings/api/credits.ts`.
 - Mobile Settings: no Billing, Credits or Invite rows (`settings-screen.tsx`), no Discord, GitHub issue or X links
   (`support-settings-screen.tsx`), and no website or privacy policy links (`about-settings-screen.tsx`).
-- Mobile app update notes: no "Full changelog" link (`app-update-notes.tsx`, `ota-update-banner.tsx`).
+- Mobile app updates: no "Full changelog" link (`app-update-notes.tsx`, `ota-update-banner.tsx`), and no links to the
+  upstream app in the stores. The "store" update prompt (`app-update-header.tsx`) is deleted, and the "Update required"
+  screen (`update-required-overlay.tsx`) has no button. Only the downloaded (OTA) update banner stays.
+- Mobile: the "Share app" quick action and the rating popup (`features/rating-ask`, `rate-app.tsx`) are deleted. The
+  invitation placeholder in `add-server-screen.tsx` is `mybot://join?…`.
 - Billing: the Settings tab, plans, license and Stripe checkout are hidden. `hostedServersAvailable` is
   always `false`, so the hosted pricing page, the "See plans" upsells and the storage offer never show.
 - The onboarding has no Terms/Privacy notice.

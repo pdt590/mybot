@@ -26,7 +26,6 @@ import { HomeOnboardingProvider, useHomeOnboarding } from "@/features/onboarding
 import type { NotificationTarget, WorkflowTarget } from "@/features/push-notifications/push-notifications-native.types";
 import { useNotificationTaps } from "@/features/push-notifications/use-notification-taps";
 import type { QuickActionTarget } from "@/features/quick-actions/model/quick-action-items";
-import { shareOpenBot } from "@/features/quick-actions/model/share-app";
 import { setQuickActionNavigator } from "@/features/quick-actions/quick-actions-native";
 import { chatPerfProbe } from "@/features/screen-metrics/chat-perf-probe";
 import { routinesPerfProbe } from "@/features/screen-metrics/routines-perf-probe";
@@ -248,10 +247,6 @@ function AuthenticatedStack() {
         return;
       }
       whenUnlocked(() => {
-        if (target.type === "share") {
-          shareOpenBot();
-          return;
-        }
         closeDrawer();
         if (router.canDismiss()) router.dismissAll();
         if (target.type === "routines")
@@ -421,16 +416,6 @@ function AuthenticatedStack() {
         })}
       >
         <Stack.Screen name="connected" options={{ animation: "fade", gestureEnabled: false, title: "" }} />
-        <Stack.Screen
-          name="rate-app"
-          options={{
-            presentation: "containedTransparentModal",
-            animation: "none",
-            gestureEnabled: false,
-            headerShown: false,
-            contentStyle: { backgroundColor: "transparent" },
-          }}
-        />
         <Stack.Screen name="chat/[agentId]" options={chatPage} />
         <Stack.Screen name="side-question/[agentId]" options={chatPage} />
         <Stack.Screen name="task/[taskId]" options={chatPage} />

@@ -19,7 +19,6 @@ const LABELS = {
   secondChat: "mobile.settings.quickActions.secondChat",
   schedule: "mobile.app.route.schedule",
   search: "mobile.app.quickAction.search",
-  share: "mobile.app.quickAction.share",
   support: "mobile.app.quickAction.support",
 } as const satisfies Record<QuickActionKind, MobileTextKey>;
 
@@ -39,8 +38,7 @@ export function QuickActionsSettingsScreen() {
   return (
     <SettingsContent>
       <SettingsSection footer={t("mobile.settings.quickActions.footer", { count: QUICK_ACTION_LIMIT })}>
-        {/* MyBot: no share item, it shared the upstream download page. */}
-        {QUICK_ACTION_KINDS.filter((kind) => kind !== "share").map((kind) => {
+        {QUICK_ACTION_KINDS.map((kind) => {
           const on = kinds?.includes(kind) ?? false;
           return (
             <SettingsRow key={kind}>

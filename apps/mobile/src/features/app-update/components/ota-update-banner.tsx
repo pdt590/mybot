@@ -377,7 +377,7 @@ export function OtaUpdateBlock({
   const install = () => {
     void haptics.impact("light");
     setInstalling(true);
-    installAppUpdate(update, colors.dark ? colors.dimBody : colors.body).catch((error: unknown) => {
+    installAppUpdate(colors.dark ? colors.dimBody : colors.body).catch((error: unknown) => {
       setInstalling(false);
       const { t: text } = currentText();
       showFailureAlert(error, "update", text("mobile.app.update.failedTitle"), text("mobile.app.update.restartFailed"));
