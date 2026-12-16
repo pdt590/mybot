@@ -2,7 +2,7 @@ import Foundation
 import Security
 
 enum WatchKeychain {
-  private static let service = "run.openbot.mobile.watch.direct"
+  private static let service = "app.mybot.mobile.watch.direct"
   private static let signingKeyAccount = "signing-key"
   private static let credentialsAccount = "credentials"
   private static let groupKey = "OpenBotKeychainGroup"

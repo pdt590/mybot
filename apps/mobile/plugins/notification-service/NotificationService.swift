@@ -369,7 +369,7 @@ enum UnopenedNotifications {
   static let threadIdentifier = "openbot.unopened"
   private static let file = "push-notification-failures.json"
   private static let limit = 50
-  private static let logger = Logger(subsystem: "run.openbot.mobile.NotificationService", category: "notifications")
+  private static let logger = Logger(subsystem: "app.mybot.mobile.NotificationService", category: "notifications")
 
   static func record(_ reason: UnopenedReason, servers: Int) {
     logger.warning("Notification not opened: \(reason.rawValue, privacy: .public), servers \(servers, privacy: .public)")

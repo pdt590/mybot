@@ -3,7 +3,7 @@ import AppIntents
 import Foundation
 import os
 
-private let voiceIntentLog = Logger(subsystem: "run.openbot.mobile", category: "VoiceIntent")
+private let voiceIntentLog = Logger(subsystem: "app.mybot.mobile", category: "VoiceIntent")
 
 #if canImport(OpenBotShortcuts)
   internal import OpenBotShortcuts
@@ -41,7 +41,7 @@ enum ShortcutNotice: String {
 struct ListAgentsIntent: AppIntent {
   static let title: LocalizedStringResource = "List Agents"
   static let description = IntentDescription(
-    "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open."
+    "Shows your MyBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open."
   )
   static let supportedModes: IntentModes = .background
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
@@ -61,7 +61,7 @@ struct ListAgentsIntent: AppIntent {
 struct SendMessageIntent: AppIntent {
   static let title: LocalizedStringResource = "Send Message"
   static let description = IntentDescription(
-    "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open."
+    "Sends a message to the agent that you chose in MyBot Settings > Shortcuts. The app does not open."
   )
   static let supportedModes: IntentModes = .background
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
@@ -144,7 +144,7 @@ struct MessageAgentIntent: AppIntent {
 struct OpenAgentIntent: AppIntent {
   static let title: LocalizedStringResource = "Open Agent"
   static let description = IntentDescription(
-    "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts."
+    "Opens the chat of the agent that you chose in MyBot Settings > Shortcuts."
   )
   static let supportedModes: IntentModes = .foreground(.immediate)
 
@@ -249,7 +249,7 @@ extension VoiceStartingIntent {
 struct TalkToAgentIntent: VoiceStartingIntent {
   static let title: LocalizedStringResource = "Talk to Agent"
   static let description = IntentDescription(
-    "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts."
+    "Starts a voice conversation with the agent that you chose in MyBot Settings > Shortcuts."
   )
   static let supportedModes: IntentModes = [.background, .foreground(.dynamic)]
 
@@ -289,7 +289,7 @@ struct TalkWithListedAgentIntent: VoiceStartingIntent {
 /// its screens show, so it also waits for an app that starts now.
 @available(iOS 26.0, *)
 struct OpenOpenBotIntent: AppIntent {
-  static let title: LocalizedStringResource = "Open OpenBot"
+  static let title: LocalizedStringResource = "Open MyBot"
   static let isDiscoverable = false
   static let supportedModes: IntentModes = .foreground(.immediate)
 

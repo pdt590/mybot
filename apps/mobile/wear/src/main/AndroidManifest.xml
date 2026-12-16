@@ -67,7 +67,7 @@
         android:value="900" />
       <meta-data
         android:name="android.support.wearable.complications.PROVIDER_CONFIG_ACTION"
-        android:value="run.openbot.mobile.wear.COMPLICATION_SERVER" />
+        android:value="app.mybot.mobile.wear.COMPLICATION_SERVER" />
       <meta-data
         android:name="androidx.watchface.complications.datasource.DEFAULT_CONFIG_SUPPORTED"
         android:value="true" />
@@ -79,7 +79,7 @@
       android:taskAffinity=""
       android:theme="@android:style/Theme.DeviceDefault">
       <intent-filter>
-        <action android:name="run.openbot.mobile.wear.COMPLICATION_SERVER" />
+        <action android:name="app.mybot.mobile.wear.COMPLICATION_SERVER" />
         <category android:name="android.support.wearable.complications.category.PROVIDER_CONFIG" />
         <category android:name="android.intent.category.DEFAULT" />
       </intent-filter>

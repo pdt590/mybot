@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "OpenBot",
+    "name": "MyBot",
     "slug": "openbot",
     "platforms": ["ios", "android"],
     "version": "1.4.17",
@@ -9,20 +9,20 @@
     "scheme": "mybot",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "run.openbot.mobile",
+      "bundleIdentifier": "app.mybot.mobile",
       "appleTeamId": "8A47NKRZSJ",
       "supportsTablet": true,
       "associatedDomains": ["applinks:openbot.run"],
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "Allow OpenBot to connect to your desktop during local development.",
+        "NSLocalNetworkUsageDescription": "Allow MyBot to connect to your desktop during local development.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": ["fetch", "audio"],
-        "BGTaskSchedulerPermittedIdentifiers": ["run.openbot.mobile.refresh"],
-        "NSHealthShareUsageDescription": "Allow OpenBot to read the Apple Health data that an agent asks for when you allow it. Your phone adds up the data and sends the result to that agent.",
-        "NSHealthUpdateUsageDescription": "Allow OpenBot to save the entries that an agent asks to log in Apple Health, such as a weight, a meal or a workout, when you allow it."
+        "BGTaskSchedulerPermittedIdentifiers": ["app.mybot.mobile.refresh"],
+        "NSHealthShareUsageDescription": "Allow MyBot to read the Apple Health data that an agent asks for when you allow it. Your phone adds up the data and sends the result to that agent.",
+        "NSHealthUpdateUsageDescription": "Allow MyBot to save the entries that an agent asks to log in Apple Health, such as a weight, a meal or a workout, when you allow it."
       },
       "entitlements": {
         "com.apple.developer.healthkit": true
@@ -30,7 +30,7 @@
       "icon": "./assets/icons/app-icon.icon"
     },
     "android": {
-      "package": "run.openbot.mobile",
+      "package": "app.mybot.mobile",
       "icon": "./assets/icons/app-icon.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icons/android-adaptive-eyes.png",
@@ -80,8 +80,8 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow OpenBot to use your camera to scan QR codes.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages.",
+          "cameraPermission": "Allow MyBot to use your camera to scan QR codes.",
+          "microphonePermission": "Allow MyBot to use the microphone to dictate messages.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
@@ -89,16 +89,16 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow OpenBot to access the photos you choose to share.",
-          "cameraPermission": "Allow OpenBot to use your camera to add photos.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages."
+          "photosPermission": "Allow MyBot to access the photos you choose to share.",
+          "cameraPermission": "Allow MyBot to use your camera to add photos.",
+          "microphonePermission": "Allow MyBot to use the microphone to dictate messages."
         }
       ],
       [
         "expo-media-library",
         {
-          "photosPermission": "Allow OpenBot to access the photos you choose to share.",
-          "savePhotosPermission": "Allow OpenBot to save images and videos you download from a chat to your photo library.",
+          "photosPermission": "Allow MyBot to access the photos you choose to share.",
+          "savePhotosPermission": "Allow MyBot to save images and videos you download from a chat to your photo library.",
           "granularPermissions": ["photo"]
         }
       ],
@@ -125,13 +125,13 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow OpenBot to use Face ID to unlock the app."
+          "faceIDPermission": "Allow MyBot to use Face ID to unlock the app."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow OpenBot to send your current location to an agent when you tap Share once, so it can answer questions about places near you.",
+          "locationWhenInUsePermission": "Allow MyBot to send your current location to an agent when you tap Share once, so it can answer questions about places near you.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "locationFullAccuracyPermission": false,
@@ -157,8 +157,8 @@
         {
           "ios": {
             "enabled": true,
-            "appGroupId": "group.run.openbot.mobile",
-            "extensionBundleIdentifier": "run.openbot.mobile.ShareExtension",
+            "appGroupId": "group.app.mybot.mobile",
+            "extensionBundleIdentifier": "app.mybot.mobile.ShareExtension",
             "activationRule": {
               "supportsText": true,
               "supportsWebUrlWithMaxCount": 1,
@@ -234,23 +234,23 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages.",
-          "speechRecognitionPermission": "Allow OpenBot to turn your speech into message text."
+          "microphonePermission": "Allow MyBot to use the microphone to dictate messages.",
+          "speechRecognitionPermission": "Allow MyBot to turn your speech into message text."
         }
       ],
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "Allow OpenBot to use your camera to scan QR codes.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages."
+          "cameraPermission": "Allow MyBot to use your camera to scan QR codes.",
+          "microphonePermission": "Allow MyBot to use the microphone to dictate messages."
         }
       ],
       "./plugins/with-widget-intents",
       [
         "expo-widgets",
         {
-          "bundleIdentifier": "run.openbot.mobile.ExpoWidgetsTarget",
-          "groupIdentifier": "group.run.openbot.mobile",
+          "bundleIdentifier": "app.mybot.mobile.ExpoWidgetsTarget",
+          "groupIdentifier": "group.app.mybot.mobile",
           "enablePushNotifications": true,
           "frequentUpdates": true,
           "enableAndroid": true,
@@ -360,8 +360,8 @@
         "./plugins/with-notification-service",
         {
           "targetName": "OpenBotNotificationService",
-          "bundleIdentifier": "run.openbot.mobile.NotificationService",
-          "groupIdentifier": "group.run.openbot.mobile"
+          "bundleIdentifier": "app.mybot.mobile.NotificationService",
+          "groupIdentifier": "group.app.mybot.mobile"
         }
       ],
       "./plugins/with-shortcuts",

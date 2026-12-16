@@ -18,7 +18,7 @@ import androidx.car.app.model.TabTemplate
 import androidx.car.app.model.Template
 import androidx.core.graphics.drawable.IconCompat
 
-private const val APP_NAME = "OpenBot"
+private const val APP_NAME = "MyBot"
 private const val AGENTS_TAB = "agents"
 private const val CHANNELS_TAB = "channels"
 private const val WORKFLOWS_TAB = "workflows"

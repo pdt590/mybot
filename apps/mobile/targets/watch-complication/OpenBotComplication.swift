@@ -41,7 +41,7 @@ extension ComplicationData {
 
   static func agentURL(serverId: String, agentId: String) -> URL? {
     var components = URLComponents()
-    components.scheme = "openbot-watch"
+    components.scheme = "mybot-watch"
     components.host = "agent"
     components.queryItems = [URLQueryItem(name: "server", value: serverId), URLQueryItem(name: "agent", value: agentId)]
     return components.url
@@ -84,7 +84,7 @@ struct OpenBotComplication: Widget {
     ) { entry in
       ComplicationView(data: entry.data)
     }
-    .configurationDisplayName(Text(verbatim: "OpenBot"))
+    .configurationDisplayName(Text(verbatim: "MyBot"))
     .supportedFamilies([.accessoryCircular, .accessoryCorner, .accessoryRectangular])
   }
 }

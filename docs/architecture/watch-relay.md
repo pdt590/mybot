@@ -235,7 +235,7 @@ Decided by the developer on 2026-11-30: the Wear OS app has the same functions a
 app, and it works when the phone app is closed.
 
 - Build: the Gradle module `:wear` (`apps/mobile/wear`). `plugins/with-wear-app.js` adds it to the
-  generated `android/settings.gradle`. The package name is `run.openbot.mobile`, the same as the phone
+  generated `android/settings.gradle`. The package name is `app.mybot.mobile`, the same as the phone
   app, and the release build uses the signing of the phone app, because the Data Layer connects only
   apps with the same package and signature. The version code is `100_000_000` plus the version code
   of the phone app ([versionCode ranges](../../apps/mobile/README.md#github-actions-google-play-release)). The EAS profile `wear-production` builds the AAB, and the Fastlane lane `wear`

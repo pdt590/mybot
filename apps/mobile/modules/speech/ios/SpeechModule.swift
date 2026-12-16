@@ -5,7 +5,7 @@ import Speech
 import UIKit
 import os
 
-private let voiceAudioLog = Logger(subsystem: "run.openbot.mobile", category: "VoiceAudio")
+private let voiceAudioLog = Logger(subsystem: "app.mybot.mobile", category: "VoiceAudio")
 
 private func sessionState(_ session: AVAudioSession) -> String {
   "\(session.category.rawValue) \(session.mode.rawValue) options=\(session.categoryOptions.rawValue) appActive=\(AppPresence.shared.isActive) otherAudio=\(session.isOtherAudioPlaying)"
