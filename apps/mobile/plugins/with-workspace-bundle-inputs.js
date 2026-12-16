@@ -44,8 +44,9 @@ module.exports = (config) =>
   withAppBuildGradle(config, (config) => {
     if (config.modResults.contents.includes(MARKER)) return config;
     const { projectRoot, platformProjectRoot } = config.modRequest;
+    // MyBot: forward slashes, also on Windows. Groovy reads a backslash in a string as an escape.
     const dirs = workspaceSources(projectRoot)
-      .map((dir) => `    "${relative(platformProjectRoot, dir)}",`)
+      .map((dir) => `    "${relative(platformProjectRoot, dir).replaceAll("\\", "/")}",`)
       .join("\n");
     config.modResults.contents += `
 ${MARKER}
