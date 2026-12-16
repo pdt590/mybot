@@ -47,6 +47,9 @@ export const messages = {
   "agent.deleteUndo.title": "{name} eliminado",
   "agent.deleteUndo.action": "Deshacer",
   "agent.screenAsk.title": "Preguntar sobre la pantalla",
+  "agent.screenAsk.welcome":
+    "Selecciona una parte de cualquier app, como un gráfico o un mensaje de error. Escribe o dicta tu pregunta. Cuando la envíes, tu agente recibirá una imagen solo de esa zona.",
+  "agent.screenAsk.startSelection": "Seleccionar una zona",
   "agent.screenAsk.select": "Haz clic en un área resaltada o arrastra para seleccionar una zona",
   "agent.screenAsk.question": "Pregunta sobre esta selección…",
   "agent.screenAsk.reselect": "Seleccionar otra zona",
@@ -59,6 +62,10 @@ export const messages = {
   "agent.screenAsk.cover": "Ocultar detalles",
   "agent.screenAsk.shortcut": "Haz clic en las teclas para configurar un atajo que funcione en cualquier app.",
   "agent.screenAsk.taken": "{shortcut} no está disponible. Prueba otro atajo.",
+  "agent.screenAsk.takenNotice.title": "{shortcut} no abre MyBot",
+  "agent.screenAsk.takenNotice.description":
+    "Otra app usa {shortcut}. Elige otro atajo para preguntar sobre la pantalla.",
+  "agent.screenAsk.takenNotice.action": "Elegir atajo",
   "agent.screenAsk.permission":
     "Permite que MyBot grabe la pantalla en Ajustes del Sistema. Luego cierra MyBot y vuelve a abrirlo.",
   "agent.dock.label": "Dock de agentes",

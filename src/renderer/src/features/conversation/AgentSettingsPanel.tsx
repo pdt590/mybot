@@ -12,6 +12,7 @@ import {
   userAssignedSkills,
 } from "@openbot/contracts/ipc";
 import {
+  Bell,
   Blocks,
   BookMarked,
   CalendarClock,
@@ -21,6 +22,7 @@ import {
   MessageCircle,
   Puzzle,
   Send,
+  Switch,
   Table2,
   Upload,
 } from "@openbot/ui";
@@ -62,6 +64,7 @@ import { AgentSkillsModal, type AgentSkillsMode, type SkillDetail } from "./Agen
 import { AgentTelegramBotView, telegramBotPort } from "./AgentTelegramBotView";
 // MyBot: the agent's own Zalo account.
 import { AgentZaloPersonalView, zaloPersonalPort } from "./AgentZaloPersonalView";
+import { agentCheckInOn, setAgentCheckIn } from "./agent-check-in";
 import { conversationPort, type SharedTableCalls } from "./conversation-port";
 import type { AgentNotificationLevelCalls, ConversationRuntime } from "./conversation-runtime";
 import { type AgentMemoriesApi, agentMemoriesPort, type MemoriesPort } from "./memories-port";
@@ -182,7 +185,7 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
   const [draft, setDraft] = createStore({
     tables: { count: 0, open: false },
     memories: { count: 0, open: false },
-    routines: { count: 0, open: false },
+    routines: { count: 0, open: false, checkIn: false, savingCheckIn: false },
     files: { open: false },
     instructions: { open: false },
     skills: { count: 0, open: false, reopenAfterMarketplace: false },
@@ -385,6 +388,8 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
         state.tables.open = false;
         state.memories.open = false;
         state.routines.open = false;
+        state.routines.checkIn = false;
+        state.routines.savingCheckIn = false;
         state.files.open = false;
         state.instructions.open = false;
         state.skills.open = false;
@@ -432,14 +437,39 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
       });
   }
 
+  let routinesLoad = 0;
   function loadRoutinesCount(port: RoutinesPort): void {
+    const load = ++routinesLoad;
+    const agentId = currentAgentId();
     void port
       .list()
       .catch(() => [])
       .then((items) => {
+        if (load !== routinesLoad || agentId !== currentAgentId()) return;
         setDraft((state) => {
           state.routines.count = items.length;
+          state.routines.checkIn = agentCheckInOn(items);
         });
+      });
+  }
+
+  function changeCheckIn(on: boolean): void {
+    const agentId = currentAgentId();
+    routinesLoad += 1;
+    setDraft((state) => {
+      state.routines.checkIn = on;
+      state.routines.savingCheckIn = true;
+    });
+    setAgentCheckIn(routinesPort(), on, t("agentSettings.checkIn.routineName"))
+      .catch((error: unknown) => {
+        actionToast.error(errorMessage(error, t("agentSettings.checkIn.failed")));
+      })
+      .finally(() => {
+        if (agentId !== currentAgentId()) return;
+        setDraft((state) => {
+          state.routines.savingCheckIn = false;
+        });
+        loadRoutinesCount(routinesPort());
       });
   }
 
@@ -691,6 +721,21 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                 />
               </Show>
               <Show when={routinesShown()}>
+                <div class="agent-settings-switch-row">
+                  <span class="settings-link-label">
+                    <span class="settings-link-icon">
+                      <Bell aria-hidden="true" />
+                    </span>
+                    <span class="settings-link-text ui-text-truncate">{t("agentSettings.checkIn.label")}</span>
+                  </span>
+                  <Switch
+                    size="sm"
+                    aria-label={t("agentSettings.checkIn.label")}
+                    checked={draft.routines.checkIn}
+                    disabled={draft.routines.savingCheckIn}
+                    onChange={changeCheckIn}
+                  />
+                </div>
                 <SettingsLinkRow
                   icon={<CalendarClock aria-hidden="true" />}
                   label={t("agentSettings.links.routines")}

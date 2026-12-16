@@ -17,6 +17,8 @@ import { useNavigation } from "../../navigation";
 import { usePlatform } from "../../platform";
 import { useTurns } from "../../turns";
 import { useAgentTasks } from "../agent-tasks/agent-tasks-context";
+import { serverAgentTemplatePublishCalls } from "../agent-templates/agent-templates-port";
+import { createPublishAgent } from "../agent-templates/PublishAgent";
 import { useAgentThreads } from "../agent-threads/agent-threads-context";
 import { sidebarAgentThreads } from "../agent-threads/sidebar-agent-threads";
 import { useAgentActions } from "../agents/agent-actions";
@@ -32,7 +34,7 @@ import { useChannels } from "../channels/channels-context";
 import { useConversation } from "../conversation/conversation-context";
 import { useDirectMessages } from "../conversation/direct-messages-context";
 import { useServerActions } from "../servers/server-actions";
-import { serverRoleCanAdminister } from "../servers/server-capabilities";
+import { serverCanAdminister, serverRoleCanAdminister } from "../servers/server-capabilities";
 import { useServerScope } from "../servers/server-scope";
 import { useServerSettings } from "../servers/server-settings";
 import { serverUpdateBadge, showServerUpdate } from "../servers/server-update-flow";
@@ -55,6 +57,12 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   const windowPage = useWindowPage();
   const serverScope = useServerScope();
   const { activeServer, activeServerId, activeServerSupportsCapability } = useServers();
+  const publishAgent = createPublishAgent(
+    (url) => void appPort().openUrl(url),
+    () => serverAgentTemplatePublishCalls(activeServer()),
+  );
+  const publishAllowed = () => !platform.landingPreview && serverCanAdminister(activeServer(), "agent-publish-v1");
+  const publishAgentHandler = () => (publishAllowed() ? publishAgent.open : undefined);
   const [chatWindows, setChatWindows] = createSignal<ChatWindowTarget[]>([]);
   onSettled(() => {
     const unsubscribe = appPort().onChatWindows(setChatWindows);
@@ -99,7 +107,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   const { agentUnreadReplies, markAgentChatRead, markAgentChatUnread, markAllAgentMessagesRead } = useConversation();
   const { directPeople, teamPresence } = usePresence();
   const { activeDirectMember, activeDirectMemberId, directThreads } = useDirectMessages();
-  const { selectAgent, selectDirectMember, setGlobalSearchVisibility, chatHistory } = useNavigation();
+  const { selectAgent, selectDirectMember, openSearchFromSidebar, chatHistory } = useNavigation();
   const agentTasks = useAgentTasks();
   const agentThreads = useAgentThreads();
   const unreadAgentIds = createMemo(
@@ -291,6 +299,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
         duplicateSupported={activeServerSupportsCapability("agent-duplication")}
         duplicatingAgentIds={duplicatingAgentIds()}
         onDuplicateAgent={duplicateAgent}
+        onPublishAgent={publishAgentHandler()}
         onDeleteAgent={deleteAgent}
         userHiddenAgents={userHiddenAgents()}
         userHiddenAgentsWork={userHiddenAgentsWork()}
@@ -316,7 +325,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
         compact={layout.leftPanelCompact()}
         onExpand={layout.expandSidebar}
         onCollapse={() => layout.setSidebarClosed(true)}
-        onOpenSearch={() => setGlobalSearchVisibility(true)}
+        onOpenSearch={openSearchFromSidebar}
         footer={
           <>
             <SidebarAlertCards
@@ -346,6 +355,7 @@ export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
             : undefined
         }
       />
+      {publishAgent.dialog()}
       {/* MyBot: no paid storage offer. */}
       <ServerUpgradeOffer
         billing={appPort().billing}

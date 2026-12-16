@@ -19,6 +19,8 @@ export const messages = {
   "error.voice.prepareRequired":
     "A transcrição de voz local não está disponível. Execute `bun run voice:prepare` e reinicie o MyBot.",
   "error.voice.transcriptionFailed": "O MyBot não pôde transcrever esta gravação.",
+  "error.voice.notUnderstood":
+    "O MyBot não entendeu esta gravação. Fale de novo ou verifique o idioma e o modelo de reconhecimento de fala em Configurações → Voz.",
   "error.voice.videoModelMissing":
     "Nenhum modelo de reconhecimento de fala para gravações está configurado em Configurações → Voz.",
   "error.voice.videoModelMissingServer":

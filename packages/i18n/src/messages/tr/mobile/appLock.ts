@@ -56,7 +56,6 @@ export const messages = {
   "mobile.appLock.lock.signOutTitle": "MyBot oturumu kapatılsın mı?",
   "mobile.appLock.lock.signOutBody":
     "Bu işlem uygulama kilidini kaldırır ve bu telefondaki oturumunuzu kapatır. Masaüstünüzdeki MyBot'tan yeni bir kod tarayarak yeniden bağlanın.",
-  "mobile.appLock.lock.signedOut": "Çok fazla yanlış PIN girildi. MyBot bu telefondaki oturumunuzu kapattı.",
   "mobile.appLock.lock.delete": "Rakamı sil",
   "mobile.appLock.lock.progress": {
     one: "4 rakamdan {count} tanesi girildi",

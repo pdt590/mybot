@@ -9,6 +9,7 @@ import type {
   TeamPresenceMember,
   UpdateTeamMemberInput,
 } from "@openbot/contracts/ipc";
+import { BACKGROUND_COMPACTION_CAPABILITY } from "@openbot/contracts/team-protocol/background-compaction-v1";
 import { CRM_CAPABILITY } from "@openbot/contracts/team-protocol/crm-v1";
 import { EMAIL_CAPABILITY } from "@openbot/contracts/team-protocol/email-v1";
 import { GOOGLE_APPS_USAGE_CAPABILITY } from "@openbot/contracts/team-protocol/google-apps-usage-v1";
@@ -85,12 +86,18 @@ import type {
   HostPromptSuggestionsOptions,
   ProviderPromptSuggestionsSource,
 } from "../settings/provider-prompt-suggestions";
+import type { HostVoiceAudioOptions, ProviderVoiceAudioSource } from "../settings/provider-voice-audio";
 import { type ServerVaultOptions, ServerVaultPanel } from "../vault/ServerVaultPanel";
 import type { ServerAgentLimitOptions } from "./ServerAgentLimitSetting";
 import { createServerAgentsSection, type ServerAgentDefaultsOptions } from "./ServerAgentsSection";
 import { createServerAuditSection, type ServerAuditOptions } from "./ServerAuditSection";
+import {
+  type ServerBackgroundCompactionOptions,
+  ServerBackgroundCompactionSetting,
+} from "./ServerBackgroundCompactionSetting";
 import type { ServerBrowsingMemoryOptions } from "./ServerBrowsingMemorySetting";
 import { type CompanySignInCalls, createServerCompanySignInSection } from "./ServerCompanySignInSection";
+import type { ServerComputerAccessOptions } from "./ServerComputerAccessSetting";
 import { ServerCrmSetting } from "./ServerCrmSetting";
 import { ServerDesktopPanel } from "./ServerDesktopPanel";
 import { ServerEmailSetting } from "./ServerEmailSetting";
@@ -181,6 +188,7 @@ export interface ServerSettingsModalProps {
   hostPromptCacheTtl?: HostPromptCacheTtlOptions | undefined;
   claudeUserSetup?: HostClaudeUserSetupOptions | undefined;
   promptSuggestions?: HostPromptSuggestionsOptions | undefined;
+  voiceAudio?: HostVoiceAudioOptions | undefined;
   compactionSizes?: HostContextCompactionSizesOptions | undefined;
   providerEnvironment?: HostProviderEnvironmentOptions | undefined;
   hostModelVisibility?: HostModelVisibilityOptions | undefined;
@@ -192,9 +200,11 @@ export interface ServerSettingsModalProps {
   // MyBot: the app's own webhook server, in the Routines tab of this computer.
   webhookServer?: ServerWebhookServerOptions | undefined;
   browserProfiles?: ServerBrowserProfilesOptions | undefined;
+  computerAccess?: ServerComputerAccessOptions | undefined;
   vault?: ServerVaultOptions | undefined;
   crm?: CrmHost | undefined;
   email?: EmailHost | undefined;
+  backgroundCompaction?: ServerBackgroundCompactionOptions | undefined;
   initialSection?: ServerSettingsSection | null;
   initialSectionRequest?: number | undefined;
   onSectionChange?: ((section: ServerSettingsSection) => void) | undefined;
@@ -264,6 +274,7 @@ const SECTION_ROWS: Partial<Record<Section, readonly AppTextKey[]>> = {
     "server.settings.name",
     "server.settings.logo",
     "server.settings.remoteChatContent",
+    "server.settings.email",
     "server.settings.hostKeyTitle",
     "server.settings.leaveTitle",
     "server.settings.removeTitle",
@@ -297,7 +308,7 @@ const SECTION_ROWS: Partial<Record<Section, readonly AppTextKey[]>> = {
   providers: ["provider.settings.accounts", "provider.account.add"],
   storage: ["settings.backgroundProcesses.title"],
   "google-apps": ["settings.googleApps.limit.title", "settings.googleApps.balance.title"],
-  experimental: ["server.settings.experimentalCrm", "server.settings.experimentalEmail"],
+  experimental: ["server.settings.experimentalCrm", "server.settings.backgroundCompaction"],
 };
 
 // MyBot: off, so the "Server settings unavailable" toast never renders.
@@ -383,6 +394,12 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
     if (!options || !actionsAvailable() || !serverCanAdminister(props.server, "prompt-suggestion-v1")) return undefined;
     return { ...options, serverId: props.server.id };
   }
+  function voiceAudioSource(): ProviderVoiceAudioSource | undefined {
+    const options = props.voiceAudio;
+    if (!options || !actionsAvailable() || !serverCanAdminister(props.server, "voice-message-audio-v1"))
+      return undefined;
+    return { ...options, serverId: props.server.id };
+  }
   function compactionSizesSource(): ProviderContextCompactionSizesSource | undefined {
     const options = props.compactionSizes;
     if (!options || !actionsAvailable()) return undefined;
@@ -447,7 +464,13 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
     if (!props.email || !actionsAvailable() || !serverCanAdminister(props.server, EMAIL_CAPABILITY)) return undefined;
     return props.email;
   }
-  const experimentalAvailable = () => Boolean(crmHost() || emailHost());
+  function backgroundCompactionOptions(): ServerBackgroundCompactionOptions | undefined {
+    const options = props.backgroundCompaction;
+    if (!options || !actionsAvailable() || !serverCanAdminister(props.server, BACKGROUND_COMPACTION_CAPABILITY))
+      return undefined;
+    return options;
+  }
+  const experimentalAvailable = () => Boolean(crmHost() || backgroundCompactionOptions());
   function googleAppsOptions(): ServerGoogleAppsOptions | undefined {
     const options = props.googleApps;
     if (
@@ -892,7 +915,24 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
         }
       >
         <Tabs.Content value="general" class="settings-modal-tab-panel server-settings-panel" data-tab="general">
-          <general.Panel />
+          <general.Panel
+            features={
+              <Show when={emailHost()}>
+                {(email) => (
+                  <SettingsSection title={t("server.settings.email")}>
+                    <ItemGroup class="settings-modal-card">
+                      <ServerEmailSetting
+                        host={email()}
+                        disabled={Boolean(busy())}
+                        defaultMailbox={serverHasEmailMultiAccount(props.server)}
+                        run={run}
+                      />
+                    </ItemGroup>
+                  </SettingsSection>
+                )}
+              </Show>
+            }
+          />
         </Tabs.Content>
         <Show when={memory.available()}>
           <Tabs.Content value="memory" class="settings-modal-tab-panel server-settings-panel" data-tab="memory">
@@ -1028,6 +1068,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
                   promptCache={promptCacheSource()}
                   claudeUserSetup={claudeUserSetupSource()}
                   promptSuggestions={promptSuggestionsSource()}
+                  voiceAudio={voiceAudioSource()}
                   compactionSizes={compactionSizesSource()}
                   providerEnvironment={providerEnvironmentSource()}
                   modelVisibility={modelVisibilitySource()}
@@ -1125,13 +1166,12 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
                 <Show when={crmHost()}>
                   {(crm) => <ServerCrmSetting host={crm()} disabled={Boolean(busy())} run={run} />}
                 </Show>
-                <Show when={emailHost()}>
-                  {(email) => (
-                    <ServerEmailSetting
-                      host={email()}
+                <Show when={backgroundCompactionOptions()}>
+                  {(options) => (
+                    <ServerBackgroundCompactionSetting
+                      {...options()}
+                      serverId={props.server.id}
                       disabled={Boolean(busy())}
-                      defaultMailbox={serverHasEmailMultiAccount(props.server)}
-                      run={run}
                     />
                   )}
                 </Show>

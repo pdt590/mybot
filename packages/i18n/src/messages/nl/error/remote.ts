@@ -207,6 +207,8 @@ export const messages = {
   "error.remote.relayUnavailable": "Signal stuurde geen relayservers voor deze verbinding. Probeer het later opnieuw.",
   "error.remote.iceFailed":
     "Er kon geen directe verbinding met de host worden gemaakt. Een firewall, VPN of proxy kan deze blokkeren.",
+  "error.remote.hostPrivateNetwork":
+    "De host bood alleen privénetwerkadressen aan (Tailscale of hetzelfde wifi-netwerk), en dit apparaat kan ze niet bereiken. Verbind dit apparaat met dat netwerk. Als de host Privénetwerk gebruikt, zet dan op de host Mobile Connect > Hoe apparaten verbinden op Via MyBot.",
   "error.remote.iceDisconnected": "De directe verbinding met de host is verbroken.",
   "error.remote.webrtcBlocked":
     "Dit apparaat blokkeert de verbinding die MyBot nodig heeft. Als de isolatiemodus aan staat, zet die dan uit voor MyBot via Instellingen > Privacy en beveiliging > Isolatiemodus.",

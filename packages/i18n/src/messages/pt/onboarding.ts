@@ -37,6 +37,13 @@ export const messages = {
   "onboarding.setup.chooseProvider": "Escolha um provedor",
   "onboarding.setup.providerList": "{providers} ou {last}",
   "onboarding.setup.providerSeparator": ", ",
+  "onboarding.provider.freeName": "MyBot Free",
+  "onboarding.provider.chatGPTPlan": "Plano ChatGPT Plus ou Pro",
+  "onboarding.provider.claudePlan": "Plano Claude Pro ou Max",
+  "onboarding.provider.installing": "Instalando…",
+  "onboarding.provider.waiting": "Aguardando login",
+  "onboarding.provider.useCode": "Usar código",
+  "onboarding.provider.rowAction": "{action} — {name}",
   "onboarding.provider.freeModels": "Modelos gratuitos, sem precisar de conta",
   "onboarding.provider.googlePlan": "Assinatura Google AI Pro ou Ultra",
   "onboarding.provider.cursorPlan": "Plano do Cursor ou chave de API",
@@ -110,6 +117,6 @@ export const messages = {
   "onboarding.server.description":
     "O MyBot não inclui assinatura de IA. Antes de criar um agente, conecte a este servidor o seu próprio provedor.",
   "onboarding.server.label": "Escolha o provedor de IA para este servidor",
-  "onboarding.server.hint": "O login fica no servidor. Você pode alterar o provedor de cada agente depois.",
+  "onboarding.server.hint": "O login permanece neste servidor.",
   "onboarding.server.continue": "Prosseguir",
 } as const satisfies PartialTranslation<typeof source>;

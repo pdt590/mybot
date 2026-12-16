@@ -334,7 +334,9 @@ export const messages = defineMessages("agentSettings", {
     "Stops the agent's Zalo and deletes the login from this computer. The conversations and the allowed people stay.",
   "agentSettings.zalo.riskNote":
     "MyBot uses an unofficial Zalo Web client. Zalo can restrict or lock an account that it sees as automated: an account only for the agent is safer than your own. People who write to it give this agent work with its permissions.",
-
+  "agentSettings.checkIn.label": "Check in on its own",
+  "agentSettings.checkIn.routineName": "Check-in",
+  "agentSettings.checkIn.failed": "Could not change the check-in. Try again.",
   "agentSettings.runtime.workspaceNote":
     "Workspace only limits writes to this agent's workspace, the shared folder and the temporary folders. Reads and network stay available.",
   "agentSettings.runtime.workspaceEnforcedCommand": "A command that must write outside asks you first.",

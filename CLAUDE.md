@@ -11,12 +11,12 @@ Rules:
 
 ## MyBot fork: rules for every upstream sync
 
-This repository is a fork of `nightly-labs/openbot`, shipped as **MyBot**. Each time you bring code
+This repository is a fork of `openbot-hub/openbot` (before v0.90.0: `nightly-labs/openbot`), shipped as **MyBot**. Each time you bring code
 from the upstream fork into this repository (merge, rebase, cherry-pick or a sync PR), do these
 two steps on the incoming code **before** you merge it into `main`:
 
 1. Thay đổi tên thương hiệu "OpenBot" thành "MyBot".
-2. Ẩn những đường link dẫn đến "https://github.com/nightly-labs/openbot" hoặc "https://openbot.run/"
+2. Ẩn những đường link dẫn đến "https://github.com/openbot-hub/openbot", "https://github.com/nightly-labs/openbot" hoặc "https://openbot.run/"
    hoặc pricing, mua bán sub, popup vote hoặc quảng cáo.
 
 Do the sync on a branch, never directly on `main`. Every fork change has a `MyBot:` comment. Run
@@ -73,6 +73,9 @@ Keep these hidden. Look for new upstream UI of the same kind and hide it too:
   "Pull up a chair." community card (`SidebarCommunityCard`, Discord and X) in `WorkspaceSidebar.tsx`
   and `WebWorkspace.tsx`. When upstream adds a new announcement, promo, community or "get the app"
   card, popup or dialog, remove its render site in the same way and leave a `MyBot:` comment.
+- The commercial license reminder (`LicenseReminder`) is not rendered in `AppView.tsx` and `WebWorkspace.tsx`.
+- Credits are off: `CREDITS_HIDDEN` in `credits-store.ts` and, on mobile, `MYBOT_CREDITS` in
+  `apps/mobile/src/features/settings/api/credits.ts`.
 - Billing: the Settings tab, plans, license and Stripe checkout are hidden. `hostedServersAvailable` is
   always `false`, so the hosted pricing page, the "See plans" upsells and the storage offer never show.
 - The onboarding has no Terms/Privacy notice.
@@ -87,6 +90,8 @@ Keep these hidden. Look for new upstream UI of the same kind and hide it too:
   - mobile: `MYBOT_ANALYTICS` in `apps/mobile/src/features/analytics/mobile-analytics.ts` and
     `MYBOT_FAILURE_REPORTS` in `failure-reports.ts`. The mobile Settings has no Privacy page (its only
     setting was the analytics switch).
+  - the analytics region: no client sends the time zone to `/v1/me/analytics`. `followAccount` is not
+    called in `src/main/index.ts`, and the call is removed in `WebApp.tsx` and `mobile-session-context.tsx`.
   Only a development capture URL can turn them on. The app has no analytics switch in Settings and no
   analytics question in the onboarding. When upstream adds a telemetry endpoint or a new event
   sender, turn it off too.

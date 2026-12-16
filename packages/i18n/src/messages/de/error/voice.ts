@@ -19,6 +19,8 @@ export const messages = {
   "error.voice.prepareRequired":
     "Lokale Sprachtranskription ist nicht verfügbar. Führe `bun run voice:prepare` aus und starte MyBot neu.",
   "error.voice.transcriptionFailed": "MyBot konnte diese Aufnahme nicht transkribieren.",
+  "error.voice.notUnderstood":
+    "MyBot konnte diese Aufnahme nicht verstehen. Sprich noch einmal oder prüfe unter Einstellungen → Diktat die Sprache und das Spracherkennungsmodell.",
   "error.voice.videoModelMissing":
     "Unter Einstellungen → Diktat ist kein Spracherkennungsmodell für Aufnahmen eingerichtet.",
   "error.voice.videoModelMissingServer":

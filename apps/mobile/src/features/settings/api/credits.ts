@@ -1,4 +1,5 @@
 import {
+  CREDITS_UNAVAILABLE_STATE,
   type CreditActivity,
   type CreditsState,
   type CreditTransferRequest,
@@ -10,7 +11,11 @@ import { mockCreditActivity, mockCreditsState, mockMoveCredits } from "@/feature
 import { devMockCredits } from "@/shared/lib/dev-feature-overrides";
 import { currentText } from "@/shared/lib/text";
 
+// MyBot: MyBot sells no credits, so the credits rows, balances and buy pages have no state and do not show.
+const MYBOT_CREDITS: boolean = false;
+
 export async function readCreditsState(session: MobileSession): Promise<CreditsState> {
+  if (!MYBOT_CREDITS) return CREDITS_UNAVAILABLE_STATE;
   const state = await requestMobileAccount(
     session,
     "/v1/me/credits/",

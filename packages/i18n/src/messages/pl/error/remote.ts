@@ -203,6 +203,8 @@ export const messages = {
     "Signal nie przesłał serwerów przekaźnikowych dla tego połączenia. Spróbuj ponownie później.",
   "error.remote.iceFailed":
     "Nie udało się nawiązać bezpośredniego połączenia z hostem. Może je blokować zapora, VPN lub serwer proxy.",
+  "error.remote.hostPrivateNetwork":
+    "Host podał tylko adresy sieci prywatnej (Tailscale lub ta sama sieć Wi-Fi), a to urządzenie nie może się z nimi połączyć. Połącz to urządzenie z tą siecią. Jeśli host używa opcji Sieć prywatna, ustaw na hoście Mobile Connect > Jak łączą się urządzenia na Przez MyBot.",
   "error.remote.iceDisconnected": "Bezpośrednie połączenie z hostem zostało utracone.",
   "error.remote.webrtcBlocked":
     "To urządzenie blokuje połączenie, którego potrzebuje MyBot. Jeśli tryb blokady jest włączony, wyłącz go dla MyBot w Ustawienia > Prywatność i ochrona > Tryb blokady.",
