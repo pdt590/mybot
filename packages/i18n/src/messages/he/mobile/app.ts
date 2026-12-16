@@ -67,7 +67,6 @@ export const messages = {
   "mobile.app.update.requiredBody": "MyBot {version} כבר לא נתמך. יש לעדכן לגרסה {minimum} ומעלה כדי להמשיך.",
   "mobile.app.update.notesFailed": "לא ניתן לטעון את הערות הגרסה.",
   "mobile.app.update.notesEmpty": "עדיין אין הערות גרסה לגרסה הזו.",
-  "mobile.app.update.fullChangelog": "יומן השינויים המלא",
   "mobile.app.update.quickTitle": "עדכון מהיר מוכן",
   "mobile.app.update.restart": "הפעלה מחדש",
   "mobile.app.update.showAll": { one: "הצגת הכול", two: "הצגת שניהם", other: "הצגת כל {count}" },

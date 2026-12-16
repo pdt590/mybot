@@ -68,7 +68,6 @@ export const messages = {
     "MyBot {version} больше не поддерживается. Обновите до версии {minimum} или новее, чтобы продолжить.",
   "mobile.app.update.notesFailed": "Не удалось загрузить описание версии.",
   "mobile.app.update.notesEmpty": "Для этой версии ещё нет описания.",
-  "mobile.app.update.fullChangelog": "Все изменения",
   "mobile.app.update.quickTitle": "Быстрое обновление готово",
   "mobile.app.update.restart": "Перезапустить",
   "mobile.app.update.showAll": {

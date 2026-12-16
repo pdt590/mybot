@@ -2,7 +2,7 @@ import type { MobileReleaseNotes } from "@openbot/contracts/mobile-features";
 import { StatusBar } from "expo-status-bar";
 import { Button, Spinner, Typography } from "heroui-native";
 import { type PropsWithChildren, useCallback, useEffect, useState } from "react";
-import { BackHandler, Linking, Pressable, useWindowDimensions, View } from "react-native";
+import { BackHandler, Pressable, useWindowDimensions, View } from "react-native";
 import Animated, {
   Easing,
   type SharedValue,
@@ -21,7 +21,6 @@ import {
   type AppUpdate,
   dismissAppUpdate,
   installAppUpdate,
-  MOBILE_CHANGELOG_URL,
   newestReleaseVersion,
   rememberShownOtaNotes,
   useOtaUpdateNotes,
@@ -470,20 +469,7 @@ export function OtaUpdateBlock({
               />
             )),
           ])}
-          {count > 0 && canExpand ? (
-            <ScrollRow scroll={rows} className="mt-2 mb-1 self-start">
-              <Pressable
-                accessibilityRole="link"
-                hitSlop={8}
-                style={({ pressed }) => ({ opacity: pressed ? 0.35 : 0.6 })}
-                onPress={() => void Linking.openURL(MOBILE_CHANGELOG_URL).catch(() => undefined)}
-              >
-                <Typography.Paragraph type="body-sm" className="font-medium underline" style={{ color: colors.eye }}>
-                  {t("mobile.app.update.fullChangelog")}
-                </Typography.Paragraph>
-              </Pressable>
-            </ScrollRow>
-          ) : null}
+          {/* MyBot: no changelog link. It goes to openbot.run. */}
         </Animated.ScrollView>
       </Animated.View>
       {canExpand ? (

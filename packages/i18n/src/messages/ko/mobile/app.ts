@@ -68,7 +68,6 @@ export const messages = {
     "MyBot {version}은(는) 더 이상 지원되지 않습니다. 계속하려면 {minimum} 이상으로 업데이트하세요.",
   "mobile.app.update.notesFailed": "릴리스 노트를 불러올 수 없습니다.",
   "mobile.app.update.notesEmpty": "이 버전의 릴리스 노트가 아직 없습니다.",
-  "mobile.app.update.fullChangelog": "전체 변경 기록",
   "mobile.app.update.quickTitle": "빠른 업데이트 준비 완료",
   "mobile.app.update.restart": "다시 시작",
   "mobile.app.update.showAll": { other: "{count}개 모두 보기" },

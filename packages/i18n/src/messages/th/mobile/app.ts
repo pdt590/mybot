@@ -67,7 +67,6 @@ export const messages = {
   "mobile.app.update.requiredBody": "MyBot {version} ไม่ได้รับการสนับสนุนแล้ว อัปเดตเป็น {minimum} หรือใหม่กว่าเพื่อใช้งานต่อ",
   "mobile.app.update.notesFailed": "โหลดบันทึกประจำรุ่นไม่สำเร็จ",
   "mobile.app.update.notesEmpty": "ยังไม่มีบันทึกประจำรุ่นสำหรับเวอร์ชันนี้",
-  "mobile.app.update.fullChangelog": "บันทึกการเปลี่ยนแปลงทั้งหมด",
   "mobile.app.update.quickTitle": "อัปเดตด่วนพร้อมแล้ว",
   "mobile.app.update.restart": "รีสตาร์ต",
   "mobile.app.update.showAll": { other: "แสดงทั้งหมด {count} รายการ" },

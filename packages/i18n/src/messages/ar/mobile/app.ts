@@ -67,7 +67,6 @@ export const messages = {
   "mobile.app.update.requiredBody": "لم يعد MyBot {version} مدعومًا. حدّث إلى {minimum} أو أحدث للمتابعة.",
   "mobile.app.update.notesFailed": "تعذّر تحميل ملاحظات الإصدار.",
   "mobile.app.update.notesEmpty": "لا توجد ملاحظات إصدار لهذا الإصدار بعد.",
-  "mobile.app.update.fullChangelog": "سجل التغييرات الكامل",
   "mobile.app.update.quickTitle": "تحديث سريع جاهز",
   "mobile.app.update.restart": "إعادة التشغيل",
   "mobile.app.update.showAll": {

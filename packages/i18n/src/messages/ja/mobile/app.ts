@@ -68,7 +68,6 @@ export const messages = {
     "MyBot {version} はサポートが終了しました。続けるには {minimum} 以降にアップデートしてください。",
   "mobile.app.update.notesFailed": "リリースノートを読み込めませんでした。",
   "mobile.app.update.notesEmpty": "このバージョンのリリースノートはまだありません。",
-  "mobile.app.update.fullChangelog": "すべての変更履歴",
   "mobile.app.update.quickTitle": "クイックアップデートの準備ができました",
   "mobile.app.update.restart": "再起動",
   "mobile.app.update.showAll": { other: "{count} 件をすべて表示" },
