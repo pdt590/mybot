@@ -1,10 +1,9 @@
 import Constants from "expo-constants";
 import * as Updates from "expo-updates";
 import { Typography } from "heroui-native";
-import { Linking, View } from "react-native";
-import { showFailureAlert } from "@/features/analytics/failure-reports";
+import { View } from "react-native";
 import { AppLogo } from "@/features/auth/components/app-logo";
-import { SettingsContent, SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
+import { SettingsContent } from "@/features/settings/components/settings-content";
 import { nativeBuildVersion } from "@/shared/lib/native-application";
 import { useText } from "@/shared/lib/text";
 
@@ -16,21 +15,9 @@ export function AboutSettingsScreen() {
   const build = nativeBuildVersion();
   const update = Updates.isEmbeddedLaunch ? null : Updates.updateId?.slice(0, 8);
   const versionLabel = [build ? `${version} (${build})` : version, ...(update ? [update] : [])].join(" · ");
-  function open(url: string) {
-    void Linking.openURL(url).catch((error: unknown) =>
-      showFailureAlert(error, "other", t("mobile.settings.about.openFailed")),
-    );
-  }
   return (
     <SettingsContent>
-      <SettingsSection title={t("mobile.settings.about.resources")}>
-        <SettingsRow onPress={() => open("https://openbot.run")}>
-          <Typography.Paragraph>{t("mobile.settings.about.website")}</Typography.Paragraph>
-        </SettingsRow>
-        <SettingsRow onPress={() => open("https://openbot.run/privacy-policy")}>
-          <Typography.Paragraph>{t("mobile.settings.about.privacy")}</Typography.Paragraph>
-        </SettingsRow>
-      </SettingsSection>
+      {/* MyBot: no website or privacy policy links. They go to openbot.run. */}
       <View className="items-center gap-4 px-4 pb-6 pt-8">
         <AppLogo size={56} interactive />
         <View className="items-center gap-1">
