@@ -75,11 +75,6 @@ import { useAttentionQueue } from "@/features/agents/model/use-attention-queue";
 import { showFailureAlert } from "@/features/analytics/failure-reports";
 import { serverOpenShown } from "@/features/analytics/server-open";
 import {
-  AppUpdateBlock,
-  AppUpdateSpacer,
-  useAppUpdateHeader,
-} from "@/features/app-update/components/app-update-header";
-import {
   OtaUpdateBlock,
   OtaUpdateSpacer,
   useOtaUpdateBanner,
@@ -652,18 +647,17 @@ export function ConnectedScreen({ variant = "screen" }: { variant?: "screen" | "
   const sceneShows = listReady && showAgentsScene;
   const searchShows = listReady && hasSelectedServer && !onboarding.active && !sceneShows;
   const appUpdate = useAppUpdate();
-  const updateHeader = useAppUpdateHeader(searchShows && appUpdate?.kind === "store" ? appUpdate : null);
-  const otaBanner = useOtaUpdateBanner(searchShows && appUpdate?.kind === "ready" ? appUpdate : null);
+  // MyBot: no store update prompt. It sent people to the upstream app in the stores.
+  const otaBanner = useOtaUpdateBanner(searchShows ? appUpdate : null);
   // MyBot: no rating ask (App Store review and X post prompt).
   const { open: searchOpen, closeSearch } = search;
   useEffect(() => {
     if (!searchShows && searchOpen) closeSearch();
   }, [searchShows, searchOpen, closeSearch]);
-  const updateExpanded = updateHeader.expanded;
   useEffect(() => {
-    setHomeSearchUnavailable(listReady && (!searchShows || updateExpanded));
+    setHomeSearchUnavailable(listReady && !searchShows);
     return () => setHomeSearchUnavailable(false);
-  }, [listReady, searchShows, updateExpanded]);
+  }, [listReady, searchShows]);
   const finishGate = onboarding.finish;
   const finishOnboarding = useCallback(
     (welcome?: WelcomeHandOff) => {
@@ -1110,9 +1104,6 @@ export function ConnectedScreen({ variant = "screen" }: { variant?: "screen" | "
                   ListHeaderComponent={
                     <View onLayout={(event) => layoutStage(event.nativeEvent.layout.height)}>
                       <AgentListRowReveal index={0} reveal={listReveal}>
-                        {hasSelectedServer ? (
-                          <AppUpdateSpacer header={updateHeader} headerHeight={headerHeight} />
-                        ) : null}
                         {hasSelectedServer ? <OtaUpdateSpacer banner={otaBanner} /> : null}
                         {sidebar?.error ? (
                           <View className="px-4">
@@ -1138,7 +1129,7 @@ export function ConnectedScreen({ variant = "screen" }: { variant?: "screen" | "
                       </AgentListRowReveal>
                       <PinnedAgentsGrid
                         agents={pinnedAgents}
-                        animateLayout={!updateHeader.moving && !otaBanner.moving}
+                        animateLayout={!otaBanner.moving}
                         dropZone={dragging && !hasPins}
                         reveal={listReveal}
                         revealOffset={1}
@@ -1235,14 +1226,13 @@ export function ConnectedScreen({ variant = "screen" }: { variant?: "screen" | "
 
       {onboarding.active ? null : (
         <LargeTitleBar scroll={scroll} blurTarget={barBlurTarget} androidSurfaceOnScroll={homeCard}>
-          <AppUpdateBlock header={updateHeader} scroll={scroll} hidden={search.open} />
           <OtaUpdateBlock banner={otaBanner} scroll={scroll} hidden={search.open} />
         </LargeTitleBar>
       )}
 
       {searchShows ? <HomeSearchResults search={search} barHeight={searchBarOffset} /> : null}
 
-      {searchShows && !updateHeader.expanded ? <HomeSearchBar search={search} /> : null}
+      {searchShows ? <HomeSearchBar search={search} /> : null}
 
       {onboardingReady ? (
         <Animated.View exiting={ONBOARDING_EXIT} style={StyleSheet.absoluteFill}>

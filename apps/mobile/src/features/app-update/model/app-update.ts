@@ -9,24 +9,17 @@ import { useQuery } from "@tanstack/react-query";
 import * as SecureStore from "expo-secure-store";
 import * as Updates from "expo-updates";
 import { useEffect } from "react";
-import { AppState, Linking } from "react-native";
+import { AppState } from "react-native";
 import { create } from "zustand";
 import { useMobileSession } from "@/features/auth/context/mobile-session-context";
 import { storedFields } from "@/features/settings/model/stored-fields";
 import { supportLog } from "@/features/support/model/support-log";
 import { reloadAppOnce } from "@/shared/lib/app-reload";
-import { devLatestAppVersion } from "@/shared/lib/dev-feature-overrides";
-import { currentAppVersion, useLatestAppVersion, useMobileFeaturesRefresh } from "@/shared/lib/mobile-features";
+import { currentAppVersion, useMobileFeaturesRefresh } from "@/shared/lib/mobile-features";
 import { isIOS } from "@/shared/lib/platform";
 
-export type AppUpdate =
-  | { kind: "ready"; id: string; updateId: string | null }
-  | { kind: "store"; id: string; version: string };
-
-const IOS_STORE_URL = "itms-apps://apps.apple.com/app/id6807024266";
-const IOS_STORE_WEB_URL = "https://apps.apple.com/app/id6807024266";
-const ANDROID_STORE_URL = "market://details?id=run.openbot.mobile";
-const ANDROID_STORE_WEB_URL = "https://openbot.run/download/android";
+// MyBot: no "store" update and no store links. They opened the upstream app in the stores.
+export type AppUpdate = { kind: "ready"; id: string; updateId: string | null };
 
 const NOTES_TIMEOUT_MS = 10_000;
 const NOTES_STALE_MS = 10 * 60_000;
@@ -145,7 +138,6 @@ function downloadedUpdateId(update: Updates.UpdateInfo): string {
 export function useAppUpdate(): AppUpdate | null {
   const { session } = useMobileSession();
   const apiUrl = session?.apiUrl ?? null;
-  const latest = useLatestAppVersion(apiUrl ?? "");
   const { isUpdatePending, downloadedUpdate, availableUpdate } = Updates.useUpdates();
   const rollbackWaits = availableUpdate?.type === Updates.UpdateInfoType.ROLLBACK && !isUpdatePending;
   const dismissed = useDismissedAppUpdate((state) => (state.ready ? state.dismissed : undefined));
@@ -165,7 +157,6 @@ export function useAppUpdate(): AppUpdate | null {
   useMobileFeaturesRefresh(apiUrl, { onAppActive: true });
 
   if (dismissed === undefined) return null;
-  const current = currentAppVersion();
   const update: AppUpdate | null =
     isUpdatePending && downloadedUpdate
       ? {
@@ -173,24 +164,12 @@ export function useAppUpdate(): AppUpdate | null {
           id: downloadedUpdateId(downloadedUpdate),
           updateId: downloadedUpdate.type === Updates.UpdateInfoType.NEW ? downloadedUpdate.updateId : null,
         }
-      : latest && current && isNewerMobileVersion(latest, current)
-        ? { kind: "store", id: `store:${latest}`, version: latest }
-        : null;
+      : null;
   return update && update.id !== dismissed ? update : null;
 }
 
-export async function installAppUpdate(update: AppUpdate, reloadColor: string): Promise<void> {
-  if (update.kind === "ready") {
-    await reloadAppOnce(reloadColor);
-    return;
-  }
-  await openStorePage();
-}
-
-export async function openStorePage({ review = false }: { review?: boolean } = {}): Promise<void> {
-  const query = review && isIOS ? "?action=write-review" : "";
-  const [url, webUrl] = isIOS ? [IOS_STORE_URL, IOS_STORE_WEB_URL] : [ANDROID_STORE_URL, ANDROID_STORE_WEB_URL];
-  await Linking.openURL(`${url}${query}`).catch(() => Linking.openURL(`${webUrl}${query}`));
+export async function installAppUpdate(reloadColor: string): Promise<void> {
+  await reloadAppOnce(reloadColor);
 }
 
 async function fetchReleaseNotes(apiUrl: string, after: string | null, signal: AbortSignal) {
@@ -211,19 +190,6 @@ async function fetchReleaseNotes(apiUrl: string, after: string | null, signal: A
     clearTimeout(timeout);
     signal.removeEventListener("abort", abort);
   }
-}
-
-export function useAppUpdateNotes(enabled: boolean) {
-  const { session } = useMobileSession();
-  const apiUrl = session?.apiUrl ?? null;
-  const after = devLatestAppVersion() ? null : currentAppVersion();
-  return useQuery<MobileReleaseNotes[]>({
-    queryKey: ["app-update-notes", apiUrl, after],
-    enabled: enabled && apiUrl !== null,
-    retry: false,
-    staleTime: NOTES_STALE_MS,
-    queryFn: ({ signal }) => fetchReleaseNotes(apiUrl ?? "", after, signal),
-  });
 }
 
 function isUpdateOf(version: string, base: string): boolean {

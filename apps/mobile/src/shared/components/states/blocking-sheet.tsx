@@ -36,8 +36,8 @@ export function BlockingSheet({
   title: string;
   message: string;
   detail?: ReactNode;
-  actionLabel: string;
-  onAction: () => void;
+  actionLabel?: string;
+  onAction?: () => void;
   busy?: boolean;
   secondary?: ReactNode;
   backdrop?: "scrim" | "canvas";
@@ -68,9 +68,11 @@ export function BlockingSheet({
           </View>
           <Typography.Paragraph className="mt-2 text-text-secondary">{message}</Typography.Paragraph>
           {detail}
-          <Button size="lg" variant="primary" className="mt-5 rounded-full" isDisabled={busy} onPress={onAction}>
-            <Button.Label className="font-sans font-semibold">{actionLabel}</Button.Label>
-          </Button>
+          {actionLabel ? (
+            <Button size="lg" variant="primary" className="mt-5 rounded-full" isDisabled={busy} onPress={onAction}>
+              <Button.Label className="font-sans font-semibold">{actionLabel}</Button.Label>
+            </Button>
+          ) : null}
           {secondary}
         </View>
       ) : null}
