@@ -147,6 +147,16 @@ does not have. Keep it this way on each sync:
   - When upstream adds a new `app.openbot.*` ID or an `openbot.desktop` file name, use `app.mybot.*`
     or `mybot.desktop`. The Linux executable stays `openbot` (`/opt/MyBot/app/openbot`, the
     AppArmor profiles and the hosting scripts use it), and so does the `openbot` server command.
+- The mobile app ID is `app.mybot.mobile` on iOS and Android, and its name is `MyBot` (`apps/mobile/app.json`):
+  - The extensions, app group (`group.app.mybot.mobile`), keychain groups and background task IDs derive from it. They are
+    also written in `targets/**`, `plugins/**/*.swift`, `modules/**/*.swift`, `app-group.ts`, `fastlane/Fastfile`,
+    `wear/build.gradle` and the `scripts/mobile-*` and `dev-mobile.ts` scripts. When upstream adds a new
+    `run.openbot.mobile` ID, use `app.mybot.mobile`. The watch link scheme on iOS is `mybot-watch`.
+  - Keep the Kotlin packages and Gradle namespaces (`run.openbot.*`). They are code names, not the app ID.
+  - `google-services.json` is upstream's Firebase file. `app.config.js` uses it only when it names `app.mybot.mobile`, so
+    Android has no push notifications until MyBot has its own file.
+  - `appleTeamId`, `owner` and the EAS `projectId` in `app.json` are still upstream's. `apps/auth-api` keeps
+    `run.openbot.mobile`: it is upstream's service.
 - The data folders are `<appData>/MyBot` (userData) and `~/MyBot` (agent workspaces), separate from
   OpenBot. `src/main/app-folders.ts` never moves or reads the `OpenBot` folders. It only finishes a
   path rewrite that an earlier build left pending.

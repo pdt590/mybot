@@ -37,7 +37,7 @@ struct ShortcutDirectory: Decodable {
   /// The app's accent color, as `#rrggbb`.
   let accent: String
 
-  private static let appGroup = "group.run.openbot.mobile"
+  private static let appGroup = "group.app.mybot.mobile"
   private static let directoryFile = "shortcuts.json"
   /// `src/features/share/model/share-extension.ts` writes this file and this folder.
   private static let shareDirectoryFile = "share-extension.json"
@@ -120,18 +120,18 @@ enum ShortcutText {
   static let fallback: [String: String] = [
     "mobile.settings.shortcuts.card.agents": "Agents",
     "mobile.settings.shortcuts.card.noAgents": "No agents yet",
-    "mobile.settings.shortcuts.card.setUp.title": "Open OpenBot to set up shortcuts",
-    "mobile.settings.shortcuts.card.setUp.action": "Open OpenBot",
+    "mobile.settings.shortcuts.card.setUp.title": "Open MyBot to set up shortcuts",
+    "mobile.settings.shortcuts.card.setUp.action": "Open MyBot",
     "mobile.settings.shortcuts.card.noAgent.title": "Choose an agent for shortcuts",
     "mobile.settings.shortcuts.card.noAgent.detail": "Shortcuts send to one agent.",
     "mobile.settings.shortcuts.card.noAgent.action": "Choose agent",
-    "mobile.settings.shortcuts.card.locked.title": "OpenBot is locked",
-    "mobile.settings.shortcuts.card.locked.action": "Open OpenBot",
+    "mobile.settings.shortcuts.card.locked.title": "MyBot is locked",
+    "mobile.settings.shortcuts.card.locked.action": "Open MyBot",
     "mobile.settings.shortcuts.card.message": "Message {name}",
     "mobile.settings.shortcuts.card.messagePrompt": "Message to {name}",
     "mobile.settings.shortcuts.card.talk": "Talk to {name}",
-    "mobile.settings.shortcuts.voice.failed": "OpenBot could not start the voice conversation.",
-    "mobile.settings.shortcuts.voice.noVoice": "Set up the voice conversation in OpenBot Settings > Voice.",
+    "mobile.settings.shortcuts.voice.failed": "MyBot could not start the voice conversation.",
+    "mobile.settings.shortcuts.voice.noVoice": "Set up the voice conversation in MyBot Settings > Voice.",
     "mobile.chat.liveVoice.phase.starting": "Starting",
     "mobile.chat.liveVoice.ended": "Voice conversation ended",
   ]

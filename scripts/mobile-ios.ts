@@ -5,9 +5,9 @@ import { homedir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const IOS_BUNDLE_ID = "run.openbot.mobile";
+const IOS_BUNDLE_ID = "app.mybot.mobile";
 const WATCH_APP = "OpenBotWatch.app";
-const WATCH_BUNDLE_ID = "run.openbot.mobile.watchkitapp";
+const WATCH_BUNDLE_ID = "app.mybot.mobile.watchkitapp";
 const WATCH_INSTALL_POLL_MS = 3_000;
 const mobileRoot = fileURLToPath(new URL("../apps/mobile", import.meta.url));
 if (!existsSync(join(mobileRoot, "../../node_modules/expo"))) {
