@@ -1,22 +1,14 @@
-import { primaryCreditServer } from "@openbot/contracts/credits";
-import { router, useFocusEffect } from "expo-router";
+import { router } from "expo-router";
 import { Typography } from "heroui-native";
-import { useCallback } from "react";
 import { mobileUserName } from "@/features/auth/api/mobile-user-name";
 import { useMobileSession } from "@/features/auth/context/mobile-session-context";
-import { CreditStar } from "@/features/settings/components/credit-star";
 import { SettingsContent, SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
 import { RowIcon } from "@/features/settings/components/settings-row-icon";
-import { useBillingState } from "@/features/settings/model/billing";
-import { serverCreditHint, useCreditsState } from "@/features/settings/model/credits";
 import { shortcutsSupported } from "@/features/shortcuts/shortcuts-native";
 import { ProfileAvatar } from "@/shared/components/profile-avatar";
-import { useRefreshedMobileFeature } from "@/shared/lib/mobile-features";
 import { useText } from "@/shared/lib/text";
 import {
   Bell,
-  CreditCard,
-  Gift,
   Info,
   Languages,
   Layers2,
@@ -30,27 +22,10 @@ import {
   WandSparkles,
 } from "@/shared/ui/icons";
 
-const CREDITS_FRESH_MS = 30_000;
-
 export function SettingsScreen() {
   const { session } = useMobileSession();
-  const text = useText();
-  const { t, format } = text;
+  const { t } = useText();
   const displayName = session ? mobileUserName(session.user) : t("mobile.settings.home.profile");
-  const apiUrl = session?.apiUrl ?? "";
-  const cloudServersOn = useRefreshedMobileFeature(apiUrl, "cloudServers");
-  const billing = useBillingState(cloudServersOn);
-  const showsBilling = cloudServersOn && billing.data?.available !== false;
-  const planCount = billing.data?.servers.length;
-  const credits = useCreditsState();
-  const creditHint = serverCreditHint(credits.data, text);
-  const { refetch: refetchCredits, dataUpdatedAt: creditsUpdatedAt } = credits;
-  const signedIn = session !== null;
-  useFocusEffect(
-    useCallback(() => {
-      if (signedIn && Date.now() - creditsUpdatedAt > CREDITS_FRESH_MS) void refetchCredits({ cancelRefetch: false });
-    }, [creditsUpdatedAt, refetchCredits, signedIn]),
-  );
   return (
     <SettingsContent>
       <SettingsSection>
@@ -69,45 +44,7 @@ export function SettingsScreen() {
           <Typography.Paragraph>{displayName}</Typography.Paragraph>
         </SettingsRow>
       </SettingsSection>
-      {showsBilling || session ? (
-        <SettingsSection title={t("mobile.settings.home.account")}>
-          {showsBilling ? (
-            <SettingsRow
-              leading={<RowIcon icon={CreditCard} />}
-              onPress={() => router.push("/settings/billing")}
-              supportingText={
-                planCount === undefined
-                  ? undefined
-                  : planCount === 0
-                    ? t("mobile.settings.billing.noPlans")
-                    : t("mobile.settings.billing.planCount", { count: planCount })
-              }
-            >
-              <Typography.Paragraph>{t("mobile.settings.billing.title")}</Typography.Paragraph>
-            </SettingsRow>
-          ) : null}
-          {/* MyBot: no credits row until a credits state says they are available (MYBOT_CREDITS is off). */}
-          {session && credits.data?.available ? (
-            <SettingsRow
-              leading={<CreditStar />}
-              onPress={() => router.push("/settings/credits")}
-              supportingText={creditHint}
-              value={
-                credits.data?.available && !creditHint
-                  ? format.number(primaryCreditServer(credits.data)?.balance ?? credits.data.balance)
-                  : undefined
-              }
-            >
-              <Typography.Paragraph>{t("mobile.settings.credits.title")}</Typography.Paragraph>
-            </SettingsRow>
-          ) : null}
-          {session ? (
-            <SettingsRow leading={<RowIcon icon={Gift} />} onPress={() => router.push("/settings/invite")}>
-              <Typography.Paragraph>{t("mobile.settings.invite.title")}</Typography.Paragraph>
-            </SettingsRow>
-          ) : null}
-        </SettingsSection>
-      ) : null}
+      {/* MyBot: no Billing, Credits or Invite rows. MyBot sells nothing and has no referral program. */}
       <SettingsSection title={t("mobile.settings.home.preferences")}>
         <SettingsRow leading={<RowIcon icon={Palette} />} onPress={() => router.push("/settings/appearance")}>
           <Typography.Paragraph>{t("mobile.settings.appearance.title")}</Typography.Paragraph>
@@ -151,7 +88,6 @@ export function SettingsScreen() {
         <SettingsRow
           leading={<RowIcon icon={MessageCircleQuestionMark} />}
           onPress={() => router.push("/settings/support")}
-          supportingText={t("mobile.settings.home.supportHint")}
         >
           <Typography.Paragraph>{t("mobile.settings.home.support")}</Typography.Paragraph>
         </SettingsRow>
