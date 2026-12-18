@@ -4,9 +4,13 @@ import type { messages as source } from "../en/computerUse";
 export const messages = {
   "computerUse.permission.screenRecording.title": "Nagrywanie ekranu",
   "computerUse.permission.screenRecording.description": "Pozwala MyBot widzieć okna aplikacji.",
+  "computerUse.permission.screenRecording.stillMissing":
+    "Jeśli przełącznik jest już włączony, usuń MyBot z Nagrywania ekranu i dźwięku systemowego przyciskiem − i dodaj go ponownie. Następnie uruchom ponownie MyBot.",
   "computerUse.permission.screenRecording.pane": "Nagrywanie ekranu i dźwięku systemowego",
   "computerUse.permission.accessibility.title": "Dostępność",
   "computerUse.permission.accessibility.description": "Pozwala MyBot klikać i pisać.",
+  "computerUse.permission.accessibility.stillMissing":
+    "Jeśli przełącznik jest już włączony, usuń MyBot z Dostępności przyciskiem − i dodaj go ponownie.",
   "computerUse.permission.accessibility.pane": "Dostępność",
   "computerUse.error.check": "MyBot nie mógł sprawdzić Sterowania komputerem.",
   "computerUse.error.openSettings": "MyBot nie mógł otworzyć Ustawień systemowych.",

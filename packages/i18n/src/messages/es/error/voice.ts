@@ -17,6 +17,8 @@ export const messages = {
   "error.voice.transcriptionTimedOut": "Se agotó el tiempo de la transcripción de voz.",
   "error.voice.prepareRequired":
     "La transcripción de voz local no está disponible. Ejecuta `bun run voice:prepare` y reinicia MyBot.",
+  "error.voice.runtimeLoadFailed":
+    "La transcripción de voz local no pudo iniciarse. Actualiza MyBot, o elige un modelo de dictado en la nube o un servidor de voz en Ajustes → Voz.",
   "error.voice.transcriptionFailed": "MyBot no pudo transcribir esta grabación.",
   "error.voice.notUnderstood":
     "MyBot no pudo entender esta grabación. Habla de nuevo o revisa el idioma y el modelo de reconocimiento de voz en Ajustes → Voz.",

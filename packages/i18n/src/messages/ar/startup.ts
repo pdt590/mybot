@@ -21,6 +21,11 @@ export const messages = {
   "startup.newerDataLoopTitle": "لم يُفتح أحدث إصدار من MyBot",
   "startup.newerDataLoopBody":
     "حفظ إصدار أحدث من MyBot بياناتك، ولا يستطيع هذا الإصدار ({version}) فتحها. توقف MyBot {loopVersion} قبل أن يُفتح عدة مرات متتالية، لذلك لن يُثبَّت مرة أخرى.\n\nثبّت إصدارًا أحدث من {loopVersion} عندما يتوفر. للحصول على المساعدة، افتح الدليل.\n\nلم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+  "startup.windowBlockedTitle": "تعذّر على MyBot فتح نافذته",
+  "startup.windowBlockedBody":
+    "من المحتمل أن برنامج الحماية على هذا الكمبيوتر أوقف نافذة MyBot. ثبّت أحدث إصدار من MyBot، ثم شغّله مرة أخرى. إذا لم يفتح MyBot بعد ذلك، فأضف MyBot.exe كتطبيق موثوق في برنامج الحماية. لا يحتوي التحكم الذكي في التطبيقات في أمان Windows على إعداد لذلك.\n\nلم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+  "startup.windowBlockedUpdatingBody":
+    "من المحتمل أن برنامج الحماية على هذا الكمبيوتر أوقف نافذة MyBot. يثبّت MyBot أحدث إصدار ثم يفتح مرة أخرى.\n\nلم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
   "startup.recoveryWindowTitle": "استرداد MyBot",
   "startup.recoveryTitle": "لم يُفتح MyBot",
   "startup.recoveryBody": {

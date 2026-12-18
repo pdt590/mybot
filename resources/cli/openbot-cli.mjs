@@ -47,13 +47,14 @@ class CliError extends Error {
   }
 }
 
+// MyBot: the app keeps its data in `<appData>/MyBot` (`src/main/app-folders.ts`).
 function automationDir() {
   const override = process.env.OPENBOT_AUTOMATION_DIR;
   if (override) return override;
-  if (process.platform === "darwin") return join(homedir(), "Library", "Application Support", "OpenBot", "automation");
+  if (process.platform === "darwin") return join(homedir(), "Library", "Application Support", "MyBot", "automation");
   if (process.platform === "win32")
-    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "OpenBot", "automation");
-  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "OpenBot", "automation");
+    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "MyBot", "automation");
+  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "MyBot", "automation");
 }
 
 /** @returns {Promise<{ url: string, token: string }>} */

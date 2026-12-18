@@ -48,6 +48,13 @@ export const messages = {
   "sitePage.connect.restartHint": "Open in MyBot {marketplace}, dan {apps}, dan {name}, en kies {connect}.",
   "sitePage.connect.notOpened":
     "Start MyBot en probeer het opnieuw. Staat MyBot niet op deze computer? Download het dan en verbind {name} vanuit de app.",
+  "sitePage.mcpReturn.sending": "Aanmelding wordt naar MyBot gestuurd…",
+  "sitePage.mcpReturn.sent": "Je MyBot-tabblad rondt de aanmelding af. Je kunt dit tabblad sluiten.",
+  "sitePage.mcpReturn.pasteTitle": "Rond de aanmelding af in MyBot",
+  "sitePage.mcpReturn.pasteBody":
+    "Geen MyBot-tabblad in deze browser heeft deze aanmelding ontvangen. Kopieer dit adres en plak het in het aanmeldvenster van MyBot.",
+  "sitePage.mcpReturn.copy": "Adres kopiëren",
+  "sitePage.mcpReturn.copied": "Adres gekopieerd",
   "sitePage.openApp.title": "Is er niets geopend?",
   "sitePage.openApp.dismiss": "Niet nu",
   "sitePage.billing.pageTitle": "MyBot-facturering",

@@ -42,6 +42,13 @@ export const messages = {
   "sitePage.connect.restartHint": "في MyBot، افتح {marketplace}، ثم {apps}، ثم {name}، واختر {connect}.",
   "sitePage.connect.notOpened":
     "شغّل MyBot، ثم أعد المحاولة. إذا لم يكن MyBot على هذا الحاسوب، فنزّله واربط {name} من التطبيق.",
+  "sitePage.mcpReturn.sending": "جارٍ إرسال تسجيل الدخول إلى MyBot…",
+  "sitePage.mcpReturn.sent": "تُكمل علامة تبويب MyBot تسجيل الدخول. يمكنك إغلاق علامة التبويب هذه.",
+  "sitePage.mcpReturn.pasteTitle": "أكمل تسجيل الدخول في MyBot",
+  "sitePage.mcpReturn.pasteBody":
+    "لم تستلم أي علامة تبويب MyBot في هذا المتصفح تسجيل الدخول هذا. انسخ هذا العنوان والصقه في نافذة تسجيل الدخول في MyBot.",
+  "sitePage.mcpReturn.copy": "نسخ العنوان",
+  "sitePage.mcpReturn.copied": "تم نسخ العنوان",
   "sitePage.openApp.title": "لم يُفتح شيء؟",
   "sitePage.openApp.dismiss": "ليس الآن",
   "sitePage.billing.pageTitle": "فوترة MyBot",

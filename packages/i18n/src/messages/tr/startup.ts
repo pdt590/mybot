@@ -22,6 +22,11 @@ export const messages = {
   "startup.newerDataLoopTitle": "En son MyBot açılmadı",
   "startup.newerDataLoopBody":
     "MyBot’un daha yeni bir sürümü verilerinizi kaydetti ve bu sürüm ({version}) onları açamıyor. MyBot {loopVersion} art arda birkaç kez açılmadan durdu, bu yüzden yeniden yüklenmiyor.\n\n{loopVersion} sürümünden daha yeni bir sürüm çıktığında onu yükleyin. Yardım almak için kılavuzu açın.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
+  "startup.windowBlockedTitle": "MyBot penceresini açamadı",
+  "startup.windowBlockedBody":
+    "Bu bilgisayardaki güvenlik yazılımı muhtemelen MyBot penceresini durdurdu. MyBot'un en son sürümünü yükleyin, ardından yeniden başlatın. MyBot yine açılmazsa, güvenlik yazılımınızda MyBot.exe dosyasını güvenilir uygulama olarak ekleyin. Windows Güvenliği'ndeki Akıllı Uygulama Denetimi'nde bunun için bir ayar yoktur.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
+  "startup.windowBlockedUpdatingBody":
+    "Bu bilgisayardaki güvenlik yazılımı muhtemelen MyBot penceresini durdurdu. MyBot en son sürümü yüklüyor ve ardından yeniden açılacak.\n\nYerel verileriniz sıfırlanmadı veya üzerine yazılmadı.",
   "startup.recoveryWindowTitle": "MyBot kurtarma",
   "startup.recoveryTitle": "MyBot açılmadı",
   "startup.recoveryBody": {

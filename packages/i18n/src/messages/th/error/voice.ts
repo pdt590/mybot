@@ -15,6 +15,8 @@ export const messages = {
   "error.voice.modelUnavailable": "โมเดลเสียงใช้งานไม่ได้",
   "error.voice.transcriptionTimedOut": "การถอดเสียงหมดเวลา",
   "error.voice.prepareRequired": "การถอดเสียงในเครื่องใช้งานไม่ได้ เรียกใช้ `bun run voice:prepare` แล้วรีสตาร์ต MyBot",
+  "error.voice.runtimeLoadFailed":
+    "เริ่มการถอดเสียงในเครื่องไม่ได้ อัปเดต MyBot หรือเลือกโมเดลการพิมพ์ด้วยเสียงบนคลาวด์หรือเซิร์ฟเวอร์เสียงใน การตั้งค่า → เสียง",
   "error.voice.transcriptionFailed": "MyBot ถอดเสียงจากการบันทึกนี้ไม่สำเร็จ",
   "error.voice.notUnderstood": "MyBot ฟังการบันทึกนี้ไม่เข้าใจ พูดอีกครั้ง หรือตรวจสอบภาษาและโมเดลรู้จำเสียงพูดใน การตั้งค่า → เสียง",
   "error.voice.videoModelMissing": "ยังไม่ได้ตั้งค่าโมเดลรู้จำเสียงพูดสำหรับการบันทึกใน การตั้งค่า → เสียง",

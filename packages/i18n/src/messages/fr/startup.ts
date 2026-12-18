@@ -22,6 +22,11 @@ export const messages = {
   "startup.newerDataLoopTitle": "La dernière version d’MyBot ne s’est pas ouverte",
   "startup.newerDataLoopBody":
     "Une version plus récente d’MyBot a enregistré vos données, et cette version ({version}) ne peut pas les ouvrir. MyBot {loopVersion} s’est arrêté avant de s’ouvrir plusieurs fois de suite : il n’est donc pas réinstallé.\n\nInstallez une version plus récente que {loopVersion} dès qu’elle est disponible. Pour obtenir de l’aide, ouvrez le guide.\n\nVos données locales n’ont pas été réinitialisées ni écrasées.",
+  "startup.windowBlockedTitle": "MyBot n’a pas pu ouvrir sa fenêtre",
+  "startup.windowBlockedBody":
+    "Un logiciel de sécurité de cet ordinateur a probablement arrêté la fenêtre d’MyBot. Installez la dernière version d’MyBot, puis redémarrez-le. Si MyBot ne s’ouvre toujours pas, ajoutez MyBot.exe comme application de confiance dans votre logiciel de sécurité. Le Contrôle intelligent des applications de Sécurité Windows n’a pas de réglage pour cela.\n\nVos données locales n’ont pas été réinitialisées ni écrasées.",
+  "startup.windowBlockedUpdatingBody":
+    "Un logiciel de sécurité de cet ordinateur a probablement arrêté la fenêtre d’MyBot. MyBot installe la dernière version, puis se rouvre.\n\nVos données locales n’ont pas été réinitialisées ni écrasées.",
   "startup.recoveryWindowTitle": "Récupération d’MyBot",
   "startup.recoveryTitle": "MyBot ne s’est pas ouvert",
   "startup.recoveryBody": {

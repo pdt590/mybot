@@ -1,6 +1,7 @@
 // MyBot: the app itself is the webhook server. Upstream sends webhooks through the Signal relay
 // (`signal.openbot.run`) and registers each route with the upstream account service; MyBot has neither,
 // so this listener takes deliveries directly and hands them to `HostEventsService.receive`.
+import { randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import {
   isWebhookServerBindAddress,
@@ -20,11 +21,14 @@ import {
   STANDARD_WEBHOOK_HEADER_SETS,
   STANDARD_WEBHOOK_SIGNATURE_PATTERN,
   STANDARD_WEBHOOKS_FORMAT,
+  URL_TOKEN_WEBHOOK_FORMAT,
   WEBHOOK_DELIVERY_ID_PATTERN,
   WEBHOOK_EVENTS_PATH,
+  WEBHOOK_FORM_BODY,
   WEBHOOK_ROUTE_ID_PATTERN,
   WEBHOOK_SIGNATURE_PATTERN,
   WEBHOOK_TIMESTAMP_PATTERN,
+  WEBHOOK_URL_TOKEN_PATTERN,
   type WebhookSignatureFormat,
 } from "@openbot/contracts/signal-protocol/webhook-route";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
@@ -47,6 +51,8 @@ export const LOCAL_WEBHOOK_SERVER_FILE = "mybot-webhook-server.json";
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 120;
 const RATE_KEYS_LIMIT = 10_000;
+const FORM_MEDIA_TYPE = "application/x-www-form-urlencoded";
+const BEARER_PATTERN = /^Bearer\s+(\S+)$/iu;
 
 const configSchema = z.object({
   version: z.literal(1),
@@ -95,8 +101,14 @@ function header(request: IncomingMessage, name: string): string | null {
   return Array.isArray(value) ? (value.length === 1 ? (value[0] ?? null) : null) : value;
 }
 
+/**
+ * The signature headers of a delivery. Without them, a sender that cannot sign (such as Tally or Gumroad)
+ * uses the URL with secret: the token is the last path segment or a Bearer header, as on upstream's Signal
+ * relay (`receiveWebhook` in `remote/api/src/app.ts`).
+ */
 export function localWebhookSignedHeaders(
   request: IncomingMessage,
+  pathToken: string | null = null,
 ): Omit<WebhookIngressDelivery, "routeId" | "body"> | null {
   for (const names of HEADER_SETS) {
     const timestamp = header(request, names.timestamp);
@@ -114,7 +126,15 @@ export function localWebhookSignedHeaders(
       return null;
     return { timestamp, deliveryId, signature, ...(names.format ? { format: names.format } : {}) };
   }
-  return null;
+  const authorization = header(request, "authorization");
+  const token = pathToken ?? (authorization === null ? null : (BEARER_PATTERN.exec(authorization)?.[1] ?? null));
+  if (token === null || !WEBHOOK_URL_TOKEN_PATTERN.test(token)) return null;
+  return {
+    timestamp: String(Math.floor(Date.now() / 1000)),
+    deliveryId: randomUUID(),
+    signature: token,
+    format: URL_TOKEN_WEBHOOK_FORMAT,
+  };
 }
 
 export function localWebhookBaseUrl(config: WebhookServerSettings): string {
@@ -349,26 +369,36 @@ export class LocalWebhookServer implements HostWebhookRelay {
     const url = new URL(request.url ?? "/", "http://localhost");
     const prefix = `${WEBHOOK_EVENTS_PATH}/`;
     if (!url.pathname.startsWith(prefix)) return 404;
+    // `<route>` or `<route>/<token>`: the second is the URL with secret.
+    const segments = url.pathname.slice(prefix.length).split("/");
+    if (segments.length > 2) return 404;
     let routeId: string;
+    let pathToken: string | null;
     try {
-      routeId = decodeURIComponent(url.pathname.slice(prefix.length));
+      routeId = decodeURIComponent(segments[0] ?? "");
+      pathToken = segments[1] === undefined ? null : decodeURIComponent(segments[1]);
     } catch {
       return 404;
     }
     if (!WEBHOOK_ROUTE_ID_PATTERN.test(routeId)) return 404;
+    if (pathToken !== null && !WEBHOOK_URL_TOKEN_PATTERN.test(pathToken)) return 404;
     if (request.method !== "POST") return 405;
     const declaredLength = Number(request.headers["content-length"] ?? "0");
     if (!Number.isFinite(declaredLength) || declaredLength > WEBHOOK_DELIVERY_BODY_BYTES_LIMIT) return 413;
     const mediaType = request.headers["content-type"]?.split(";", 1)[0]?.trim().toLowerCase();
-    if (mediaType !== "application/json") return 415;
-    const signed = localWebhookSignedHeaders(request);
+    const form = mediaType === FORM_MEDIA_TYPE;
+    if (mediaType !== "application/json" && !form) return 415;
+    const signed = localWebhookSignedHeaders(request, pathToken);
+    if (form && signed?.format !== URL_TOKEN_WEBHOOK_FORMAT) return 415;
     if (!signed) return 401;
     const handler = this.#handler;
     if (!handler) return 503;
     if (!this.#allow(`${routeId}:${request.socket.remoteAddress ?? ""}`, Date.now())) return 429;
     const body = await readBodyWithin(request, WEBHOOK_DELIVERY_BODY_BYTES_LIMIT);
     if (!body) return 413;
-    const answer = await Effect.runPromise(handler({ ...signed, routeId, body: new Uint8Array(body) }));
+    const answer = await Effect.runPromise(
+      handler({ ...signed, routeId, body: new Uint8Array(body), ...(form ? { bodyType: WEBHOOK_FORM_BODY } : {}) }),
+    );
     return answer.status;
   }
 }

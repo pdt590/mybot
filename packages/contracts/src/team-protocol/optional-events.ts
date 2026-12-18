@@ -20,6 +20,7 @@ import { type ClientBrowserCommandEvent, clientBrowserCommandEvent } from "./cli
 import { type ClientComputerEvent, clientComputerEvent } from "./client-computer-v1";
 import { withAgentTaskDeltaItemType } from "./conversation-delta-item-type-v1";
 import { type CrmEvent, crmEvent } from "./crm-v1";
+import { type CustomWidgetsEvent, customWidgetsEvent } from "./custom-widgets-v1";
 import { type DashboardPagesEvent, dashboardPagesEvent } from "./dashboard-pages-v1";
 import { type DashboardEvent, dashboardEvent } from "./dashboard-v1";
 import {
@@ -30,6 +31,7 @@ import {
   emailSyncEvent,
   emailTemplatesEvent,
 } from "./email-v1";
+import { type FollowUpsEvent, followUpsEvent } from "./follow-ups-v1";
 import { type GeminiLiveVoiceEvent, geminiLiveVoiceEvent } from "./gemini-live-voice-v1";
 import { type HostAppearanceEvent, hostAppearanceEvent } from "./host-appearance-v1";
 import { type HostTurnLimitsEvent, hostTurnLimitsEvent } from "./host-turn-limits-events-v1";
@@ -70,6 +72,7 @@ export type OptionalTeamEvent =
   | AgentHiddenEvent
   | AgentNotificationLevelsEvent
   | NotificationRulesEvent
+  | FollowUpsEvent
   | AgentSessionSettingsEvent
   | AgentVoicesEvent
   | AgentThreadReadsEvent
@@ -87,6 +90,7 @@ export type OptionalTeamEvent =
   | ChannelEvent
   | DashboardEvent
   | DashboardPagesEvent
+  | CustomWidgetsEvent
   | HostAppearanceEvent
   | RemoteChatContentEvent
   | HostRestartEvent
@@ -132,6 +136,7 @@ export function optionalTeamEvent(value: unknown, options?: OptionalTeamEventOpt
     agentHiddenEvent(value) ??
     agentNotificationLevelsEvent(value) ??
     notificationRulesEvent(value) ??
+    followUpsEvent(value) ??
     agentSessionSettingsEvent(value) ??
     agentVoicesEvent(value) ??
     chatColorsEvent(value) ??
@@ -147,6 +152,7 @@ export function optionalTeamEvent(value: unknown, options?: OptionalTeamEventOpt
     channelEvent(value) ??
     dashboardEvent(value) ??
     dashboardPagesEvent(value) ??
+    customWidgetsEvent(value) ??
     hostAppearanceEvent(value) ??
     remoteChatContentEvent(value) ??
     hostRestartEvent(value) ??

@@ -48,6 +48,13 @@ export const messages = {
   "sitePage.connect.restartHint": "In MyBot, apri {marketplace}, poi {apps}, poi {name}, e seleziona {connect}.",
   "sitePage.connect.notOpened":
     "Avvia MyBot, poi riprova. Se MyBot non è su questo computer, scaricalo e connetti {name} dall’app.",
+  "sitePage.mcpReturn.sending": "Invio dell’accesso a MyBot…",
+  "sitePage.mcpReturn.sent": "La tua scheda di MyBot completa l’accesso. Puoi chiudere questa scheda.",
+  "sitePage.mcpReturn.pasteTitle": "Completa l’accesso in MyBot",
+  "sitePage.mcpReturn.pasteBody":
+    "Nessuna scheda di MyBot in questo browser ha ricevuto questo accesso. Copia questo indirizzo e incollalo nella finestra di accesso di MyBot.",
+  "sitePage.mcpReturn.copy": "Copia indirizzo",
+  "sitePage.mcpReturn.copied": "Indirizzo copiato",
   "sitePage.openApp.title": "Non si è aperto nulla?",
   "sitePage.openApp.dismiss": "Non ora",
   "sitePage.billing.pageTitle": "Fatturazione MyBot",

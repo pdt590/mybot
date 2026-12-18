@@ -36,7 +36,7 @@ const { HostEventsService } = await import("../src/main/host-events-service");
 const { DEFAULT_LOCAL_WEBHOOK_CONFIG, LOCAL_WEBHOOK_SERVER_FILE, LocalWebhookServer } = await import(
   "../src/main/local-webhook-server"
 );
-const { signWebhookBody } = await import("../src/main/webhook-security");
+const { signWebhookBody, webhookUrlToken } = await import("../src/main/webhook-security");
 
 interface Report {
   checks: string[];
@@ -222,6 +222,32 @@ try {
   });
   check("a Standard Webhooks request starts a run", statuses.standard === 202 && (await runs()) === 2, statuses);
 
+  // A sender that cannot sign uses the URL with secret: the token in the path or in a Bearer header.
+  const token = webhookUrlToken(secret);
+  const senderBody = JSON.stringify({ event_id: "sender-1", event: "form.sent", answers: { name: "Ann" } });
+  statuses.urlToken = await post(`${target}/${token}`, {}, senderBody);
+  check("a request to the URL with secret starts a run", statuses.urlToken === 202 && (await runs()) === 3, statuses);
+  statuses.urlTokenRepeat = await post(`${target}/${token}`, {}, senderBody);
+  check("the same sender event ID again is a no-op", statuses.urlTokenRepeat === 200 && (await runs()) === 3, statuses);
+  statuses.bearerForm = await fetch(target, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded", authorization: `Bearer ${token}` },
+    body: "event_id=sender-2&event=form.sent&name=Ann",
+  }).then((response) => response.status);
+  check(
+    "a form body with the token in a Bearer header starts a run",
+    statuses.bearerForm === 202 && (await runs()) === 4,
+    statuses,
+  );
+  statuses.wrongToken = await post(`${target}/${"A".repeat(43)}`, {}, senderBody);
+  check("a wrong URL token is refused", statuses.wrongToken === 401 && (await runs()) === 4, statuses);
+  statuses.signedForm = await fetch(target, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded", ...mybot("delivery-8") },
+    body: "a=1",
+  }).then((response) => response.status);
+  check("a form body with signature headers is refused", statuses.signedForm === 415, statuses);
+
   statuses.text = await fetch(target, {
     method: "POST",
     headers: { "content-type": "text/plain", ...mybot("delivery-5") },
@@ -253,7 +279,7 @@ try {
   );
   const localTarget = `http://127.0.0.1:${nextPort}${new URL(target).pathname}`;
   statuses.moved = await post(localTarget, mybot("delivery-8"));
-  check("the new port takes requests", statuses.moved === 202 && (await runs()) === 3, statuses);
+  check("the new port takes requests", statuses.moved === 202 && (await runs()) === 5, statuses);
   check(
     "the settings file keeps the new settings",
     JSON.parse(await readFile(settingsPath, "utf8")).publicUrl === "https://hooks.example.com/",

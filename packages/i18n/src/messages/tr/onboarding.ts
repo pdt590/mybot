@@ -15,7 +15,7 @@ export const messages = {
   "onboarding.setup.localDescription": "Ajanlar, konuşmalar ve dosyalar bu bilgisayarda durur.",
   "onboarding.setup.remoteDescription": "MyBot ana makinesini çalıştıran kişiden aldığınız daveti kullanın.",
   "onboarding.setup.description":
-    "Bu bilgisayarı kullanabilir ya da başka bir yerde çalışan MyBot ana makinesine bağlanabilirsiniz.",
+    "Bu bilgisayarı kullanabilir ya da başka bir yerde çalışa MyBot ana makinesine bağlanabilirsiniz.",
   "onboarding.setup.back": "Bağlantı seçimine dön",
   "onboarding.setup.signOut": "Çıkış yap",
   "onboarding.setup.eyebrow": "MyBot'u kurma",

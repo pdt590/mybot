@@ -17,6 +17,8 @@ export const messages = {
   "error.voice.transcriptionTimedOut": "De spraaktranscriptie duurde te lang.",
   "error.voice.prepareRequired":
     "Lokale spraaktranscriptie is niet beschikbaar. Voer `bun run voice:prepare` uit en start MyBot opnieuw.",
+  "error.voice.runtimeLoadFailed":
+    "Lokale spraaktranscriptie kon niet starten. Werk MyBot bij, of kies een clouddicteermodel of een spraakserver in Instellingen → Spraak.",
   "error.voice.transcriptionFailed": "MyBot kon deze opname niet transcriberen.",
   "error.voice.notUnderstood":
     "MyBot kon deze opname niet verstaan. Spreek opnieuw of controleer in Instellingen → Spraak de taal en het spraakherkenningsmodel.",

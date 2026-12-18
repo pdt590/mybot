@@ -12,6 +12,8 @@ export const messages = {
   "error.connector.githubOffline":
     "MyBot non riesce a raggiungere GitHub. Controlla la connessione a internet e le impostazioni DNS del computer o del server su cui gira MyBot, poi riprova.",
   "error.connector.githubExpired": "Connessione a GitHub scaduta. Connetti di nuovo GitHub.",
+  "error.connector.githubTooManyAccounts":
+    "MyBot può collegare al massimo {limit} account GitHub. Rimuovi prima un account.",
   "error.connector.githubFileUnreadable": "Il file della connessione a GitHub è illeggibile.",
   "error.connector.githubFileTooLarge": "Il file della connessione a GitHub è troppo grande.",
   "error.connector.nearSignIn": "Accedi a MyBot per usare il wallet crypto.",

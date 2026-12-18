@@ -305,6 +305,8 @@ export const messages = {
   "provider.settings.accountsPooledDescription": "{count} di {max}. Gli agenti condividono questi account.",
   "provider.settings.disconnectTitle": "Disconnettere {name}?",
   "provider.settings.disconnectOthers": "Gli altri account {provider} attendono finché non ricolleghi {provider}.",
+  "provider.settings.disconnectBackup":
+    "{agents} useranno un modello di riserva, se ce n’è uno pronto. Altrimenti non potranno funzionare finché non accedi di nuovo.",
   "provider.settings.disconnectLocal":
     "MyBot disconnette {provider} su questo computer. Anche la CLI {provider} nel terminale viene disconnessa.",
   "provider.settings.disconnectHost": "MyBot disconnette {provider} sul server.",

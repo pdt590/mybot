@@ -40,9 +40,14 @@ export const messages = {
   "sitePage.connect.failure.tabClosed":
     "發起 {name} 連線的那個 MyBot 分頁沒有應答。請在瀏覽器裡開啟 MyBot，重新連線 {name}。",
   "sitePage.connect.failure.failed": "{name} 沒有完成連線。請重試。",
-  "sitePage.connect.restartHint":
-    "在 MyBot 中開啟「{marketplace}」，再開啟「{apps}」，然後開啟「{name}」並選擇「{connect}」。",
+  "sitePage.connect.restartHint": "在 MyBot 中，依次開啟{marketplace}、{apps}、{name}，然後選擇{connect}。",
   "sitePage.connect.notOpened": "請啟動 MyBot，然後重試。如果這台電腦上沒有 MyBot，請下載它，並在應用中連線 {name}。",
+  "sitePage.mcpReturn.sending": "正在將登入傳送到 MyBot…",
+  "sitePage.mcpReturn.sent": "你的 MyBot 分頁會完成登入。你可以關閉此分頁。",
+  "sitePage.mcpReturn.pasteTitle": "在 MyBot 中完成登入",
+  "sitePage.mcpReturn.pasteBody": "此瀏覽器中沒有 MyBot 分頁接收此登入。請複製此地址，並貼上到 MyBot 的登入視窗中。",
+  "sitePage.mcpReturn.copy": "複製地址",
+  "sitePage.mcpReturn.copied": "地址已複製",
   "sitePage.openApp.title": "沒有反應？",
   "sitePage.openApp.dismiss": "以後再說",
   "sitePage.billing.pageTitle": "MyBot 的帳單",

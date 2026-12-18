@@ -16,6 +16,8 @@ export const messages = {
   "error.voice.transcriptionTimedOut": "Ses yazıya dökme zaman aşımına uğradı.",
   "error.voice.prepareRequired":
     "Yerel ses yazıya dökme kullanılamıyor. `bun run voice:prepare` komutunu çalıştırıp MyBot'u yeniden başlatın.",
+  "error.voice.runtimeLoadFailed":
+    "Yerel ses yazıya dökme başlatılamadı. MyBot'u güncelleyin veya Ayarlar → Ses bölümünde bir bulut dikte modeli ya da bir ses sunucusu seçin.",
   "error.voice.transcriptionFailed": "MyBot bu kaydı yazıya dökemedi.",
   "error.voice.notUnderstood":
     "MyBot bu kaydı anlayamadı. Yeniden konuşun veya Ayarlar → Ses bölümünde dili ve konuşma tanıma modelini kontrol edin.",

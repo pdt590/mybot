@@ -4,9 +4,13 @@ import type { messages as source } from "../en/computerUse";
 export const messages = {
   "computerUse.permission.screenRecording.title": "تسجيل الشاشة",
   "computerUse.permission.screenRecording.description": "يسمح لـ MyBot برؤية نوافذ التطبيقات.",
+  "computerUse.permission.screenRecording.stillMissing":
+    "إذا كان المفتاح قيد التشغيل بالفعل، فأزل MyBot من «تسجيل الشاشة وصوت النظام» باستخدام − ثم أضفه مرة أخرى. بعد ذلك، أعد تشغيل MyBot.",
   "computerUse.permission.screenRecording.pane": "تسجيل الشاشة وصوت النظام",
   "computerUse.permission.accessibility.title": "إمكانية الوصول",
   "computerUse.permission.accessibility.description": "يسمح لـ MyBot بالنقر والكتابة.",
+  "computerUse.permission.accessibility.stillMissing":
+    "إذا كان المفتاح قيد التشغيل بالفعل، فأزل MyBot من «إمكانية الوصول» باستخدام − ثم أضفه مرة أخرى.",
   "computerUse.permission.accessibility.pane": "إمكانية الوصول",
   "computerUse.error.check": "تعذّر على MyBot التحقق من التحكم في الحاسوب.",
   "computerUse.error.openSettings": "تعذّر على MyBot فتح إعدادات النظام.",

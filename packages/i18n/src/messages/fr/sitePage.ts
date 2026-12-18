@@ -50,6 +50,13 @@ export const messages = {
     "Dans MyBot, ouvrez {marketplace}, puis {apps}, puis {name}, et sélectionnez {connect}.",
   "sitePage.connect.notOpened":
     "Lancez MyBot, puis réessayez. Si MyBot n’est pas sur cet ordinateur, téléchargez-le et connectez {name} depuis l’app.",
+  "sitePage.mcpReturn.sending": "Envoi de la connexion à MyBot…",
+  "sitePage.mcpReturn.sent": "Votre onglet MyBot termine la connexion. Vous pouvez fermer cet onglet.",
+  "sitePage.mcpReturn.pasteTitle": "Terminez la connexion dans MyBot",
+  "sitePage.mcpReturn.pasteBody":
+    "Aucun onglet MyBot de ce navigateur n’a reçu cette connexion. Copiez cette adresse et collez-la dans la fenêtre de connexion d’MyBot.",
+  "sitePage.mcpReturn.copy": "Copier l’adresse",
+  "sitePage.mcpReturn.copied": "Adresse copiée",
   "sitePage.openApp.title": "Rien ne s’est ouvert ?",
   "sitePage.openApp.dismiss": "Plus tard",
   "sitePage.billing.pageTitle": "Facturation MyBot",

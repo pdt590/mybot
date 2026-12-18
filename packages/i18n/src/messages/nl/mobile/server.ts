@@ -614,17 +614,13 @@ export const messages = {
   "mobile.server.settings.voiceModelDownload": "Downloaden",
   "mobile.server.settings.voiceModelCancel": "Download stoppen",
   "mobile.server.settings.voiceModelRemove": "Verwijderen",
-  "mobile.server.settings.keySection": "Serversleutel",
-  "mobile.server.settings.keyChanged": "Laatste wijziging",
+  "mobile.server.settings.keyChanged": "Laatste sleutelwijziging",
   "mobile.server.settings.keyChange": "Sleutel wijzigen",
   "mobile.server.settings.keyChanging": "Sleutel wijzigen…",
   "mobile.server.settings.keyConfirmTitle": "Sleutel van {name} wijzigen?",
   "mobile.server.settings.keyConfirmBody":
     "De server maakt een nieuwe sleutel. De huidige en de nieuwe sleutel ondertekenen allebei de wijziging, dus gekoppelde apps blijven gekoppeld en gaan bij de volgende verbinding over op de nieuwe sleutel. Mobile Connect-links van vóór de wijziging werken niet meer. Doe dit als het sleutelbestand van de server is gekopieerd of gelekt.",
   "mobile.server.settings.keyConfirm": "Wijzigen",
-  "mobile.server.settings.keyDescription":
-    "Wijzig de sleutel als het sleutelbestand van de server is gekopieerd of gelekt. Leden blijven gekoppeld.",
-  "mobile.server.settings.keySigned": "De vorige en de nieuwe sleutel hebben deze wijziging ondertekend.",
   "mobile.server.settings.keyChangedNow":
     "Serversleutel gewijzigd. Apps van leden gaan bij de volgende verbinding over op de nieuwe sleutel.",
   "mobile.server.settings.keyFollowing":
@@ -1184,7 +1180,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.groupAdded": "Toegevoegd",
   "mobile.server.connectors.whatsapp.requestsTitle": "Verzoeken voor {number}",
   "mobile.server.connectors.whatsapp.requestsDescription":
-    "Deze mensen schreven naar het nummer en kregen een code. Keur een persoon alleen goed als die je dezelfde code gaf.",
+    "Deze mensen schreven naar het nummer en kregen een code. Keur een persoon alleen goed als die je dezelfde code gaf. Als je een verzoek weigert, kan de persoon opnieuw schrijven en een nieuwe code krijgen.",
   "mobile.server.connectors.whatsapp.requestsEmpty": "Geen verzoeken.",
   "mobile.server.connectors.whatsapp.requestDetail": "Code {code} · {number}",
   "mobile.server.connectors.whatsapp.approve": "Goedkeuren",
@@ -1676,23 +1672,16 @@ export const messages = {
   "mobile.server.roles.gone": "Deze rol bestaat niet meer.",
   "mobile.server.roles.everyone": "Iedereen",
   "mobile.server.roles.everyoneHint": "Elk lid krijgt deze toegang tot elke agent.",
-  "mobile.server.roles.roleHint":
-    "Leden met deze rol krijgen deze toegang ook. Een lid krijgt de hoogste toegang van Iedereen en van zijn rollen.",
   "mobile.server.roles.title": "Rollen",
   "mobile.server.roles.empty": "Geen rollen. Tik op + om een rol te maken.",
   "mobile.server.roles.assignHint": "Open het lid in Leden om een lid een rol te geven.",
   "mobile.server.roles.create": "Rol maken",
-  "mobile.server.roles.newRole": "Nieuwe rol",
   "mobile.server.roles.name": "Naam van rol",
   "mobile.server.roles.agents": "Agents",
   "mobile.server.roles.noAgents": "Deze server heeft geen agents.",
   "mobile.server.roles.agentCount": { one: "{count} agent", other: "{count} agents" },
   "mobile.server.roles.memberCount": { one: "{count} lid", other: "{count} leden" },
   "mobile.server.roles.agentLevel": "Toegang van {role} tot {agent}",
-  "mobile.server.roles.changeInEveryone": "Wijzigen in Iedereen",
-  "mobile.server.roles.setAll": "Alles instellen",
-  "mobile.server.roles.setAllLabel": "Alles instellen: toegang van {role} tot alle agents",
-  "mobile.server.roles.mixed": "Gemengd",
   "mobile.server.roles.delete": "Rol verwijderen",
   "mobile.server.roles.deleteTitle": "{name} verwijderen?",
   "mobile.server.roles.deleteBody": "Leden met deze rol verliezen de agents die deze rol hun geeft.",
@@ -1998,4 +1987,15 @@ export const messages = {
   "mobile.server.googleApps.app.gmail": "Gmail",
   "mobile.server.googleApps.app.calendar": "Google Calendar",
   "mobile.server.googleApps.app.drive": "Google Drive",
+  "mobile.server.settings.keySection": "Serversleutel",
+  "mobile.server.settings.keyDescription":
+    "Wijzig de sleutel als het sleutelbestand van de server is gekopieerd of gelekt. Leden blijven gekoppeld.",
+  "mobile.server.settings.keySigned": "De vorige en de nieuwe sleutel hebben deze wijziging ondertekend.",
+  "mobile.server.roles.roleHint":
+    "Leden met deze rol krijgen deze toegang ook. Een lid krijgt de hoogste toegang van Iedereen en van zijn rollen.",
+  "mobile.server.roles.newRole": "Nieuwe rol",
+  "mobile.server.roles.changeInEveryone": "Wijzigen in Iedereen",
+  "mobile.server.roles.setAll": "Alles instellen",
+  "mobile.server.roles.setAllLabel": "Alles instellen: toegang van {role} tot alle agents",
+  "mobile.server.roles.mixed": "Gemengd",
 } as const satisfies PartialTranslation<typeof source>;

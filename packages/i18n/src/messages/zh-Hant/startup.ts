@@ -21,6 +21,11 @@ export const messages = {
   "startup.newerDataLoopTitle": "最新版本的 MyBot 未能開啟",
   "startup.newerDataLoopBody":
     "較新版本的 MyBot 儲存了你的資料，此版本（{version}）無法開啟這些資料。MyBot {loopVersion} 連續多次在開啟前停止，因此不會再次安裝它。\n\n請在有比 {loopVersion} 更新的版本時安裝它。如需幫助，請開啟指南。\n\n你的本機資料未被重置或覆蓋。",
+  "startup.windowBlockedTitle": "MyBot 無法開啟視窗",
+  "startup.windowBlockedBody":
+    "這台電腦上的安全軟體可能停止了 MyBot 視窗。請安裝最新版本的 MyBot，然後重新啟動。如果 MyBot 仍然無法開啟，請在安全軟體中將 MyBot.exe 新增為受信任的應用程式。Windows 安全中心的智慧應用控制沒有此設定。\n\n你的本機資料未被重置或覆蓋。",
+  "startup.windowBlockedUpdatingBody":
+    "這台電腦上的安全軟體可能停止了 MyBot 視窗。MyBot 將安裝最新版本，然後重新開啟。\n\n你的本機資料未被重置或覆蓋。",
   "startup.recoveryWindowTitle": "MyBot 恢復",
   "startup.recoveryTitle": "MyBot 未能開啟",
   "startup.recoveryBody": {

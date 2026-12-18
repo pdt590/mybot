@@ -16,6 +16,8 @@ export const messages = defineMessages("error.voice", {
   "error.voice.transcriptionTimedOut": "Voice transcription timed out.",
   "error.voice.prepareRequired":
     "Local voice transcription is unavailable. Run `bun run voice:prepare` and restart MyBot.",
+  "error.voice.runtimeLoadFailed":
+    "Local voice transcription could not start. Update MyBot, or choose a cloud dictation model or a voice server in Settings → Voice.",
   "error.voice.transcriptionFailed": "MyBot could not transcribe this recording.",
   "error.voice.notUnderstood":
     "MyBot could not understand this recording. Speak again, or check the language and the speech recognition model in Settings → Voice.",

@@ -600,17 +600,13 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.settings.voiceModelDownload": "Download",
   "mobile.server.settings.voiceModelCancel": "Stop download",
   "mobile.server.settings.voiceModelRemove": "Remove",
-  "mobile.server.settings.keySection": "Server key",
-  "mobile.server.settings.keyChanged": "Last change",
+  "mobile.server.settings.keyChanged": "Last key change",
   "mobile.server.settings.keyChange": "Change key",
   "mobile.server.settings.keyChanging": "Changing key…",
   "mobile.server.settings.keyConfirmTitle": "Change the key of {name}?",
   "mobile.server.settings.keyConfirmBody":
     "The server makes a new key. The current key and the new key both sign the change, so paired apps stay paired and change to the new key when they connect again. Mobile Connect links from before the change stop working. Do this if the key file of the server was copied or exposed.",
   "mobile.server.settings.keyConfirm": "Change key",
-  "mobile.server.settings.keyDescription":
-    "Change the key if the key file of the server was copied or exposed. Members stay paired.",
-  "mobile.server.settings.keySigned": "The previous key and the new key both signed this change.",
   "mobile.server.settings.keyChangedNow":
     "Server key changed. Apps of members change to the new key when they connect again.",
   "mobile.server.settings.keyFollowing":
@@ -1327,7 +1323,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.connectors.whatsapp.groupAdded": "Added",
   "mobile.server.connectors.whatsapp.requestsTitle": "Requests for {number}",
   "mobile.server.connectors.whatsapp.requestsDescription":
-    "These people wrote to the number and got a code. Approve a person only when they gave you the same code.",
+    "These people wrote to the number and got a code. Approve a person only when they gave you the same code. When you deny a request, the person can write again to get a new code.",
   "mobile.server.connectors.whatsapp.requestsEmpty": "No requests.",
   "mobile.server.connectors.whatsapp.requestDetail": "Code {code} · {number}",
   "mobile.server.connectors.whatsapp.approve": "Approve",
@@ -1985,23 +1981,16 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.roles.gone": "This role no longer exists.",
   "mobile.server.roles.everyone": "Everyone",
   "mobile.server.roles.everyoneHint": "Every member gets this access to each agent.",
-  "mobile.server.roles.roleHint":
-    "Members with this role get this access too. A member gets the highest access of Everyone and of their roles.",
   "mobile.server.roles.title": "Roles",
   "mobile.server.roles.empty": "No roles. Tap + to create a role.",
   "mobile.server.roles.assignHint": "To give a role to a member, open the member in Members.",
   "mobile.server.roles.create": "Create role",
-  "mobile.server.roles.newRole": "New role",
   "mobile.server.roles.name": "Role name",
   "mobile.server.roles.agents": "Agents",
   "mobile.server.roles.noAgents": "This server has no agents.",
   "mobile.server.roles.agentCount": { one: "{count} agent", other: "{count} agents" },
   "mobile.server.roles.memberCount": { one: "{count} member", other: "{count} members" },
   "mobile.server.roles.agentLevel": "Access of {role} to {agent}",
-  "mobile.server.roles.changeInEveryone": "Change in Everyone",
-  "mobile.server.roles.setAll": "Set all",
-  "mobile.server.roles.setAllLabel": "Set all: access of {role} to all agents",
-  "mobile.server.roles.mixed": "Mixed",
   "mobile.server.roles.delete": "Delete role",
   "mobile.server.roles.deleteTitle": "Delete {name}?",
   "mobile.server.roles.deleteBody": "Members with this role lose the agents that it gives them.",
@@ -2295,4 +2284,15 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.googleApps.app.gmail": "Gmail",
   "mobile.server.googleApps.app.calendar": "Google Calendar",
   "mobile.server.googleApps.app.drive": "Google Drive",
+  "mobile.server.settings.keySection": "Server key",
+  "mobile.server.settings.keyDescription":
+    "Change the key if the key file of the server was copied or exposed. Members stay paired.",
+  "mobile.server.settings.keySigned": "The previous key and the new key both signed this change.",
+  "mobile.server.roles.roleHint":
+    "Members with this role get this access too. A member gets the highest access of Everyone and of their roles.",
+  "mobile.server.roles.newRole": "New role",
+  "mobile.server.roles.changeInEveryone": "Change in Everyone",
+  "mobile.server.roles.setAll": "Set all",
+  "mobile.server.roles.setAllLabel": "Set all: access of {role} to all agents",
+  "mobile.server.roles.mixed": "Mixed",
 });

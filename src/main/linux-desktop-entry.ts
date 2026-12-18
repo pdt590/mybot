@@ -17,7 +17,8 @@ const logger = createOpenBotLogger("linux-desktop-entry");
  * so a window groups with this entry. MyBot: `mybot.desktop`. Earlier MyBot builds wrote
  * `openbot.desktop`; `installLinuxDesktopEntry` removes that entry when it starts this copy.
  */
-const DESKTOP_FILE_NAME = "mybot.desktop";
+export const LINUX_DESKTOP_APP_ID = "mybot";
+const DESKTOP_FILE_NAME = `${LINUX_DESKTOP_APP_ID}.desktop`;
 const LEGACY_DESKTOP_FILE_NAME = "openbot.desktop";
 const ICON_NAME = "mybot";
 const THEME_ICON_PIXELS = 256;

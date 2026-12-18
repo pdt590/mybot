@@ -31,6 +31,7 @@ import {
   ANALYTICS_SCHEMA_VERSION,
   configureDesktopReports,
   configureErrorReports,
+  setReportsTelemetry,
   webAnalyticsInstallId,
 } from "./error-reports";
 import { marketplacePlugins } from "./features/settings/marketplace-plugin-source";
@@ -885,6 +886,8 @@ class DesktopAnalytics {
   #client: OpenPanelClient | null = null;
   #anonymousClient: OpenPanelClient | null = null;
   #disabled = false;
+  #telemetryKnown = false;
+  #telemetryOff = false;
   #trackingEnabled = true;
   #installId: string | null = null;
   #identity: AnalyticsIdentity | null = null;
@@ -901,6 +904,7 @@ class DesktopAnalytics {
   }
 
   configure(appInfo: AppInfo): boolean {
+    if (!this.#telemetryKnown) this.setTelemetryOff(appInfo.telemetryOff === true, appInfo.analyticsInstallId ?? null);
     configureDesktopReports(appInfo, this.#trackingEnabled, this.#identity);
     if (this.#client) return true;
     if (!shouldEnableDesktopAnalytics(appInfo, this.#productionBuild)) {
@@ -915,7 +919,6 @@ class DesktopAnalytics {
       };
       const client = this.#createClient(clientOptions);
       const anonymousClient = this.#createClient(clientOptions);
-      this.#installId = appInfo.analyticsInstallId ?? null;
       const globalProperties = {
         __referrer: "",
         surface: "desktop",
@@ -995,6 +998,22 @@ class DesktopAnalytics {
     this.setUser(null);
   }
 
+  setTelemetryOff(off: boolean, installId: string | null): void {
+    this.#telemetryKnown = true;
+    this.#telemetryOff = off;
+    this.#installId = off ? null : installId;
+    setReportsTelemetry(off, this.#installId);
+    if (!off) {
+      if (this.#trackingEnabled && this.#identity) this.#identifyClient(this.#identity);
+      return;
+    }
+    this.#pending = [];
+    this.#clientQueue.operations = [];
+    this.#anonymousQueue.operations = [];
+    this.#enqueue(this.#clientQueue, "clear", () => this.#client?.clear());
+    this.#enqueue(this.#anonymousQueue, "clear", () => this.#anonymousClient?.clear());
+  }
+
   setTrackingEnabled(enabled: boolean, options: { recordOptOut?: boolean } = {}): void {
     if (this.#trackingEnabled === enabled) return;
     this.#trackingEnabled = enabled;
@@ -1040,7 +1059,7 @@ class DesktopAnalytics {
     properties: DesktopAnalyticsEvents[Name],
     accountId: string | null,
   ): void {
-    if (this.#disabled) return;
+    if (this.#disabled || this.#telemetryOff) return;
     const profileId = this.#trackingEnabled ? accountId : null;
     const sanitized = sanitizeDesktopAnalyticsEvent(name, properties);
     if (!this.#client) {
@@ -1057,6 +1076,7 @@ class DesktopAnalytics {
     profileId: string | null,
     timestamp?: string,
   ): void {
+    if (this.#telemetryOff) return;
     const subject = profileId ?? (this.#trackingEnabled ? null : this.#installId);
     if (!subject && !this.#trackingEnabled) return;
     const client = profileId ? this.#client : this.#anonymousClient;
@@ -1078,6 +1098,7 @@ class DesktopAnalytics {
   }
 
   #identifyClient(user: AnalyticsIdentity): void {
+    if (this.#telemetryOff) return;
     this.#enqueue(this.#clientQueue, "identify", () =>
       this.#client?.identify({ profileId: user.id, email: user.email }),
     );

@@ -616,17 +616,13 @@ export const messages = {
   "mobile.server.settings.voiceModelDownload": "İndir",
   "mobile.server.settings.voiceModelCancel": "İndirmeyi durdur",
   "mobile.server.settings.voiceModelRemove": "Kaldır",
-  "mobile.server.settings.keySection": "Sunucu anahtarı",
-  "mobile.server.settings.keyChanged": "Son değişiklik",
+  "mobile.server.settings.keyChanged": "Son anahtar değişikliği",
   "mobile.server.settings.keyChange": "Anahtarı değiştir",
   "mobile.server.settings.keyChanging": "Anahtar değiştiriliyor…",
   "mobile.server.settings.keyConfirmTitle": "{name} anahtarı değiştirilsin mi?",
   "mobile.server.settings.keyConfirmBody":
     "Sunucu yeni bir anahtar oluşturur. Geçerli anahtar ve yeni anahtar değişikliği birlikte imzalar; bu yüzden eşlenmiş uygulamalar eşli kalır ve yeniden bağlandıklarında yeni anahtara geçer. Değişiklikten önceki Mobile Connect bağlantıları çalışmaz. Sunucunun anahtar dosyası kopyalandıysa veya açığa çıktıysa bunu yapın.",
   "mobile.server.settings.keyConfirm": "Değiştir",
-  "mobile.server.settings.keyDescription":
-    "Sunucunun anahtar dosyası kopyalandıysa veya açığa çıktıysa anahtarı değiştirin. Üyeler eşli kalır.",
-  "mobile.server.settings.keySigned": "Önceki anahtar ve yeni anahtar bu değişikliği imzaladı.",
   "mobile.server.settings.keyChangedNow":
     "Sunucu anahtarı değiştirildi. Üyelerin uygulamaları yeniden bağlandıklarında yeni anahtara geçer.",
   "mobile.server.settings.keyFollowing":
@@ -1209,7 +1205,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.groupAdded": "Eklendi",
   "mobile.server.connectors.whatsapp.requestsTitle": "{number} için istekler",
   "mobile.server.connectors.whatsapp.requestsDescription":
-    "Bu kişiler numaraya yazdı ve bir kod aldı. Bir kişiyi yalnızca size aynı kodu verdiyse onaylayın.",
+    "Bu kişiler numaraya yazdı ve bir kod aldı. Bir kişiyi yalnızca size aynı kodu verdiyse onaylayın. Bir isteği reddederseniz kişi yeni bir kod almak için yeniden yazabilir.",
   "mobile.server.connectors.whatsapp.requestsEmpty": "İstek yok.",
   "mobile.server.connectors.whatsapp.requestDetail": "Kod {code} · {number}",
   "mobile.server.connectors.whatsapp.approve": "Onayla",
@@ -1697,23 +1693,16 @@ export const messages = {
   "mobile.server.roles.gone": "Bu rol artık yok.",
   "mobile.server.roles.everyone": "Herkes",
   "mobile.server.roles.everyoneHint": "Her üye her ajana bu erişime sahip olur.",
-  "mobile.server.roles.roleHint":
-    "Bu role sahip üyeler de bu erişime sahip olur. Bir üye, Herkes ve kendi rolleri arasındaki en yüksek erişimi alır.",
   "mobile.server.roles.title": "Roller",
   "mobile.server.roles.empty": "Rol yok. Rol oluşturmak için + simgesine dokunun.",
   "mobile.server.roles.assignHint": "Bir üyeye rol vermek için onu Üyeler'de açın.",
   "mobile.server.roles.create": "Rol oluştur",
-  "mobile.server.roles.newRole": "Yeni rol",
   "mobile.server.roles.name": "Rol adı",
   "mobile.server.roles.agents": "Ajanlar",
   "mobile.server.roles.noAgents": "Bu sunucuda ajan yok.",
   "mobile.server.roles.agentCount": { one: "{count} ajan", other: "{count} ajan" },
   "mobile.server.roles.memberCount": { one: "{count} üye", other: "{count} üye" },
   "mobile.server.roles.agentLevel": "{role} rolünün {agent} erişimi",
-  "mobile.server.roles.changeInEveryone": "Herkes'te değiştir",
-  "mobile.server.roles.setAll": "Tümünü ayarla",
-  "mobile.server.roles.setAllLabel": "Tümünü ayarla: {role} rolünün tüm ajanlara erişimi",
-  "mobile.server.roles.mixed": "Karışık",
   "mobile.server.roles.delete": "Rolü sil",
   "mobile.server.roles.deleteTitle": "{name} silinsin mi?",
   "mobile.server.roles.deleteBody": "Bu role sahip üyeler, rolün verdiği ajanları kaybeder.",
@@ -2012,4 +2001,15 @@ export const messages = {
   "mobile.server.googleApps.app.gmail": "Gmail",
   "mobile.server.googleApps.app.calendar": "Google Calendar",
   "mobile.server.googleApps.app.drive": "Google Drive",
+  "mobile.server.settings.keySection": "Sunucu anahtarı",
+  "mobile.server.settings.keyDescription":
+    "Sunucunun anahtar dosyası kopyalandıysa veya açığa çıktıysa anahtarı değiştirin. Üyeler eşli kalır.",
+  "mobile.server.settings.keySigned": "Önceki anahtar ve yeni anahtar bu değişikliği imzaladı.",
+  "mobile.server.roles.roleHint":
+    "Bu role sahip üyeler de bu erişime sahip olur. Bir üye, Herkes ve kendi rolleri arasındaki en yüksek erişimi alır.",
+  "mobile.server.roles.newRole": "Yeni rol",
+  "mobile.server.roles.changeInEveryone": "Herkes'te değiştir",
+  "mobile.server.roles.setAll": "Tümünü ayarla",
+  "mobile.server.roles.setAllLabel": "Tümünü ayarla: {role} rolünün tüm ajanlara erişimi",
+  "mobile.server.roles.mixed": "Karışık",
 } as const satisfies PartialTranslation<typeof source>;

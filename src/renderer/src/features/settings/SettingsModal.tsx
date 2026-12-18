@@ -37,6 +37,7 @@ import { createLicenseStore } from "@openbot/ui/features/billing/license-store";
 import { CreditActivitySection } from "@openbot/ui/features/credits/CreditActivitySection";
 import { CreditsSection } from "@openbot/ui/features/credits/CreditsSection";
 import { createCreditsStore } from "@openbot/ui/features/credits/credits-store";
+import { type FollowUpSettingsAction, FollowUpSettingsPanel } from "@openbot/ui/features/follow-ups/FollowUpsPanel";
 import type { AccountDeletionCalls } from "@openbot/ui/features/settings/AccountDeletionRow";
 import type { GeneralSettingsValue } from "@openbot/ui/features/settings/app-settings";
 import type { ExtensionSignInSnoozeCalls } from "@openbot/ui/features/settings/ExtensionSignInSnoozeRow";
@@ -66,7 +67,7 @@ import { createProfileActivityStore } from "./profile-activity-store";
 import { renderProfileShareImage } from "./profile-share-image";
 import { type AgentDockSettingsModel, SettingsAgentDockTab } from "./SettingsAgentDockTab";
 import { SettingsDynamicIslandTab } from "./SettingsDynamicIslandTab";
-import { SettingsGeneralTab } from "./SettingsGeneralTab";
+import { SettingsGeneralTab, type TelemetrySwitchValue } from "./SettingsGeneralTab";
 import { SettingsKeyboardTab } from "./SettingsKeyboardTab";
 import { SettingsNotificationsTab } from "./SettingsNotificationsTab";
 import { SettingsVoiceTab } from "./SettingsVoiceTab";
@@ -74,11 +75,13 @@ import { dynamicIslandSettingsShown, navItem, navItems, type SettingsTab, settin
 import { createSettingsVoiceStore } from "./settings-voice-store";
 
 export interface SettingsModalProps {
+  followUpSettings?: FollowUpSettingsAction | undefined;
   open: boolean;
   value: GeneralSettingsValue;
   onValueChange: (value: GeneralSettingsValue) => void;
   preferencesLoadFailed?: boolean;
   onRetryPreferencesLoad?: () => void;
+  telemetry?: TelemetrySwitchValue | undefined;
   appInfo: AppInfo | null;
   chatWindow?: boolean;
   builtInDisplayGeometry?: DynamicIslandGeometry | undefined;
@@ -136,6 +139,7 @@ export interface SettingsModalProps {
   restoreFocusTarget?: HTMLElement | null;
   initialTab?: SettingsTab | undefined;
   openTab?: SettingsTab | undefined;
+  openRequest?: number;
   page: SettingsPagePlacement | undefined;
 }
 
@@ -209,25 +213,35 @@ export function SettingsModal(props: SettingsModalProps) {
 
   const dynamicIslandShown = () => dynamicIslandSettingsShown(props.appInfo?.platform, props.chatWindow === true);
   createEffect(
-    () => {
-      const tab = props.open ? props.openTab : undefined;
-      // MyBot: the hidden Mobile Connect tab opens General instead.
-      return tab === "hosted-servers" || tab === "billing" || tab === "referral" || tab === "mobile-connect"
-        ? "general"
-        : tab;
-    },
-    (tab) => {
-      if (!tab) return;
-      setActiveTab(tab);
+    () => (props.open && props.openTab ? { tab: props.openTab, request: props.openRequest } : undefined),
+    (target) => {
+      if (!target) return;
+      const tab = target.tab;
+      // MyBot: the hidden Billing, Referral and Mobile Connect tabs open General instead.
+      setActiveTab(
+        tab === "hosted-servers" || tab === "billing" || tab === "referral" || tab === "mobile-connect"
+          ? "general"
+          : tab,
+      );
     },
   );
   const agentDockShown = () =>
     settingsTabShown("agent-dock", { platform: props.appInfo?.platform, chatWindow: props.chatWindow === true }) &&
     props.agentDock !== undefined;
+  createEffect(
+    () => activeTab() === "proactivity" && !props.followUpSettings,
+    (unavailable) => {
+      if (unavailable) setActiveTab("general");
+    },
+  );
   const visibleNavItems = () =>
     navItems.filter(
       (item) =>
-        settingsTabShown(item.value, { platform: props.appInfo?.platform, chatWindow: props.chatWindow === true }) &&
+        settingsTabShown(item.value, {
+          platform: props.appInfo?.platform,
+          chatWindow: props.chatWindow === true,
+          proactivity: props.followUpSettings !== undefined,
+        }) &&
         (item.value !== "agent-dock" || props.agentDock !== undefined),
     );
 
@@ -239,22 +253,8 @@ export function SettingsModal(props: SettingsModalProps) {
       return activeTab();
     },
     onChange(value: string) {
-      if (
-        value === "general" ||
-        value === "appearance" ||
-        value === "app-behavior" ||
-        value === "notifications" ||
-        value === "voice" ||
-        value === "keyboard" ||
-        (value === "dynamic-island" && dynamicIslandShown()) ||
-        (value === "agent-dock" && agentDockShown()) ||
-        value === "computer-use" ||
-        value === "profile" ||
-        // MyBot: no "mobile-connect" (the tab is hidden).
-        value === "updates"
-      ) {
-        setActiveTab(value);
-      }
+      const item = visibleNavItems().find((candidate) => candidate.value === value);
+      if (item) setActiveTab(item.value);
     },
     orientation: "vertical" as const,
     activationMode: "automatic" as const,
@@ -330,6 +330,7 @@ export function SettingsModal(props: SettingsModalProps) {
           </Show>
           <SettingsGeneralTab
             part="general"
+            telemetry={props.telemetry}
             value={props.value}
             variant={props.appInfo?.variant ?? "production"}
             platform={props.appInfo?.platform}
@@ -370,6 +371,14 @@ export function SettingsModal(props: SettingsModalProps) {
             onSetChatColor={props.onSetChatColor}
           />
         </Tabs.Content>
+
+        <Show when={props.followUpSettings}>
+          {(settings) => (
+            <Tabs.Content value="proactivity" class="settings-modal-tab-panel" data-tab="proactivity">
+              <FollowUpSettingsPanel settings={settings()} />
+            </Tabs.Content>
+          )}
+        </Show>
 
         <Tabs.Content value="notifications" class="settings-modal-tab-panel" data-tab="notifications">
           {preferencesLoadError()}

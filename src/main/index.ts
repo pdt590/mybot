@@ -106,6 +106,7 @@ import { customProviderIpcHandlers } from "./ipc/custom-provider-handlers";
 import { registerIpcGroups } from "./ipc/define-ipc-group";
 import { dynamicIslandIpcHandlers } from "./ipc/dynamic-island-handlers";
 import { emailIpcHandlers } from "./ipc/email-handlers";
+import { emailLinkIpcHandlers } from "./ipc/email-link-handlers";
 import { eventsIpcHandlers } from "./ipc/events-handlers";
 import { githubConnectorIpcHandlers } from "./ipc/github-connector-handlers";
 import { hostAdminIpcHandlers } from "./ipc/host-admin-handlers";
@@ -166,8 +167,10 @@ import {
   takeXWaylandRestartMarker,
 } from "./linux-wayland-output";
 import { openLocalServerControl, takeLocalServerChildEnvironment } from "./local-server-child";
+import { hideMacDockWithoutWindow, setDockIcon } from "./mac-dock";
 import { MacHapticFeedback } from "./mac-haptic-feedback";
 import {
+  BlockedWindowError,
   configureApplicationMenu,
   createMainWindowController,
   createMainWindowHolder,
@@ -179,7 +182,7 @@ import {
 } from "./main-window";
 import { ensureMacApplicationPresence, secondLaunchResponse } from "./main-window-state";
 import { MessageLinkRelay, openMessageLink } from "./message-link-relay";
-import { recoverFromNewerDatabase } from "./newer-database-recovery";
+import { recoverFromBlockedWindow, recoverFromNewerDatabase } from "./newer-database-recovery";
 import { removeOrcaPaneEnvironment } from "./orca-pane-environment";
 import { forwardOwnerTransferReloads } from "./owner-transfer-reloads";
 import { flushMainLog, startMainLog } from "./provider-log";
@@ -586,6 +589,7 @@ const {
   closeChatNotifications,
   clearShownNotifications,
   forwardAgentEvent,
+  notifyAgentMessage,
   withdrawSettledNotifications,
   forwardWorkflowNotice,
   forwardBrowserDisplayState,
@@ -751,7 +755,7 @@ function developmentWorktreeIcon(): NativeImage | null {
 
 function showAppIcon(icon: NativeImage): void {
   if (process.platform === "darwin") {
-    app.dock?.setIcon(icon);
+    setDockIcon(icon);
     return;
   }
   if (!appIconColorImage)
@@ -856,7 +860,7 @@ function registerIpcHandlers({
   updater,
   setupFile,
   analyticsPreferences,
-  analyticsInstallId,
+  telemetry,
   updatePreferenceFile,
   requestedUpdate,
   idleRestart,
@@ -883,6 +887,7 @@ function registerIpcHandlers({
   remoteChatContent,
   agentAccess,
   mcpAccess,
+  openbotMcp,
   serverAudit,
   teamStore,
   serverTimezone,
@@ -1004,7 +1009,7 @@ function registerIpcHandlers({
       initializeAgent: () => runCauseEffect(agentInitialization.start()),
       appVariant,
       analyticsCaptureUrl,
-      analyticsInstallId,
+      telemetry,
       dynamicIslandAvailable: dynamicIsland.available,
       getMainWindow: getDialogParent,
       isMainWindow: (sender) => {
@@ -1180,9 +1185,13 @@ function registerIpcHandlers({
     ...marketplaceLinkIpcHandlers({
       takePendingListing: () => takePendingDeepLink("marketplace")?.link ?? null,
     }),
+    ...emailLinkIpcHandlers({
+      takePending: () => takePendingDeepLink("email")?.link ?? null,
+      openInMainWindow: (link) => acceptDeepLink({ kind: "email", link }),
+    }),
     ...memoryIpcHandlers({ service, remoteServers }),
     ...sharedTableIpcHandlers({ service, remoteServers }),
-    ...routineIpcHandlers({ service, remoteServers }),
+    ...routineIpcHandlers({ service, remoteServers, workflows }),
     ...workflowIpcHandlers({
       workflows,
       builder: service,
@@ -1268,6 +1277,7 @@ function registerIpcHandlers({
     ...mcpServerIpcHandlers({
       service,
       mcpAccess,
+      openbotMcp,
       remoteServers,
       startToolRuntimes: () => {
         Effect.runFork(providerRuntimes.ensureToolRuntimes());
@@ -1552,6 +1562,8 @@ function sendDeepLink(window: BrowserWindow, link: RendererDeepLink): boolean {
       return sendToRenderer(window, IPC_ENDPOINTS.agentTemplates.openLink, link.id);
     case "marketplace":
       return sendToRenderer(window, IPC_ENDPOINTS.marketplace.openListing, link.link);
+    case "email":
+      return sendToRenderer(window, IPC_ENDPOINTS.emailLinks.open, link.link);
   }
 }
 
@@ -1705,7 +1717,7 @@ if (!hasSingleInstanceLock) {
         startAttempts?.osShutdown();
       });
       if (process.platform === "darwin" && !localServerChild && !dockShowsBundleIcon)
-        app.dock?.setIcon(developmentWorktreeIcon() ?? appIconPath);
+        setDockIcon(developmentWorktreeIcon() ?? appIconPath);
       if (!(await runCauseEffect(hostAllowsTenantLaunch()))) {
         app.quit();
         return;
@@ -1867,6 +1879,18 @@ if (!hasSingleInstanceLock) {
         }
       };
       service.on("event", onAgentEvent);
+      const stopFollowUps = service.followUps.subscribe((memberId, event, posts) => {
+        if (memberId !== host.channelActor().id) return;
+        forwardAgentEvent(LOCAL_SERVER_ID, event);
+        for (const post of posts)
+          notifyAgentMessage(LOCAL_SERVER_ID, {
+            type: "turn-completed",
+            agentId: post.agentId,
+            threadId: post.threadId,
+            turnId: post.turnId,
+            status: "completed",
+          });
+      });
       let webhookPrincipalId = built.webhookPrincipal();
       built.eventsRuntime.setAccountPrincipal(webhookPrincipalId);
       const refreshWebhookRoutes = (): void => {
@@ -1887,6 +1911,7 @@ if (!hasSingleInstanceLock) {
           built.eventsRuntime.syncRoutes({ all: true });
       };
       teardown.push(0, "event service listeners", () => {
+        stopFollowUps();
         service.off("event", onAgentEvent);
         remoteServers.off("agent", forwardAgentEvent);
         remoteServers.off("changed", forwardServers);
@@ -2080,10 +2105,14 @@ if (!hasSingleInstanceLock) {
           ),
       });
       const tray = backgroundTray;
-      tray.sync(appBehavior.keepRunningInBackground);
+      const syncBackground = () => {
+        tray.sync(appBehavior.keepRunningInBackground);
+        if (!localServerChild) hideMacDockWithoutWindow(appBehavior.hidesDockWithoutWindow);
+      };
+      syncBackground();
       const unsubscribeScreenShortcut =
         process.platform === "darwin" ? built.screenAsk.onShortcutChange(tray.relabel) : null;
-      const unsubscribeBackgroundTray = appBehavior.subscribe(() => tray.sync(appBehavior.keepRunningInBackground));
+      const unsubscribeBackgroundTray = appBehavior.subscribe(syncBackground);
       const showRemoteControl = (memberNames: string[]) => tray.setRemoteControl(memberNames);
       const announceRemoteControl = (memberName: string) => notifyRemoteControlStarted(language.translate, memberName);
       host.on("remoteControlChanged", showRemoteControl);
@@ -2307,6 +2336,11 @@ if (!hasSingleInstanceLock) {
         logger.warn("The quit stopped the start:", toLogValue(error));
         return;
       }
+      if (process.platform !== "darwin" && windowHolder.current?.isDestroyed()) {
+        logger.warn("The main window closed during the start:", toLogValue(error));
+        quitFor("main_window_closed");
+        return;
+      }
       const message = (error instanceof Error ? error.message : String(error)).replace(/[^\P{Cc}\n\t]/gu, "�");
       logger.error("OpenBot failed to start:", toLogValue(error));
       const damagedDatabase = isDamagedDatabaseFailure(error);
@@ -2338,6 +2372,15 @@ if (!hasSingleInstanceLock) {
             loopVersion: startAttempts?.summary().loopVersion ?? null,
           }).catch((recoveryError) => {
             logger.error("The update over newer data failed:", toLogValue(recoveryError));
+            app.quit();
+          });
+          return;
+        }
+        if (error instanceof BlockedWindowError) {
+          const blockedWindow = windowHolder.current;
+          if (blockedWindow && !blockedWindow.isDestroyed()) blockedWindow.hide();
+          recoverFromBlockedWindow({ translate, updater: services?.updater ?? null }).catch((recoveryError) => {
+            logger.error("The update after a blocked window failed:", toLogValue(recoveryError));
             app.quit();
           });
           return;

@@ -623,17 +623,13 @@ export const messages = {
   "mobile.server.settings.voiceModelDownload": "Télécharger",
   "mobile.server.settings.voiceModelCancel": "Arrêter",
   "mobile.server.settings.voiceModelRemove": "Supprimer",
-  "mobile.server.settings.keySection": "Clé du serveur",
-  "mobile.server.settings.keyChanged": "Dernier changement",
+  "mobile.server.settings.keyChanged": "Dernier changement de clé",
   "mobile.server.settings.keyChange": "Changer la clé",
   "mobile.server.settings.keyChanging": "Changement de la clé…",
   "mobile.server.settings.keyConfirmTitle": "Changer la clé de {name} ?",
   "mobile.server.settings.keyConfirmBody":
     "Le serveur crée une nouvelle clé. La clé actuelle et la nouvelle signent toutes deux le changement : les apps associées restent associées et passent à la nouvelle clé à leur prochaine connexion. Les liens Mobile Connect d’avant le changement ne fonctionnent plus. Faites-le si le fichier de clé du serveur a été copié ou exposé.",
   "mobile.server.settings.keyConfirm": "Changer",
-  "mobile.server.settings.keyDescription":
-    "Changez la clé si le fichier de clé du serveur a été copié ou exposé. Les membres restent associés.",
-  "mobile.server.settings.keySigned": "L’ancienne clé et la nouvelle clé ont signé ce changement.",
   "mobile.server.settings.keyChangedNow":
     "Clé du serveur changée. Les apps des membres passent à la nouvelle clé à leur prochaine connexion.",
   "mobile.server.settings.keyFollowing":
@@ -1232,7 +1228,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.groupAdded": "Ajouté",
   "mobile.server.connectors.whatsapp.requestsTitle": "Demandes pour {number}",
   "mobile.server.connectors.whatsapp.requestsDescription":
-    "Ces personnes ont écrit au numéro et ont reçu un code. Approuvez une personne uniquement si elle vous a donné le même code.",
+    "Ces personnes ont écrit au numéro et ont reçu un code. Approuvez une personne uniquement si elle vous a donné le même code. Si vous refusez une demande, la personne peut écrire de nouveau pour recevoir un nouveau code.",
   "mobile.server.connectors.whatsapp.requestsEmpty": "Aucune demande.",
   "mobile.server.connectors.whatsapp.requestDetail": "Code {code} · {number}",
   "mobile.server.connectors.whatsapp.approve": "Approuver",
@@ -1729,23 +1725,16 @@ export const messages = {
   "mobile.server.roles.gone": "Ce rôle n’existe plus.",
   "mobile.server.roles.everyone": "Tout le monde",
   "mobile.server.roles.everyoneHint": "Chaque membre a cet accès à chaque agent.",
-  "mobile.server.roles.roleHint":
-    "Les membres avec ce rôle ont aussi cet accès. Un membre a l’accès le plus élevé de Tout le monde et de ses rôles.",
   "mobile.server.roles.title": "Rôles",
   "mobile.server.roles.empty": "Aucun rôle. Touchez + pour créer un rôle.",
   "mobile.server.roles.assignHint": "Pour donner un rôle à un membre, ouvrez-le dans Membres.",
   "mobile.server.roles.create": "Créer un rôle",
-  "mobile.server.roles.newRole": "Nouveau rôle",
   "mobile.server.roles.name": "Nom du rôle",
   "mobile.server.roles.agents": "Agents",
   "mobile.server.roles.noAgents": "Ce serveur n’a aucun agent.",
   "mobile.server.roles.agentCount": { one: "{count} agent", other: "{count} agents" },
   "mobile.server.roles.memberCount": { one: "{count} membre", other: "{count} membres" },
   "mobile.server.roles.agentLevel": "Accès de {role} à {agent}",
-  "mobile.server.roles.changeInEveryone": "Modifier dans Tout le monde",
-  "mobile.server.roles.setAll": "Tout définir",
-  "mobile.server.roles.setAllLabel": "Tout définir : accès de {role} à tous les agents",
-  "mobile.server.roles.mixed": "Mixte",
   "mobile.server.roles.delete": "Supprimer le rôle",
   "mobile.server.roles.deleteTitle": "Supprimer {name} ?",
   "mobile.server.roles.deleteBody": "Les membres avec ce rôle perdent les agents qu’il leur donne.",
@@ -2053,4 +2042,15 @@ export const messages = {
   "mobile.server.googleApps.app.gmail": "Gmail",
   "mobile.server.googleApps.app.calendar": "Google Calendar",
   "mobile.server.googleApps.app.drive": "Google Drive",
+  "mobile.server.settings.keySection": "Clé du serveur",
+  "mobile.server.settings.keyDescription":
+    "Changez la clé si le fichier de clé du serveur a été copié ou exposé. Les membres restent associés.",
+  "mobile.server.settings.keySigned": "L’ancienne clé et la nouvelle clé ont signé ce changement.",
+  "mobile.server.roles.roleHint":
+    "Les membres avec ce rôle ont aussi cet accès. Un membre a l’accès le plus élevé de Tout le monde et de ses rôles.",
+  "mobile.server.roles.newRole": "Nouveau rôle",
+  "mobile.server.roles.changeInEveryone": "Modifier dans Tout le monde",
+  "mobile.server.roles.setAll": "Tout définir",
+  "mobile.server.roles.setAllLabel": "Tout définir : accès de {role} à tous les agents",
+  "mobile.server.roles.mixed": "Mixte",
 } as const satisfies PartialTranslation<typeof source>;

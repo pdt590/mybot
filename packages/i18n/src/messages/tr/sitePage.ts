@@ -46,6 +46,13 @@ export const messages = {
     "MyBot'ta {marketplace}, ardından {apps}, ardından {name} bölümünü açın ve {connect} seçeneğini seçin.",
   "sitePage.connect.notOpened":
     "MyBot'u başlatın, sonra tekrar deneyin. MyBot bu bilgisayarda yoksa indirin ve {name} bağlantısını uygulamadan kurun.",
+  "sitePage.mcpReturn.sending": "Oturum açma MyBot'a gönderiliyor…",
+  "sitePage.mcpReturn.sent": "MyBot sekmeniz oturum açmayı tamamlıyor. Bu sekmeyi kapatabilirsiniz.",
+  "sitePage.mcpReturn.pasteTitle": "Oturum açmayı MyBot'ta tamamlayın",
+  "sitePage.mcpReturn.pasteBody":
+    "Bu tarayıcıdaki hiçbir MyBot sekmesi bu oturum açmayı almadı. Bu adresi kopyalayıp MyBot'un oturum açma penceresine yapıştırın.",
+  "sitePage.mcpReturn.copy": "Adresi kopyala",
+  "sitePage.mcpReturn.copied": "Adres kopyalandı",
   "sitePage.openApp.title": "Hiçbir şey açılmadı mı?",
   "sitePage.openApp.dismiss": "Şimdi değil",
   "sitePage.billing.pageTitle": "MyBot faturalandırma",
