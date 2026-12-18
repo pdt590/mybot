@@ -23,6 +23,27 @@ export const messages = {
   "settings.codeFont.title": "Fonte do código",
   "settings.codeFont.description": "A fonte do código, dos terminais e dos caminhos de arquivo.",
   "settings.codeFont.default": "Padrão",
+  "settings.textWeight.title": "Espessura do texto",
+  "settings.textWeight.description": "A espessura das letras do texto.",
+  "settings.textWeight.light": "Leve",
+  "settings.textWeight.regular": "Normal",
+  "settings.textWeight.medium": "Média",
+  "settings.letterSpacing.title": "Espaçamento entre letras",
+  "settings.letterSpacing.description": "O espaço entre as letras do texto.",
+  "settings.letterSpacing.tight": "Apertado",
+  "settings.letterSpacing.regular": "Normal",
+  "settings.letterSpacing.wide": "Amplo",
+  "settings.chatTextSize.title": "Tamanho do texto do chat",
+  "settings.chatTextSize.description": "O tamanho do texto das mensagens nos chats.",
+  "settings.chatTextSize.small": "Pequeno",
+  "settings.chatTextSize.regular": "Normal",
+  "settings.chatTextSize.large": "Grande",
+  "settings.chatTextSize.larger": "Maior",
+  "settings.chatLineSpacing.title": "Espaçamento entre linhas do chat",
+  "settings.chatLineSpacing.description": "O espaço entre as linhas das mensagens do chat.",
+  "settings.chatLineSpacing.compact": "Compacto",
+  "settings.chatLineSpacing.regular": "Normal",
+  "settings.chatLineSpacing.relaxed": "Amplo",
   "settings.motion.title": "Movimento",
   "settings.backgroundBlur.title": "Desfoque do fundo",
   "settings.backgroundBlur.description":
@@ -102,6 +123,9 @@ export const messages = {
   "settings.keepRunning.description": "Mantenha as tarefas ativas em execução depois de fechar a janela.",
   "settings.menuBar.title": "Mostrar o MyBot na barra de menus",
   "settings.menuBar.description": "Faça uma pergunta sobre a tela ou abra o MyBot pela barra de menus.",
+  "settings.showInDock.title": "Mostrar o MyBot no Dock",
+  "settings.showInDock.description":
+    "Quando desativado, o ícone no Dock só aparece enquanto uma janela do MyBot estiver aberta.",
   "settings.keepAwake.title": "Manter o computador ativo",
   "settings.keepAwake.description":
     "As rotinas rodam no horário enquanto o computador está ligado na tomada. A tela ainda pode desligar.",
@@ -230,6 +254,10 @@ export const messages = {
     "Ative cada tipo de notificação que você quiser. Este é o padrão para todos os servidores, agentes e canais.",
   "settings.notificationRules.groupNeedsMe": "Quando um agente precisa de mim",
   "settings.notificationRules.groupUpdates": "Atualizações",
+  "settings.notificationRules.groupAgents": "Agentes",
+  "settings.notificationRules.onlyMyAgents": "Só meus agentes",
+  "settings.notificationRules.onlyMyAgentsDetail":
+    "Silencia os agentes que uma função dá só a outros membros. Também silencia as perguntas e aprovações deles.",
   "settings.notificationRules.kindInput": "Perguntas",
   "settings.notificationRules.kindInputDetail": "Um agente pergunta algo e espera.",
   "settings.notificationRules.kindApproval": "Aprovações",
@@ -666,6 +694,8 @@ export const messages = {
   "settings.profile.sessions.kind.hostedServer": "Servidor hospedado",
   "settings.profile.sessions.hostedServerNote":
     "Desconectar encerra a sessão do servidor. Reinicie o servidor para conectá-lo de novo.",
+  "settings.profile.sessions.hostedServerPoolNote":
+    "Este servidor continua conectado. Para excluí-lo, abra Faturamento.",
   "settings.profile.sessions.details": "{kind} · Entrou {signedIn} · Última atividade {lastActive}",
   "settings.profile.sessions.disconnectLabel": "Desconectar a sessão {name} de {signedIn}",
   "settings.profile.sessions.loadFailed": "Não foi possível carregar as sessões da conta. Tente de novo.",
@@ -911,6 +941,7 @@ export const messages = {
   "settings.shortcuts.command.showShortcuts": "Mostrar atalhos de teclado",
   "settings.shortcuts.command.openSettings": "Abrir configurações",
   "settings.shortcuts.command.stopAllAgents": "Parar todos os agentes",
+  "settings.shortcuts.command.switchAgent": "Trocar de agente",
   "settings.shortcuts.command.switchServer": "Trocar de servidor",
   "settings.shortcuts.command.zoom": "Zoom",
   "settings.shortcuts.refused.invalid": "Adicione uma tecla modificadora",
@@ -964,10 +995,13 @@ export const messages = {
     "Mais lento. 30 idiomas, também chinês misturado com inglês. Detecta sozinho o idioma falado.",
   "settings.voice.model.senseVoice.description": "Rápido. Chinês, cantonês, japonês, coreano e inglês.",
   "settings.voice.model.zipformerThai.description": "Rápido. Só tailandês. Download pequeno.",
+  "settings.voice.model.lomasubOpen.description": "Menos erros que o Zipformer Thai. Só tailandês. Mais lento.",
   "settings.voice.language.findsItself":
     "Este modelo detecta sozinho o idioma falado. Para definir um idioma, use o Whisper, o Cohere ou o ElevenLabs.",
   "settings.voice.language.thaiOnly":
     "O Zipformer Thai reconhece só tailandês. Para definir um idioma, use o Whisper, o Cohere ou o ElevenLabs.",
+  "settings.voice.language.lomasubThaiOnly":
+    "O Lomasub-open reconhece só tailandês. Para definir um idioma, use o Whisper, o Cohere ou o ElevenLabs.",
   "settings.voice.languages.title": "Idiomas preferidos",
   "settings.voice.languages.description":
     "Os modelos que conhecem bem esses idiomas aparecem primeiro, como sugeridos.",

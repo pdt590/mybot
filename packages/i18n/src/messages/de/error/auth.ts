@@ -27,6 +27,8 @@ export const messages = {
   "error.auth.codeNotSent": "MyBot konnte den Anmeldecode nicht senden.",
   "error.auth.emailUndeliverable":
     "E-Mails an diese Adresse kommen nicht an. Prüfe die Adresse oder verwende eine andere E-Mail-Adresse.",
+  "error.auth.hostedServerSessionProtected":
+    "Die Sitzung dieses Servers kann nicht getrennt werden. Um den Server zu löschen, öffne Abrechnung.",
   "error.auth.deliveryTimeout":
     "MyBot konnte die Zustellung nicht rechtzeitig bestätigen. Der Code kann noch eintreffen. Prüfe die Zustellung, bevor du ihn erneut sendest.",
   "error.auth.deliveryInterrupted":

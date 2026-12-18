@@ -334,6 +334,8 @@ export const messages = defineMessages("provider", {
   "provider.settings.removeCredentials": "MyBot deletes the sign-in of this account from this computer.",
   "provider.settings.disconnectTitle": "Disconnect {name}?",
   "provider.settings.disconnectOthers": "The other {provider} accounts wait until you connect {provider} again.",
+  "provider.settings.disconnectBackup":
+    "{agents} will use a backup model if one is ready. If not, they cannot run until you sign in again.",
   "provider.settings.disconnectLocal":
     "MyBot signs {provider} out on this computer. The {provider} CLI in your terminal also signs out.",
   "provider.settings.disconnectHost": "MyBot signs {provider} out on the server.",

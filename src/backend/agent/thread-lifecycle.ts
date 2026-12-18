@@ -243,6 +243,7 @@ export interface ThreadLifecycleOptions {
   skillRevision?: () => boolean;
   sectionTeammates?: (agentId: string) => SectionTeammates | null;
   channelThread?: (threadId: string) => boolean;
+  mcpTaskThread?: (threadId: string) => boolean;
   branchThread?: (threadId: string) => boolean;
   importedHistory?: (threadId: string) => boolean;
   asksFirst?: (agentId: string) => boolean;
@@ -280,6 +281,7 @@ export class ThreadLifecycle {
   readonly #skillRevision: () => boolean;
   readonly #sectionTeammates: (agentId: string) => SectionTeammates | null;
   readonly #channelThread: (threadId: string) => boolean;
+  readonly #mcpTaskThread: (threadId: string) => boolean;
   readonly #branchThread: (threadId: string) => boolean;
   readonly #importedHistory: (threadId: string) => boolean;
   readonly #asksFirst: (agentId: string) => boolean;
@@ -329,6 +331,7 @@ export class ThreadLifecycle {
     this.#skillRevision = options.skillRevision ?? (() => false);
     this.#sectionTeammates = options.sectionTeammates ?? (() => null);
     this.#channelThread = options.channelThread ?? (() => false);
+    this.#mcpTaskThread = options.mcpTaskThread ?? (() => false);
     this.#branchThread = options.branchThread ?? (() => false);
     this.#importedHistory = options.importedHistory ?? (() => false);
     this.#asksFirst = options.asksFirst ?? (() => false);
@@ -808,7 +811,7 @@ export class ThreadLifecycle {
     publicThreadId: string,
   ) {
     yield* checkAgentFolders(agent);
-    const mcpServers = this.#agentMcpServers(agent);
+    const mcpServers = this.#agentMcpServers(agent, publicThreadId);
     const toolRuntimes = this.#toolRuntimes();
     const own = yield* this.codexOwnServersEffect(client, mcpServers, toolRuntimes);
     const environment = this.#agentEnvironment();
@@ -1266,7 +1269,8 @@ export class ThreadLifecycle {
     );
   }
 
-  #agentMcpServers(agent: AgentSummary): readonly McpServerConfig[] {
+  #agentMcpServers(agent: AgentSummary, publicThreadId: string): readonly McpServerConfig[] {
+    if (this.#mcpTaskThread(publicThreadId)) return [];
     return agentMcpServers(this.#mcpServers(agent.id), agentComputerUseEnabled(agent));
   }
 
@@ -1321,7 +1325,10 @@ export class ThreadLifecycle {
     if (!client.mcpToolsFixedAtStart?.(sessionId) || this.#conversation.loadedClientFor(sessionId) === client)
       return true;
     const fingerprint = yield* threadStep(() =>
-      this.#mcpSetFingerprint(this.#agentMcpServers(agent), this.#toolRuntimes()),
+      this.#mcpSetFingerprint(
+        this.#agentMcpServers(agent, this.#conversation.publicThreadId(agent.id, sessionId)),
+        this.#toolRuntimes(),
+      ),
     );
     const stored = yield* Effect.result(threadIo(() => readFile(this.toolManifestPath(sessionId), "utf8")));
     if (Result.isSuccess(stored)) return stored.success.split("\n", 1)[0] === fingerprint;
@@ -1354,7 +1361,7 @@ export class ThreadLifecycle {
       return yield* stored.failure;
     }
     yield* checkAgentFolders(agent);
-    const configs = this.#agentMcpServers(agent);
+    const configs = this.#agentMcpServers(agent, this.#conversation.publicThreadId(agent.id, sessionId));
     const toolRuntimes = this.#toolRuntimes();
     const own = yield* this.codexOwnServersEffect(client, configs, toolRuntimes);
     const proxy = yield* this.#proxyFingerprint(configs);
@@ -1546,7 +1553,7 @@ export class ThreadLifecycle {
   ): Effect.fn.Return<DynamicRecord, ThreadOperationFailed> {
     const publicThreadId = this.#conversation.publicThreadId(agent.id, externalThreadId);
     yield* checkAgentFolders(agent);
-    const configs = this.#agentMcpServers(agent);
+    const configs = this.#agentMcpServers(agent, publicThreadId);
     const toolRuntimes = this.#toolRuntimes();
     const instructionsFile = yield* this.#instructionsFile(agent, client);
     const { sharedRoot, ...workspace } = yield* providerWorkspace(
@@ -1759,6 +1766,7 @@ export class ThreadLifecycle {
       method: string,
       params: unknown,
       decoder: ResponseDecoder<T>,
+      retryParams?: () => unknown,
     ) {
       const response = yield* Effect.result(client.request(method, params, decoder).pipe(toThreadOperationFailed));
       if (Result.isSuccess(response)) return response.success;
@@ -1766,7 +1774,8 @@ export class ThreadLifecycle {
       const threadId = getString(params, "threadId");
       if (!threadId) return yield* response.failure;
       yield* this.resumeThread(agent, client, threadId);
-      return yield* client.request(method, params, decoder).pipe(toThreadOperationFailed);
+      const retry = retryParams ? yield* threadStep(retryParams) : params;
+      return yield* client.request(method, retry, decoder).pipe(toThreadOperationFailed);
     },
   );
 

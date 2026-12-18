@@ -21,6 +21,11 @@ export const messages = defineMessages("startup", {
   "startup.newerDataLoopTitle": "The latest MyBot did not open",
   "startup.newerDataLoopBody":
     "A newer version of MyBot saved your data, and this version ({version}) cannot open it. MyBot {loopVersion} stopped before it opened several times in a row, so it is not installed again.\n\nInstall a version newer than {loopVersion} when one is available. To get help, open the guide.\n\nYour local data was not reset or overwritten.",
+  "startup.windowBlockedTitle": "MyBot couldn’t open its window",
+  "startup.windowBlockedBody":
+    "Security software on this computer probably stopped the MyBot window. Install the latest version of MyBot, then start it again. If MyBot still does not open, add MyBot.exe as a trusted application in your security software. Smart App Control in Windows Security has no setting for this.\n\nYour local data was not reset or overwritten.",
+  "startup.windowBlockedUpdatingBody":
+    "Security software on this computer probably stopped the MyBot window. MyBot installs the latest version and then opens again.\n\nYour local data was not reset or overwritten.",
   "startup.recoveryWindowTitle": "MyBot recovery",
   "startup.recoveryTitle": "MyBot did not open",
   "startup.recoveryBody": {

@@ -22,6 +22,7 @@ export const messages = {
   "error.auth.invalidAccountDeletion": "أعادت خدمة الحساب حالة حذف حساب غير صالحة.",
   "error.auth.codeNotSent": "تعذّر على MyBot إرسال رمز تسجيل الدخول.",
   "error.auth.emailUndeliverable": "ارتدّ البريد المرسل إلى هذا العنوان. تحقّق من العنوان أو استخدم بريدًا إلكترونيًا آخر.",
+  "error.auth.hostedServerSessionProtected": "لا يمكن قطع اتصال جلسة هذا الخادم. لحذف الخادم، افتح الفوترة.",
   "error.auth.deliveryTimeout":
     "تعذّر على MyBot تأكيد التسليم في الوقت المحدد. قد يصل الرمز رغم ذلك؛ تحقّق من التسليم قبل الإرسال مرة أخرى.",
   "error.auth.deliveryInterrupted": "انقطع الاتصال قبل أن يؤكد MyBot التسليم. تحقّق من التسليم لتجنّب إرسال رمز آخر.",

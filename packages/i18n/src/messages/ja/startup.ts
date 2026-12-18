@@ -22,6 +22,11 @@ export const messages = {
   "startup.newerDataLoopTitle": "最新の MyBot が開きませんでした",
   "startup.newerDataLoopBody":
     "新しいバージョンの MyBot がデータを保存したため、このバージョン ({version}) では開けません。MyBot {loopVersion} は開く前に何度も続けて停止したため、再インストールしません。\n\n{loopVersion} より新しいバージョンが公開されたら、それをインストールしてください。サポートが必要な場合は、ガイドを開いてください。\n\nローカルデータはリセットも上書きもされていません。",
+  "startup.windowBlockedTitle": "MyBot のウィンドウを開けませんでした",
+  "startup.windowBlockedBody":
+    "このコンピューターのセキュリティソフトが MyBot のウィンドウを停止した可能性があります。最新バージョンの MyBot をインストールしてから、もう一度起動してください。それでも開かない場合は、セキュリティソフトで MyBot.exe を信頼するアプリケーションに追加してください。Windows セキュリティのスマート アプリ コントロールには、この設定はありません。\n\nローカルデータはリセットも上書きもされていません。",
+  "startup.windowBlockedUpdatingBody":
+    "このコンピューターのセキュリティソフトが MyBot のウィンドウを停止した可能性があります。MyBot は最新バージョンをインストールしてから、もう一度開きます。\n\nローカルデータはリセットも上書きもされていません。",
   "startup.recoveryWindowTitle": "MyBot の復旧",
   "startup.recoveryTitle": "MyBot を開けませんでした",
   "startup.recoveryBody": {

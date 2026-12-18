@@ -18,6 +18,8 @@ export const messages = {
   "error.voice.transcriptionTimedOut": "Время ожидания расшифровки голоса истекло.",
   "error.voice.prepareRequired":
     "Локальное распознавание голоса недоступно. Запустите `bun run voice:prepare` и перезапустите MyBot.",
+  "error.voice.runtimeLoadFailed":
+    "Не удалось запустить локальное распознавание голоса. Обновите MyBot или выберите облачную модель диктовки или голосовой сервер в разделе «Настройки» → «Голос».",
   "error.voice.transcriptionFailed": "MyBot не удалось расшифровать эту запись.",
   "error.voice.notUnderstood":
     "MyBot не удалось разобрать эту запись. Скажите ещё раз или проверьте язык и модель распознавания речи в разделе «Настройки» → «Голос».",

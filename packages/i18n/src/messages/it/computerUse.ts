@@ -4,9 +4,13 @@ import type { messages as source } from "../en/computerUse";
 export const messages = {
   "computerUse.permission.screenRecording.title": "Registrazione dello schermo",
   "computerUse.permission.screenRecording.description": "Consente a MyBot di vedere le finestre delle app.",
+  "computerUse.permission.screenRecording.stillMissing":
+    "Se l’interruttore è già attivo, rimuovi MyBot da Registrazione dello schermo e dell’audio di sistema con − e aggiungilo di nuovo. Poi riavvia MyBot.",
   "computerUse.permission.screenRecording.pane": "Registrazione dello schermo e dell’audio di sistema",
   "computerUse.permission.accessibility.title": "Accessibilità",
   "computerUse.permission.accessibility.description": "Consente a MyBot di fare clic e digitare.",
+  "computerUse.permission.accessibility.stillMissing":
+    "Se l’interruttore è già attivo, rimuovi MyBot da Accessibilità con − e aggiungilo di nuovo.",
   "computerUse.permission.accessibility.pane": "Accessibilità",
   "computerUse.error.check": "MyBot non ha potuto verificare il Controllo del computer.",
   "computerUse.error.openSettings": "MyBot non è riuscito ad aprire Impostazioni di Sistema.",

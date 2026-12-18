@@ -4,9 +4,13 @@ import type { messages as source } from "../en/computerUse";
 export const messages = {
   "computerUse.permission.screenRecording.title": "Schermopname",
   "computerUse.permission.screenRecording.description": "Laat MyBot appvensters zien.",
+  "computerUse.permission.screenRecording.stillMissing":
+    "Staat de schakelaar al aan? Verwijder MyBot dan met − uit Scherm- en systeemaudio-opname en voeg het opnieuw toe. Start MyBot daarna opnieuw.",
   "computerUse.permission.screenRecording.pane": "Scherm- en systeemaudio-opname",
   "computerUse.permission.accessibility.title": "Toegankelijkheid",
   "computerUse.permission.accessibility.description": "Laat MyBot klikken en typen.",
+  "computerUse.permission.accessibility.stillMissing":
+    "Staat de schakelaar al aan? Verwijder MyBot dan met − uit Toegankelijkheid en voeg het opnieuw toe.",
   "computerUse.permission.accessibility.pane": "Toegankelijkheid",
   "computerUse.error.check": "MyBot kan Computerbesturing niet controleren.",
   "computerUse.error.openSettings": "MyBot kan Systeeminstellingen niet openen.",

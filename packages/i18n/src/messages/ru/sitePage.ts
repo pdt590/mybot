@@ -48,6 +48,13 @@ export const messages = {
     "В MyBot откройте «{marketplace}», затем «{apps}», затем {name} и выберите «{connect}».",
   "sitePage.connect.notOpened":
     "Запустите MyBot и попробуйте снова. Если MyBot нет на этом компьютере, скачайте его и подключите {name} в приложении.",
+  "sitePage.mcpReturn.sending": "Отправляем вход в MyBot…",
+  "sitePage.mcpReturn.sent": "Ваша вкладка MyBot завершает вход. Эту вкладку можно закрыть.",
+  "sitePage.mcpReturn.pasteTitle": "Завершите вход в MyBot",
+  "sitePage.mcpReturn.pasteBody":
+    "Ни одна вкладка MyBot в этом браузере не получила этот вход. Скопируйте этот адрес и вставьте его в окно входа MyBot.",
+  "sitePage.mcpReturn.copy": "Копировать адрес",
+  "sitePage.mcpReturn.copied": "Адрес скопирован",
   "sitePage.openApp.title": "Ничего не открылось?",
   "sitePage.openApp.dismiss": "Не сейчас",
   "sitePage.billing.pageTitle": "Оплата MyBot",

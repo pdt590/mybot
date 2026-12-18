@@ -4,9 +4,13 @@ import type { messages as source } from "../en/computerUse";
 export const messages = {
   "computerUse.permission.screenRecording.title": "画面収録",
   "computerUse.permission.screenRecording.description": "MyBot がアプリのウィンドウを見られるようにします。",
+  "computerUse.permission.screenRecording.stillMissing":
+    "スイッチがすでにオンの場合は、「画面収録とシステムオーディオ録音」から − で MyBot を削除して、もう一度追加してください。その後、MyBot を再起動してください。",
   "computerUse.permission.screenRecording.pane": "画面収録とシステムオーディオ録音",
   "computerUse.permission.accessibility.title": "アクセシビリティ",
   "computerUse.permission.accessibility.description": "MyBot がクリックや入力をできるようにします。",
+  "computerUse.permission.accessibility.stillMissing":
+    "スイッチがすでにオンの場合は、「アクセシビリティ」から − で MyBot を削除して、もう一度追加してください。",
   "computerUse.permission.accessibility.pane": "アクセシビリティ",
   "computerUse.error.check": "MyBot は Computer Use を確認できませんでした。",
   "computerUse.error.openSettings": "MyBot はシステム設定を開けませんでした。",

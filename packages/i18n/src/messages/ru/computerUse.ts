@@ -4,9 +4,13 @@ import type { messages as source } from "../en/computerUse";
 export const messages = {
   "computerUse.permission.screenRecording.title": "Запись экрана",
   "computerUse.permission.screenRecording.description": "Даёт MyBot возможность видеть окна приложений.",
+  "computerUse.permission.screenRecording.stillMissing":
+    "Если переключатель уже включён, удалите MyBot из «Записи экрана и системного аудио» кнопкой − и добавьте его снова. Затем перезапустите MyBot.",
   "computerUse.permission.screenRecording.pane": "Запись экрана и системного аудио",
   "computerUse.permission.accessibility.title": "Универсальный доступ",
   "computerUse.permission.accessibility.description": "Позволяет MyBot нажимать и вводить текст.",
+  "computerUse.permission.accessibility.stillMissing":
+    "Если переключатель уже включён, удалите MyBot из «Универсального доступа» кнопкой − и добавьте его снова.",
   "computerUse.permission.accessibility.pane": "Универсальный доступ",
   "computerUse.error.check": "MyBot не удалось проверить управление компьютером.",
   "computerUse.error.openSettings": "MyBot не смог открыть системные настройки.",

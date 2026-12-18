@@ -11,6 +11,7 @@ import {
   type RoutineWebhookAgentSecret,
   RoutineWebhookSecretField,
   RoutineWebhookUrlField,
+  routineWebhookSecretUrl,
 } from "./RoutineWebhookEndpoint";
 import { RoutineWebhookEvents } from "./RoutineWebhookEvents";
 
@@ -25,6 +26,7 @@ export interface RoutineWebhookTriggerProps {
   onEventTypeChange: (eventType: string) => void;
   onFiltersChange: (filters: EventFilterDraft[]) => void;
   secret: string | null;
+  urlToken?: string | undefined;
   onSecretDismiss: () => void;
   onRegenerateSecret: () => Promise<void>;
   onUseSenderSecret?: ((secret: string) => Promise<void>) | undefined;
@@ -287,6 +289,7 @@ export function RoutineWebhookTrigger(props: RoutineWebhookTriggerProps) {
               <div class="routine-webhook-inset">
                 <RoutineWebhookSecretField
                   secret={props.secret}
+                  secretUrl={routineWebhookSecretUrl(props.url, props.urlToken)}
                   onSecretDismiss={props.onSecretDismiss}
                   onRegenerateSecret={props.onRegenerateSecret}
                   onUseSenderSecret={senderSecretAction()}

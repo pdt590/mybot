@@ -21,6 +21,8 @@ export const messages = defineMessages("error.auth", {
   "error.auth.invalidAccountDeletion": "The account service returned an invalid account deletion status.",
   "error.auth.codeNotSent": "MyBot could not send the sign-in code.",
   "error.auth.emailUndeliverable": "Email to this address bounced. Check the address or use another email.",
+  "error.auth.hostedServerSessionProtected":
+    "This server’s session cannot be disconnected. To delete the server, open Billing.",
   "error.auth.deliveryTimeout":
     "MyBot could not confirm delivery in time. The code may still arrive; check delivery before sending again.",
   "error.auth.deliveryInterrupted":

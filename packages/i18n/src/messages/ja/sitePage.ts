@@ -46,6 +46,13 @@ export const messages = {
   "sitePage.connect.restartHint": "MyBot で {marketplace}、{apps}、{name} の順に開き、{connect} を選択してください。",
   "sitePage.connect.notOpened":
     "MyBot を起動してから、もう一度お試しください。このコンピューターに MyBot がない場合は、ダウンロードしてアプリから {name} を接続してください。",
+  "sitePage.mcpReturn.sending": "サインインを MyBot に送信しています…",
+  "sitePage.mcpReturn.sent": "MyBot のタブがサインインを完了します。このタブは閉じてかまいません。",
+  "sitePage.mcpReturn.pasteTitle": "MyBot でサインインを完了してください",
+  "sitePage.mcpReturn.pasteBody":
+    "このブラウザーの MyBot タブはこのサインインを受け取りませんでした。このアドレスをコピーして、MyBot のサインイン画面に貼り付けてください。",
+  "sitePage.mcpReturn.copy": "アドレスをコピー",
+  "sitePage.mcpReturn.copied": "アドレスをコピーしました",
   "sitePage.openApp.title": "何も開きませんでしたか?",
   "sitePage.openApp.dismiss": "後で",
   "sitePage.billing.pageTitle": "MyBot の請求",

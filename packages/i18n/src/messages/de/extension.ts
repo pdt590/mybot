@@ -17,7 +17,7 @@ export const messages = {
   "extension.browser.shareTabsDescription":
     "Erlaube Agenten, geöffnete Tab-Titel und Seitenadressen ohne Abfrageparameter zu sehen und vor der Nutzung eines Tabs zu fragen.",
   "extension.signIn.withApp": "An meine MyBot-Apps senden",
-  "extension.signIn.appDescription": "Wir senden eine Anmeldeanfrage an MyBot auf deinem Computer und deinem Handy.",
+  "extension.signIn.appDescription": "Wir senden eine Anmeldeanfrage a MyBot auf deinem Computer und deinem Handy.",
   "extension.signIn.email": "E-Mail",
   "extension.signIn.approveTitle": "Auf deinem Gerät bestätigen",
   "extension.signIn.approveBody": "Öffne MyBot auf einem deiner Geräte und wähle diese Zahl.",

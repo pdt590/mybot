@@ -46,6 +46,13 @@ export const messages = {
   "sitePage.connect.restartHint": "W MyBot otwórz {marketplace}, potem {apps}, potem {name} i wybierz {connect}.",
   "sitePage.connect.notOpened":
     "Uruchom MyBot, a potem spróbuj ponownie. Jeśli MyBot nie jest zainstalowany na tym komputerze, pobierz go i połącz {name} w aplikacji.",
+  "sitePage.mcpReturn.sending": "Wysyłanie logowania do MyBot…",
+  "sitePage.mcpReturn.sent": "Twoja karta MyBot kończy logowanie. Możesz zamknąć tę kartę.",
+  "sitePage.mcpReturn.pasteTitle": "Dokończ logowanie w MyBot",
+  "sitePage.mcpReturn.pasteBody":
+    "Żadna karta MyBot w tej przeglądarce nie odebrała tego logowania. Skopiuj ten adres i wklej go w oknie logowania MyBot.",
+  "sitePage.mcpReturn.copy": "Kopiuj adres",
+  "sitePage.mcpReturn.copied": "Adres skopiowany",
   "sitePage.openApp.title": "Nic się nie otworzyło?",
   "sitePage.openApp.dismiss": "Nie teraz",
   "sitePage.billing.pageTitle": "Płatności MyBot",

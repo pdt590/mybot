@@ -22,6 +22,11 @@ export const messages = {
   "startup.newerDataLoopTitle": "A versão mais recente do MyBot não abriu",
   "startup.newerDataLoopBody":
     "Uma versão mais recente do MyBot salvou seus dados, e esta versão ({version}) não consegue abri-los. O MyBot {loopVersion} parou antes de abrir várias vezes seguidas, então ele não será instalado de novo.\n\nInstale uma versão mais recente que a {loopVersion} quando houver uma disponível. Para obter ajuda, abra o guia.\n\nSeus dados locais não foram redefinidos nem substituídos.",
+  "startup.windowBlockedTitle": "O MyBot não conseguiu abrir a janela",
+  "startup.windowBlockedBody":
+    "Um software de segurança neste computador provavelmente parou a janela do MyBot. Instale a versão mais recente do MyBot e abra-o de novo. Se o MyBot ainda não abrir, adicione o MyBot.exe como aplicativo confiável no seu software de segurança. O Controle Inteligente de Aplicativos da Segurança do Windows não tem uma configuração para isso.\n\nSeus dados locais não foram redefinidos nem substituídos.",
+  "startup.windowBlockedUpdatingBody":
+    "Um software de segurança neste computador provavelmente parou a janela do MyBot. O MyBot instala a versão mais recente e depois abre de novo.\n\nSeus dados locais não foram redefinidos nem substituídos.",
   "startup.recoveryWindowTitle": "Recuperação do MyBot",
   "startup.recoveryTitle": "O MyBot não abriu",
   "startup.recoveryBody": {

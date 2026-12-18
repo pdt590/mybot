@@ -3,9 +3,13 @@ import { defineMessages } from "../../message";
 export const messages = defineMessages("computerUse", {
   "computerUse.permission.screenRecording.title": "Screen Recording",
   "computerUse.permission.screenRecording.description": "Lets MyBot see app windows.",
+  "computerUse.permission.screenRecording.stillMissing":
+    "If the switch is already on, remove MyBot from Screen & System Audio Recording with − and add it again. Then restart MyBot.",
   "computerUse.permission.screenRecording.pane": "Screen & System Audio Recording",
   "computerUse.permission.accessibility.title": "Accessibility",
   "computerUse.permission.accessibility.description": "Lets MyBot click and type.",
+  "computerUse.permission.accessibility.stillMissing":
+    "If the switch is already on, remove MyBot from Accessibility with − and add it again.",
   "computerUse.permission.accessibility.pane": "Accessibility",
   "computerUse.error.check": "MyBot could not check Computer Use.",
   "computerUse.error.openSettings": "MyBot could not open System Settings.",

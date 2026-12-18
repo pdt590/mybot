@@ -49,6 +49,13 @@ export const messages = {
   "sitePage.connect.restartHint": "Öffne in MyBot {marketplace}, dann {apps}, dann {name}, und wähle {connect}.",
   "sitePage.connect.notOpened":
     "Starte MyBot und versuche es dann erneut. Wenn MyBot nicht auf diesem Computer ist, lade es herunter und verbinde {name} in der App.",
+  "sitePage.mcpReturn.sending": "Anmeldung wird a MyBot gesendet…",
+  "sitePage.mcpReturn.sent": "Dein MyBot-Tab schließt die Anmeldung ab. Du kannst diesen Tab schließen.",
+  "sitePage.mcpReturn.pasteTitle": "Anmeldung in MyBot abschließen",
+  "sitePage.mcpReturn.pasteBody":
+    "Kein MyBot-Tab in diesem Browser hat diese Anmeldung übernommen. Kopiere diese Adresse und füge sie im Anmeldefenster von MyBot ein.",
+  "sitePage.mcpReturn.copy": "Adresse kopieren",
+  "sitePage.mcpReturn.copied": "Adresse kopiert",
   "sitePage.openApp.title": "Nichts geöffnet?",
   "sitePage.openApp.dismiss": "Nicht jetzt",
   "sitePage.billing.pageTitle": "MyBot-Abrechnung",
@@ -86,7 +93,7 @@ export const messages = {
   "sitePage.nearSign.failure.wrongSite":
     "Diese Passkey-Anfrage ist für eine andere Website. Starte sie in MyBot erneut.",
   "sitePage.nearSign.failure.keyType": "MyBot kann diesen Passkey-Typ nicht verwenden. Versuche einen anderen Passkey.",
-  "sitePage.nearSign.failure.tooLarge": "Die Signatur ist zu groß, um sie an MyBot zu senden.",
+  "sitePage.nearSign.failure.tooLarge": "Die Signatur ist zu groß, um sie a MyBot zu senden.",
   "sitePage.nearSign.failure.failed": "Die Signatur wurde nicht abgeschlossen. Versuche es erneut.",
   "sitePage.humanCheck.pageTitle": "Bestätigen Sie, dass Sie ein Mensch sind",
   "sitePage.humanCheck.eyebrow": "Anmeldecode",

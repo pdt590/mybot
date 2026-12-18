@@ -42,6 +42,12 @@ export const messages = {
   "sitePage.connect.restartHint": "ใน MyBot ให้เปิด {marketplace} แล้ว {apps} แล้ว {name} จากนั้นเลือก {connect}",
   "sitePage.connect.notOpened":
     "เปิด MyBot แล้วลองอีกครั้ง หากไม่มี MyBot ในคอมพิวเตอร์เครื่องนี้ ให้ดาวน์โหลดแล้วเชื่อมต่อ {name} จากแอป",
+  "sitePage.mcpReturn.sending": "กำลังส่งการลงชื่อเข้าใช้ไปยัง MyBot…",
+  "sitePage.mcpReturn.sent": "แท็บ MyBot ของคุณจะทำการลงชื่อเข้าใช้ให้เสร็จ คุณปิดแท็บนี้ได้",
+  "sitePage.mcpReturn.pasteTitle": "ลงชื่อเข้าใช้ให้เสร็จใน MyBot",
+  "sitePage.mcpReturn.pasteBody": "ไม่มีแท็บ MyBot ในเบราว์เซอร์นี้ที่รับการลงชื่อเข้าใช้นี้ คัดลอกที่อยู่นี้แล้ววางในหน้าต่างลงชื่อเข้าใช้ของ MyBot",
+  "sitePage.mcpReturn.copy": "คัดลอกที่อยู่",
+  "sitePage.mcpReturn.copied": "คัดลอกที่อยู่แล้ว",
   "sitePage.openApp.title": "ไม่มีอะไรเปิดขึ้นมาใช่ไหม",
   "sitePage.openApp.dismiss": "ไว้ทีหลัง",
   "sitePage.billing.pageTitle": "การเรียกเก็บเงินของ MyBot",

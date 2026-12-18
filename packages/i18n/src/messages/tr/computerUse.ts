@@ -4,9 +4,13 @@ import type { messages as source } from "../en/computerUse";
 export const messages = {
   "computerUse.permission.screenRecording.title": "Ekran Kaydı",
   "computerUse.permission.screenRecording.description": "MyBot'a uygulama pencerelerini görme imkânı verir.",
+  "computerUse.permission.screenRecording.stillMissing":
+    "Anahtar zaten açıksa MyBot'u − ile Ekran ve Sistem Ses Kaydı'ndan kaldırıp yeniden ekleyin. Ardından MyBot'u yeniden başlatın.",
   "computerUse.permission.screenRecording.pane": "Ekran ve Sistem Ses Kaydı",
   "computerUse.permission.accessibility.title": "Erişilebilirlik",
   "computerUse.permission.accessibility.description": "MyBot'a tıklama ve yazma imkânı verir.",
+  "computerUse.permission.accessibility.stillMissing":
+    "Anahtar zaten açıksa MyBot'u − ile Erişilebilirlik'ten kaldırıp yeniden ekleyin.",
   "computerUse.permission.accessibility.pane": "Erişilebilirlik",
   "computerUse.error.check": "MyBot, Bilgisayar Kullanımı'nı kontrol edemedi.",
   "computerUse.error.openSettings": "MyBot, Sistem Ayarları'nı açamadı.",

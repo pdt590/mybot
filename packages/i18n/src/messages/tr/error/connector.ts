@@ -12,6 +12,8 @@ export const messages = {
   "error.connector.githubOffline":
     "MyBot GitHub'a ulaşamıyor. MyBot'u çalıştıran bilgisayarın veya sunucunun internet bağlantısını ve DNS ayarlarını kontrol edin, sonra tekrar deneyin.",
   "error.connector.githubExpired": "GitHub bağlantısının süresi doldu. GitHub'a yeniden bağlanın.",
+  "error.connector.githubTooManyAccounts":
+    "MyBot en fazla {limit} GitHub hesabı bağlayabilir. Önce bir hesabı kaldırın.",
   "error.connector.githubFileUnreadable": "GitHub bağlantı dosyası okunamadı.",
   "error.connector.githubFileTooLarge": "GitHub bağlantı dosyası fazla büyük.",
   "error.connector.nearSignIn": "Kripto cüzdanı kullanmak için MyBot'ta oturum açın.",

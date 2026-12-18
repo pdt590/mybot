@@ -610,17 +610,13 @@ export const messages = {
   "mobile.server.settings.voiceModelDownload": "ダウンロード",
   "mobile.server.settings.voiceModelCancel": "ダウンロードを停止",
   "mobile.server.settings.voiceModelRemove": "削除",
-  "mobile.server.settings.keySection": "サーバーキー",
-  "mobile.server.settings.keyChanged": "最終変更",
+  "mobile.server.settings.keyChanged": "キーの最終変更",
   "mobile.server.settings.keyChange": "キーを変更",
   "mobile.server.settings.keyChanging": "キーを変更しています…",
   "mobile.server.settings.keyConfirmTitle": "{name} のキーを変更しますか？",
   "mobile.server.settings.keyConfirmBody":
     "サーバーが新しいキーを作成します。現在のキーと新しいキーの両方が変更に署名するため、ペアリング済みのアプリはペアリングを保ったまま、次に接続したときに新しいキーへ切り替わります。変更前の Mobile Connect リンクは使えなくなります。サーバーのキーファイルがコピーまたは漏えいした場合に実行してください。",
   "mobile.server.settings.keyConfirm": "変更",
-  "mobile.server.settings.keyDescription":
-    "サーバーのキーファイルがコピーまたは漏えいした場合はキーを変更してください。メンバーのペアリングは保たれます。",
-  "mobile.server.settings.keySigned": "以前のキーと新しいキーの両方がこの変更に署名しました。",
   "mobile.server.settings.keyChangedNow":
     "サーバーキーを変更しました。メンバーのアプリは次に接続したときに新しいキーへ切り替わります。",
   "mobile.server.settings.keyFollowing":
@@ -1191,7 +1187,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.groupAdded": "追加済み",
   "mobile.server.connectors.whatsapp.requestsTitle": "{number} へのリクエスト",
   "mobile.server.connectors.whatsapp.requestsDescription":
-    "これらの人はこの番号に書き込み、コードを受け取りました。同じコードをあなたに伝えた人だけを承認してください。",
+    "これらの人はこの番号に書き込み、コードを受け取りました。同じコードをあなたに伝えた人だけを承認してください。リクエストを拒否しても、その人はもう一度書き込んで新しいコードを受け取れます。",
   "mobile.server.connectors.whatsapp.requestsEmpty": "リクエストはありません。",
   "mobile.server.connectors.whatsapp.requestDetail": "コード {code} · {number}",
   "mobile.server.connectors.whatsapp.approve": "承認",
@@ -1684,23 +1680,16 @@ export const messages = {
   "mobile.server.roles.gone": "このロールはもうありません。",
   "mobile.server.roles.everyone": "全員",
   "mobile.server.roles.everyoneHint": "すべてのメンバーが各エージェントにこのアクセス権を持ちます。",
-  "mobile.server.roles.roleHint":
-    "このロールのメンバーもこのアクセス権を持ちます。メンバーには、全員と自分のロールのうち最も高いアクセス権が適用されます。",
   "mobile.server.roles.title": "ロール",
   "mobile.server.roles.empty": "ロールはありません。+ をタップして作成します。",
   "mobile.server.roles.assignHint": "メンバーにロールを付与するには、メンバーでその人を開きます。",
   "mobile.server.roles.create": "ロールを作成",
-  "mobile.server.roles.newRole": "新しいロール",
   "mobile.server.roles.name": "ロール名",
   "mobile.server.roles.agents": "エージェント",
   "mobile.server.roles.noAgents": "このサーバーにはエージェントがいません。",
   "mobile.server.roles.agentCount": { other: "{count} 体のエージェント" },
   "mobile.server.roles.memberCount": { other: "メンバー {count} 人" },
   "mobile.server.roles.agentLevel": "{role} の {agent} へのアクセス",
-  "mobile.server.roles.changeInEveryone": "全員で変更",
-  "mobile.server.roles.setAll": "すべて設定",
-  "mobile.server.roles.setAllLabel": "すべて設定: {role} のすべてのエージェントへのアクセス",
-  "mobile.server.roles.mixed": "混在",
   "mobile.server.roles.delete": "ロールを削除",
   "mobile.server.roles.deleteTitle": "{name} を削除しますか？",
   "mobile.server.roles.deleteBody": "このロールのメンバーは、このロールで使えたエージェントを使えなくなります。",
@@ -2005,4 +1994,15 @@ export const messages = {
   "mobile.server.googleApps.app.gmail": "Gmail",
   "mobile.server.googleApps.app.calendar": "Google Calendar",
   "mobile.server.googleApps.app.drive": "Google Drive",
+  "mobile.server.settings.keySection": "サーバーキー",
+  "mobile.server.settings.keyDescription":
+    "サーバーのキーファイルがコピーまたは漏えいした場合はキーを変更してください。メンバーのペアリングは保たれます。",
+  "mobile.server.settings.keySigned": "以前のキーと新しいキーの両方がこの変更に署名しました。",
+  "mobile.server.roles.roleHint":
+    "このロールのメンバーもこのアクセス権を持ちます。メンバーには、全員と自分のロールのうち最も高いアクセス権が適用されます。",
+  "mobile.server.roles.newRole": "新しいロール",
+  "mobile.server.roles.changeInEveryone": "全員で変更",
+  "mobile.server.roles.setAll": "すべて設定",
+  "mobile.server.roles.setAllLabel": "すべて設定: {role} のすべてのエージェントへのアクセス",
+  "mobile.server.roles.mixed": "混在",
 } as const satisfies PartialTranslation<typeof source>;
