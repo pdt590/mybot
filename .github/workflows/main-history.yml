@@ -10,6 +10,9 @@ permissions: {}
 jobs:
   history:
     name: Main history
+    # MyBot: off. It refuses a branch that holds upstream's history from before upstream rewrote it
+    # after v0.92.0, and MyBot's main is built on that history.
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
