@@ -38,8 +38,8 @@ export const messages = {
   "mobile.car.voice.sending": "Gönderiliyor",
   "mobile.car.voice.unavailable": "Sesli konuşmalar MyBot'ta ayarlanmamış.",
   "mobile.car.voice.needsVoiceMatch":
-    "Arabada konuşmak için telefonunda Ayarlar > {section} > {page} bölümünden {setting} özelliğini aç.",
-  "mobile.car.voice.needsVoiceMatchShort": "Telefonunda {setting} özelliğini aç",
+    "Arabada konuşmak için telefonunda MyBot'u açıp Ayarlar > {section} > {page} bölümünden {setting} özelliğini aç.",
+  "mobile.car.voice.needsVoiceMatchShort": "Telefonundaki MyBot'ta {setting} özelliğini aç",
   "mobile.car.voice.ok": "Tamam",
   "mobile.car.action.mute": "Sessiz",
   "mobile.car.action.unmute": "Sesi aç",

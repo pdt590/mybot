@@ -16,6 +16,7 @@ export const messages = {
     "macOS, MyBot'u değiştirmek için yönetici parolası istediğinden MyBot güncellemeyi kendisi yükleyemedi. Bu bilgisayarda Yeniden başlat'a tıklayın, ardından parolayı girin.",
   "error.update.downloadFailed": "Güncelleme indirilemedi. Yeniden deneyin.",
   "error.update.signatureNotConfirmed": "MyBot güncellemeyi doğrulayamadı. Tekrar deneyin.",
+  "error.update.macSignatureRejected": "macOS güncellemenin imzasını doğrulayamadı.",
   "error.update.checkFailed": "Güncellemeler denetlenemedi. Tekrar deneyin.",
   "error.update.checkStalled": "Güncelleme denetimi yanıt vermeyi durdurdu. Tekrar deneyin.",
   "error.update.checkOffline": "Güncelleme hizmetine ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",

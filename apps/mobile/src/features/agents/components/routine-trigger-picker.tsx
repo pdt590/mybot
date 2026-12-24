@@ -23,6 +23,8 @@ export const TRIGGER_TEXT = {
   monthly: { title: "mobile.agent.record.repeat.monthly", description: "mobile.agent.trigger.monthlyDescription" },
   yearly: { title: "mobile.agent.record.repeat.yearly", description: "mobile.agent.trigger.yearlyDescription" },
   custom: { title: "mobile.agent.trigger.custom", description: "mobile.agent.trigger.customDescription" },
+  // MyBot: the shared routine schedule has an interval kind (upstream v0.95.0). This app has no picker for it.
+  interval: { title: "mobile.agent.trigger.interval", description: "mobile.agent.trigger.intervalDescription" },
   webhook: { title: "mobile.agent.record.trigger.webhook", description: "mobile.agent.trigger.webhookDescription" },
 } as const satisfies Record<RoutineTriggerChoice, { title: MobileTextKey; description: MobileTextKey }>;
 

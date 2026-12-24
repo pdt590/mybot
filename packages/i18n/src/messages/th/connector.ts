@@ -284,8 +284,10 @@ export const messages = {
     "เชื่อมโยงหมายเลข WhatsApp กับเซิร์ฟเวอร์นี้ ผู้ประสานงาน WhatsApp จะถามเอเจนต์ที่เหมาะสมแล้วตอบกลับ",
   "connector.whatsapp.statusConnected": "เชื่อมต่อแล้ว",
   "connector.whatsapp.statusAttention": "ต้องตรวจสอบ",
+  "connector.whatsapp.statusReconnecting": "กำลังเชื่อมต่ออีกครั้ง",
   "connector.whatsapp.summaryConnected": { other: "{count} หมายเลข · ผู้ประสานงาน WhatsApp ตอบกลับ" },
   "connector.whatsapp.summaryNoAgent": { other: "{count} หมายเลข · ยังไม่มีเอเจนต์ตอบกลับ" },
+  "connector.whatsapp.summaryReconnecting": "MyBot กำลังเชื่อมต่อ WhatsApp อีกครั้ง",
   "connector.whatsapp.attentionTitle": { other: "{count} หมายเลขต้องตรวจสอบ" },
   "connector.whatsapp.attentionDescription": "สถานะด้านล่างบอกว่าต้องทำอะไร",
   "connector.whatsapp.connect": "เชื่อมโยง WhatsApp",
@@ -298,6 +300,7 @@ export const messages = {
   "connector.whatsapp.helpLoggedOut": "WhatsApp นำคอมพิวเตอร์เครื่องนี้ออกจากอุปกรณ์ที่เชื่อมโยงแล้ว เชื่อมโยงหมายเลขอีกครั้ง",
   "connector.whatsapp.helpLoggedOutHost": "WhatsApp นำเซิร์ฟเวอร์นี้ออกจากอุปกรณ์ที่เชื่อมโยงแล้ว เชื่อมโยงหมายเลขอีกครั้ง",
   "connector.whatsapp.helpError": "MyBot เข้าถึง WhatsApp บนหมายเลขนี้ไม่ได้ เชื่อมต่ออีกครั้ง หรือยกเลิกการเชื่อมต่อหมายเลข",
+  "connector.whatsapp.helpReconnecting": "MyBot ขาดการเชื่อมต่อกับ WhatsApp และกำลังเชื่อมต่ออีกครั้งเอง โพสต์ของเอเจนต์จะรอสักครู่",
   "connector.whatsapp.helpKeysUnreadable": "MyBot อ่านคีย์ที่บันทึกไว้ของหมายเลขนี้ไม่ได้ เชื่อมโยงหมายเลขอีกครั้ง",
   "connector.whatsapp.retryAt": "WhatsApp ขอให้ MyBot รอ ระบบจะลองอีกครั้งเวลา {time}",
   "connector.whatsapp.pause": "หยุดชั่วคราว",
@@ -319,6 +322,10 @@ export const messages = {
   "connector.whatsapp.statusReactions": "รีแอ็กชันแสดงสถานะ",
   "connector.whatsapp.statusReactionsDescription":
     "MyBot จะรีแอ็กด้วย 👀 เมื่อข้อความมาถึง และด้วย ✅ เมื่อคำตอบพร้อม ปิดเพื่อไม่ส่งรีแอ็กชัน",
+  "connector.whatsapp.privateGroupFailures": "ส่งการแจ้งเตือนข้อผิดพลาดในกลุ่มแบบส่วนตัว",
+  "connector.whatsapp.privateGroupFailuresDescription":
+    "MyBot จะส่งการแจ้งเตือน ชื่อกลุ่ม และเวลาไปที่ “ส่งข้อความหาตัวเอง” กลุ่มจะไม่ได้รับการแจ้งเตือนหรือรีแอ็กชัน ❌",
+  "connector.whatsapp.failureLanguage": "ภาษาของการแจ้งเตือน",
   "connector.whatsapp.orchestratorTitle": "ผู้ประสานงาน WhatsApp",
   "connector.whatsapp.orchestratorDescription":
     "เอเจนต์นี้รับข้อความถึง MyBot จากทุกหมายเลขที่เชื่อมโยงไว้ ตอบข้อความสั้น ๆ เอง ส่งงานอื่นให้เอเจนต์ที่เหมาะสม และตอบกลับใน WhatsApp",

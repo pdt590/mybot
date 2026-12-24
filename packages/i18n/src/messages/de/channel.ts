@@ -3,6 +3,8 @@ import type { messages as source } from "../en/channel";
 
 export const messages = {
   "channel.retry.backupModel": "Ersatzmodell",
+  "channel.parallel.label": "Agenten gleichzeitig",
+  "channel.parallel.default": "{count} (Standard)",
   "channel.retry.when": "Keine Antwort vom Agenten",
   "channel.retry.wait": "Auf mich warten",
   "channel.retry.backup": "Erneut versuchen, dann Ersatzmodell nutzen",
@@ -46,6 +48,11 @@ export const messages = {
   "channel.conversation.waitLimitReset": "Wartet – {name} hat sein Nutzungslimit bis {reset} erreicht",
   "channel.conversation.askSomeoneElse": "Jemand anderen fragen",
   "channel.conversation.waitWork": "Wartet – {name} beginnt, wenn die aktuelle Arbeit endet",
+  "channel.conversation.waitStart": "Wartet – {name} hat noch nicht begonnen",
+  "channel.conversation.waitRestart": "Wartet – {name} beginnt nach dem Neustart",
+  "channel.conversation.waitServerBusy":
+    "Wartet – {name} beginnt, wenn dieser Computer einen weiteren Thread ausführen kann",
+  "channel.conversation.waitOneTurn": "Wartet – der Anbieter von {name} führt immer nur einen Durchlauf aus",
   "channel.conversation.waitingCount": { one: "{count} wartet", other: "{count} warten" },
   "channel.conversation.waitReasonHere": "Beendet zuerst eine andere Aufgabe",
   "channel.conversation.waitReasonElsewhere": "Arbeitet in {channel}",
@@ -54,6 +61,10 @@ export const messages = {
   "channel.conversation.waitReasonFolder": "{holder} verwendet zuerst den Ordner {folder}",
   "channel.conversation.waitReasonBrowser": "{holder} verwendet zuerst den Browser",
   "channel.conversation.waitReasonWork": "Beginnt, wenn die aktuelle Arbeit endet",
+  "channel.conversation.waitReasonStart": "Hat noch nicht begonnen",
+  "channel.conversation.waitReasonRestart": "Beginnt nach dem Neustart",
+  "channel.conversation.waitReasonServerBusy": "Beginnt, wenn dieser Computer einen weiteren Thread ausführen kann",
+  "channel.conversation.waitReasonOneTurn": "Der Anbieter führt immer nur einen Durchlauf aus",
   "channel.conversation.waitReasonLimit": "Hat das Nutzungslimit erreicht",
   "channel.conversation.waitReasonLimitReset": "Hat das Nutzungslimit bis {reset} erreicht",
   "channel.conversation.workingNow": "Arbeiten gerade: {names}",

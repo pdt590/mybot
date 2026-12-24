@@ -364,7 +364,7 @@ export const messages = {
   "mobile.server.settings.leave": "ออกจากเซิร์ฟเวอร์",
   "mobile.server.settings.removeTitle": "นำ {name} ออกไหม",
   "mobile.server.settings.removeBody":
-    "การดำเนินการนี้จะนำเซิร์ฟเวอร์ออกจากบริการบัญชีสำหรับสมาชิกทุกคน ไฟล์และแชทบนคอมพิวเตอร์ของเซิร์ฟเวอร์ยังคงอยู่ หากต้องการใช้อีกครั้ง ให้ลงทะเบียนจากคอมพิวเตอร์นั้น",
+    "การดำเนินการนี้จะนำเซิร์ฟเวอร์ออกจากบัญชีของคุณบนอุปกรณ์ทุกเครื่องและสำหรับสมาชิกทุกคน ไฟล์และแชทบนคอมพิวเตอร์ของเซิร์ฟเวอร์ยังคงอยู่ หากต้องการใช้อีกครั้ง ให้เปิด “เผยแพร่เซิร์ฟเวอร์นี้” ใน การตั้งค่าเซิร์ฟเวอร์ > สมาชิก ในแอป MyBot บนคอมพิวเตอร์เครื่องนั้น หากคอมพิวเตอร์เครื่องนั้นไม่มีหน้าต่าง MyBot ให้เรียกใช้ openbot mobile-connect บนเครื่องนั้น สมาชิกคนอื่นต้องได้รับคำเชิญใหม่",
   "mobile.server.settings.remove": "นำเซิร์ฟเวอร์ออก",
   "mobile.server.settings.hide": "ซ่อนเซิร์ฟเวอร์",
   "mobile.server.settings.show": "แสดงเซิร์ฟเวอร์",
@@ -1472,7 +1472,7 @@ export const messages = {
   "mobile.server.providers.keyOptional": "ไม่บังคับ คีย์จะเพิ่มโมเดลแบบเสียเงิน",
   "mobile.server.providers.geminiKeyInUse": "Gemini ใช้คีย์นี้ ไม่ใช่แพ็กเกจ Google AI ของคุณ ระบบจะไม่แสดงการใช้งานของแพ็กเกจ",
   "mobile.server.providers.claudeKeyInUse":
-    "Anthropic เรียกเก็บจากเครดิต API ของคีย์ ไม่ใช่แพ็กเกจ Claude ของคุณ เลือกบัญชีคีย์ API ในเมนูโมเดลของเอเจนต์ เมื่อ Claude ไม่ได้ลงชื่อเข้าใช้ เอเจนต์ทั้งหมดจะใช้คีย์นี้",
+    "Anthropic เรียกเก็บจากเครดิต API ของคีย์ ไม่ใช่แพ็กเกจ Claude ของคุณ เลือกบัญชีคีย์ API ในเมนูโมเดลของเอเจนต์ หากไม่เคยลงชื่อเข้าใช้ Claude หรือยกเลิกการเชื่อมต่อ เอเจนต์ทั้งหมดจะใช้คีย์นี้ หากการลงชื่อเข้าใช้ Claude หมดอายุ เอเจนต์ในบัญชีนั้นจะหยุดจนกว่าคุณจะลงชื่อเข้าใช้อีกครั้ง",
   "mobile.server.providers.codexKeyInUse":
     "ChatGPT ใช้คีย์นี้ ไม่ใช่แพ็กเกจ ChatGPT ของคุณ OpenAI เรียกเก็บแต่ละคำขอจากคีย์ ระบบจะไม่แสดงการใช้งานของแพ็กเกจ",
   "mobile.server.providers.codexKeyAlternative": "หรือเข้าสู่ระบบด้วยคีย์ API ของ OpenAI โดย OpenAI จะเรียกเก็บแต่ละคำขอจากคีย์",
@@ -1619,7 +1619,7 @@ export const messages = {
   "mobile.server.customProviders.addModel": "เพิ่มโมเดล",
   "mobile.server.customProviders.modelIdRequired": "ป้อน ID โมเดล",
   "mobile.server.customProviders.modelIdDuplicate": "ผู้ให้บริการนี้มี {id} ในรายการอยู่แล้ว",
-  "mobile.server.customProviders.modelIdInvalid": "ใช้ ID โมเดลนี้ไม่ได้ นำช่องว่าง เครื่องหมายคำพูด และเครื่องหมายวรรคตอนอื่นออก",
+  "mobile.server.customProviders.modelIdInvalid": "ใช้ ID โมเดลนี้ไม่ได้ นำเครื่องหมายคำพูดและเครื่องหมายวรรคตอนอื่นออก",
   "mobile.server.customProviders.headers": "เฮดเดอร์",
   "mobile.server.customProviders.headersHint": "ไม่บังคับ เซิร์ฟเวอร์จะส่งไปพร้อมแต่ละคำขอถึงเอนด์พอยต์",
   "mobile.server.customProviders.headersKeptHint": "ว่างค่าของเฮดเดอร์ที่บันทึกไว้เพื่อคงค่าเดิม นำเฮดเดอร์ออกเพื่อลบออกจากเซิร์ฟเวอร์",
@@ -2000,7 +2000,7 @@ export const messages = {
   "mobile.server.transfer.loading": "กำลังอ่านเอเจนต์…",
   "mobile.server.transfer.loadFailed": "ไม่สามารถอ่านเอเจนต์ของเซิร์ฟเวอร์นี้ได้",
   "mobile.server.transfer.contains": "สิ่งที่อยู่ในไฟล์",
-  "mobile.server.transfer.filesSize": "ไฟล์ {size}",
+  "mobile.server.transfer.filesSize": "ไฟล์เวิร์กสเปซ {size}",
   "mobile.server.transfer.noFiles": "ไม่มีไฟล์",
   "mobile.server.transfer.settings": "การตั้งค่าเซิร์ฟเวอร์",
   "mobile.server.transfer.noSettings": "ไม่มีการตั้งค่าเซิร์ฟเวอร์",

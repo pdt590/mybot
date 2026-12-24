@@ -145,8 +145,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "Bu ana makine becerileri desteklemiyor. Ana makinedeki MyBot'u güncelleyin.",
   "mobile.agent.info.noSkills": "Şimdilik beceri yok.",
   "mobile.agent.info.skillsManaged": "Bu ajanın becerilerini ana makine yönetir.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "Bu ajanla bir beceri oluşturmak için + düğmesini kullanın. Pazar yeri becerilerini bir bilgisayardaki MyBot'tan veya web uygulamasından ekleyin.",
   "mobile.agent.info.filesUnsupported":
     "Bu ana makinede dosya yönetimi desteklenmiyor. Ana makinede MyBot'u güncelleyin.",
   "mobile.agent.info.memoryGone": "Bu bellek artık mevcut değil.",
@@ -480,7 +478,7 @@ export const messages = {
   "mobile.agent.newChat.unsupported": "Bu ana makine uzak bir cihazdan yeni sohbet başlatamaz.",
   "mobile.agent.agentNewChat.title": "Ajan yeni sohbetler başlatır",
   "mobile.agent.agentNewChat.footer":
-    "Sohbeti uzadığında ajanın yeni bir sohbet başlatmasına izin verir. Önce notlarını kaydeder.",
+    "Sohbeti uzadığında ajanın yeni bir sohbet başlatmasına izin verir. Önce notlarını kaydeder. Diğer ajanlar da onun için yeni bir sohbet başlatabilir.",
   "mobile.agent.tables.title": "Tablolar",
   "mobile.agent.tables.loading": "Tablolar yükleniyor…",
   "mobile.agent.tables.failed": "Tablolar yüklenemedi.",
@@ -805,4 +803,8 @@ export const messages = {
   "mobile.agent.record.resultDestination.saveFailedTitle": "Yanıtların gideceği yer değiştirilemedi",
   "mobile.agent.edit.offlineBody":
     "Sunucu bağlandığında değişiklik yapabilirsiniz. Düzenlemeleriniz bu sayfayı kapatana kadar kalır.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "Bu ajanla bir beceri oluşturmak için + düğmesini kullanın. Pazar yeri becerilerini bir bilgisayardaki MyBot'tan veya web uygulamasından ekleyin.",
+  "mobile.agent.trigger.interval": "Aralık",
+  "mobile.agent.trigger.intervalDescription": "Sabit aralıklarla",
 } as const satisfies PartialTranslation<typeof source>;

@@ -29,6 +29,14 @@ export function isFixedSourceText(text: string): boolean {
   return matchingSourceKeys(text).some((key) => templates[key] === text);
 }
 
+export function* fixedErrorTexts(locale: TranslatedLocale) {
+  const messages = sourceTranslation(locale);
+  if (!messages) return;
+  for (const [key, text] of Object.entries(messages)) {
+    if (key.startsWith("error.") && typeof text === "string" && !text.includes("{")) yield text;
+  }
+}
+
 const sourceTranslators = new Map<TranslatedLocale, Translate<SourceMessages>>();
 
 export function sourceTranslateFor(locale: TranslatedLocale): Translate<SourceMessages> {
@@ -39,6 +47,13 @@ export function sourceTranslateFor(locale: TranslatedLocale): Translate<SourceMe
   const translate = createTranslate({ source: en, translation, locale, sourceLocale: "en" });
   sourceTranslators.set(locale, translate);
   return translate;
+}
+
+export function sourceTranslateOnce(locale: TranslatedLocale): Translate<SourceMessages> {
+  return (
+    sourceTranslators.get(locale) ??
+    createTranslate({ source: en, translation: sourceTranslation(locale), locale, sourceLocale: "en" })
+  );
 }
 
 const GMAIL_SEND_TITLE_KEY = "status.agent.gmailSend.title";

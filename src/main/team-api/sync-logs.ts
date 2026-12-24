@@ -12,7 +12,6 @@ import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-
 import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
 import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
 import { TEAM_HISTORY_EXTENT_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { SETTING_LINK_MARKERS_CAPABILITY } from "@openbot/contracts/team-protocol/setting-link-markers-v1";
 import { SYNC_SNAPSHOT_KEY } from "@openbot/contracts/team-protocol/sync-collections";
 import { SYNC_LOG_META_CAPABILITY } from "@openbot/contracts/team-protocol/sync-log-meta-v1";
 import {
@@ -45,7 +44,10 @@ import type { SyncEntries, SyncHostCollection, SyncHostLog, SyncLogDiff, SyncLog
 type TeamSyncChannels = Pick<ChannelService, "store" | "taskWaits" | "startingTaskIds">;
 
 export interface TeamSyncLogSources {
-  agents(): Pick<TeamApiAgents, "listAgents" | "listQueue" | "readConversationPageFor" | "readConversationMetadataFor">;
+  agents(): Pick<
+    TeamApiAgents,
+    "listAgents" | "queuedDeliveryPositions" | "readConversationPageFor" | "readConversationMetadataFor"
+  >;
   channels(): TeamSyncChannels | undefined;
   database(): Pick<OpenBotDatabase, "connection"> | undefined;
   response(viewer: TeamSyncViewer, method: string, path: string, value: TeamSyncLogBody): unknown;
@@ -313,10 +315,7 @@ function agentMessagesLog(sources: TeamSyncLogSources): SyncHostLog<TeamSyncView
 }
 
 function queuedPositions(sources: TeamSyncLogSources, agentId: string): ReadonlyMap<string, number> {
-  const positions = new Map<string, number>();
-  for (const delivery of sources.agents().listQueue(agentId).deliveries)
-    if (delivery.status === "queued" && delivery.position !== null) positions.set(delivery.id, delivery.position);
-  return positions;
+  return sources.agents().queuedDeliveryPositions(agentId);
 }
 
 function queueMark(positions: ReadonlyMap<string, number>): string {
@@ -367,7 +366,7 @@ function channelMessagesLog(sources: TeamSyncLogSources): SyncHostLog<TeamSyncVi
   ): SyncLogPage => {
     const page = channels.store.pageWithoutExtent(channelId, before, Math.min(limit, CHANNEL_PAGE_LIMIT));
     const messages = page.messages.filter((item) =>
-      shownChannelMessage(item, viewer.hiddenAgentIds, settingLinks(viewer)),
+      shownChannelMessage(item, viewer.hiddenAgentIds, viewer.capabilities),
     );
     return {
       rows: channelRows(sources, viewer, { ...page, channel: peerChannel(page.channel), messages }),
@@ -418,7 +417,7 @@ function channelMessagesLog(sources: TeamSyncLogSources): SyncHostLog<TeamSyncVi
       );
       const messages = changed.flatMap((messageId) => {
         const item = stored.get(messageId);
-        return item && shownChannelMessage(item, viewer.hiddenAgentIds, settingLinks(viewer)) ? [item] : [];
+        return item && shownChannelMessage(item, viewer.hiddenAgentIds, viewer.capabilities) ? [item] : [];
       });
       const rows = channelRows(sources, viewer, {
         channel: peerChannel(channels.store.get(channelId)),
@@ -485,10 +484,6 @@ function replyTargets(
       decodeConversationMessageJson(requiredStringColumn(row, "message_json")),
     ]),
   );
-}
-
-function settingLinks(viewer: TeamSyncViewer): boolean {
-  return viewer.capabilities.has(SETTING_LINK_MARKERS_CAPABILITY);
 }
 
 function agentRows(

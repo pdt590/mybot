@@ -379,7 +379,7 @@ export const messages = {
   "mobile.server.settings.leave": "サーバーから退出",
   "mobile.server.settings.removeTitle": "{name} を削除しますか？",
   "mobile.server.settings.removeBody":
-    "すべてのメンバーについてサーバーをアカウントサービスから削除します。そのコンピューター上のファイルとチャットは残ります。再び使うには、そのコンピューターから登録してください。",
+    "サーバーがあなたのアカウントから削除され、すべてのデバイスとすべてのメンバーで使えなくなります。そのコンピューター上のファイルとチャットは残ります。再び使うには、そのコンピューターの MyBot アプリの「サーバーの設定」>「メンバー」で「このサーバーを公開」をオンにしてください。そのコンピューターに MyBot のウィンドウがない場合は、そこで openbot mobile-connect を実行してください。ほかのメンバーには新しい招待が必要です。",
   "mobile.server.settings.remove": "サーバーを削除",
   "mobile.server.settings.hide": "サーバーを非表示",
   "mobile.server.settings.show": "サーバーを表示",
@@ -1416,7 +1416,7 @@ export const messages = {
   "mobile.server.providers.geminiKeyInUse":
     "Gemini は Google AI のプランではなく、このキーを使います。プランの使用量は表示されません。",
   "mobile.server.providers.claudeKeyInUse":
-    "Anthropic は Claude のプランではなく、キーの API クレジットに課金します。エージェントのモデルメニューで API キーのアカウントを選択してください。Claude にサインインしていない場合、すべてのエージェントがこのキーを使います。",
+    "Anthropic は Claude のプランではなく、キーの API クレジットに課金します。エージェントのモデルメニューで API キーのアカウントを選択してください。Claude に一度もサインインしていない場合や、Claude を切断した場合は、すべてのエージェントがこのキーを使います。Claude のサインインの有効期限が切れると、そのアカウントのエージェントは、もう一度サインインするまで停止します。",
   "mobile.server.providers.codexKeyInUse":
     "ChatGPT は ChatGPT のプランではなく、このキーを使います。OpenAI は各リクエストをキーに課金します。プランの使用量は表示されません。",
   "mobile.server.providers.codexKeyAlternative":
@@ -1825,7 +1825,7 @@ export const messages = {
   "mobile.server.transfer.loading": "エージェントを読み込んでいます…",
   "mobile.server.transfer.loadFailed": "このサーバーのエージェントを読み込めませんでした。",
   "mobile.server.transfer.contains": "ファイルの内容",
-  "mobile.server.transfer.filesSize": "{size} のファイル",
+  "mobile.server.transfer.filesSize": "ワークスペースのファイル {size}",
   "mobile.server.transfer.noFiles": "ファイルなし",
   "mobile.server.transfer.settings": "サーバー設定",
   "mobile.server.transfer.noSettings": "サーバー設定なし",

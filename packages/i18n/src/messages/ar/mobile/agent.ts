@@ -157,8 +157,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "لا يدعم هذا المضيف المهارات. حدّث MyBot على المضيف.",
   "mobile.agent.info.noSkills": "لا مهارات بعد.",
   "mobile.agent.info.skillsManaged": "تُدار مهارات هذا الوكيل على المضيف.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "استخدم + لإنشاء مهارة مع هذا الوكيل. أضف مهارات المتجر في MyBot على حاسوب أو في تطبيق الويب.",
   "mobile.agent.info.filesUnsupported": "لا يدعم هذا المضيف إدارة الملفات. حدّث MyBot على المضيف.",
   "mobile.agent.info.memoryGone": "لم تعد هذه الذكرى متاحة.",
   "mobile.agent.info.routineGone": "لم تعد هذه المهمة الدورية متاحة.",
@@ -498,7 +496,8 @@ export const messages = {
   "mobile.agent.newChat.failedBody": "تعذّر على المضيف بدء دردشة جديدة.",
   "mobile.agent.newChat.unsupported": "لا يستطيع هذا المضيف بدء دردشة جديدة من جهاز بعيد.",
   "mobile.agent.agentNewChat.title": "الوكيل يبدأ دردشات جديدة",
-  "mobile.agent.agentNewChat.footer": "اسمح للوكيل ببدء دردشة جديدة عندما تطول دردشته. يحفظ ملاحظات أولًا.",
+  "mobile.agent.agentNewChat.footer":
+    "اسمح للوكيل ببدء دردشة جديدة عندما تطول دردشته. يحفظ ملاحظات أولًا. يمكن للوكلاء الآخرين أيضًا بدء دردشة جديدة له.",
   "mobile.agent.tables.title": "الجداول",
   "mobile.agent.tables.loading": "جارٍ تحميل الجداول…",
   "mobile.agent.tables.failed": "تعذّر تحميل الجداول.",
@@ -881,4 +880,8 @@ export const messages = {
   "mobile.agent.record.changeFailedTitle": "تعذّر تغيير المهمة الدورية",
   "mobile.agent.record.resultDestination.saveFailedTitle": "تعذّر تغيير وجهة الإجابات",
   "mobile.agent.edit.offlineBody": "يمكنك إجراء التغييرات عند اتصال الخادم. تبقى تعديلاتك حتى تغلق هذه الورقة.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "استخدم + لإنشاء مهارة مع هذا الوكيل. أضف مهارات المتجر في MyBot على حاسوب أو في تطبيق الويب.",
+  "mobile.agent.trigger.interval": "فاصل زمني",
+  "mobile.agent.trigger.intervalDescription": "على فترات زمنية ثابتة",
 } as const satisfies PartialTranslation<typeof source>;

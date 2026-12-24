@@ -351,6 +351,7 @@ export const messages = {
     "Collega un numero WhatsApp a questo server. Il WhatsApp Orchestrator interpella l'agente giusto e risponde.",
   "connector.whatsapp.statusConnected": "Connesso",
   "connector.whatsapp.statusAttention": "Richiede attenzione",
+  "connector.whatsapp.statusReconnecting": "Riconnessione",
   "connector.whatsapp.summaryConnected": {
     one: "{count} numero · Il WhatsApp Orchestrator risponde",
     other: "{count} numeri · Il WhatsApp Orchestrator risponde",
@@ -359,6 +360,7 @@ export const messages = {
     one: "{count} numero · Nessun agente risponde ancora",
     other: "{count} numeri · Nessun agente risponde ancora",
   },
+  "connector.whatsapp.summaryReconnecting": "MyBot si riconnette a WhatsApp",
   "connector.whatsapp.attentionTitle": {
     one: "{count} numero richiede attenzione",
     other: "{count} numeri richiedono attenzione",
@@ -379,6 +381,8 @@ export const messages = {
     "WhatsApp ha rimosso questo server dai dispositivi collegati. Collega di nuovo il numero.",
   "connector.whatsapp.helpError":
     "MyBot non riesce a raggiungere WhatsApp su questo numero. Riconnettiti, oppure disconnetti il numero.",
+  "connector.whatsapp.helpReconnecting":
+    "MyBot ha perso la connessione a WhatsApp e si riconnette da solo. I post degli agenti attendono qualche minuto.",
   "connector.whatsapp.helpKeysUnreadable":
     "MyBot non riesce a leggere le chiavi salvate di questo numero. Collega di nuovo il numero.",
   "connector.whatsapp.retryAt": "WhatsApp ha chiesto a MyBot di aspettare. Nuovo tentativo alle {time}.",
@@ -402,6 +406,10 @@ export const messages = {
   "connector.whatsapp.statusReactions": "Reazioni di stato",
   "connector.whatsapp.statusReactionsDescription":
     "MyBot reagisce con 👀 quando arriva un messaggio e con ✅ quando la risposta è pronta. Disattiva per non inviare reazioni.",
+  "connector.whatsapp.privateGroupFailures": "Invia in privato gli avvisi di errore dei gruppi",
+  "connector.whatsapp.privateGroupFailuresDescription":
+    "MyBot invia l’avviso, il nome del gruppo e l’ora a «Messaggio a te stesso». Il gruppo non riceve né l’avviso né la reazione ❌.",
+  "connector.whatsapp.failureLanguage": "Lingua dell’avviso",
   "connector.whatsapp.orchestratorTitle": "WhatsApp Orchestrator",
   "connector.whatsapp.orchestratorDescription":
     "Questo agente riceve i messaggi per MyBot da tutti i tuoi numeri collegati. Risponde da solo a quelli brevi, passa il resto all'agente giusto e risponde su WhatsApp.",

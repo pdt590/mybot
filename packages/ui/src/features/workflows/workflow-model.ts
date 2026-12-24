@@ -75,6 +75,7 @@ export interface WorkflowDiscordServer {
 export interface WorkflowTelegramChat {
   connectionId: string;
   name: string;
+  direct?: boolean | undefined;
 }
 
 export interface WorkflowSlackWorkspace {
@@ -134,6 +135,7 @@ export interface WorkflowCatalogs {
   mediaSize?: boolean | undefined;
   agentFiles?: boolean | undefined;
   answers?: boolean | undefined;
+  telegramDirect?: boolean | undefined;
   preference?: CreationPreference | null | undefined;
   stepSettings?: ((stepId: string) => Promise<WorkflowStepSettings>) | undefined;
   files: readonly StoredFileRow[];

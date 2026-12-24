@@ -154,8 +154,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "Этот хост не умеет работать с навыками. Обновите MyBot на хосте.",
   "mobile.agent.info.noSkills": "Пока нет ни одного навыка.",
   "mobile.agent.info.skillsManaged": "Навыками этого агента управляют на стороне хоста.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "Нажмите +, чтобы создать навык вместе с этим агентом. Навыки из маркетплейса добавляйте в MyBot на компьютере или в веб-приложении.",
   "mobile.agent.info.filesUnsupported": "Этот хост не умеет управлять файлами. Обновите MyBot на хосте.",
   "mobile.agent.info.memoryGone": "Эта запись памяти уже недоступна.",
   "mobile.agent.info.routineGone": "Эта регулярная задача уже недоступна.",
@@ -497,7 +495,7 @@ export const messages = {
   "mobile.agent.newChat.unsupported": "Этот хост не позволяет начать новый чат с удалённого устройства.",
   "mobile.agent.agentNewChat.title": "Агент начинает новые чаты",
   "mobile.agent.agentNewChat.footer":
-    "Агент может начать новый чат, когда его чат становится длинным. Сначала он сохраняет заметки.",
+    "Агент может начать новый чат, когда его чат становится длинным. Сначала он сохраняет заметки. Другие агенты тоже могут начать для него новый чат.",
   "mobile.agent.tables.title": "Таблицы",
   "mobile.agent.tables.loading": "Загрузка таблиц…",
   "mobile.agent.tables.failed": "Не удалось загрузить таблицы.",
@@ -867,4 +865,8 @@ export const messages = {
   "mobile.agent.record.resultDestination.saveFailedTitle": "Не удалось изменить, куда отправлять ответы",
   "mobile.agent.edit.offlineBody":
     "Вы сможете вносить изменения, когда сервер подключится. Ваши правки сохранятся, пока вы не закроете это окно.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "Нажмите +, чтобы создать навык вместе с этим агентом. Навыки из маркетплейса добавляйте в MyBot на компьютере или в веб-приложении.",
+  "mobile.agent.trigger.interval": "Интервал",
+  "mobile.agent.trigger.intervalDescription": "Через равные промежутки времени",
 } as const satisfies PartialTranslation<typeof source>;

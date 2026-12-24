@@ -164,4 +164,20 @@ export const messages = {
   "mcp.signIn.relaySend": "إرسال",
   "mcp.panel.callbackUrlRelayed":
     "تُفتح صفحة تسجيل الدخول في متصفحك، ويرسل MyBot على حاسوبك تسجيل الدخول إلى {host}. أضف هذا URL بالضبط إلى عناوين URL المسموح بإعادة التوجيه إليها في التطبيق.",
+  "mcp.installLink.title": "إضافة خادم MCP من رابط",
+  "mcp.installLink.refusedTitle": "لا يمكن لـ MyBot استخدام رابط MCP هذا",
+  "mcp.installLink.description":
+    "أرسل هذا الرابط تطبيق من خارج MyBot. يملأ MyBot النموذج. لا يُحفظ شيء حتى تتحقق من القيم وتختار حفظ.",
+  "mcp.installLink.noServer": "لا يمكنك إضافة خوادم MCP على خوادم MyBot الخاصة بك. اطلب الوصول من مسؤول الخادم.",
+  "mcp.installLink.server": "الخادم الذي ستضيفه إليه",
+  "mcp.installLink.noticeTitle": "هذه القيم جاءت من رابط",
+  "mcp.installLink.notice":
+    "أرسل هذا الاسم والعنوان تطبيق من خارج MyBot. تحقق منهما قبل الحفظ. أضف فقط الخوادم التي تثق بها.",
+  "mcp.installLink.refused.config": "الرابط تالف أو غير مكتمل.",
+  "mcp.installLink.refused.name": "الاسم في الرابط مفقود أو طويل جدًا، أو يستخدمه MyBot بالفعل.",
+  "mcp.installLink.refused.stdio": "يطلب الرابط من MyBot تشغيل أمر. يضيف MyBot من الرابط خوادم MCP عبر HTTP فقط.",
+  "mcp.installLink.refused.transport": "يستخدم الخادم SSE. يتصل MyBot فقط بخوادم MCP من نوع Streamable HTTP.",
+  "mcp.installLink.refused.credentials":
+    "يحتوي الرابط على ترويسات أو متغيرات بيئة. لا يقبل MyBot مفاتيح من رابط. يجب أن يستخدم الخادم تسجيل الدخول.",
+  "mcp.installLink.refused.url": "عنوان الخادم في الرابط ليس عنوان http أو https صالحًا.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -437,7 +437,7 @@ export const messages = {
   "mobile.server.settings.leave": "Opuść serwer",
   "mobile.server.settings.removeTitle": "Usunąć serwer {name}?",
   "mobile.server.settings.removeBody":
-    "Serwer zostanie usunięty z usługi kont dla wszystkich członków. Pliki i czaty na jego komputerze zostaną. Aby znowu go używać, zarejestruj go z tamtego komputera.",
+    "Serwer zostanie usunięty z twojego konta na wszystkich twoich urządzeniach i dla wszystkich członków. Pliki i czaty na jego komputerze zostaną. Aby znowu go używać, włącz Opublikuj ten serwer w Ustawienia serwera > Członkowie w aplikacji MyBot na tamtym komputerze. Jeśli tamten komputer nie ma okna MyBot, uruchom na nim openbot mobile-connect. Pozostali członkowie potrzebują nowego zaproszenia.",
   "mobile.server.settings.remove": "Usuń serwer",
   "mobile.server.settings.hide": "Ukryj serwer",
   "mobile.server.settings.show": "Pokaż serwer",
@@ -1566,7 +1566,7 @@ export const messages = {
   "mobile.server.providers.geminiKeyInUse":
     "Gemini używa tego klucza, a nie Twojego planu Google AI. Użycie planu nie jest pokazywane.",
   "mobile.server.providers.claudeKeyInUse":
-    "Anthropic pobiera opłaty z kredytu API klucza, a nie z Twojego planu Claude. Wybierz konto klucza API w menu modeli agenta. Gdy Claude nie jest zalogowany, wszyscy agenci używają klucza.",
+    "Anthropic pobiera opłaty z kredytu API klucza, a nie z Twojego planu Claude. Wybierz konto klucza API w menu modeli agenta. Jeśli nie było jeszcze logowania do Claude albo go odłączysz, wszyscy agenci używają klucza. Jeśli logowanie do Claude wygaśnie, agenci na tym koncie zatrzymają się, dopóki nie zalogujesz się ponownie.",
   "mobile.server.providers.codexKeyInUse":
     "ChatGPT używa tego klucza, a nie Twojego planu ChatGPT. OpenAI nalicza opłatę za każde żądanie na klucz. Użycie planu nie jest pokazywane.",
   "mobile.server.providers.codexKeyAlternative":
@@ -2039,7 +2039,7 @@ export const messages = {
   "mobile.server.transfer.loading": "Wczytywanie agentów…",
   "mobile.server.transfer.loadFailed": "Nie udało się wczytać agentów tego serwera.",
   "mobile.server.transfer.contains": "Zawartość pliku",
-  "mobile.server.transfer.filesSize": "Pliki: {size}",
+  "mobile.server.transfer.filesSize": "Pliki obszaru roboczego: {size}",
   "mobile.server.transfer.noFiles": "Brak plików",
   "mobile.server.transfer.settings": "Ustawienia serwera",
   "mobile.server.transfer.noSettings": "Brak ustawień serwera",

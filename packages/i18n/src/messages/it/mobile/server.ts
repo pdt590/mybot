@@ -391,7 +391,7 @@ export const messages = {
   "mobile.server.settings.leave": "Lascia il server",
   "mobile.server.settings.removeTitle": "Vuoi rimuovere {name}?",
   "mobile.server.settings.removeBody":
-    "Questo rimuove il server dal servizio account per tutti i membri. File e chat sul suo computer restano. Per usarlo di nuovo, registralo da quel computer.",
+    "Questo rimuove il server dal tuo account su tutti i tuoi dispositivi e per tutti i membri. File e chat sul suo computer restano. Per usarlo di nuovo, attiva Pubblica il server in Impostazioni server > Membri nell’app MyBot su quel computer. Se quel computer non ha una finestra di MyBot, esegui openbot mobile-connect su di esso. Gli altri membri hanno bisogno di un nuovo invito.",
   "mobile.server.settings.remove": "Rimuovi il server",
   "mobile.server.settings.hide": "Nascondi il server",
   "mobile.server.settings.show": "Mostra il server",
@@ -1453,7 +1453,7 @@ export const messages = {
   "mobile.server.providers.geminiKeyInUse":
     "Gemini usa questa chiave, non il tuo piano Google AI. L'utilizzo del piano non viene mostrato.",
   "mobile.server.providers.claudeKeyInUse":
-    "Anthropic addebita il credito API della chiave, non il tuo piano Claude. Seleziona l'account della chiave API nel menu dei modelli di un agente. Se Claude non ha eseguito l'accesso, tutti gli agenti usano la chiave.",
+    "Anthropic addebita il credito API della chiave, non il tuo piano Claude. Seleziona l'account della chiave API nel menu dei modelli di un agente. Se non hai mai eseguito l'accesso a Claude, o se lo disconnetti, tutti gli agenti usano la chiave. Se il tuo accesso a Claude scade, gli agenti di quell'account si fermano finché non accedi di nuovo.",
   "mobile.server.providers.codexKeyInUse":
     "ChatGPT usa questa chiave, non il tuo piano ChatGPT. OpenAI addebita ogni richiesta alla chiave. L'utilizzo del piano non viene mostrato.",
   "mobile.server.providers.codexKeyAlternative":
@@ -1853,7 +1853,7 @@ export const messages = {
   "mobile.server.transfer.loading": "Lettura degli agenti…",
   "mobile.server.transfer.loadFailed": "Impossibile leggere gli agenti di questo server.",
   "mobile.server.transfer.contains": "Contenuto del file",
-  "mobile.server.transfer.filesSize": "{size} di file",
+  "mobile.server.transfer.filesSize": "{size} di file del workspace",
   "mobile.server.transfer.noFiles": "Nessun file",
   "mobile.server.transfer.settings": "Impostazioni server",
   "mobile.server.transfer.noSettings": "Nessuna impostazione server",

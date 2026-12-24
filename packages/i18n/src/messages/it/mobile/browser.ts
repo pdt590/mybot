@@ -72,10 +72,11 @@ export const messages = {
     "Avvicina le dita per ingrandire. Con lo zoom attivo, due dita spostano la vista senza scorrere.",
   "mobile.browser.help.pages": "Pagine e tab",
   "mobile.browser.help.navigate.title": "Avanti e indietro",
-  "mobile.browser.help.navigate.body": "Tocca le frecce nella barra in basso. «Ricarica la pagina» è nel menu ···.",
+  "mobile.browser.help.navigate.body":
+    "Con il telefono in orizzontale, tocca la freccia verso l’alto per vedere i comandi di navigazione e gli appunti. Tocca le frecce nella barra in basso. «Ricarica la pagina» è nel menu ···.",
   "mobile.browser.help.tabs.title": "Tab",
   "mobile.browser.help.tabs.body":
-    "Tocca il pulsante delle schede nella barra in basso per passare da una scheda all’altra, aprirne una nuova o chiudere questa.",
+    "Tocca il numero di schede nella barra in basso per modificare l’indirizzo, passare a un’altra scheda, aprire o chiudere una scheda.",
   "mobile.browser.help.typing": "Digitazione e appunti",
   "mobile.browser.help.type.title": "Digita",
   "mobile.browser.help.type.body": "Tocca il pulsante della tastiera nella barra inferiore.",

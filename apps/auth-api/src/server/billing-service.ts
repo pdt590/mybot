@@ -30,6 +30,7 @@ import {
   storageTierOf,
 } from "@openbot/contracts/billing";
 import type { BillingDetails, BillingDetailsRequest } from "@openbot/contracts/billing-details";
+import type { CancelFeedback } from "@openbot/contracts/cancel-feedback";
 import { parseConfiguredServer } from "@openbot/contracts/configured-server";
 import {
   CUSTOM_SERVER_METADATA_KIND,
@@ -77,6 +78,7 @@ import type { BillingOss } from "./billing-oss";
 import {
   type BillingPurchase,
   type CreditPurchase,
+  hasLateCancelReason,
   purchaseEvent,
   reportPurchase,
   subscriptionEnd,
@@ -103,6 +105,7 @@ import { CreditService, isCreditCheckoutEvent, isCreditInvoiceEvent } from "./cr
 import type { HostedFailure } from "./hosted-server-service";
 import {
   type FailedLicenseInvoice,
+  isBeforeFirstPayment,
   LicenseService,
   type LicenseServiceOptions,
   type LicenseSync,
@@ -111,7 +114,7 @@ import {
 import { d1Wrote } from "./observed-d1";
 import { Referrals } from "./referrals";
 import type { RemoteFailure } from "./remote-control-plane";
-import type { ServerWalletCache } from "./server-wallet-cache";
+import { purgeLockedCurrency, type ServerWalletCache } from "./server-wallet-cache";
 import type { StripeTransportError } from "./stripe-client";
 import {
   EARLY_START_METADATA,
@@ -127,6 +130,7 @@ import {
   type StripeSchedulePhaseItem,
   type StripeSubscription,
   subscriptionAmount,
+  subscriptionCancelFeedback,
   subscriptionCustomerId,
   subscriptionLatestInvoiceId,
   subscriptionLicenseItem,
@@ -326,6 +330,7 @@ export interface BillingServiceOptions {
   database: D1Database;
   hosts?: D1Database;
   hostTruth?: D1Database | null;
+  checkHostFence?: boolean;
   billing: D1Database;
   billingReads?: D1Database | null;
   walletCopy?: BillingWalletCopy | null;
@@ -449,10 +454,12 @@ export class BillingService {
   readonly license: LicenseService;
   readonly credits: CreditService;
   readonly #billing: D1Database;
+  readonly #serverWallets: ServerWalletCache | null;
 
   constructor(options: BillingServiceOptions) {
     const database = options.database;
     this.#billing = options.billing;
+    this.#serverWallets = options.serverWallets ?? null;
     const stripe = new StripeClient(options.secretKey, options.fetch);
     this.#secretKey = options.secretKey;
     this.#webhookSecret = options.webhookSecret;
@@ -486,7 +493,8 @@ export class BillingService {
     });
     this.credits = new CreditService({
       database,
-      hosts: options.hosts ?? database,
+      hosts: options.hostTruth ?? options.hosts ?? database,
+      checkHostFence: options.checkHostFence ?? false,
       billing: options.billing,
       billingReads: options.billingReads ?? null,
       walletCopy: options.walletCopy ?? null,
@@ -502,6 +510,7 @@ export class BillingService {
     this.license = new LicenseService({
       database,
       hosts: options.hosts ?? database,
+      serverWallets: this.#serverWallets,
       stripe,
       secretKey: options.secretKey,
       trialEnd: options.licenseTrialEnd ?? null,
@@ -941,6 +950,7 @@ export class BillingService {
       serverId: string,
       cancel: boolean,
       expectedPeriodEnd?: number,
+      feedback?: CancelFeedback,
     ): Effect.fn.Return<
       { subscriptionId: string; periodEnd: number },
       BillingError | BillingOperationError,
@@ -965,7 +975,9 @@ export class BillingService {
           return yield* new BillingError(409, "billing_plan_unavailable", sourceText("error.billing.lifecycleFailed"));
         }
       }
-      const subscription = yield* this.#stripeCall(() => dependencies.stripe.setRenewal(subscriptionId, cancel));
+      const subscription = yield* this.#stripeCall(() =>
+        dependencies.stripe.setRenewal(subscriptionId, cancel, feedback),
+      );
       const periodEnd = subscriptionServerItem(subscription)?.current_period_end ?? subscription.current_period_end;
       if (
         !periodEnd ||
@@ -1060,6 +1072,7 @@ export class BillingService {
           .bind(dependencies.now(), subscriptionId)
           .run(),
       );
+      if (stored) yield* purgeLockedCurrency(this.#serverWallets, [stored.user_id], dependencies.now());
       if (stored && isOneOf(BILLING_SUBSCRIPTION_STATUSES, stored.status) && isOpenBillingStatus(stored.status)) {
         dependencies.analytics.track(stored.user_id, {
           name: "billing_action",
@@ -1698,6 +1711,7 @@ export class BillingService {
         )
         .run(),
     );
+    if (d1Wrote(stored)) yield* purgeLockedCurrency(this.#serverWallets, [ownerId], dependencies.now());
     yield* billingCall(() =>
       dependencies.database
         .prepare(
@@ -1745,7 +1759,20 @@ export class BillingService {
       ? others.some((row) => row.status === "canceled") &&
         !others.some((row) => isOneOf(BILLING_SUBSCRIPTION_STATUSES, row.status) && isOpenBillingStatus(row.status))
       : undefined;
-    if (action) this.#trackChange(action, previous, current, reactivated);
+    const cancelFeedback = subscriptionCancelFeedback(subscription);
+    const planEnd =
+      action === "plan_ended"
+        ? {
+            endReason: planEndReason(previous),
+            beforeFirstPayment: isBeforeFirstPayment(
+              previous?.status ?? null,
+              subscription,
+              key.interval,
+              subscriptionPeriodEnd(subscription),
+            ),
+          }
+        : {};
+    if (action) this.#trackChange(action, previous, current, reactivated, planEnd, cancelFeedback);
     if (action && this.#sales && isBillingHistoryLifecycleAction(action))
       yield* this.#sales
         .lifecycle({
@@ -1762,7 +1789,7 @@ export class BillingService {
           cancelAtPeriodEnd,
           direction: action === "plan_changed" ? planChangeDirection(previous, current) : null,
           ...(reactivated === undefined ? {} : { reactivated }),
-          ...(action === "plan_ended" ? { endReason: planEndReason(previous) } : {}),
+          ...planEnd,
           changedAt: readAt,
         })
         .pipe(Effect.catch(() => Effect.sync(() => console.warn("billing: billing history change was not saved"))));
@@ -1771,8 +1798,9 @@ export class BillingService {
       if (event === "started" && subscription.status !== "active") event = null;
       if (!event && subscription.status === "active" && previous?.status !== "active") event = "started";
     }
+    if (!event && hasLateCancelReason(subscription, dependencies.now())) event = "cancel_reason_given";
     if (event) {
-      yield* reportPurchase(
+      const reported = yield* reportPurchase(
         { database: dependencies.database, now: dependencies.now, send: this.#onPurchase },
         subscription.id,
         ownerId,
@@ -1780,6 +1808,7 @@ export class BillingService {
           event,
           periodEnd: subscriptionEnd(subscription),
           cancelRequest: subscription.canceled_at ?? null,
+          ...(event === "cancel_scheduled" || event === "cancel_reason_given" ? { cancelFeedback } : {}),
           ...(event === "ended" ? { endReason: planEndReason(previous) } : {}),
           product: "server",
           ...(configured && serverId ? { custom: { serverId, order: configured } } : {}),
@@ -1790,6 +1819,8 @@ export class BillingService {
           trial: subscription.status === "trialing",
         },
       );
+      if (event === "cancel_reason_given" && reported === event)
+        this.#trackChange(event, previous, current, undefined, {}, cancelFeedback);
     }
     if (others?.length === 0 && serverId) yield* this.#firstPlanStarted(ownerId, serverId, key.plan);
     const onSubscriptionSynced = dependencies.onSubscriptionSynced;
@@ -1900,6 +1931,8 @@ export class BillingService {
     previous: StoredSubscription | null,
     current: SyncedSubscription & { amount: number | null },
     reactivated: boolean | undefined,
+    planEnd: { endReason?: PlanEndReason; beforeFirstPayment?: boolean },
+    cancelFeedback: CancelFeedback | null,
   ): void {
     const direction = action === "plan_changed" ? planChangeDirection(previous, current) : null;
     this.#analytics.track(current.userId, {
@@ -1912,7 +1945,8 @@ export class BillingService {
       amount: current.amount,
       ...(direction ? { direction } : {}),
       ...(reactivated === undefined ? {} : { reactivated }),
-      ...(action === "plan_ended" ? { endReason: planEndReason(previous) } : {}),
+      ...planEnd,
+      ...(action === "cancel_scheduled" || action === "cancel_reason_given" ? { cancelFeedback } : {}),
     });
   }
 

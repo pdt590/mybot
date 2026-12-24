@@ -59,6 +59,7 @@ export const messages = {
     "ל-MyBot לא הצליח לחבר את הקבוצה הזו. סיבות אפשריות: תוקף הקישור פג, בשרת MyBot יש את המספר המרבי של צ'אטים, או שחשבון MyBot אחר מחובר לקבוצה הזו. ב-MyBot יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה”.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "עונה ב-Telegram ושואל את הצוות",
+  "status.messaging.whatsappGroupFailed": "לא הצלחתי להשלים את הבקשה שלך.",
   "status.messaging.whatsappNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את WhatsApp Orchestrator ב-MyBot.",
   "status.messaging.whatsappApprovalMenu": "יש להשיב 1 לאישור או 2 לדחייה.",
   "status.messaging.whatsappStopMenu": "יש להשיב stop כדי לעצור.",

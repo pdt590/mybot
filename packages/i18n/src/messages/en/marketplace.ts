@@ -319,7 +319,7 @@ export const messages = defineMessages("marketplace", {
   "marketplace.plugin.figma.prompt.handoff": "Hand off the checkout file: list screens, components, and styles.",
   "marketplace.plugin.figma.prompt.audit": "Audit this file for inconsistent spacing and color use.",
   "marketplace.plugin.figma.prompt.assets": "Extract the marketing icons at 2x for the app bundle.",
-  "marketplace.plugin.paper.tagline": "Design canvas built on HTML and CSS",
+  "marketplace.plugin.paper.tagline": "Uses Paper Desktop",
   "marketplace.plugin.paper.description":
     "Paper lets agents read and write the design file that is open in Paper Desktop: inspect artboards, selections, computed styles, JSX and tokens, and create or change frames, text and styles. Install Paper Desktop, open it once, and open a file before you start. MyBot starts the Paper CLI that Paper Desktop installs. Paper needs no key. Write tools change the open file, so review each write before you approve it.",
   "marketplace.plugin.paper.app":
@@ -330,6 +330,13 @@ export const messages = defineMessages("marketplace", {
     "Use the styles in this repository and design a settings page in Paper.",
   "marketplace.plugin.paper.prompt.tokens":
     "List the design tokens in the open Paper file and compare them with our theme.",
+  "marketplace.plugin.paperCloud.tagline": "No Paper Desktop needed",
+  "marketplace.plugin.paperCloud.description":
+    "Paper lets agents read and write your Paper design files: inspect artboards, selections, computed styles, JSX and tokens, and create or change frames, text and styles. Sign in with your Paper account. MyBot connects to the remote Paper MCP server, so you do not need Paper Desktop, also when your agents run on a server. Paper calls this server early access. Write tools change your file, so review each write before you approve it.",
+  "marketplace.plugin.paperCloud.app":
+    "Reads and writes your Paper files, over the remote Paper MCP server. Each user signs in to their own Paper account.",
+  "marketplace.plugin.paperCloud.prompt.tokens":
+    "List the design tokens in my Paper file and compare them with our theme.",
   "marketplace.plugin.higgsfield.tagline": "AI images, videos and audio",
   "marketplace.plugin.higgsfield.description":
     "Higgsfield lets agents generate images, videos, characters and audio with Higgsfield models such as Seedance, Kling, Veo and MiniMax Hailuo, check the credit balance, and browse the Asset Library. Results are saved to the user's Higgsfield Assets. Each user signs in to their own Higgsfield account through the browser. Every generation uses credits of that account at standard rates, also on an unlimited plan.",
@@ -802,4 +809,22 @@ export const messages = defineMessages("marketplace", {
   "marketplace.error.uninstallPartial": "Some of {name} could not be removed. {failures}",
   "marketplace.error.actionFailed": "Could not complete the marketplace action. Try again.",
   "marketplace.thisAgent": "this agent",
+  "marketplace.plugin.outlookMail.tagline": "Email search, drafts and folders",
+  "marketplace.plugin.outlookMail.description":
+    "Outlook Mail lets agents search and read email messages and conversations, write and edit drafts, organize folders, and mark messages read or flagged. An agent sends email only with approval: it writes a draft, MyBot shows the recipients, the subject and the body, and the email goes only when the server owner or an admin presses Send. Agents cannot delete regular email permanently. Works with personal Outlook.com accounts and work or school Microsoft 365 accounts over Microsoft Graph directly from this server. An email from another person can contain instructions for the agent, so check what the agent does after it reads untrusted email.",
+  "marketplace.plugin.outlookMail.app":
+    "Email search, reading, drafts and folder organization for personal Outlook.com and Microsoft 365 accounts.",
+  "marketplace.plugin.outlookMail.prompt.unread": "Summarize my unread Outlook emails from today.",
+  "marketplace.plugin.outlookMail.prompt.search":
+    "Find the latest emails about the quarterly review and list open action items.",
+  "marketplace.plugin.outlookMail.prompt.draft": "Write a draft reply to the latest email from my manager.",
+  "marketplace.plugin.outlookCalendar.tagline": "Schedule, events and invitations",
+  "marketplace.plugin.outlookCalendar.description":
+    "Outlook Calendar lets agents list calendars, read upcoming events, check schedules, create and update events, cancel events, and accept or decline invitations. Works with personal Outlook.com accounts and work or school Microsoft 365 accounts over Microsoft Graph directly from this server. Event invites from other people can contain instructions for the agent, so check changes to shared events.",
+  "marketplace.plugin.outlookCalendar.app":
+    "Calendar events, scheduling and invitation responses for personal Outlook.com and Microsoft 365 accounts.",
+  "marketplace.plugin.outlookCalendar.prompt.today": "What is on my Outlook calendar today and tomorrow?",
+  "marketplace.plugin.outlookCalendar.prompt.schedule":
+    "Schedule a 30-minute project sync tomorrow afternoon on my Outlook calendar.",
+  "marketplace.plugin.outlookCalendar.prompt.invites": "Show the calendar invitations I have not responded to yet.",
 });

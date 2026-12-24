@@ -166,4 +166,22 @@ export const messages = {
   "mcp.signIn.relaySend": "Wyślij",
   "mcp.panel.callbackUrlRelayed":
     "Strona logowania otwiera się w twojej przeglądarce, a MyBot na twoim komputerze wysyła logowanie do {host}. Dodaj dokładnie ten adres URL do dozwolonych adresów przekierowania aplikacji.",
+  "mcp.installLink.title": "Dodaj serwer MCP z linku",
+  "mcp.installLink.refusedTitle": "MyBot nie może użyć tego linku MCP",
+  "mcp.installLink.description":
+    "Ten link wysłała aplikacja spoza MyBot. MyBot wypełnia formularz. Nic nie zapisuje, dopóki nie sprawdzisz wartości i nie wybierzesz Zapisz.",
+  "mcp.installLink.noServer":
+    "Nie możesz dodawać serwerów MCP na swoich serwerach MyBot. Poproś administratora serwera o dostęp.",
+  "mcp.installLink.server": "Serwer, do którego go dodać",
+  "mcp.installLink.noticeTitle": "Te wartości pochodzą z linku",
+  "mcp.installLink.notice":
+    "Tę nazwę i adres wysłała aplikacja spoza MyBot. Sprawdź je przed zapisaniem. Dodawaj tylko serwery, którym ufasz.",
+  "mcp.installLink.refused.config": "Link jest uszkodzony lub niekompletny.",
+  "mcp.installLink.refused.name": "W linku brakuje nazwy, jest za długa albo MyBot już jej używa.",
+  "mcp.installLink.refused.stdio":
+    "Link prosi MyBot o uruchomienie polecenia. Z linku MyBot dodaje tylko serwery MCP HTTP.",
+  "mcp.installLink.refused.transport": "Serwer używa SSE. MyBot łączy się tylko z serwerami MCP Streamable HTTP.",
+  "mcp.installLink.refused.credentials":
+    "Link zawiera nagłówki lub zmienne środowiskowe. MyBot nie przyjmuje kluczy z linku. Serwer musi używać logowania.",
+  "mcp.installLink.refused.url": "Adres serwera w linku nie jest poprawnym adresem http ani https.",
 } as const satisfies PartialTranslation<typeof source>;

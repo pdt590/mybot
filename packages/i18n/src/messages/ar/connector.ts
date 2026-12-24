@@ -386,6 +386,7 @@ export const messages = {
     "اربط رقم WhatsApp بهذا الخادم. يسأل WhatsApp Orchestrator الوكيل المناسب ويجيب.",
   "connector.whatsapp.statusConnected": "متصل",
   "connector.whatsapp.statusAttention": "يحتاج إلى انتباه",
+  "connector.whatsapp.statusReconnecting": "جارٍ إعادة الاتصال",
   "connector.whatsapp.summaryConnected": {
     zero: "لا أرقام · يجيب WhatsApp Orchestrator",
     one: "رقم واحد · يجيب WhatsApp Orchestrator",
@@ -402,6 +403,7 @@ export const messages = {
     many: "{count} رقمًا · لا يجيب أي وكيل بعد",
     other: "{count} رقم · لا يجيب أي وكيل بعد",
   },
+  "connector.whatsapp.summaryReconnecting": "يعيد MyBot الاتصال بـ WhatsApp",
   "connector.whatsapp.attentionTitle": {
     zero: "لا أرقام تحتاج إلى انتباه",
     one: "رقم واحد يحتاج إلى انتباه",
@@ -422,6 +424,8 @@ export const messages = {
   "connector.whatsapp.helpLoggedOut": "أزال WhatsApp هذا الحاسوب من الأجهزة المرتبطة. اربط الرقم مرة أخرى.",
   "connector.whatsapp.helpLoggedOutHost": "أزال WhatsApp هذا الخادم من الأجهزة المرتبطة. اربط الرقم مرة أخرى.",
   "connector.whatsapp.helpError": "لا يستطيع MyBot الوصول إلى WhatsApp على هذا الرقم. أعد الربط، أو اقطع اتصال الرقم.",
+  "connector.whatsapp.helpReconnecting":
+    "فقد MyBot الاتصال بـ WhatsApp ويعيد الاتصال تلقائيًا. تنتظر منشورات الوكلاء بضع دقائق.",
   "connector.whatsapp.helpKeysUnreadable": "لا يستطيع MyBot قراءة المفاتيح المحفوظة لهذا الرقم. اربط الرقم مرة أخرى.",
   "connector.whatsapp.retryAt": "طلب WhatsApp من MyBot الانتظار. سيحاول مرة أخرى في {time}.",
   "connector.whatsapp.pause": "إيقاف مؤقت",
@@ -444,6 +448,10 @@ export const messages = {
   "connector.whatsapp.statusReactions": "تفاعلات الحالة",
   "connector.whatsapp.statusReactionsDescription":
     "يتفاعل MyBot بـ 👀 عند وصول رسالة، وبـ ✅ عندما تصبح الإجابة جاهزة. أوقفها لعدم إرسال أي تفاعلات.",
+  "connector.whatsapp.privateGroupFailures": "إرسال إشعارات فشل المجموعات بشكل خاص",
+  "connector.whatsapp.privateGroupFailuresDescription":
+    "يرسل MyBot الإشعار واسم المجموعة والوقت إلى «مراسلة نفسك». لا تتلقى المجموعة أي إشعار أو تفاعل ❌.",
+  "connector.whatsapp.failureLanguage": "لغة الإشعار",
   "connector.whatsapp.orchestratorTitle": "WhatsApp Orchestrator",
   "connector.whatsapp.orchestratorDescription":
     "يستقبل هذا الوكيل الرسائل الموجّهة إلى MyBot من كل أرقامك المرتبطة. يجيب بنفسه عن الرسائل القصيرة، ويسند الأعمال الأخرى إلى الوكيل المناسب، ويجيب في WhatsApp.",

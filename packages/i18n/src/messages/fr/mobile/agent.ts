@@ -140,8 +140,6 @@ export const messages = {
     "Cet hôte ne prend pas en charge les compétences. Mettez à jour MyBot sur l’hôte.",
   "mobile.agent.info.noSkills": "Aucune compétence pour l’instant.",
   "mobile.agent.info.skillsManaged": "Les compétences de cet agent sont gérées sur l’hôte.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "Utilisez + pour créer une compétence avec cet agent. Ajoutez des compétences de la marketplace dans MyBot sur un ordinateur ou dans l’application web.",
   "mobile.agent.info.filesUnsupported":
     "Cet hôte ne prend pas en charge la gestion des fichiers. Mettez à jour MyBot sur l’hôte.",
   "mobile.agent.info.memoryGone": "Ce souvenir n’est plus disponible.",
@@ -482,7 +480,7 @@ export const messages = {
     "Cet hôte ne peut pas commencer une nouvelle discussion depuis un appareil distant.",
   "mobile.agent.agentNewChat.title": "L’agent démarre de nouvelles discussions",
   "mobile.agent.agentNewChat.footer":
-    "L’agent peut démarrer une nouvelle discussion quand la sienne devient longue. Il enregistre d’abord des notes.",
+    "L’agent peut démarrer une nouvelle discussion quand la sienne devient longue. Il enregistre d’abord des notes. D’autres agents peuvent aussi en démarrer une pour lui.",
   "mobile.agent.tables.title": "Tables",
   "mobile.agent.tables.loading": "Chargement des tables…",
   "mobile.agent.tables.failed": "Impossible de charger les tables.",
@@ -812,4 +810,8 @@ export const messages = {
   "mobile.agent.record.resultDestination.saveFailedTitle": "Impossible de modifier la destination des réponses",
   "mobile.agent.edit.offlineBody":
     "Vous pourrez faire des modifications quand le serveur sera connecté. Vos modifications restent jusqu’à la fermeture de cette fenêtre.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "Utilisez + pour créer une compétence avec cet agent. Ajoutez des compétences de la marketplace dans MyBot sur un ordinateur ou dans l’application web.",
+  "mobile.agent.trigger.interval": "Intervalle",
+  "mobile.agent.trigger.intervalDescription": "À intervalle fixe",
 } as const satisfies PartialTranslation<typeof source>;

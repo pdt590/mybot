@@ -211,7 +211,8 @@ export function SettingsModal(props: SettingsModalProps) {
     },
   );
 
-  const dynamicIslandShown = () => dynamicIslandSettingsShown(props.appInfo?.platform, props.chatWindow === true);
+  const appPlatform = () => props.appInfo?.platform;
+  const dynamicIslandShown = () => dynamicIslandSettingsShown(appPlatform(), props.chatWindow === true);
   createEffect(
     () => (props.open && props.openTab ? { tab: props.openTab, request: props.openRequest } : undefined),
     (target) => {
@@ -333,7 +334,7 @@ export function SettingsModal(props: SettingsModalProps) {
             telemetry={props.telemetry}
             value={props.value}
             variant={props.appInfo?.variant ?? "production"}
-            platform={props.appInfo?.platform}
+            platform={appPlatform()}
             onUpdateSetting={updateSetting}
             onUpdateSettings={updateSettings}
             selectMount={modalElement}
@@ -348,7 +349,7 @@ export function SettingsModal(props: SettingsModalProps) {
             part="appearance"
             value={props.value}
             variant={props.appInfo?.variant ?? "production"}
-            platform={props.appInfo?.platform}
+            platform={appPlatform()}
             onUpdateSetting={updateSetting}
             onUpdateSettings={updateSettings}
             selectMount={modalElement}
@@ -363,7 +364,7 @@ export function SettingsModal(props: SettingsModalProps) {
             part="app-behavior"
             value={props.value}
             variant={props.appInfo?.variant ?? "production"}
-            platform={props.appInfo?.platform}
+            platform={appPlatform()}
             onUpdateSetting={updateSetting}
             onUpdateSettings={updateSettings}
             selectMount={modalElement}
@@ -375,7 +376,7 @@ export function SettingsModal(props: SettingsModalProps) {
         <Show when={props.followUpSettings}>
           {(settings) => (
             <Tabs.Content value="proactivity" class="settings-modal-tab-panel" data-tab="proactivity">
-              <FollowUpSettingsPanel settings={settings()} />
+              <FollowUpSettingsPanel settings={settings()} selectMount={modalElement} />
             </Tabs.Content>
           )}
         </Show>
@@ -407,6 +408,7 @@ export function SettingsModal(props: SettingsModalProps) {
 
         <Tabs.Content value="voice" class="settings-modal-tab-panel" data-tab="voice">
           <SettingsVoiceTab
+            meetEnabled={props.appInfo?.meetEnabled}
             store={voice}
             selectMount={modalElement}
             codexLiveAccess={props.codexLiveAccess}
@@ -417,7 +419,7 @@ export function SettingsModal(props: SettingsModalProps) {
         </Tabs.Content>
 
         <Tabs.Content value="keyboard" class="settings-modal-tab-panel" data-tab="keyboard">
-          <SettingsKeyboardTab />
+          <SettingsKeyboardTab selectMount={modalElement} />
         </Tabs.Content>
 
         <Show when={dynamicIslandShown()}>
@@ -444,7 +446,11 @@ export function SettingsModal(props: SettingsModalProps) {
         </Show>
 
         <Tabs.Content value="computer-use" class="settings-modal-tab-panel" data-tab="computer-use">
-          <ComputerUseSetup variant="settings" />
+          <ComputerUseSetup
+            variant="settings"
+            canChangeBrowserProfileAccess={!props.chatWindow}
+            onRestartWhenIdle={props.onRestartWhenIdle}
+          />
         </Tabs.Content>
 
         <Tabs.Content value="profile" class="settings-modal-tab-panel profile-panel" data-tab="profile">

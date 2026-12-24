@@ -43,6 +43,7 @@ import { isTailscaleConnected } from "../private-network-detection";
 import type { RemoteNetworkRoutePreferenceStore } from "../remote-network-route-preference-store";
 import type { RemoteSessionCache } from "../remote-session-cache";
 import type { RemoteSessionReusePreferenceStore } from "../remote-session-reuse-preference-store";
+import { analyzeSetupHistory } from "../setup-history";
 import { readSetupState, writeSetupState } from "../setup-store";
 import { systemHourCycle } from "../system-hour-cycle";
 import type { TelemetrySwitch } from "../telemetry-preference";
@@ -63,6 +64,7 @@ import {
   parseRemoteSessionReusePreference,
   parseRendererTimingReport,
   parseSetup,
+  parseSetupHistoryProvider,
   parseTelemetryPreference,
 } from "./app-inputs";
 import { stringPayload } from "./validation";
@@ -114,7 +116,13 @@ import { openHttpLink } from "../message-link-relay";
 import type { ResourceMonitor } from "../resource-monitor";
 import type { StartupTiming } from "../startup-timing";
 import type { TraceFile } from "../trace-file";
-import { eventPayloadHandler, handler, type IpcGroupHandlers, payloadHandler } from "./define-ipc-group";
+import {
+  authorizedHandler,
+  eventPayloadHandler,
+  handler,
+  type IpcGroupHandlers,
+  payloadHandler,
+} from "./define-ipc-group";
 
 export interface AppIpcDependencies {
   service: AgentService;
@@ -127,10 +135,10 @@ export interface AppIpcDependencies {
   busyMessageMode: BusyMessageModePreferenceStore;
   agentDefaults: AgentDefaultsPreferenceStore;
   agentMemoryLimit: AgentMemoryLimitSetting;
-  remoteSessionReuse: RemoteSessionReusePreferenceStore;
+  remoteSessionReuse: Pick<RemoteSessionReusePreferenceStore, "get" | "set">;
   remoteNetworkRoute: RemoteNetworkRoutePreferenceStore;
   applyRemoteNetworkRoute: () => Promise<void>;
-  remoteSessionCache: RemoteSessionCache;
+  remoteSessionCache: Pick<RemoteSessionCache, "setEnabled">;
   externalLinkPreference: ExternalLinkPreferenceStore;
   externalLinks: ExternalLinkOpener;
   openLink: (url: string) => Promise<void>;
@@ -214,12 +222,20 @@ export function appIpcHandlers({
           ...(analyticsInstallId ? { analyticsInstallId } : {}),
           ...(telemetryOff ? { telemetryOff } : {}),
           ...(softwareRendering ? { softwareRendering } : {}),
+          ...(service.meetEnabled ? { meetEnabled: true } : {}),
           ...(hourCycle ? { hourCycle } : {}),
           ...(aboveAppsSupport ? { aboveAppsSupport } : {}),
           ...(dynamicIslandAvailable ? {} : { dynamicIslandUnavailable: true }),
         };
       }),
       getSetupState: handler(() => runCauseEffect(readSetupState(setupFile))),
+      analyzeSetupHistory: authorizedHandler(
+        (event) => {
+          if (!isMainWindow(event.sender)) throw new Error("Only the main window can request setup suggestions.");
+        },
+        parseSetupHistoryProvider,
+        (_event, provider) => runCauseEffect(analyzeSetupHistory(provider)),
+      ),
       getAnalyticsPreference: handler(() =>
         runCauseEffect(
           readSetupState(setupFile).pipe(Effect.flatMap((setup) => analyticsPreferences.read(setup.completed))),
@@ -240,18 +256,20 @@ export function appIpcHandlers({
       ),
       reportRendererTiming: eventPayloadHandler(parseRendererTimingReport, (event, report) => {
         if (report.workspaceReady && isMainWindow(event.sender)) startup?.workspaceReady();
-        resources.observeRendererTiming(report);
+        resources.observeRendererTiming(report, { contents: event.sender, mainWindow: isMainWindow(event.sender) });
       }),
       getApprovalAutomation: handler(() => approvalAutomation.current()),
       getBusyMessageModePreference: handler(() => busyMessageMode.get()),
       getAgentDefaults: handler(() => agentDefaults.get()),
       getAgentMemoryLimitPreference: handler(() => agentMemoryLimit.get()),
-      getRemoteSessionReusePreference: handler(() => remoteSessionReuse.get()),
-      setRemoteSessionReusePreference: payloadHandler(parseRemoteSessionReusePreference, async (parsed) => {
-        const saved = await runCauseEffect(remoteSessionReuse.set(parsed));
-        await Effect.runPromise(remoteSessionCache.setEnabled(saved.keepBetweenRuns));
-        return saved;
-      }),
+      getRemoteSessionReusePreference: handler(remoteSessionReuse.get.bind(remoteSessionReuse)),
+      setRemoteSessionReusePreference: payloadHandler(parseRemoteSessionReusePreference, (preference) =>
+        runCauseEffect(
+          remoteSessionReuse
+            .set(preference)
+            .pipe(Effect.tap(({ keepBetweenRuns }) => remoteSessionCache.setEnabled(keepBetweenRuns))),
+        ),
+      ),
       getRemoteNetworkRoute: handler(() => ({
         ...remoteNetworkRoute.get(),
         tailscaleConnected: isTailscaleConnected(),

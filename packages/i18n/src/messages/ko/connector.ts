@@ -310,8 +310,10 @@ export const messages = {
     "WhatsApp 번호를 이 서버에 연결하세요. WhatsApp 오케스트레이터가 알맞은 에이전트에게 물어보고 답해요.",
   "connector.whatsapp.statusConnected": "연결됨",
   "connector.whatsapp.statusAttention": "확인 필요",
+  "connector.whatsapp.statusReconnecting": "다시 연결 중",
   "connector.whatsapp.summaryConnected": { other: "번호 {count}개 · WhatsApp 오케스트레이터가 답변" },
   "connector.whatsapp.summaryNoAgent": { other: "번호 {count}개 · 아직 답변하는 에이전트 없음" },
+  "connector.whatsapp.summaryReconnecting": "MyBot이 WhatsApp에 다시 연결하고 있어요",
   "connector.whatsapp.attentionTitle": { other: "번호 {count}개 확인 필요" },
   "connector.whatsapp.attentionDescription": "아래 상태에서 해야 할 일을 확인하세요.",
   "connector.whatsapp.connect": "WhatsApp 연결",
@@ -326,6 +328,8 @@ export const messages = {
   "connector.whatsapp.helpLoggedOutHost": "WhatsApp이 연결된 기기에서 이 서버를 삭제했어요. 번호를 다시 연결해 주세요.",
   "connector.whatsapp.helpError":
     "MyBot이 이 번호로 WhatsApp에 접근할 수 없어요. 다시 연결하거나 번호 연결을 해제해 주세요.",
+  "connector.whatsapp.helpReconnecting":
+    "MyBot이 WhatsApp 연결을 잃어서 자동으로 다시 연결하고 있어요. 에이전트 게시물은 몇 분 동안 기다려요.",
   "connector.whatsapp.helpKeysUnreadable": "MyBot이 이 번호에 저장된 키를 읽을 수 없어요. 번호를 다시 연결해 주세요.",
   "connector.whatsapp.retryAt": "WhatsApp이 MyBot에 기다리라고 요청했어요. {time}에 다시 시도해요.",
   "connector.whatsapp.pause": "일시 정지",
@@ -348,6 +352,10 @@ export const messages = {
   "connector.whatsapp.statusReactions": "상태 반응",
   "connector.whatsapp.statusReactionsDescription":
     "메시지가 도착하면 MyBot이 👀로, 답변이 준비되면 ✅로 반응해요. 반응을 보내지 않으려면 끄세요.",
+  "connector.whatsapp.privateGroupFailures": "그룹의 실패 알림을 나에게만 보내기",
+  "connector.whatsapp.privateGroupFailuresDescription":
+    "MyBot이 알림, 그룹 이름, 시간을 “나에게 메시지 보내기”로 보내요. 그룹에는 알림이나 ❌ 반응을 보내지 않아요.",
+  "connector.whatsapp.failureLanguage": "알림 언어",
   "connector.whatsapp.orchestratorTitle": "WhatsApp 오케스트레이터",
   "connector.whatsapp.orchestratorDescription":
     "이 에이전트가 연결된 모든 번호에서 MyBot에게 오는 메시지를 받아요. 짧은 요청은 직접 답하고, 나머지는 알맞은 에이전트에게 맡긴 뒤 WhatsApp에서 답해요.",

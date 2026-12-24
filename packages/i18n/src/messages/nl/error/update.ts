@@ -17,6 +17,7 @@ export const messages = {
     "MyBot kon de update niet zelf installeren, omdat macOS om een beheerderswachtwoord vraagt om MyBot te vervangen. Klik op deze computer op Herstarten en voer dan het wachtwoord in.",
   "error.update.downloadFailed": "Kan de update niet downloaden. Probeer het opnieuw.",
   "error.update.signatureNotConfirmed": "MyBot kan de update niet verifiëren. Probeer het opnieuw.",
+  "error.update.macSignatureRejected": "macOS kon de handtekening van de update niet verifiëren.",
   "error.update.checkFailed": "Kan niet controleren op updates. Probeer het opnieuw.",
   "error.update.checkStalled": "De controle op updates reageert niet meer. Probeer het opnieuw.",
   "error.update.checkOffline":

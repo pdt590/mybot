@@ -14,6 +14,7 @@ export const messages = defineMessages("error.update", {
     "MyBot could not install the update by itself, because macOS asks for an administrator password to replace MyBot. Click Restart on this computer, then enter the password.",
   "error.update.downloadFailed": "Could not download the update. Try again.",
   "error.update.signatureNotConfirmed": "MyBot could not verify the update. Try again.",
+  "error.update.macSignatureRejected": "macOS could not verify the update’s signature.",
   "error.update.checkFailed": "Could not check for updates. Try again.",
   "error.update.checkStalled": "The update check stopped responding. Try again.",
   "error.update.checkOffline": "Could not reach the update service. Check your internet connection, then try again.",

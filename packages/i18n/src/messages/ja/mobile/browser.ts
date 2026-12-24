@@ -68,10 +68,11 @@ export const messages = {
   "mobile.browser.help.zoom.body": "ピンチでズームします。ズーム中は、2 本の指でスクロールではなく表示を移動します。",
   "mobile.browser.help.pages": "ページとタブ",
   "mobile.browser.help.navigate.title": "戻る・進む",
-  "mobile.browser.help.navigate.body": "下部バーの矢印をタップします。ページの再読み込みは ··· メニューにあります。",
+  "mobile.browser.help.navigate.body":
+    "スマートフォンを横向きにしたときは、上矢印をタップするとナビゲーションとクリップボードが表示されます。下部バーの矢印をタップします。ページの再読み込みは ··· メニューにあります。",
   "mobile.browser.help.tabs.title": "タブ",
   "mobile.browser.help.tabs.body":
-    "下部バーのタブボタンをタップすると、タブの切り替え、新規タブを開く、このタブを閉じることができます。",
+    "下部のバーにあるタブ数をタップすると、アドレスの編集や、タブの切り替え、開閉ができます。",
   "mobile.browser.help.typing": "入力とクリップボード",
   "mobile.browser.help.type.title": "入力",
   "mobile.browser.help.type.body": "下部バーのキーボードボタンをタップします。",

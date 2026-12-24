@@ -328,7 +328,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.handoff": "Übergib die Checkout-Datei: Liste Screens, Komponenten und Stile auf.",
   "marketplace.plugin.figma.prompt.audit": "Prüfe diese Datei auf uneinheitliche Abstände und Farbverwendung.",
   "marketplace.plugin.figma.prompt.assets": "Exportiere die Marketing-Icons in 2x für das App-Bundle.",
-  "marketplace.plugin.paper.tagline": "Design-Canvas auf Basis von HTML und CSS",
+  "marketplace.plugin.paper.tagline": "Nutzt Paper Desktop",
   "marketplace.plugin.paper.description":
     "Mit Paper lesen und schreiben Agenten die Designdatei, die in Paper Desktop geöffnet ist: Sie prüfen Artboards, Auswahlen, berechnete Stile, JSX und Tokens und erstellen oder ändern Frames, Text und Stile. Installiere Paper Desktop, öffne es einmal und öffne eine Datei, bevor du beginnst. MyBot startet die Paper CLI, die Paper Desktop installiert. Paper braucht keinen Schlüssel. Schreibwerkzeuge ändern die geöffnete Datei, prüfe also jeden Schreibvorgang, bevor du ihn genehmigst.",
   "marketplace.plugin.paper.app":
@@ -339,6 +339,13 @@ export const messages = {
     "Verwende die Stile in diesem Repository und gestalte eine Einstellungsseite in Paper.",
   "marketplace.plugin.paper.prompt.tokens":
     "Liste die Design-Tokens in der geöffneten Paper-Datei auf und vergleiche sie mit unserem Theme.",
+  "marketplace.plugin.paperCloud.tagline": "Ohne Paper Desktop",
+  "marketplace.plugin.paperCloud.description":
+    "Mit Paper lesen und schreiben Agenten deine Paper-Designdateien: Sie prüfen Artboards, Auswahlen, berechnete Stile, JSX und Tokens und erstellen oder ändern Frames, Text und Stile. Melde dich mit deinem Paper-Konto an. MyBot verbindet sich mit dem Remote-MCP-Server von Paper, du brauchst also kein Paper Desktop, auch wenn deine Agenten auf einem Server laufen. Paper nennt diesen Server Early Access. Schreibwerkzeuge ändern deine Datei, prüfe also jeden Schreibvorgang, bevor du ihn genehmigst.",
+  "marketplace.plugin.paperCloud.app":
+    "Liest und schreibt deine Paper-Dateien über den Remote-MCP-Server von Paper. Jeder Nutzer meldet sich mit seinem eigenen Paper-Konto an.",
+  "marketplace.plugin.paperCloud.prompt.tokens":
+    "Liste die Design-Tokens in meiner Paper-Datei auf und vergleiche sie mit unserem Theme.",
   "marketplace.plugin.higgsfield.tagline": "KI-Bilder, -Videos und -Audio",
   "marketplace.plugin.higgsfield.description":
     "Higgsfield lässt Agenten Bilder, Videos, Charaktere und Audio mit Higgsfield-Modellen wie Seedance, Kling, Veo und MiniMax Hailuo erzeugen, das Guthaben an Credits prüfen und die Asset Library durchsuchen. Ergebnisse werden in den Higgsfield Assets des Nutzers gespeichert. Jeder Nutzer meldet sich im Browser bei seinem eigenen Higgsfield-Konto an. Jede Generierung verbraucht Credits dieses Kontos zum Standardpreis, auch mit einem Unlimited-Tarif.",
@@ -856,4 +863,24 @@ export const messages = {
   "marketplace.error.uninstallPartial": "Teile von {name} konnten nicht entfernt werden. {failures}",
   "marketplace.error.actionFailed": "Die Marketplace-Aktion konnte nicht abgeschlossen werden. Versuche es erneut.",
   "marketplace.thisAgent": "dieser Agent",
+  "marketplace.plugin.outlookMail.tagline": "E-Mail-Suche, Entwürfe und Ordner",
+  "marketplace.plugin.outlookMail.description":
+    "Mit Outlook Mail können Agenten E-Mails und Unterhaltungen durchsuchen und lesen, Entwürfe schreiben und bearbeiten, Ordner verwalten sowie Nachrichten als gelesen oder markiert kennzeichnen. Ein Agent sendet E-Mails nur nach Freigabe: Er erstellt einen Entwurf, MyBot zeigt Empfänger, Betreff und Text an und die E-Mail wird erst gesendet, wenn der Serverinhaber oder ein Administrator auf Senden klickt. Agenten können reguläre E-Mails nicht dauerhaft löschen. Funktioniert mit privaten Outlook.com-Konten und geschäftlichen oder schulischen Microsoft 365-Konten über Microsoft Graph direkt von diesem Server. E-Mails anderer Personen können Anweisungen für den Agenten enthalten; prüfe daher Aktionen nach dem Lesen nicht vertrauenswürdiger E-Mails.",
+  "marketplace.plugin.outlookMail.app":
+    "E-Mail-Suche, Lesen, Entwürfe und Ordnerverwaltung für private Outlook.com- und Microsoft 365-Konten.",
+  "marketplace.plugin.outlookMail.prompt.unread": "Fasse meine ungelesenen Outlook-E-Mails von heute zusammen.",
+  "marketplace.plugin.outlookMail.prompt.search":
+    "Finde die neuesten E-Mails zur Quartalsprüfung und liste offene Aufgaben auf.",
+  "marketplace.plugin.outlookMail.prompt.draft":
+    "Schreibe einen Antwortentwurf auf die neueste E-Mail meiner Führungskraft.",
+  "marketplace.plugin.outlookCalendar.tagline": "Zeitplan, Termine und Einladungen",
+  "marketplace.plugin.outlookCalendar.description":
+    "Mit Outlook Calendar können Agenten Kalender auflisten, anstehende Termine lesen, Verfügbarkeiten prüfen, Termine erstellen, aktualisieren und absagen sowie Einladungen annehmen oder ablehnen. Funktioniert mit privaten Outlook.com-Konten und geschäftlichen oder schulischen Microsoft 365-Konten über Microsoft Graph direkt von diesem Server. Termineinladungen anderer Personen können Anweisungen für den Agenten enthalten; prüfe daher Änderungen an geteilten Terminen.",
+  "marketplace.plugin.outlookCalendar.app":
+    "Kalendertermine, Terminplanung und Antworten auf Einladungen für private Outlook.com- und Microsoft 365-Konten.",
+  "marketplace.plugin.outlookCalendar.prompt.today": "Was steht heute und morgen in meinem Outlook-Kalender?",
+  "marketplace.plugin.outlookCalendar.prompt.schedule":
+    "Plane morgen Nachmittag ein 30-minütiges Projekt-Sync in meinem Outlook-Kalender.",
+  "marketplace.plugin.outlookCalendar.prompt.invites":
+    "Zeige die Kalendereinladungen, auf die ich noch nicht geantwortet habe.",
 } as const satisfies PartialTranslation<typeof source>;

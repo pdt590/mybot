@@ -9,6 +9,7 @@ export const messages = {
   "routine.kind.monthly": "Her ay",
   "routine.kind.yearly": "Her yıl",
   "routine.kind.custom": "Kendi ayarım",
+  "routine.kind.interval": "Aralık",
   "routine.feed.calendarName": "MyBot rutinleri",
   "routine.feed.eventAgent": "Ajan: {name}",
   "routine.feed.eventChannel": "Kanal: {name}",
@@ -104,6 +105,8 @@ export const messages = {
   "routine.picker.cronExpression": "Cron",
   "routine.picker.lateMonthDay": "{day}. günü bulunmayan aylarda çalışmaz.",
   "routine.picker.cronHint": "Beş alan sırasıyla: dakika, saat, ayın günü, ay, haftanın günü.",
+  "routine.picker.intervalFirstRun": "İlk çalıştırma: {start}",
+  "routine.picker.intervalStarted": "Başlangıç: {start}",
 
   "routine.history.title": "Geçmiş",
   "routine.history.empty": "Henüz çalışmadı.",
@@ -128,6 +131,13 @@ export const messages = {
   "routine.history.ranLate": "Geç çalıştı: {time}",
   "routine.history.range": "{from} – {until}",
   "routine.history.activityFailed": "Webhook istekleri getirilemedi.",
+  "routine.card.running": { one: "{count} rutin çalışıyor", other: "{count} rutin çalışıyor" },
+  "routine.card.ran": { one: "{count} rutin çalıştırıldı", other: "{count} rutin çalıştırıldı" },
+  "routine.card.settings": "Rutin ayarları",
+  "routine.card.stopped": { one: "{count} durduruldu", other: "{count} durduruldu" },
+  "routine.card.showEarlier": { one: "Önceki {count} çalışmayı göster", other: "Önceki {count} çalışmayı göster" },
+  "routine.card.progressLabel": "Tamamlanan rutinler",
+  "routine.card.actions": "{name} için diğer işlemler",
   "routine.runStatus.queued": "Sırada",
   "routine.runStatus.running": "Çalışıyor…",
   "routine.runStatus.needsAttention": "Dikkat gerekiyor",
@@ -287,6 +297,7 @@ export const messages = {
   "routine.trigger.monthlyDescription": "Her ay seçilen günde",
   "routine.trigger.yearlyDescription": "Her yıl seçilen tarihte",
   "routine.trigger.customDescription": "Bir cron zamanlamasına göre",
+  "routine.trigger.intervalDescription": "Sabit aralıklarla",
   "routine.trigger.webhookDescription": "Bu webhook bir istek aldığında",
   "routine.webhook.url": "Uç nokta",
   "routine.webhook.copyUrl": "Uç noktayı kopyala",
@@ -357,6 +368,7 @@ export const messages = {
   "routine.settings.missedPolicy.skip": "Bu çalıştırmayı atla",
   "routine.settings.missedPolicy.runOnce": "MyBot açıldığında bir kez çalıştır",
   "routine.settings.runInThread": "Ayrı bir dizide çalıştır",
+  "routine.settings.keepReportsInThread": "Raporları rutinin dizisinde tut",
   "routine.settings.runInSaveFailed": "Rutin kaydedildi ama ayrı dizi ayarı kaydedilmedi. Tekrar deneyin.",
   "routine.settings.checkScript.label": "Kontrol betiği",
   "routine.settings.checkScript.help":
@@ -381,5 +393,16 @@ export const messages = {
   "routine.webhook.domainHint":
     "Bu alan adındaki bir proxy her isteği değiştirmeden hooks.openbot.run adresine göndermelidir. Bu sunucudaki tüm webhook uç noktaları onu kullanır. Varsayılanı kullanmak için boş bırakın.",
   "routine.webhook.domainChecking": "Alan adı denetleniyor…",
+  "routine.end.cutoffNotice": '"{name}" rutini bitiş zamanına ulaştı ve durdu. Başka kontrol yapılmayacak.',
+  "routine.settings.endTime.label": "Bitiş zamanı",
+  "routine.settings.endTime.help":
+    "Bu zamanda MyBot rutini durdurur ve sohbete bir güncelleme gönderir. Görev bittiğinde ajan rutini daha erken bitirebilir.",
+  "routine.settings.endTime.add": "Bitiş zamanı ekle",
+  "routine.settings.endTime.remove": "Bitiş zamanını kaldır",
+  "routine.settings.endsAt": "Bitiş: {time}",
+  "routine.settings.endedDone": "Bitti · {time}",
+  "routine.settings.endedCutoff": "Bitiş zamanında durdu · {time}",
+  "routine.settings.endTime.resumeHint":
+    "Bu rutini sürdürmek için daha sonraki bir bitiş zamanı ayarlayın veya kaldırın.",
   "routine.webhook.domainFailed": "Alan adı kaydedilemedi.",
 } as const satisfies PartialTranslation<typeof source>;

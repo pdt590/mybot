@@ -3,6 +3,8 @@ import type { messages as source } from "../en/channel";
 
 export const messages = {
   "channel.retry.backupModel": "نموذج احتياطي",
+  "channel.parallel.label": "الوكلاء في وقت واحد",
+  "channel.parallel.default": "{count} (افتراضي)",
   "channel.retry.when": "عندما لا يرد الوكيل",
   "channel.retry.wait": "انتظرني",
   "channel.retry.backup": "أعد المحاولة ثم استخدم نموذجًا احتياطيًا",
@@ -46,6 +48,10 @@ export const messages = {
   "channel.conversation.waitLimitReset": "في الانتظار - وصل {name} إلى حد الاستخدام حتى {reset}",
   "channel.conversation.askSomeoneElse": "اسأل عضوًا آخر",
   "channel.conversation.waitWork": "في الانتظار - يبدأ {name} عند انتهاء عمله الحالي",
+  "channel.conversation.waitStart": "في الانتظار - لم يبدأ {name} بعد",
+  "channel.conversation.waitRestart": "في الانتظار - يبدأ {name} بعد إعادة تشغيله",
+  "channel.conversation.waitServerBusy": "في الانتظار - يبدأ {name} عندما يستطيع هذا الحاسوب تشغيل سلسلة أخرى",
+  "channel.conversation.waitOneTurn": "في الانتظار - يشغّل مزوّد {name} دورًا واحدًا في كل مرة",
   "channel.conversation.waitingCount": {
     zero: "لا أحد في الانتظار",
     one: "واحد في الانتظار",
@@ -61,6 +67,10 @@ export const messages = {
   "channel.conversation.waitReasonFolder": "يستخدم {holder} المجلد {folder} أولًا",
   "channel.conversation.waitReasonBrowser": "يستخدم {holder} المتصفح أولًا",
   "channel.conversation.waitReasonWork": "يبدأ عند انتهاء عمله الحالي",
+  "channel.conversation.waitReasonStart": "لم يبدأ بعد",
+  "channel.conversation.waitReasonRestart": "يبدأ بعد إعادة تشغيله",
+  "channel.conversation.waitReasonServerBusy": "يبدأ عندما يستطيع هذا الحاسوب تشغيل سلسلة أخرى",
+  "channel.conversation.waitReasonOneTurn": "يشغّل مزوّده دورًا واحدًا في كل مرة",
   "channel.conversation.waitReasonLimit": "وصل إلى حد الاستخدام",
   "channel.conversation.waitReasonLimitReset": "وصل إلى حد الاستخدام حتى {reset}",
   "channel.conversation.workingNow": "يعمل الآن: {names}",

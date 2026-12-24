@@ -136,8 +136,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "โฮสต์นี้ไม่รองรับสกิล อัปเดต MyBot บนโฮสต์",
   "mobile.agent.info.noSkills": "ยังไม่มีสกิล",
   "mobile.agent.info.skillsManaged": "สกิลของเอเจนต์นี้จัดการบนโฮสต์",
-  "mobile.agent.info.skillsAddOnComputer":
-    "ใช้ + เพื่อสร้างสกิลกับเอเจนต์นี้ เพิ่มสกิลจากมาร์เก็ตเพลสได้ใน MyBot บนคอมพิวเตอร์หรือในเว็บแอป",
   "mobile.agent.info.filesUnsupported": "โฮสต์นี้ไม่รองรับการจัดการไฟล์ อัปเดต MyBot บนโฮสต์",
   "mobile.agent.info.memoryGone": "ความจำนี้ไม่พร้อมใช้งานแล้ว",
   "mobile.agent.info.routineGone": "งานประจำนี้ไม่พร้อมใช้งานแล้ว",
@@ -449,7 +447,8 @@ export const messages = {
   "mobile.agent.newChat.failedBody": "โฮสต์เริ่มแชทใหม่ไม่สำเร็จ",
   "mobile.agent.newChat.unsupported": "โฮสต์นี้เริ่มแชทใหม่จากอุปกรณ์ระยะไกลไม่ได้",
   "mobile.agent.agentNewChat.title": "เอเจนต์เริ่มแชทใหม่เอง",
-  "mobile.agent.agentNewChat.footer": "ให้เอเจนต์เริ่มแชทใหม่เมื่อแชทยาวเกินไป เอเจนต์จะบันทึกโน้ตก่อน",
+  "mobile.agent.agentNewChat.footer":
+    "ให้เอเจนต์เริ่มแชทใหม่เมื่อแชทยาวเกินไป เอเจนต์จะบันทึกโน้ตก่อน เอเจนต์อื่นก็เริ่มแชทใหม่ให้เอเจนต์นี้ได้เช่นกัน",
   "mobile.agent.tables.title": "ตาราง",
   "mobile.agent.tables.loading": "กำลังโหลดตาราง…",
   "mobile.agent.tables.failed": "โหลดตารางไม่สำเร็จ",
@@ -746,4 +745,8 @@ export const messages = {
   "mobile.agent.record.changeFailedTitle": "เปลี่ยนงานประจำไม่ได้",
   "mobile.agent.record.resultDestination.saveFailedTitle": "เปลี่ยนที่ส่งคำตอบไม่ได้",
   "mobile.agent.edit.offlineBody": "คุณแก้ไขได้เมื่อเซิร์ฟเวอร์เชื่อมต่อ การแก้ไขของคุณจะอยู่จนกว่าคุณจะปิดหน้านี้",
+  "mobile.agent.info.skillsAddOnComputer":
+    "ใช้ + เพื่อสร้างสกิลกับเอเจนต์นี้ เพิ่มสกิลจากมาร์เก็ตเพลสได้ใน MyBot บนคอมพิวเตอร์หรือในเว็บแอป",
+  "mobile.agent.trigger.interval": "ช่วงเวลา",
+  "mobile.agent.trigger.intervalDescription": "ตามช่วงเวลาที่กำหนด",
 } as const satisfies PartialTranslation<typeof source>;

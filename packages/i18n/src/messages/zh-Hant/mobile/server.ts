@@ -377,7 +377,7 @@ export const messages = {
   "mobile.server.settings.leave": "離開該伺服器",
   "mobile.server.settings.removeTitle": "要移除 {name} 嗎？",
   "mobile.server.settings.removeBody":
-    "這會把該伺服器從帳戶服務中為所有成員移除。其所在電腦上的檔案和聊天會保留。如需再次使用，請在那台電腦上重新註冊。",
+    "這會在你的所有裝置上為所有成員從你的帳號中移除該伺服器。其所在電腦上的檔案和對話會保留。如需再次使用，請在那台電腦的 MyBot 應用中開啟伺服器選項 > 成員管理，然後開啟「發布此伺服器」。如果那台電腦沒有 MyBot 視窗，請在其上執行 openbot mobile-connect。其他成員需要新的邀請。",
   "mobile.server.settings.remove": "移除該伺服器",
   "mobile.server.settings.hide": "隱藏伺服器",
   "mobile.server.settings.show": "顯示伺服器",
@@ -1344,7 +1344,7 @@ export const messages = {
   "mobile.server.providers.keyOptional": "可選。新增金鑰後可使用付費模型。",
   "mobile.server.providers.geminiKeyInUse": "Gemini 使用該金鑰，而不是你的 Google AI 方案。不顯示該方案的用量。",
   "mobile.server.providers.claudeKeyInUse":
-    "Anthropic 從該金鑰的 API 額度計費，而不是你的 Claude 方案。在助手的模型選單中選擇 API 金鑰帳戶。Claude 未登入時，所有助手都使用該金鑰。",
+    "Anthropic 從該金鑰的 API 額度計費，而不是你的 Claude 方案。在助手的模型選單中選擇 API 金鑰帳戶。如果你從未登入 Claude，或斷開了它的連線，所有助手都使用該金鑰。如果你的 Claude 登入過期，該帳戶上的助手會停止，直到你再次登入。",
   "mobile.server.providers.codexKeyInUse":
     "ChatGPT 使用該金鑰，而不是你的 ChatGPT 方案。OpenAI 按每個請求向該金鑰計費。不顯示方案用量。",
   "mobile.server.providers.codexKeyAlternative": "或使用 OpenAI API 金鑰登入。OpenAI 按每個請求向該金鑰計費。",
@@ -1731,7 +1731,7 @@ export const messages = {
   "mobile.server.transfer.loading": "正在讀取助手…",
   "mobile.server.transfer.loadFailed": "無法讀取該伺服器的助手。",
   "mobile.server.transfer.contains": "檔案內容",
-  "mobile.server.transfer.filesSize": "{size} 的檔案",
+  "mobile.server.transfer.filesSize": "{size} 的工作區檔案",
   "mobile.server.transfer.noFiles": "無檔案",
   "mobile.server.transfer.settings": "伺服器設定",
   "mobile.server.transfer.noSettings": "無伺服器設定",

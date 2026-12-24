@@ -306,6 +306,7 @@ export const messages = {
     "把一个 WhatsApp 号码关联到这台服务器。WhatsApp 调度助手会找到合适的助手来回答。",
   "connector.whatsapp.statusConnected": "已连接",
   "connector.whatsapp.statusAttention": "需要关注",
+  "connector.whatsapp.statusReconnecting": "正在重新连接",
   "connector.whatsapp.summaryConnected": {
     one: "{count} 个号码 · 由 WhatsApp 调度助手回答",
     other: "{count} 个号码 · 由 WhatsApp 调度助手回答",
@@ -314,6 +315,7 @@ export const messages = {
     one: "{count} 个号码 · 还没有助手回答",
     other: "{count} 个号码 · 还没有助手回答",
   },
+  "connector.whatsapp.summaryReconnecting": "MyBot 正在重新连接 WhatsApp",
   "connector.whatsapp.attentionTitle": {
     one: "{count} 个号码需要关注",
     other: "{count} 个号码需要关注",
@@ -330,6 +332,7 @@ export const messages = {
   "connector.whatsapp.helpLoggedOut": "WhatsApp 已把这台电脑从已关联的设备中移除。请重新关联该号码。",
   "connector.whatsapp.helpLoggedOutHost": "WhatsApp 已把这台服务器从已关联的设备中移除。请重新关联该号码。",
   "connector.whatsapp.helpError": "MyBot 无法通过该号码连接 WhatsApp。请重新连接，或断开该号码。",
+  "connector.whatsapp.helpReconnecting": "MyBot 与 WhatsApp 的连接已断开，正在自动重新连接。助手的消息会等待几分钟。",
   "connector.whatsapp.helpKeysUnreadable": "MyBot 无法读取该号码已保存的密钥。请重新关联该号码。",
   "connector.whatsapp.retryAt": "WhatsApp 要求 MyBot 等待，将于 {time} 重试。",
   "connector.whatsapp.pause": "暂停",
@@ -351,6 +354,10 @@ export const messages = {
   "connector.whatsapp.statusReactions": "状态表情回应",
   "connector.whatsapp.statusReactionsDescription":
     "消息到达时，MyBot 会用 👀 回应；回答准备好后用 ✅ 回应。关闭后不发送任何表情回应。",
+  "connector.whatsapp.privateGroupFailures": "私下发送群聊失败通知",
+  "connector.whatsapp.privateGroupFailuresDescription":
+    "MyBot 会将通知、群名和时间发送到“给自己发消息”。群里不会收到通知或 ❌ 表情回应。",
+  "connector.whatsapp.failureLanguage": "通知语言",
   "connector.whatsapp.orchestratorTitle": "WhatsApp 调度助手",
   "connector.whatsapp.orchestratorDescription":
     "该助手接收你所有已关联号码中发给 MyBot 的消息。简单的问题它自己回答，其余的交给合适的助手处理，并在 WhatsApp 中回答。",

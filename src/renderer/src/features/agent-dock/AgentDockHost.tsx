@@ -78,7 +78,7 @@ import { useConversation } from "../conversation/conversation-context";
 import { useConversationController } from "../conversation/conversation-controller-context";
 import { latestVisibleAgentMessageId } from "../conversation/conversation-read-state";
 import { useDesktopMediaApproval } from "../conversation/desktop-media-approval";
-import { createAgentMessageDeleteAccess, desktopAgentMessageDeleteAccess } from "../conversation/message-delete-access";
+import { createAgentConversationAccess, desktopAgentMessageDeleteAccess } from "../conversation/message-delete-access";
 import { narrationRows, placeTurnRowsByTime } from "../conversation/narration-rows";
 import { importPastedFiles } from "../conversation/stores/composer-actions";
 import { usageLimitAskFrom } from "../conversation/usage-limit-ask";
@@ -476,7 +476,7 @@ function createServerDock(serverId: string, options: { readWhenHidden: boolean }
     return null;
   };
 
-  const deletesAnyAgentMessage = createAgentMessageDeleteAccess(desktopAgentMessageDeleteAccess(activeServer));
+  const { deletesAnyAgentMessage } = createAgentConversationAccess(desktopAgentMessageDeleteAccess(activeServer));
   const remote = () => activeServer()?.kind === "remote";
   const usageLimitAskFor = usageLimitAskFrom({
     available: (agentId) =>
@@ -926,15 +926,18 @@ function ScreenAgentDock(props: { serverId: string }) {
   const channels = useChannels();
   const { openAppSettings } = useSettings();
   const preference = useAgentDockPreference();
+  const { appFocused } = usePlatform();
   const dock = createServerDock(props.serverId, { readWhenHidden: true });
   const openTakeoverPage = useTakeoverPageOpener((agentId) => dock.mainTabOf(agentId));
+  const tuckedOverMainWindow = () => appFocused() && preference().display.kind === "window";
+  const autoHide = () => preference().autoHide || tuckedOverMainWindow();
 
   const presentation = createMemo(
     (): AgentDockPresentation => ({
       serverId: props.serverId,
       display: { ...preference().display },
       edge: preference().edge,
-      autoHide: preference().autoHide,
+      autoHide: autoHide(),
       edgeStrip: preference().edgeStrip,
       canAskScreen: screenAskAvailable(),
       sizePercent: preference().sizePercent,

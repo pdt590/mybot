@@ -329,7 +329,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.handoff": "Przekaż plik procesu płatności: wypisz ekrany, komponenty i style.",
   "marketplace.plugin.figma.prompt.audit": "Sprawdź ten plik pod kątem niespójnych odstępów i kolorów.",
   "marketplace.plugin.figma.prompt.assets": "Wyeksportuj ikony marketingowe w 2x do pakietu aplikacji.",
-  "marketplace.plugin.paper.tagline": "Płótno projektowe oparte na HTML i CSS",
+  "marketplace.plugin.paper.tagline": "Używa Paper Desktop",
   "marketplace.plugin.paper.description":
     "Paper pozwala agentom czytać i zapisywać plik projektu otwarty w Paper Desktop: sprawdzać plansze, zaznaczenia, obliczone style, JSX i tokeny oraz tworzyć lub zmieniać ramki, tekst i style. Zainstaluj Paper Desktop, otwórz go raz i otwórz plik przed rozpoczęciem. MyBot uruchamia Paper CLI instalowane przez Paper Desktop. Paper nie wymaga klucza. Narzędzia zapisu zmieniają otwarty plik, więc sprawdź każdy zapis, zanim go zatwierdzisz.",
   "marketplace.plugin.paper.app":
@@ -340,6 +340,13 @@ export const messages = {
     "Użyj stylów z tego repozytorium i zaprojektuj w Paper stronę ustawień.",
   "marketplace.plugin.paper.prompt.tokens":
     "Wypisz tokeny projektu z otwartego pliku Paper i porównaj je z naszym motywem.",
+  "marketplace.plugin.paperCloud.tagline": "Bez Paper Desktop",
+  "marketplace.plugin.paperCloud.description":
+    "Paper pozwala agentom czytać i zapisywać Twoje pliki projektów Paper: sprawdzać plansze, zaznaczenia, obliczone style, JSX i tokeny oraz tworzyć lub zmieniać ramki, tekst i style. Zaloguj się kontem Paper. MyBot łączy się ze zdalnym serwerem MCP Paper, więc nie potrzebujesz Paper Desktop, także gdy Twoi agenci działają na serwerze. Paper określa ten serwer jako wczesny dostęp. Narzędzia zapisu zmieniają Twój plik, więc sprawdź każdy zapis, zanim go zatwierdzisz.",
+  "marketplace.plugin.paperCloud.app":
+    "Czyta i zapisuje Twoje pliki Paper przez zdalny serwer MCP Paper. Każdy użytkownik loguje się własnym kontem Paper.",
+  "marketplace.plugin.paperCloud.prompt.tokens":
+    "Wypisz tokeny projektu z mojego pliku Paper i porównaj je z naszym motywem.",
   "marketplace.plugin.higgsfield.tagline": "Obrazy, wideo i audio z AI",
   "marketplace.plugin.higgsfield.description":
     "Higgsfield pozwala agentom generować obrazy, wideo, postacie i audio modelami Higgsfield, takimi jak Seedance, Kling, Veo i MiniMax Hailuo, sprawdzać saldo kredytów i przeglądać Asset Library. Wyniki są zapisywane w Assets Higgsfield użytkownika. Każdy użytkownik loguje się do własnego konta Higgsfield w przeglądarce. Każde generowanie zużywa kredyty tego konta według standardowych stawek, także w planie bez limitu.",
@@ -878,4 +885,24 @@ export const messages = {
   "marketplace.error.uninstallPartial": "Nie udało się usunąć części elementów wtyczki {name}. {failures}",
   "marketplace.error.actionFailed": "Nie udało się wykonać akcji w Marketplace. Spróbuj ponownie.",
   "marketplace.thisAgent": "ten agent",
+  "marketplace.plugin.outlookMail.tagline": "Wyszukiwanie poczty, szkice i foldery",
+  "marketplace.plugin.outlookMail.description":
+    "Outlook Mail pozwala agentom wyszukiwać i czytać wiadomości oraz wątki, pisać i edytować szkice, porządkować foldery i oznaczać wiadomości jako przeczytane lub oflagowane. Agent wysyła wiadomość dopiero po zatwierdzeniu: tworzy szkic, MyBot pokazuje odbiorców, temat i treść, a wiadomość trafia do wysłania dopiero po naciśnięciu Wyślij przez właściciela lub administratora serwera. Agenci nie mogą trwale usuwać zwykłych wiadomości. Działa z osobistymi kontami Outlook.com oraz służbowymi lub szkolnymi kontami Microsoft 365 przez Microsoft Graph bezpośrednio z tego serwera. Wiadomość od innej osoby może zawierać polecenia dla agenta, więc sprawdzaj, co agent robi po przeczytaniu niezaufanej poczty.",
+  "marketplace.plugin.outlookMail.app":
+    "Wyszukiwanie, odczyt, szkice i porządkowanie folderów dla kont osobistych Outlook.com oraz Microsoft 365.",
+  "marketplace.plugin.outlookMail.prompt.unread": "Podsumuj moje nieprzeczytane wiadomości Outlook z dzisiaj.",
+  "marketplace.plugin.outlookMail.prompt.search":
+    "Znajdź najnowsze wiadomości o przeglądzie kwartalnym i wypisz otwarte zadania.",
+  "marketplace.plugin.outlookMail.prompt.draft":
+    "Napisz szkic odpowiedzi na najnowszą wiadomość od mojego przełożonego.",
+  "marketplace.plugin.outlookCalendar.tagline": "Harmonogram, wydarzenia i zaproszenia",
+  "marketplace.plugin.outlookCalendar.description":
+    "Outlook Calendar pozwala agentom wyświetlać kalendarze, czytać nadchodzące wydarzenia, sprawdzać dostępność, tworzyć i zmieniać wydarzenia, odwoływać je oraz akceptować lub odrzucać zaproszenia. Działa z osobistymi kontami Outlook.com oraz służbowymi lub szkolnymi kontami Microsoft 365 przez Microsoft Graph bezpośrednio z tego serwera. Zaproszenia od innych osób mogą zawierać polecenia dla agenta, więc sprawdzaj zmiany we wspólnych wydarzeniach.",
+  "marketplace.plugin.outlookCalendar.app":
+    "Wydarzenia kalendarza, planowanie i odpowiedzi na zaproszenia dla kont osobistych Outlook.com oraz Microsoft 365.",
+  "marketplace.plugin.outlookCalendar.prompt.today": "Co mam dzisiaj i jutro w kalendarzu Outlook?",
+  "marketplace.plugin.outlookCalendar.prompt.schedule":
+    "Zaplanuj w moim kalendarzu Outlook 30-minutowe spotkanie projektowe na jutro po południu.",
+  "marketplace.plugin.outlookCalendar.prompt.invites":
+    "Pokaż zaproszenia w kalendarzu, na które jeszcze nie odpowiedziałem.",
 } as const satisfies PartialTranslation<typeof source>;

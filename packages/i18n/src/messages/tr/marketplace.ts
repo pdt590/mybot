@@ -321,7 +321,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.handoff": "Ödeme dosyasını teslim et: ekranları, bileşenleri ve stilleri listele.",
   "marketplace.plugin.figma.prompt.audit": "Bu dosyayı tutarsız boşluk ve renk kullanımı açısından denetle.",
   "marketplace.plugin.figma.prompt.assets": "Pazarlama simgelerini uygulama paketi için 2x boyutunda dışa aktar.",
-  "marketplace.plugin.paper.tagline": "HTML ve CSS üzerine kurulu tasarım tuvali",
+  "marketplace.plugin.paper.tagline": "Paper Desktop kullanır",
   "marketplace.plugin.paper.description":
     "Paper, ajanların Paper Desktop'ta açık olan tasarım dosyasını okuyup yazmasına olanak tanır: çizim yüzeylerini, seçimleri, hesaplanan stilleri, JSX'i ve token'ları inceler; çerçeveler, metinler ve stiller oluşturur veya değiştirir. Başlamadan önce Paper Desktop'u yükleyin, bir kez açın ve bir dosya açın. MyBot, Paper Desktop'un yüklediği Paper CLI'yi başlatır. Paper anahtar gerektirmez. Yazma araçları açık dosyayı değiştirir, bu yüzden her yazmayı onaylamadan önce inceleyin.",
   "marketplace.plugin.paper.app":
@@ -332,6 +332,13 @@ export const messages = {
     "Bu depodaki stilleri kullan ve Paper'da bir ayarlar sayfası tasarla.",
   "marketplace.plugin.paper.prompt.tokens":
     "Açık Paper dosyasındaki tasarım token'larını listele ve temamızla karşılaştır.",
+  "marketplace.plugin.paperCloud.tagline": "Paper Desktop gerekmez",
+  "marketplace.plugin.paperCloud.description":
+    "Paper, ajanların Paper tasarım dosyalarınızı okuyup yazmasına olanak tanır: çizim yüzeylerini, seçimleri, hesaplanan stilleri, JSX'i ve token'ları inceler; çerçeveler, metinler ve stiller oluşturur veya değiştirir. Paper hesabınızla oturum açın. MyBot, Paper'ın uzak MCP sunucusuna bağlanır; bu yüzden ajanlarınız bir sunucuda çalışsa bile Paper Desktop gerekmez. Paper bu sunucuyu erken erişim olarak sunar. Yazma araçları dosyanızı değiştirir, bu yüzden her yazmayı onaylamadan önce inceleyin.",
+  "marketplace.plugin.paperCloud.app":
+    "Paper dosyalarınızı Paper'ın uzak MCP sunucusu üzerinden okur ve yazar. Her kullanıcı kendi Paper hesabıyla oturum açar.",
+  "marketplace.plugin.paperCloud.prompt.tokens":
+    "Paper dosyamdaki tasarım token'larını listele ve temamızla karşılaştır.",
   "marketplace.plugin.higgsfield.tagline": "Yapay zekâ ile görsel, video ve ses",
   "marketplace.plugin.higgsfield.description":
     "Higgsfield, ajanların Seedance, Kling, Veo ve MiniMax Hailuo gibi Higgsfield modelleriyle görsel, video, karakter ve ses üretmesini, kredi bakiyesini kontrol etmesini ve Asset Library'ye göz atmasını sağlar. Sonuçlar kullanıcının Higgsfield Assets alanına kaydedilir. Her kullanıcı tarayıcıda kendi Higgsfield hesabına giriş yapar. Her üretim, sınırsız planda da o hesabın kredilerini standart ücretle kullanır.",
@@ -815,4 +822,22 @@ export const messages = {
   "marketplace.error.uninstallPartial": "{name} uygulamasının bazı parçaları kaldırılamadı. {failures}",
   "marketplace.error.actionFailed": "Pazar yeri işlemi tamamlanamadı. Tekrar deneyin.",
   "marketplace.thisAgent": "bu ajan",
+  "marketplace.plugin.outlookMail.tagline": "E-posta arama, taslaklar ve klasörler",
+  "marketplace.plugin.outlookMail.description":
+    "Outlook Mail, ajanların e-postaları ve konuşmaları arayıp okumasına, taslak yazıp düzenlemesine, klasörleri düzenlemesine ve iletileri okundu veya bayraklı olarak işaretlemesine olanak tanır. Bir ajan yalnızca onayla e-posta gönderir: bir taslak yazar, MyBot alıcıları, konuyu ve gövdeyi gösterir ve e-posta ancak sunucu sahibi veya bir yönetici Gönder'e bastığında gönderilir. Ajanlar normal e-postaları kalıcı olarak silemez. Kişisel Outlook.com hesapları ve iş veya okul Microsoft 365 hesaplarıyla doğrudan bu sunucudan Microsoft Graph üzerinden çalışır. Başka bir kişiden gelen e-posta ajan için talimatlar içerebilir; güvenilmeyen e-postaları okuduktan sonra ajanın yaptıklarını kontrol edin.",
+  "marketplace.plugin.outlookMail.app":
+    "Kişisel Outlook.com ve Microsoft 365 hesapları için e-posta arama, okuma, taslaklar ve klasör düzenleme.",
+  "marketplace.plugin.outlookMail.prompt.unread": "Bugünkü okunmamış Outlook e-postalarımı özetle.",
+  "marketplace.plugin.outlookMail.prompt.search":
+    "Üç aylık değerlendirme hakkındaki son e-postaları bul ve açık görevleri listele.",
+  "marketplace.plugin.outlookMail.prompt.draft": "Yöneticimden gelen son e-postaya bir taslak yanıt yaz.",
+  "marketplace.plugin.outlookCalendar.tagline": "Program, etkinlikler ve davetler",
+  "marketplace.plugin.outlookCalendar.description":
+    "Outlook Calendar, ajanların takvimleri listelemesine, yaklaşan etkinlikleri okumasına, programları kontrol etmesine, etkinlik oluşturup güncellemesine, iptal etmesine ve davetleri kabul veya reddetmesine olanak tanır. Kişisel Outlook.com hesapları ve iş veya okul Microsoft 365 hesaplarıyla doğrudan bu sunucudan Microsoft Graph üzerinden çalışır. Diğer kişilerden gelen etkinlik davetleri ajan için talimatlar içerebilir; paylaşılan etkinliklerdeki değişiklikleri kontrol edin.",
+  "marketplace.plugin.outlookCalendar.app":
+    "Kişisel Outlook.com ve Microsoft 365 hesapları için takvim etkinlikleri, planlama ve davet yanıtları.",
+  "marketplace.plugin.outlookCalendar.prompt.today": "Bugün ve yarın Outlook takvimimde neler var?",
+  "marketplace.plugin.outlookCalendar.prompt.schedule":
+    "Yarın öğleden sonra Outlook takvimime 30 dakikalık bir proje toplantısı planla.",
+  "marketplace.plugin.outlookCalendar.prompt.invites": "Henüz yanıt vermediğim takvim davetlerini göster.",
 } as const satisfies PartialTranslation<typeof source>;

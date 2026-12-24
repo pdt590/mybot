@@ -67,9 +67,10 @@ export const messages = {
   "mobile.browser.help.zoom.body": "บีบนิ้วเพื่อซูม เมื่อซูมเข้าแล้ว สองนิ้วจะเลื่อนมุมมองแทนการเลื่อนหน้า",
   "mobile.browser.help.pages": "หน้าและแท็บ",
   "mobile.browser.help.navigate.title": "ย้อนกลับและไปข้างหน้า",
-  "mobile.browser.help.navigate.body": "แตะลูกศรในแถบด้านล่าง โหลดหน้าใหม่อยู่ในเมนู ···",
+  "mobile.browser.help.navigate.body":
+    "เมื่อถือโทรศัพท์ในแนวนอน ให้แตะลูกศรขึ้นเพื่อแสดงปุ่มนำทางและคลิปบอร์ด แตะลูกศรในแถบด้านล่าง โหลดหน้าใหม่อยู่ในเมนู ···",
   "mobile.browser.help.tabs.title": "แท็บ",
-  "mobile.browser.help.tabs.body": "แตะปุ่มแท็บในแถบด้านล่างเพื่อสลับแท็บ เปิดแท็บใหม่ หรือปิดแท็บนี้",
+  "mobile.browser.help.tabs.body": "แตะจำนวนแท็บในแถบด้านล่างเพื่อแก้ไขที่อยู่ สลับแท็บ เปิดแท็บใหม่ หรือปิดแท็บ",
   "mobile.browser.help.typing": "การพิมพ์และคลิปบอร์ด",
   "mobile.browser.help.type.title": "พิมพ์",
   "mobile.browser.help.type.body": "แตะปุ่มแป้นพิมพ์ในแถบด้านล่าง",

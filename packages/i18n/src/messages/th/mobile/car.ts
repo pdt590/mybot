@@ -37,8 +37,9 @@ export const messages = {
   "mobile.car.voice.reading": "กำลังอ่าน",
   "mobile.car.voice.sending": "กำลังส่ง",
   "mobile.car.voice.unavailable": "ยังไม่ได้ตั้งค่าบทสนทนาด้วยเสียงใน MyBot",
-  "mobile.car.voice.needsVoiceMatch": "หากต้องการคุยในรถ ให้เปิด {setting} บนโทรศัพท์ที่ การตั้งค่า > {section} > {page}",
-  "mobile.car.voice.needsVoiceMatchShort": "เปิด {setting} บนโทรศัพท์",
+  "mobile.car.voice.needsVoiceMatch":
+    "หากต้องการคุยในรถ ให้เปิด MyBot บนโทรศัพท์ แล้วเปิด {setting} ที่ การตั้งค่า > {section} > {page}",
+  "mobile.car.voice.needsVoiceMatchShort": "เปิด {setting} ใน MyBot บนโทรศัพท์",
   "mobile.car.voice.ok": "ตกลง",
   "mobile.car.action.mute": "ปิดไมค์",
   "mobile.car.action.unmute": "เปิดไมค์",

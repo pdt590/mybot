@@ -69,9 +69,10 @@ export const messages = {
   "mobile.browser.help.zoom.body": "双指捏合可缩放。放大后，两根手指用于平移，而不是滚动。",
   "mobile.browser.help.pages": "页面和标签页",
   "mobile.browser.help.navigate.title": "后退和前进",
-  "mobile.browser.help.navigate.body": "轻点底部栏中的箭头。“重新加载页面”在 ··· 菜单中。",
+  "mobile.browser.help.navigate.body":
+    "手机横屏时，轻点向上箭头即可显示导航按钮和剪贴板。轻点底部栏中的箭头。“重新加载页面”在 ··· 菜单中。",
   "mobile.browser.help.tabs.title": "标签页管理",
-  "mobile.browser.help.tabs.body": "轻点底部栏中的标签页按钮，即可切换标签页、打开新标签页或关闭当前标签页。",
+  "mobile.browser.help.tabs.body": "轻点底部栏中的标签页数量，即可编辑地址、切换标签页、打开新标签页或关闭标签页。",
   "mobile.browser.help.typing": "输入和剪贴板",
   "mobile.browser.help.type.title": "输入文字",
   "mobile.browser.help.type.body": "轻点底部栏中的键盘按钮。",

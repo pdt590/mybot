@@ -138,8 +138,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "Este host no admite habilidades. Actualiza MyBot en el host.",
   "mobile.agent.info.noSkills": "Aún no hay habilidades.",
   "mobile.agent.info.skillsManaged": "Las habilidades de este agente se gestionan en el host.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "Usa + para crear una habilidad con este agente. Añade habilidades del marketplace en MyBot en un equipo o en la app web.",
   "mobile.agent.info.filesUnsupported": "Este host no admite la gestión de archivos. Actualiza MyBot en el host.",
   "mobile.agent.info.memoryGone": "Este recuerdo ya no está disponible.",
   "mobile.agent.info.routineGone": "Esta rutina ya no está disponible.",
@@ -470,7 +468,7 @@ export const messages = {
   "mobile.agent.newChat.unsupported": "Este host no puede iniciar un nuevo chat desde un dispositivo remoto.",
   "mobile.agent.agentNewChat.title": "El agente inicia chats nuevos",
   "mobile.agent.agentNewChat.footer":
-    "Permite que el agente inicie un chat nuevo cuando su chat sea largo. Antes guarda notas.",
+    "Permite que el agente inicie un chat nuevo cuando su chat sea largo. Antes guarda notas. Otros agentes también pueden iniciar uno para él.",
   "mobile.agent.tables.title": "Tablas",
   "mobile.agent.tables.loading": "Cargando tablas…",
   "mobile.agent.tables.failed": "No se pudieron cargar las tablas.",
@@ -794,4 +792,8 @@ export const messages = {
   "mobile.agent.record.resultDestination.saveFailedTitle": "No se pudo cambiar adónde van las respuestas",
   "mobile.agent.edit.offlineBody":
     "Puedes hacer cambios cuando el servidor se conecte. Tus cambios se mantienen hasta que cierres esta hoja.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "Usa + para crear una habilidad con este agente. Añade habilidades del marketplace en MyBot en un equipo o en la app web.",
+  "mobile.agent.trigger.interval": "Intervalo",
+  "mobile.agent.trigger.intervalDescription": "A intervalos fijos",
 } as const satisfies PartialTranslation<typeof source>;

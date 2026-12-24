@@ -10,6 +10,7 @@ import { TaskAnswerCard } from "@openbot/ui/features/tasks/TaskPanel";
 import { useText } from "@openbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createProjection, createSignal, onSettled, Show, untrack } from "solid-js";
+import { useShowAcpNotes } from "../../acp-notes-preference";
 import { actionToast } from "../../action-toast";
 import { useShowAgentSteps } from "../../agent-steps-preference";
 import { toAgentMessages } from "../../app-message-projection";
@@ -92,9 +93,10 @@ export function ConversationSideThread(props: { threadId: string; resizer: JSX.E
   });
   const messages = createProjection<AgentMessage[]>(() => convertedMessages(), [], { key: "id" });
   const streamHeld = createTurnStreamHold(() => thread()?.task.activeTurnId);
+  const showAcpNotes = useShowAcpNotes();
   const shownMessages = createMemo(() =>
     view.responseStyle === "natural"
-      ? naturalThreadRows(messages, view.agent?.provider, streamHeld)
+      ? naturalThreadRows(messages, view.agent?.provider, streamHeld, showAcpNotes())
       : classicThreadRows(messages, view.agent?.provider),
   );
   const turnSteps = createTurnSteps({
@@ -253,6 +255,9 @@ export function ConversationSideThread(props: { threadId: string; resizer: JSX.E
       <Show when={shown()}>
         {(current) => (
           <AgentThreadView
+            readOnly={view.threads?.readOnly}
+            routineTasks={view.threads?.tasks}
+            loadThreadMessage={view.threads?.loadThreadMessage}
             task={current().thread.task}
             readingPlaces={readingPlaces()}
             failureText={view.server && view.server.kind !== "local" ? remoteAgentError : undefined}
@@ -289,8 +294,8 @@ export function ConversationSideThread(props: { threadId: string; resizer: JSX.E
             onSend={(text) => sendSide(current().thread, text)}
             onStop={() => current().thread.onStop()}
             onOpenLink={(url) => void openExternalMessageUrl(url, { fromThread: true })}
-            onOpenFile={(kind, agentId, path, asWritten) =>
-              fromThread(() => openThreadFile(kind, agentId, path, asWritten))
+            onOpenFile={(kind, agentId, path, asWritten, cutPath) =>
+              fromThread(() => openThreadFile(kind, agentId, path, asWritten, cutPath))
             }
             onSelectAgent={view.onSelectAgent}
             onOpenWaitingAgent={openWaitingAgent}

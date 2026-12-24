@@ -374,7 +374,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.settings.leave": "Leave server",
   "mobile.server.settings.removeTitle": "Remove {name}?",
   "mobile.server.settings.removeBody":
-    "This removes the server from the account service for all members. Files and chats on its computer stay. To use it again, register it from that computer.",
+    "This removes the server from your account on all your devices and for all members. Files and chats on its computer stay. To use it again, turn on Publish this server in Server settings > Members in the MyBot app on that computer. If that computer has no MyBot window, run openbot mobile-connect there. Other members need a new invitation.",
   "mobile.server.settings.remove": "Remove server",
   "mobile.server.settings.hide": "Hide server",
   "mobile.server.settings.show": "Show server",
@@ -1565,7 +1565,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.providers.geminiKeyInUse":
     "Gemini uses this key, not your Google AI plan. The plan's usage is not shown.",
   "mobile.server.providers.claudeKeyInUse":
-    "Anthropic bills the key's API credit, not your Claude plan. Select the API key account in an agent's model menu. When Claude is not signed in, all agents use the key.",
+    "Anthropic bills the key's API credit, not your Claude plan. Select the API key account in an agent's model menu. If you never signed in to Claude, or you disconnect it, all agents use the key. If your Claude sign-in expires, agents on that account stop until you sign in again.",
   "mobile.server.providers.codexKeyInUse":
     "ChatGPT uses this key, not your ChatGPT plan. OpenAI bills each request to the key. The plan's usage is not shown.",
   "mobile.server.providers.codexKeyAlternative":
@@ -1724,8 +1724,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.customProviders.addModel": "Add model",
   "mobile.server.customProviders.modelIdRequired": "Enter a model ID.",
   "mobile.server.customProviders.modelIdDuplicate": "This provider already lists {id}.",
-  "mobile.server.customProviders.modelIdInvalid":
-    "This model ID cannot be used. Remove spaces, quotes and other punctuation.",
+  "mobile.server.customProviders.modelIdInvalid": "This model ID cannot be used. Remove quotes and other punctuation.",
   "mobile.server.customProviders.headers": "Headers",
   "mobile.server.customProviders.headersHint": "Optional. The server sends them with each request to the endpoint.",
   "mobile.server.customProviders.headersKeptHint":
@@ -2119,7 +2118,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.transfer.loading": "Reading the agents…",
   "mobile.server.transfer.loadFailed": "Could not read the agents of this server.",
   "mobile.server.transfer.contains": "What the file contains",
-  "mobile.server.transfer.filesSize": "{size} of files",
+  "mobile.server.transfer.filesSize": "{size} of workspace files",
   "mobile.server.transfer.noFiles": "No files",
   "mobile.server.transfer.settings": "Server settings",
   "mobile.server.transfer.noSettings": "No server settings",
@@ -2295,4 +2294,5 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.roles.setAll": "Set all",
   "mobile.server.roles.setAllLabel": "Set all: access of {role} to all agents",
   "mobile.server.roles.mixed": "Mixed",
+  "mobile.server.incomingMcp.title": "MCP access",
 });

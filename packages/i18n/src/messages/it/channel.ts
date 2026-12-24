@@ -3,6 +3,8 @@ import type { messages as source } from "../en/channel";
 
 export const messages = {
   "channel.retry.backupModel": "Modello di riserva",
+  "channel.parallel.label": "Agenti contemporaneamente",
+  "channel.parallel.default": "{count} (predefinito)",
   "channel.retry.when": "Nessuna risposta dall’agente",
   "channel.retry.wait": "Aspetta il mio intervento",
   "channel.retry.backup": "Riprova, poi usa un modello di riserva",
@@ -46,6 +48,11 @@ export const messages = {
   "channel.conversation.waitLimitReset": "In attesa - {name} ha raggiunto il limite di utilizzo fino a {reset}",
   "channel.conversation.askSomeoneElse": "Chiedi a un altro",
   "channel.conversation.waitWork": "In attesa - {name} inizia quando termina il lavoro in corso",
+  "channel.conversation.waitStart": "In attesa - {name} non ha ancora iniziato",
+  "channel.conversation.waitRestart": "In attesa - {name} inizia dopo il riavvio",
+  "channel.conversation.waitServerBusy":
+    "In attesa - {name} inizia quando questo computer può eseguire un altro thread",
+  "channel.conversation.waitOneTurn": "In attesa - il provider di {name} esegue un turno alla volta",
   "channel.conversation.waitingCount": {
     one: "{count} in attesa",
     many: "{count} in attesa",
@@ -58,6 +65,10 @@ export const messages = {
   "channel.conversation.waitReasonFolder": "{holder} usa prima la cartella {folder}",
   "channel.conversation.waitReasonBrowser": "{holder} usa prima il browser",
   "channel.conversation.waitReasonWork": "Inizia quando termina il lavoro in corso",
+  "channel.conversation.waitReasonStart": "Non ha ancora iniziato",
+  "channel.conversation.waitReasonRestart": "Inizia dopo il riavvio",
+  "channel.conversation.waitReasonServerBusy": "Inizia quando questo computer può eseguire un altro thread",
+  "channel.conversation.waitReasonOneTurn": "Il suo provider esegue un turno alla volta",
   "channel.conversation.waitReasonLimit": "Ha raggiunto il limite di utilizzo",
   "channel.conversation.waitReasonLimitReset": "Ha raggiunto il limite di utilizzo fino a {reset}",
   "channel.conversation.workingNow": "Al lavoro ora: {names}",

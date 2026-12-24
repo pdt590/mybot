@@ -147,8 +147,6 @@ export const messages = {
     "Este anfitrião não oferece suporte a habilidades. Atualize o MyBot no anfitrião.",
   "mobile.agent.info.noSkills": "Nenhuma habilidade ainda.",
   "mobile.agent.info.skillsManaged": "As habilidades deste agente são gerenciadas no anfitrião.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "Toque em + para criar uma habilidade com este agente. Para adicionar habilidades do marketplace, use o MyBot em um computador ou o app web.",
   "mobile.agent.info.filesUnsupported":
     "Este anfitrião não oferece suporte ao gerenciamento de arquivos. Atualize o MyBot no anfitrião.",
   "mobile.agent.info.memoryGone": "Esta memória não existe mais.",
@@ -485,7 +483,7 @@ export const messages = {
     "Este computador anfitrião não pode iniciar um novo chat a partir de um dispositivo remoto.",
   "mobile.agent.agentNewChat.title": "O agente inicia novos chats",
   "mobile.agent.agentNewChat.footer":
-    "Permite que o agente inicie um novo chat quando o chat dele ficar longo. Ele salva notas antes.",
+    "Permite que o agente inicie um novo chat quando o chat dele ficar longo. Ele salva notas antes. Outros agentes também podem iniciar um para ele.",
   "mobile.agent.tables.title": "Tabelas",
   "mobile.agent.tables.loading": "Carregando tabelas…",
   "mobile.agent.tables.failed": "Não foi possível carregar as tabelas.",
@@ -816,4 +814,8 @@ export const messages = {
   "mobile.agent.record.resultDestination.saveFailedTitle": "Não foi possível alterar para onde vão as respostas",
   "mobile.agent.edit.offlineBody":
     "Você pode fazer alterações quando o servidor se conectar. Suas edições ficam até você fechar esta janela.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "Toque em + para criar uma habilidade com este agente. Para adicionar habilidades do marketplace, use o MyBot em um computador ou o app web.",
+  "mobile.agent.trigger.interval": "Intervalo",
+  "mobile.agent.trigger.intervalDescription": "Em intervalos fixos",
 } as const satisfies PartialTranslation<typeof source>;

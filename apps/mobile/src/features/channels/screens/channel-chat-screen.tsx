@@ -259,6 +259,8 @@ function ChannelChat({
           return t("mobile.channel.chat.waitFolder", { name, folder: wait.folderName, holder });
         return t("mobile.channel.chat.waitFull", { name });
       }
+      // MyBot: a wait held by the server queue (upstream v0.95.0) shows the plain waiting note.
+      if (wait.reason === "queue-held") return t("mobile.channel.chat.waitFull", { name });
       const working = (wait.workingAgentIds ?? []).flatMap((id) => agentName(id) ?? []);
       return working.length
         ? t("mobile.channel.chat.waitPlace", { name, working: format.list(working) })

@@ -7,6 +7,13 @@ export const messages = {
   "status.host.identityUpdated": "A identidade do servidor foi atualizada.",
   "status.host.starting": "Iniciando o anfitrião WebRTC…",
   "status.host.ready": "Este MyBot está preparado para conexões WebRTC.",
+  "status.host.readyEmailSubject": "Seu servidor MyBot está pronto",
+  "status.host.readyEmailTitle": "Seu servidor está pronto",
+  "status.host.readyEmailInstructions":
+    "Entre no MyBot com este endereço de e-mail. Depois, selecione {name} na lista de servidores.",
+  "status.host.readyEmailOpen": "Acessar o MyBot",
+  "status.host.readyEmailHelp": "Precisa de ajuda? Responda a este e-mail.",
+  "status.host.readyEmailFooter": "Você recebeu este e-mail porque solicitou um servidor personalizado.",
   "status.host.signalLost":
     "Outros dispositivos não conseguem acessar este MyBot agora. Ele está se conectando novamente.",
   "status.host.stopping": "Deixando este MyBot privado…",

@@ -138,8 +138,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "このホストはスキルに対応していません。ホストの MyBot を更新してください。",
   "mobile.agent.info.noSkills": "スキルはまだありません。",
   "mobile.agent.info.skillsManaged": "このエージェントのスキルはホストで管理されています。",
-  "mobile.agent.info.skillsAddOnComputer":
-    "+ を使うと、このエージェントとスキルを作成できます。マーケットプレイスのスキルは、コンピューターの MyBot か Web アプリで追加します。",
   "mobile.agent.info.filesUnsupported":
     "このホストはファイル管理に対応していません。ホストの MyBot を更新してください。",
   "mobile.agent.info.memoryGone": "このメモリーは利用できなくなりました。",
@@ -474,7 +472,7 @@ export const messages = {
   "mobile.agent.newChat.unsupported": "このホストでは、リモートデバイスから新しいチャットを始められません。",
   "mobile.agent.agentNewChat.title": "エージェントが新しいチャットを開始",
   "mobile.agent.agentNewChat.footer":
-    "チャットが長くなったときに、エージェントが新しいチャットを開始できます。開始前にメモを保存します。",
+    "チャットが長くなったときに、エージェントが新しいチャットを開始できます。開始前にメモを保存します。 他のエージェントも、このエージェントの新しいチャットを開始できます。",
   "mobile.agent.tables.title": "テーブル",
   "mobile.agent.tables.loading": "テーブルを読み込んでいます…",
   "mobile.agent.tables.failed": "テーブルを読み込めませんでした。",
@@ -785,4 +783,8 @@ export const messages = {
   "mobile.agent.record.changeFailedTitle": "ルーティンを変更できませんでした",
   "mobile.agent.record.resultDestination.saveFailedTitle": "回答の送信先を変更できませんでした",
   "mobile.agent.edit.offlineBody": "サーバーに接続すると変更できます。編集内容はこのシートを閉じるまで残ります。",
+  "mobile.agent.info.skillsAddOnComputer":
+    "+ を使うと、このエージェントとスキルを作成できます。マーケットプレイスのスキルは、コンピューターの MyBot か Web アプリで追加します。",
+  "mobile.agent.trigger.interval": "一定間隔",
+  "mobile.agent.trigger.intervalDescription": "一定の間隔で",
 } as const satisfies PartialTranslation<typeof source>;

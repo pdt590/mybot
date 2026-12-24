@@ -297,7 +297,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.handoff": "결제 파일을 인계해 줘. 화면, 컴포넌트, 스타일을 나열해 줘.",
   "marketplace.plugin.figma.prompt.audit": "이 파일에서 간격과 색상 사용이 일관되지 않은 곳을 점검해 줘.",
   "marketplace.plugin.figma.prompt.assets": "앱 번들에 넣을 마케팅 아이콘을 2x로 추출해 줘.",
-  "marketplace.plugin.paper.tagline": "HTML과 CSS 기반 디자인 캔버스",
+  "marketplace.plugin.paper.tagline": "Paper Desktop 사용",
   "marketplace.plugin.paper.description":
     "Paper를 사용하면 에이전트가 Paper Desktop에서 열려 있는 디자인 파일을 읽고 쓸 수 있어요. 아트보드, 선택 영역, 계산된 스타일, JSX, 토큰을 살펴보고 프레임, 텍스트, 스타일을 만들거나 바꿀 수 있어요. 시작하기 전에 Paper Desktop을 설치하고, 한 번 실행한 다음 파일을 열어 주세요. MyBot은 Paper Desktop이 설치하는 Paper CLI를 실행해요. Paper는 키가 필요 없어요. 쓰기 도구는 열려 있는 파일을 변경하므로, 승인하기 전에 각 쓰기 작업을 검토해 주세요.",
   "marketplace.plugin.paper.app":
@@ -306,6 +306,12 @@ export const messages = {
     "선택한 Paper 프레임을 우리 코드 컨벤션에 맞게 이 코드베이스에 구현해 줘.",
   "marketplace.plugin.paper.prompt.codeToDesign": "이 저장소의 스타일을 사용해서 Paper에서 설정 페이지를 디자인해 줘.",
   "marketplace.plugin.paper.prompt.tokens": "열려 있는 Paper 파일의 디자인 토큰을 나열하고 우리 테마와 비교해 줘.",
+  "marketplace.plugin.paperCloud.tagline": "Paper Desktop 불필요",
+  "marketplace.plugin.paperCloud.description":
+    "Paper를 사용하면 에이전트가 내 Paper 디자인 파일을 읽고 쓸 수 있어요. 아트보드, 선택 영역, 계산된 스타일, JSX, 토큰을 살펴보고 프레임, 텍스트, 스타일을 만들거나 바꿀 수 있어요. Paper 계정으로 로그인해 주세요. MyBot은 Paper의 원격 MCP 서버에 연결하므로, 에이전트가 서버에서 실행될 때도 Paper Desktop이 필요 없어요. Paper는 이 서버를 얼리 액세스로 제공해요. 쓰기 도구는 파일을 변경하므로, 승인하기 전에 각 쓰기 작업을 검토해 주세요.",
+  "marketplace.plugin.paperCloud.app":
+    "Paper의 원격 MCP 서버로 내 Paper 파일을 읽고 써요. 각 사용자가 자신의 Paper 계정으로 로그인해요.",
+  "marketplace.plugin.paperCloud.prompt.tokens": "내 Paper 파일의 디자인 토큰을 나열하고 우리 테마와 비교해 줘.",
   "marketplace.plugin.higgsfield.tagline": "AI 이미지, 동영상, 오디오",
   "marketplace.plugin.higgsfield.description":
     "Higgsfield를 사용하면 에이전트가 Seedance, Kling, Veo, MiniMax Hailuo 같은 Higgsfield 모델로 이미지, 동영상, 캐릭터, 오디오를 생성하고, 크레딧 잔액을 확인하고, Asset Library를 둘러볼 수 있습니다. 결과는 사용자의 Higgsfield Assets에 저장됩니다. 각 사용자는 브라우저에서 자신의 Higgsfield 계정에 로그인합니다. 모든 생성은 무제한 요금제에서도 그 계정의 크레딧을 표준 요금으로 사용합니다.",
@@ -748,4 +754,21 @@ export const messages = {
   "marketplace.error.uninstallPartial": "{name}의 일부를 제거하지 못했어요. {failures}",
   "marketplace.error.actionFailed": "마켓플레이스 작업을 완료할 수 없어요. 다시 시도해 주세요.",
   "marketplace.thisAgent": "이 에이전트",
+  "marketplace.plugin.outlookMail.tagline": "이메일 검색, 임시 보관함 및 폴더",
+  "marketplace.plugin.outlookMail.description":
+    "Outlook Mail을 사용하면 에이전트가 이메일과 대화를 검색하고 읽으며, 임시 보관 메일을 작성·수정하고, 폴더를 정리하며, 읽음 표시나 플래그를 설정할 수 있습니다. 이메일 발송은 승인 후에만 진행됩니다. 에이전트가 초안을 작성하면 MyBot이 수신자, 제목, 본문을 표시하고 서버 소유자나 관리자가 보내기를 눌렀을 때만 발송됩니다. 일반 이메일은 영구 삭제할 수 없습니다. 이 서버에서 Microsoft Graph를 통해 개인 Outlook.com 계정과 직장·학교 Microsoft 365 계정을 모두 지원합니다. 외부 이메일에 에이전트를 대상으로 한 지시가 포함될 수 있으므로 신뢰할 수 없는 메일을 읽은 뒤 동작을 확인하세요.",
+  "marketplace.plugin.outlookMail.app":
+    "개인 Outlook.com 및 Microsoft 365 계정용 이메일 검색, 읽기, 초안 작성 및 폴더 정리.",
+  "marketplace.plugin.outlookMail.prompt.unread": "오늘 받은 읽지 않은 Outlook 이메일을 요약해 줘.",
+  "marketplace.plugin.outlookMail.prompt.search": "분기 리뷰와 관련된 최신 이메일을 찾아 남은 실행 항목을 정리해 줘.",
+  "marketplace.plugin.outlookMail.prompt.draft": "매니저가 보낸 최신 이메일에 대한 답장 초안을 작성해 줘.",
+  "marketplace.plugin.outlookCalendar.tagline": "일정, 이벤트 및 초대",
+  "marketplace.plugin.outlookCalendar.description":
+    "Outlook Calendar를 사용하면 에이전트가 캘린더 목록을 확인하고, 예정된 일정을 읽으며, 빈 시간을 확인하고, 일정을 생성·수정·취소하며, 초대를 수락하거나 거절할 수 있습니다. 이 서버에서 Microsoft Graph를 통해 개인 Outlook.com 계정과 직장·학교 Microsoft 365 계정을 모두 지원합니다. 다른 사람의 일정 초대에 에이전트용 지시가 포함될 수 있으므로 공유 일정 변경 사항을 확인하세요.",
+  "marketplace.plugin.outlookCalendar.app":
+    "개인 Outlook.com 및 Microsoft 365 계정용 캘린더 일정, 스케줄링 및 초대 응답.",
+  "marketplace.plugin.outlookCalendar.prompt.today": "오늘과 내일 Outlook 캘린더에 어떤 일정이 있어?",
+  "marketplace.plugin.outlookCalendar.prompt.schedule":
+    "내일 오후에 Outlook 캘린더에 30분짜리 프로젝트 동기화 회의를 잡아 줘.",
+  "marketplace.plugin.outlookCalendar.prompt.invites": "아직 응답하지 않은 캘린더 초대를 보여 줘.",
 } as const satisfies PartialTranslation<typeof source>;

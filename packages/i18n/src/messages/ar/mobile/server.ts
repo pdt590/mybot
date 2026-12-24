@@ -466,7 +466,7 @@ export const messages = {
   "mobile.server.settings.leave": "مغادرة الخادم",
   "mobile.server.settings.removeTitle": "هل تريد إزالة {name}؟",
   "mobile.server.settings.removeBody":
-    "يزيل هذا الخادم من خدمة الحسابات لكل الأعضاء. تبقى الملفات والدردشات على حاسوبه. لاستخدامه مجددًا، سجّله من ذلك الحاسوب.",
+    "يزيل هذا الخادم من حسابك على كل أجهزتك ولكل الأعضاء. تبقى الملفات والدردشات على حاسوبه. لاستخدامه مجددًا، فعّل نشر هذا الخادم في إعدادات الخادم > الأعضاء في تطبيق MyBot على ذلك الحاسوب. إذا لم يكن على ذلك الحاسوب نافذة MyBot، فشغّل openbot mobile-connect عليه. يحتاج الأعضاء الآخرون إلى دعوة جديدة.",
   "mobile.server.settings.remove": "إزالة الخادم",
   "mobile.server.settings.hide": "إخفاء الخادم",
   "mobile.server.settings.show": "إظهار الخادم",
@@ -1766,7 +1766,7 @@ export const messages = {
   "mobile.server.providers.keyOptional": "اختياري. يضيف المفتاح نماذج مدفوعة.",
   "mobile.server.providers.geminiKeyInUse": "يستخدم Gemini هذا المفتاح، لا خطة Google AI. لا يُعرض استخدام الخطة.",
   "mobile.server.providers.claudeKeyInUse":
-    "تحتسب Anthropic رصيد API للمفتاح، وليس خطة Claude. اختر حساب مفتاح API في قائمة نموذج الوكيل. عندما لا يكون Claude مسجّل الدخول، يستخدم كل الوكلاء المفتاح.",
+    "تحتسب Anthropic رصيد API للمفتاح، وليس خطة Claude. اختر حساب مفتاح API في قائمة نموذج الوكيل. إذا لم تسجّل الدخول إلى Claude من قبل، أو قطعت اتصاله، يستخدم كل الوكلاء المفتاح. إذا انتهت صلاحية تسجيل دخولك إلى Claude، يتوقف الوكلاء على هذا الحساب حتى تسجّل الدخول مرة أخرى.",
   "mobile.server.providers.codexKeyInUse":
     "يستخدم ChatGPT هذا المفتاح، لا خطة ChatGPT. تحتسب OpenAI كل طلب على المفتاح. لا يُعرض استخدام الخطة.",
   "mobile.server.providers.codexKeyAlternative": "أو سجّل الدخول بمفتاح OpenAI API. تحتسب OpenAI كل طلب على المفتاح.",
@@ -1934,7 +1934,7 @@ export const messages = {
   "mobile.server.customProviders.modelIdRequired": "أدخل معرّف نموذج.",
   "mobile.server.customProviders.modelIdDuplicate": "يدرج هذا المزوّد {id} مسبقًا.",
   "mobile.server.customProviders.modelIdInvalid":
-    "لا يمكن استخدام معرّف النموذج هذا. أزل المسافات وعلامات الاقتباس وعلامات الترقيم الأخرى.",
+    "لا يمكن استخدام معرّف النموذج هذا. أزل علامات الاقتباس وعلامات الترقيم الأخرى.",
   "mobile.server.customProviders.headers": "الترويسات",
   "mobile.server.customProviders.headersHint": "اختياري. يرسلها الخادم مع كل طلب إلى نقطة النهاية.",
   "mobile.server.customProviders.headersKeptHint":
@@ -2416,7 +2416,7 @@ export const messages = {
   "mobile.server.transfer.loading": "جارٍ قراءة الوكلاء…",
   "mobile.server.transfer.loadFailed": "تعذّرت قراءة وكلاء هذا الخادم.",
   "mobile.server.transfer.contains": "محتويات الملف",
-  "mobile.server.transfer.filesSize": "{size} من الملفات",
+  "mobile.server.transfer.filesSize": "{size} من ملفات مساحة العمل",
   "mobile.server.transfer.noFiles": "لا ملفات",
   "mobile.server.transfer.settings": "إعدادات الخادم",
   "mobile.server.transfer.noSettings": "لا إعدادات للخادم",

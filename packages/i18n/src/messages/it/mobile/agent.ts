@@ -150,8 +150,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "Questo host non supporta le skill. Aggiorna MyBot sull’host.",
   "mobile.agent.info.noSkills": "Non ci sono ancora skill.",
   "mobile.agent.info.skillsManaged": "Le skill di questo agente sono gestite sull'host.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "Usa + per creare una skill con questo agente. Aggiungi le skill del marketplace in MyBot su un computer o nell'app web.",
   "mobile.agent.info.filesUnsupported": "Questo host non supporta la gestione dei file. Aggiorna MyBot sull’host.",
   "mobile.agent.info.memoryGone": "Questa memoria non esiste più.",
   "mobile.agent.info.routineGone": "Questa routine non esiste più.",
@@ -489,7 +487,7 @@ export const messages = {
   "mobile.agent.newChat.unsupported": "Da un dispositivo remoto questo host non permette di avviare una nuova chat.",
   "mobile.agent.agentNewChat.title": "L'agente avvia nuove chat",
   "mobile.agent.agentNewChat.footer":
-    "L'agente può avviare una nuova chat quando la sua diventa lunga. Prima salva delle note.",
+    "L'agente può avviare una nuova chat quando la sua diventa lunga. Prima salva delle note. Anche altri agenti possono avviarla per lui.",
   "mobile.agent.tables.title": "Tabelle",
   "mobile.agent.tables.loading": "Sto caricando le tabelle…",
   "mobile.agent.tables.failed": "Caricamento delle tabelle non riuscito.",
@@ -823,4 +821,8 @@ export const messages = {
   "mobile.agent.record.resultDestination.saveFailedTitle": "Impossibile cambiare dove vanno le risposte",
   "mobile.agent.edit.offlineBody":
     "Puoi fare modifiche quando il server si connette. Le tue modifiche restano finché non chiudi questo pannello.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "Usa + per creare una skill con questo agente. Aggiungi le skill del marketplace in MyBot su un computer o nell'app web.",
+  "mobile.agent.trigger.interval": "Intervallo",
+  "mobile.agent.trigger.intervalDescription": "A intervalli fissi",
 } as const satisfies PartialTranslation<typeof source>;

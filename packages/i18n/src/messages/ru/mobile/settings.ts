@@ -184,7 +184,7 @@ export const messages = {
   "mobile.settings.appearance.showMemoryChanges": "Показывать сохранённые воспоминания",
   "mobile.settings.appearance.fullVisuals": "Показывать визуальные превью полностью",
   "mobile.settings.appearance.fullVisualsFooter":
-    "Визуальный ответ агента показывается в чате на всю высоту. Если выключено, высокий ответ обрезается; нажмите на него, чтобы увидеть всё.",
+    "Визуальный ответ, просмотр HTML или схема агента показываются в чате на всю высоту. Если выключено, высокий элемент обрезается; нажмите на него, чтобы увидеть всё.",
   "mobile.settings.animations.title": "Анимация",
   "mobile.settings.animations.fullMotion": "Полная анимация",
   "mobile.settings.animations.reduced": "Меньше",
@@ -749,9 +749,10 @@ export const messages = {
   "mobile.settings.shortcuts.list.detail": "Все агенты, с кнопками голоса и сообщений",
   "mobile.settings.shortcuts.useWith": "Использовать с",
   "mobile.settings.shortcuts.actionButton.title": "Кнопка действия",
-  "mobile.settings.shortcuts.actionButton.detail": "Настройки > Кнопка действия > Быстрая команда",
+  "mobile.settings.shortcuts.actionButton.detail":
+    "Настройки > Кнопка действия > Быстрая команда > MyBot > Talk to Agent",
   "mobile.settings.shortcuts.siri.title": "Siri",
-  "mobile.settings.shortcuts.siri.detail": "Попросите Siri поговорить с вашим агентом",
+  "mobile.settings.shortcuts.siri.detail": "“Siri, talk to my agent in MyBot”",
   "mobile.settings.shortcuts.app.title": "Приложение «Команды»",
   "mobile.settings.shortcuts.app.detail": "Добавьте действия MyBot в свои быстрые команды",
   "mobile.settings.shortcuts.send.sent": "Отправлено",
