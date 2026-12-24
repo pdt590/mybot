@@ -181,7 +181,11 @@ export const messages = {
   "error.backend.routineGone": "Esta rotina já não existe.",
   "error.backend.routineCheckScriptInvalid":
     "O script de verificação deve ser o nome de um arquivo na pasta de scripts do agente.",
+  "error.backend.routineEndTimeInvalid": "A hora de término deve ser uma data e hora válidas.",
+  "error.backend.routineEndTimePassed": "A hora de término deve estar no futuro.",
   "error.backend.routineRunGone": "Esta execução da rotina não existe mais.",
+  "error.backend.routineProviderFailures":
+    "As solicitações ao provedor falharam nas últimas três execuções agendadas de “{name}”. O agendamento continua ativo. Confira o histórico de execuções e o modelo do agente.",
   "error.backend.routineRunFailedNoReason":
     "A execução parou com um erro, mas nenhum motivo foi informado. Abra a execução para ver o que o agente fez.",
   "error.backend.turnNotStarted": "O provedor não iniciou este turno.",
@@ -197,6 +201,10 @@ export const messages = {
   "error.backend.agentMemoryLimit": "Cada agente pode ter até {limit} memórias.",
   "error.backend.agentMemoryLimitReached":
     "Você tem {saved} de {limit} memórias. Para abrir espaço, atualize uma memória pelo memoryId com o texto combinado de duas memórias relacionadas e esqueça a outra, ou esqueça uma memória que não é mais verdadeira. Depois tente de novo.",
+  "error.backend.agentMemoryArchivesLeastUsed":
+    "Você tem {saved} de {limit} memórias. Quando esta memória for salva, a memória que está há mais tempo sem uso vai para o arquivo. search_memories também encontra memórias arquivadas e as restaura.",
+  "error.backend.agentMemoryArchiveFull":
+    "Este agente tem {limit} memórias, e nenhuma delas pode ir para o arquivo. Exclua ou arquive uma memória primeiro.",
   "error.backend.agentMemoryLimitExceeded":
     "Você tem {saved} memórias, e o limite é {limit}. O usuário definiu o limite abaixo do número de memórias salvas. Não esqueça memórias para abrir espaço. Diga ao usuário que esta memória não foi salva.",
   "error.backend.channelHistoryArriving":
@@ -274,6 +282,8 @@ export const messages = {
     "O turno deste agente trabalha na sua mensagem e também numa mensagem do usuário ou de outro agente. Só o usuário pode pará-lo, com Parar agente no chat desse agente.",
   "error.backend.interruptStarting":
     "Este agente ainda está iniciando um turno. Tente de novo depois que o turno começar.",
+  "error.backend.interruptStartingCancelled":
+    "Suas solicitações na fila foram canceladas. O turno ainda está começando. Para interrompê-lo, tente novamente depois que ele começar.",
   "error.backend.interruptNoSession":
     "O MyBot não consegue interromper este agente porque a sessão do provedor dele está indisponível.",
   "error.backend.memoryTextRequired": "O texto da memória é obrigatório.",
@@ -294,6 +304,8 @@ export const messages = {
   "error.backend.agentWaitOwnChatOnly":
     "Abra uma espera no seu próprio chat ou em uma thread lateral. Uma conversa de canal ou de mensagens não pode esperar.",
   "error.backend.agentWaitNoteRequired": "Escreva uma nota curta que diga para que serve a espera.",
+  "error.backend.agentWaitUnknownFields":
+    "{fields}: não é um campo de openbot.await_event. Informe só note e, se precisar, routineId. O MyBot cria o waitId e o devolve no resultado.",
   "error.backend.agentWaitRoutineGone": "Este agente não tem nenhuma rotina com este id.",
   "error.backend.agentWaitNoRoutine":
     "Somente uma execução de uma das suas rotinas desperta uma espera, e você não tem nenhuma rotina. Crie uma com openbot.create_routine e depois abra a espera.",
@@ -342,6 +354,8 @@ export const messages = {
   "error.backend.mcpSignInAppSecretMissing":
     "O servidor de login precisa de um segredo do cliente. Informe o segredo do cliente no app de login deste servidor e entre de novo.",
   "error.backend.mcpCommandNotFound": "Não encontramos o comando: {command}",
+  "error.backend.mcpPaperDesktopMissing":
+    "O MyBot não encontrou o Paper. Instale o Paper Desktop no computador que executa o MyBot. Inicie o Paper Desktop, abra um arquivo e tente conectar novamente. Ou conecte o app Paper Cloud, que funciona sem o Paper Desktop.",
   "error.backend.mcpProviderLimit":
     "Este agente só pode usar um número limitado de servidores MCP. Para usar este servidor, desative um servidor MCP de que o agente não precisa.",
   "error.backend.mcpRegistrationRefused":
@@ -358,6 +372,8 @@ export const messages = {
   "error.backend.mcpSignInRequired":
     "Este servidor pede que você se autentique. Escolha Entrar para continuar no navegador.",
   "error.backend.mcpSignInOnHost": "Este servidor pede login. Entre nele pelo MyBot no computador anfitrião.",
+  "error.backend.mcpSignInRenewalUnreached":
+    "O MyBot não conseguiu renovar agora o login neste servidor porque o serviço de login dele não respondeu. Você continua conectado. Tente novamente em alguns minutos.",
   "error.backend.mcpSignInNeedsHttps":
     "Este servidor pede login, e o MyBot só faz login por https. Altere a URL para {url}.",
   "error.backend.mcpSignInOtherAddress":
@@ -378,6 +394,8 @@ export const messages = {
   "error.backend.mcpServerFailedToStart": "O servidor não iniciou: {reason}",
   "error.backend.mcpServerProgramMissing":
     "O MyBot não conseguiu iniciar o servidor MCP {name}, porque o programa dele não está instalado no computador que executa o MyBot. Instale o app que fornece {name} nesse computador, ou desative {name} na Loja, Apps.",
+  "error.backend.mcpServerToolNameUnsupported":
+    "{provider} não pode usar o servidor MCP {name} porque não aceita o nome da ferramenta {tool}. Outros provedores ainda podem usar {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} não pode usar o servidor MCP {name}, porque a ferramenta {tool} tem um formato de entrada que {provider} não suporta. Os agentes de {provider} funcionam sem {name}. Agentes com outros provedores ainda podem usá-lo.",
   "error.backend.mcpServerToolCheckPending":
@@ -419,6 +437,10 @@ export const messages = {
     "O MyBot não conseguiu iniciar a conexão local de login para este servidor. Reinicie o MyBot e tente novamente.",
   "error.backend.mcpOAuthSignInNeeded":
     "O login neste servidor MCP terminou. O usuário precisa entrar novamente no MyBot.",
+  "error.backend.mcpOAuthRenewalFailed":
+    "O MyBot não conseguiu renovar agora o login neste servidor MCP. O login continua salvo, e a próxima solicitação tentará de novo. Se o erro continuar, o usuário pode sair do servidor no MyBot e entrar de novo.",
+  "error.backend.mcpOAuthScopeUnavailable":
+    "O servidor MCP precisa de mais acesso para esta solicitação do que o login do Google do MyBot pode dar. O login continua valendo para as outras ferramentas, e um novo login não pode dar esse acesso. O usuário pode fazer esta ação no próprio app, por exemplo na página web dele, ou salvar o próprio app de login para este servidor no MyBot.",
   "error.backend.mcpServerUnreachable": "O MyBot não conseguiu acessar o servidor. Verifique a URL e sua rede.",
   "error.backend.mcpServerCertificateUntrusted":
     "O MyBot não confia no certificado de segurança deste servidor. Verifique se o computador que executa o MyBot confia nele. Se você confiou nele depois de abrir o MyBot, feche o MyBot nesse computador e abra-o novamente.",
@@ -468,7 +490,7 @@ export const messages = {
   "error.backend.dashboardPageContent":
     "O título ou o texto da página está vazio ou é longo demais, ou suas fontes ou sua rotina não são válidas.",
   "error.backend.dashboardPageMasked":
-    "O MyBot oculta segredos quando mostra uma página e ocultaria parte deste texto, como o valor de um campo chamado key. Renomeie o campo ou remova o segredo e depois escreva a página de novo.",
+    "O MyBot oculta segredos quando mostra uma página e ocultaria parte do texto de {field} na linha {line}, caractere {column}. Ali, uma senha, um PIN ou uma chave salvos podem fazer parte de uma palavra ou de uma cor, ou um campo pode ter um nome secreto, como key. Altere essa parte e depois escreva a página de novo.",
   "error.backend.workflowFolderLimit": "Um servidor pode ter até {limit} pastas de fluxos de trabalho.",
   "error.backend.workflowFolderPlacementLimit": "Há fluxos de trabalho demais nas pastas.",
   "error.backend.sectionNameDuplicate": "Os nomes das seções devem ser únicos.",
@@ -480,6 +502,9 @@ export const messages = {
   "error.backend.sharedPathIsFolder": "O caminho compartilhado é uma pasta, não um arquivo.",
   "error.backend.pathIsFolder":
     "Este link aponta para uma pasta, não para um arquivo. Peça ao agente um link para um arquivo da pasta.",
+  "error.backend.spreadsheetTooLarge": "Esta pasta de trabalho é grande demais para editar aqui. Abra-a em outro app.",
+  "error.backend.spreadsheetSheetMissing": "Esta planilha não está mais na pasta de trabalho. Abra o arquivo de novo.",
+  "error.backend.spreadsheetEditFailed": "O MyBot não conseguiu alterar esta pasta de trabalho.",
   "error.backend.sharedPathNotFile": "O caminho compartilhado não aponta para um arquivo.",
   "error.backend.workspaceFileOutside":
     "O arquivo do espaço de trabalho precisa estar no espaço de trabalho do agente.",
@@ -572,6 +597,8 @@ export const messages = {
   "error.backend.browserViewProtected": "A visualização do navegador fica protegida durante a autenticação.",
   "error.backend.browserPreviewPageChanged": "A página do navegador mudou durante a prévia. Tente de novo.",
   "error.backend.browserInputProtected": "A entrada do navegador fica protegida durante a autenticação.",
+  "error.backend.browserScreenshotViewportCut":
+    "A captura de tela não pôde mostrar toda a área de visualização emulada, porque a visualização do navegador mudou de tamanho durante a captura. Faça a captura de tela de novo.",
   "error.backend.mcpServerHttpCredentials":
     "O servidor respondeu {status}. Verifique a chave de API ou outras credenciais.",
   "error.backend.mcpServerHttpUrl":
@@ -626,8 +653,11 @@ export const messages = {
   "error.backend.gmailDraftChanged":
     "O rascunho mudou depois que o MyBot o mostrou, então não foi enviado. Peça ao agente para mostrá-lo de novo.",
   "error.backend.gmailSendFailed": "O Gmail não enviou o rascunho: {reason}",
+  "error.backend.outlookSendFailed": "O Outlook não enviou o rascunho: {reason}",
   "error.backend.memorySourceSignedOut":
     "O {name} não está conectado para este agente. Peça ao usuário para entrar de novo nas suas configurações.",
+  "error.backend.memorySourceUnavailable":
+    "O {name} não está disponível para este agente. Peça ao usuário para reconectá-lo nas suas configurações.",
   "error.backend.webhookDomainInvalid": "Digite um nome de domínio, por exemplo hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
     "O MyBot não conseguiu acessar https://{domain}. Verifique o registro DNS e o certificado TLS e tente novamente.",

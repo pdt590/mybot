@@ -44,8 +44,9 @@ export const messages = {
   "mobile.car.voice.reading": "يقرأ",
   "mobile.car.voice.sending": "جارٍ الإرسال",
   "mobile.car.voice.unavailable": "المحادثات الصوتية غير معدّة في MyBot.",
-  "mobile.car.voice.needsVoiceMatch": "للتحدث في السيارة، فعّل {setting} على هاتفك في الإعدادات > {section} > {page}.",
-  "mobile.car.voice.needsVoiceMatchShort": "فعّل {setting} على هاتفك",
+  "mobile.car.voice.needsVoiceMatch":
+    "للتحدث في السيارة، افتح MyBot على هاتفك وفعّل {setting} في الإعدادات > {section} > {page}.",
+  "mobile.car.voice.needsVoiceMatchShort": "فعّل {setting} في MyBot على هاتفك",
   "mobile.car.voice.ok": "حسنًا",
   "mobile.car.action.mute": "كتم",
   "mobile.car.action.unmute": "إلغاء الكتم",

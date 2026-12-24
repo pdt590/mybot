@@ -321,7 +321,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.handoff": "מסור את קובץ התשלום: פרט מסכים, רכיבים וסגנונות.",
   "marketplace.plugin.figma.prompt.audit": "בדוק בקובץ הזה חוסר עקביות ברווחים ובשימוש בצבעים.",
   "marketplace.plugin.figma.prompt.assets": "חלץ את סמלי השיווק ברזולוציה 2x עבור חבילת האפליקציה.",
-  "marketplace.plugin.paper.tagline": "קנבס עיצוב על בסיס HTML ו-CSS",
+  "marketplace.plugin.paper.tagline": "משתמש ב-Paper Desktop",
   "marketplace.plugin.paper.description":
     "Paper מאפשר לסוכנים לקרוא ולכתוב את קובץ העיצוב הפתוח ב-Paper Desktop: לבדוק לוחות עבודה, בחירות, סגנונות מחושבים, JSX ואסימונים, וליצור או לשנות מסגרות, טקסט וסגנונות. יש להתקין את Paper Desktop, לפתוח אותו פעם אחת ולפתוח קובץ לפני ההתחלה. MyBot מפעיל את ה-CLI של Paper ש-Paper Desktop מתקין. Paper לא צריך מפתח. כלי כתיבה משנים את הקובץ הפתוח, לכן יש לבדוק כל כתיבה לפני האישור.",
   "marketplace.plugin.paper.app":
@@ -329,6 +329,13 @@ export const messages = {
   "marketplace.plugin.paper.prompt.implement": "ממש את מסגרת Paper שנבחרה בבסיס הקוד הזה, לפי מוסכמות הקוד שלנו.",
   "marketplace.plugin.paper.prompt.codeToDesign": "השתמש בסגנונות במאגר הזה ועצב ב-Paper דף הגדרות.",
   "marketplace.plugin.paper.prompt.tokens": "פרט את אסימוני העיצוב בקובץ Paper הפתוח והשווה אותם לערכת הנושא שלנו.",
+  "marketplace.plugin.paperCloud.tagline": "בלי Paper Desktop",
+  "marketplace.plugin.paperCloud.description":
+    "Paper מאפשר לסוכנים לקרוא ולכתוב את קובצי העיצוב שלך ב-Paper: לבדוק לוחות עבודה, בחירות, סגנונות מחושבים, JSX ואסימונים, וליצור או לשנות מסגרות, טקסט וסגנונות. יש להתחבר עם חשבון Paper. MyBot מתחבר לשרת ה-MCP המרוחק של Paper, כך שאין צורך ב-Paper Desktop, גם כשהסוכנים פועלים על שרת. Paper מגדיר את השרת הזה כגישה מוקדמת. כלי כתיבה משנים את הקובץ שלך, לכן יש לבדוק כל כתיבה לפני האישור.",
+  "marketplace.plugin.paperCloud.app":
+    "קורא וכותב את קובצי ה-Paper שלך, דרך שרת ה-MCP המרוחק של Paper. כל משתמש מתחבר עם חשבון Paper משלו.",
+  "marketplace.plugin.paperCloud.prompt.tokens":
+    "פרט את אסימוני העיצוב בקובץ ה-Paper שלי והשווה אותם לערכת הנושא שלנו.",
   "marketplace.plugin.higgsfield.tagline": "תמונות, סרטונים ואודיו מבוססי AI",
   "marketplace.plugin.higgsfield.description":
     "Higgsfield מאפשר לסוכנים ליצור תמונות, סרטונים, דמויות ואודיו עם מודלים של Higgsfield כמו Seedance, Kling, Veo ו-MiniMax Hailuo, לבדוק את יתרת הקרדיטים ולעיין בספריית הנכסים. התוצאות נשמרות בנכסי Higgsfield של המשתמש. כל משתמש מתחבר לחשבון Higgsfield שלו דרך הדפדפן. כל יצירה משתמשת בקרדיטים של החשבון הזה בתעריף רגיל, גם בתוכנית ללא הגבלה.",
@@ -787,4 +794,21 @@ export const messages = {
   "marketplace.error.uninstallPartial": "לא ניתן היה להסיר חלק מ-{name}. {failures}",
   "marketplace.error.actionFailed": "לא ניתן להשלים את פעולת החנות. יש לנסות שוב.",
   "marketplace.thisAgent": "הסוכן הזה",
+  "marketplace.plugin.outlookMail.tagline": "חיפוש דוא״ל, טיוטות ותיקיות",
+  "marketplace.plugin.outlookMail.description":
+    "Outlook Mail מאפשר לסוכנים לחפש ולקרוא הודעות ושיחות דוא״ל, לכתוב ולערוך טיוטות, לארגן תיקיות ולסמן הודעות כנקראו או בדגל. סוכן שולח דוא״ל רק באישור: הוא כותב טיוטה, MyBot מציג את הנמענים, הנושא והתוכן, וההודעה נשלחת רק כשבעל השרת או מנהל לוחץ על שלח. סוכנים אינם יכולים למחוק דוא״ל רגיל לצמיתות. עובד עם חשבונות Outlook.com אישיים וחשבונות עבודה או לימודים של Microsoft 365 דרך Microsoft Graph ישירות מהשרת הזה. הודעה מאדם אחר עלולה להכיל הנחיות לסוכן, לכן בדוק מה הסוכן עושה לאחר קריאת דוא״ל לא מהימן.",
+  "marketplace.plugin.outlookMail.app":
+    "חיפוש דוא״ל, קריאה, טיוטות וארגון תיקיות לחשבונות Outlook.com אישיים ו-Microsoft 365.",
+  "marketplace.plugin.outlookMail.prompt.unread": "סכם את הודעות ה-Outlook שלא נקראו מהיום.",
+  "marketplace.plugin.outlookMail.prompt.search": "מצא את ההודעות האחרונות על הסקירה הרבעונית ורכז משימות פתוחות.",
+  "marketplace.plugin.outlookMail.prompt.draft": "כתוב טיוטת תשובה להודעה האחרונה מהמנהל שלי.",
+  "marketplace.plugin.outlookCalendar.tagline": "לו״ז, אירועים והזמנות",
+  "marketplace.plugin.outlookCalendar.description":
+    "Outlook Calendar מאפשר לסוכנים להציג יומנים, לקרוא אירועים קרובים, לבדוק זמינות, ליצור ולעדכן אירועים, לבטל אירועים ולאשר או לדחות הזמנות. עובד עם חשבונות Outlook.com אישיים וחשבונות עבודה או לימודים של Microsoft 365 דרך Microsoft Graph ישירות מהשרת הזה. הזמנות מאנשים אחרים עלולות להכיל הנחיות לסוכן, לכן בדוק שינויים באירועים משותפים.",
+  "marketplace.plugin.outlookCalendar.app":
+    "אירועי יומן, תזמון ומענה להזמנות לחשבונות Outlook.com אישיים ו-Microsoft 365.",
+  "marketplace.plugin.outlookCalendar.prompt.today": "מה יש ביומן ה-Outlook שלי היום ומחר?",
+  "marketplace.plugin.outlookCalendar.prompt.schedule":
+    "קבע מחר אחר הצהריים פגישת סנכרון פרויקט של 30 דקות ביומן ה-Outlook שלי.",
+  "marketplace.plugin.outlookCalendar.prompt.invites": "הצג את הזמנות היומן שעוד לא עניתי עליהן.",
 } as const satisfies PartialTranslation<typeof source>;

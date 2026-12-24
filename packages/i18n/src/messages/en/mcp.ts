@@ -156,4 +156,22 @@ export const messages = defineMessages("mcp", {
   "mcp.signIn.relaySend": "Send",
   "mcp.panel.callbackUrlRelayed":
     "The sign-in page opens in your browser, and MyBot on your computer sends the sign-in to {host}. Add this exact URL to the allowed redirect URLs of the app.",
+  "mcp.installLink.title": "Add an MCP server from a link",
+  "mcp.installLink.refusedTitle": "MyBot cannot use this MCP link",
+  "mcp.installLink.description":
+    "An app outside MyBot sent this link. MyBot fills in the form. It saves nothing until you check the values and select Save.",
+  "mcp.installLink.noServer":
+    "You cannot add MCP servers on your MyBot servers. Ask an admin of the server for access.",
+  "mcp.installLink.server": "Server to add it to",
+  "mcp.installLink.noticeTitle": "These values came from a link",
+  "mcp.installLink.notice":
+    "An app outside MyBot sent this name and address. Check them before you save. Add only servers that you trust.",
+  "mcp.installLink.refused.config": "The link is damaged or incomplete.",
+  "mcp.installLink.refused.name": "The name in the link is missing or too long, or MyBot already uses it.",
+  "mcp.installLink.refused.stdio":
+    "The link asks MyBot to run a command. MyBot adds only HTTP MCP servers from a link.",
+  "mcp.installLink.refused.transport": "The server uses SSE. MyBot connects only to Streamable HTTP MCP servers.",
+  "mcp.installLink.refused.credentials":
+    "The link contains headers or environment variables. MyBot does not take keys from a link. The server must use sign-in.",
+  "mcp.installLink.refused.url": "The server address in the link is not a valid http or https address.",
 });

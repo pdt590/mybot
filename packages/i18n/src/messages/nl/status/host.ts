@@ -7,6 +7,13 @@ export const messages = {
   "status.host.identityUpdated": "Serveridentiteit bijgewerkt.",
   "status.host.starting": "WebRTC-host starten…",
   "status.host.ready": "Deze MyBot is klaar voor WebRTC-verbindingen.",
+  "status.host.readyEmailSubject": "Je MyBot-server is klaar",
+  "status.host.readyEmailTitle": "Je server is klaar",
+  "status.host.readyEmailInstructions":
+    "Meld je met dit e-mailadres aan bij MyBot. Selecteer daarna {name} in je serverlijst.",
+  "status.host.readyEmailOpen": "Naar MyBot",
+  "status.host.readyEmailHelp": "Hulp nodig? Beantwoord deze e-mail.",
+  "status.host.readyEmailFooter": "Je ontvangt deze e-mail omdat je een server op maat hebt besteld.",
   "status.host.signalLost": "Andere apparaten kunnen deze MyBot nu niet bereiken. Hij maakt opnieuw verbinding.",
   "status.host.stopping": "Deze MyBot privé maken…",
   "status.host.private": "Deze MyBot is privé.",

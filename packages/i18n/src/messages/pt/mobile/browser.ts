@@ -69,10 +69,11 @@ export const messages = {
     "Use o gesto de pinça para ampliar. Com zoom, dois dedos movem a imagem em vez de rolar.",
   "mobile.browser.help.pages": "Páginas e abas",
   "mobile.browser.help.navigate.title": "Voltar e avançar",
-  "mobile.browser.help.navigate.body": "Toque nas setas da barra inferior. Recarregar página fica no menu ···.",
+  "mobile.browser.help.navigate.body":
+    "Com o celular na horizontal, toque na seta para cima para mostrar a navegação e a área de transferência. Toque nas setas da barra inferior. Recarregar página fica no menu ···.",
   "mobile.browser.help.tabs.title": "Abas",
   "mobile.browser.help.tabs.body":
-    "Toque no botão de abas na barra inferior para trocar de aba, abrir uma nova aba ou fechar esta.",
+    "Toque no número de abas na barra inferior para editar o endereço, trocar de aba, abrir uma nova ou fechar uma aba.",
   "mobile.browser.help.typing": "Digitação e área de transferência",
   "mobile.browser.help.type.title": "Digitar",
   "mobile.browser.help.type.body": "Toque no botão do teclado na barra inferior.",

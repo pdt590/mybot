@@ -314,7 +314,7 @@ export const messages = {
     "チェックアウトのファイルを引き渡してください。画面、コンポーネント、スタイルを一覧にしてください。",
   "marketplace.plugin.figma.prompt.audit": "このファイルで余白と色の使い方に不統一がないか監査してください。",
   "marketplace.plugin.figma.prompt.assets": "アプリバンドル用に、マーケティングアイコンを 2x で書き出してください。",
-  "marketplace.plugin.paper.tagline": "HTML と CSS で作られたデザインキャンバス",
+  "marketplace.plugin.paper.tagline": "Paper Desktop を使用",
   "marketplace.plugin.paper.description":
     "Paper を使うと、エージェントは Paper Desktop で開いているデザインファイルを読み書きできます。アートボード、選択範囲、計算済みのスタイル、JSX、トークンを調べ、フレーム、テキスト、スタイルを作成・変更できます。Paper Desktop をインストールして一度開き、始める前にファイルを開いてください。MyBot は Paper Desktop がインストールする Paper CLI を起動します。Paper にキーは不要です。書き込みツールは開いているファイルを変更するので、承認する前に各書き込みを確認してください。",
   "marketplace.plugin.paper.app":
@@ -325,6 +325,13 @@ export const messages = {
     "このリポジトリのスタイルを使って、Paper で設定ページをデザインしてください。",
   "marketplace.plugin.paper.prompt.tokens":
     "開いている Paper のファイルにあるデザイントークンを一覧にして、私たちのテーマと比較してください。",
+  "marketplace.plugin.paperCloud.tagline": "Paper Desktop は不要",
+  "marketplace.plugin.paperCloud.description":
+    "Paper を使うと、エージェントはあなたの Paper のデザインファイルを読み書きできます。アートボード、選択範囲、計算済みのスタイル、JSX、トークンを調べ、フレーム、テキスト、スタイルを作成・変更できます。Paper のアカウントでサインインしてください。MyBot は Paper のリモート MCP サーバーに接続するので、エージェントがサーバーで動いていても Paper Desktop は不要です。Paper はこのサーバーを早期アクセスとしています。書き込みツールはファイルを変更するので、承認する前に各書き込みを確認してください。",
+  "marketplace.plugin.paperCloud.app":
+    "Paper のリモート MCP サーバーで、あなたの Paper のファイルを読み書きします。各ユーザーが自分の Paper アカウントでサインインします。",
+  "marketplace.plugin.paperCloud.prompt.tokens":
+    "私の Paper のファイルにあるデザイントークンを一覧にして、私たちのテーマと比較してください。",
   "marketplace.plugin.higgsfield.tagline": "AI による画像、動画、音声",
   "marketplace.plugin.higgsfield.description":
     "Higgsfield を使うと、エージェントは Seedance、Kling、Veo、MiniMax Hailuo などの Higgsfield モデルで画像、動画、キャラクター、音声を生成し、クレジット残高を確認し、Asset Library を閲覧できます。結果はユーザーの Higgsfield Assets に保存されます。各ユーザーはブラウザで自分の Higgsfield アカウントにサインインします。生成のたびに、そのアカウントのクレジットが標準料金で使われます。無制限プランでも同じです。",
@@ -811,4 +818,22 @@ export const messages = {
   "marketplace.error.uninstallPartial": "{name} の一部を削除できませんでした。{failures}",
   "marketplace.error.actionFailed": "マーケットプレイスの操作を完了できませんでした。もう一度お試しください。",
   "marketplace.thisAgent": "このエージェント",
+  "marketplace.plugin.outlookMail.tagline": "メール検索、下書き、フォルダー管理",
+  "marketplace.plugin.outlookMail.description":
+    "Outlook Mail を使うと、エージェントはメールやスレッドの検索・閲覧、下書きの作成・編集、フォルダー整理、既読やフラグの設定ができます。メールの送信は承認制です。エージェントが下書きを作成し、MyBot が宛先・件名・本文を表示して、サーバーの所有者または管理者が「送信」を押した場合のみ送信されます。通常メールの完全削除はできません。このサーバーから Microsoft Graph 経由で個人の Outlook.com アカウントおよび職場・学校の Microsoft 365 アカウントの両方で動作します。他者からのメールにエージェントへの指示が含まれる場合があるため、信頼できないメールを読んだ後の動作を確認してください。",
+  "marketplace.plugin.outlookMail.app":
+    "個人用 Outlook.com および Microsoft 365 アカウント向けのメール検索・閲覧・下書き・フォルダー管理。",
+  "marketplace.plugin.outlookMail.prompt.unread": "今日の未読 Outlook メールを要約して。",
+  "marketplace.plugin.outlookMail.prompt.search":
+    "四半期レビューに関する最新のメールを探して、未対応のアクション項目を一覧にして。",
+  "marketplace.plugin.outlookMail.prompt.draft": "上司からの最新メールへの返信下書きを作成して。",
+  "marketplace.plugin.outlookCalendar.tagline": "スケジュール、予定、招待",
+  "marketplace.plugin.outlookCalendar.description":
+    "Outlook Calendar を使うと、エージェントはカレンダーの一覧取得、今後の予定の閲覧、空き時間の確認、予定の作成・更新・キャンセル、招待の承諾・辞退ができます。このサーバーから Microsoft Graph 経由で個人の Outlook.com アカウントおよび職場・学校の Microsoft 365 アカウントの両方で動作します。他者からの招待にエージェントへの指示が含まれる場合があるため、共有予定の変更内容を確認してください。",
+  "marketplace.plugin.outlookCalendar.app":
+    "個人用 Outlook.com および Microsoft 365 アカウント向けの予定管理・スケジュール調整・招待返信。",
+  "marketplace.plugin.outlookCalendar.prompt.today": "今日と明日の Outlook カレンダーの予定を教えて。",
+  "marketplace.plugin.outlookCalendar.prompt.schedule":
+    "明日の午後に30分のプロジェクト同期会議を Outlook カレンダーに予定して。",
+  "marketplace.plugin.outlookCalendar.prompt.invites": "まだ返信していないカレンダーの招待を表示して。",
 } as const satisfies PartialTranslation<typeof source>;

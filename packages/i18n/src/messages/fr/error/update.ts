@@ -17,6 +17,7 @@ export const messages = {
     "MyBot n’a pas pu installer la mise à jour tout seul, car macOS demande un mot de passe administrateur pour remplacer MyBot. Cliquez sur Redémarrer sur cet ordinateur, puis saisissez le mot de passe.",
   "error.update.downloadFailed": "Impossible de télécharger la mise à jour. Réessayez.",
   "error.update.signatureNotConfirmed": "MyBot n'a pas pu vérifier la mise à jour. Réessayez.",
+  "error.update.macSignatureRejected": "macOS n’a pas pu vérifier la signature de la mise à jour.",
   "error.update.checkFailed": "Impossible de rechercher des mises à jour. Réessayez.",
   "error.update.checkStalled": "La recherche de mise à jour ne répond plus. Réessayez.",
   "error.update.checkOffline":

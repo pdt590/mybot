@@ -136,8 +136,6 @@ export const messages = defineMessages("mobile.agent", {
   "mobile.agent.info.skillsUnsupported": "This host does not support skills. Update MyBot on the host.",
   "mobile.agent.info.noSkills": "No skills yet.",
   "mobile.agent.info.skillsManaged": "Skills for this agent are managed on the host.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "Use + to create a skill with this agent. Add marketplace skills in MyBot on a computer or in the web app.",
   "mobile.agent.info.filesUnsupported": "This host does not support file management. Update MyBot on the host.",
   "mobile.agent.info.memoryGone": "This memory is no longer available.",
   "mobile.agent.info.routineGone": "This routine is no longer available.",
@@ -461,7 +459,8 @@ export const messages = defineMessages("mobile.agent", {
   "mobile.agent.newChat.failedBody": "The host could not start a new chat.",
   "mobile.agent.newChat.unsupported": "This host cannot start a new chat from a remote device.",
   "mobile.agent.agentNewChat.title": "Agent starts new chats",
-  "mobile.agent.agentNewChat.footer": "Let the agent start a new chat when its chat gets long. It saves notes first.",
+  "mobile.agent.agentNewChat.footer":
+    "Let the agent start a new chat when its chat gets long. It saves notes first. Other agents can also start one for it.",
   "mobile.agent.tables.title": "Tables",
   "mobile.agent.tables.loading": "Loading tables…",
   "mobile.agent.tables.failed": "Could not load tables.",
@@ -777,4 +776,8 @@ export const messages = defineMessages("mobile.agent", {
   "mobile.agent.record.resultDestination.saveFailedTitle": "Could not change where answers go",
   "mobile.agent.edit.offlineBody":
     "You can make changes when the server connects. Your edits stay until you close this sheet.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "Use + to create a skill with this agent. Add marketplace skills in MyBot on a computer or in the web app.",
+  "mobile.agent.trigger.interval": "Interval",
+  "mobile.agent.trigger.intervalDescription": "At a fixed interval",
 });

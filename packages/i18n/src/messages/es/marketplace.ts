@@ -322,7 +322,7 @@ export const messages = {
     "Prepara la entrega del archivo de pago: lista las pantallas, los componentes y los estilos.",
   "marketplace.plugin.figma.prompt.audit": "Revisa este archivo en busca de espaciados y usos de color incoherentes.",
   "marketplace.plugin.figma.prompt.assets": "Extrae los iconos de marketing a 2x para el paquete de la aplicación.",
-  "marketplace.plugin.paper.tagline": "Lienzo de diseño basado en HTML y CSS",
+  "marketplace.plugin.paper.tagline": "Usa Paper Desktop",
   "marketplace.plugin.paper.description":
     "Paper permite a los agentes leer y escribir el archivo de diseño abierto en Paper Desktop: inspeccionar mesas de trabajo, selecciones, estilos calculados, JSX y tokens, y crear o cambiar marcos, texto y estilos. Instala Paper Desktop, ábrelo una vez y abre un archivo antes de empezar. MyBot inicia la CLI de Paper que instala Paper Desktop. Paper no necesita clave. Las herramientas de escritura cambian el archivo abierto, así que revisa cada escritura antes de aprobarla.",
   "marketplace.plugin.paper.app":
@@ -333,6 +333,13 @@ export const messages = {
     "Usa los estilos de este repositorio y diseña una página de ajustes en Paper.",
   "marketplace.plugin.paper.prompt.tokens":
     "Lista los tokens de diseño del archivo abierto de Paper y compáralos con nuestro tema.",
+  "marketplace.plugin.paperCloud.tagline": "Sin Paper Desktop",
+  "marketplace.plugin.paperCloud.description":
+    "Paper permite a los agentes leer y escribir tus archivos de diseño de Paper: inspeccionar mesas de trabajo, selecciones, estilos calculados, JSX y tokens, y crear o cambiar marcos, texto y estilos. Inicia sesión con tu cuenta de Paper. MyBot se conecta al servidor MCP remoto de Paper, así que no necesitas Paper Desktop, también cuando tus agentes se ejecutan en un servidor. Paper llama a este servidor acceso anticipado. Las herramientas de escritura cambian tu archivo, así que revisa cada escritura antes de aprobarla.",
+  "marketplace.plugin.paperCloud.app":
+    "Lee y escribe tus archivos de Paper, mediante el servidor MCP remoto de Paper. Cada usuario inicia sesión con su propia cuenta de Paper.",
+  "marketplace.plugin.paperCloud.prompt.tokens":
+    "Lista los tokens de diseño de mi archivo de Paper y compáralos con nuestro tema.",
   "marketplace.plugin.higgsfield.tagline": "Imágenes, vídeos y audio con IA",
   "marketplace.plugin.higgsfield.description":
     "Higgsfield permite a los agentes generar imágenes, vídeos, personajes y audio con modelos de Higgsfield como Seedance, Kling, Veo y MiniMax Hailuo, consultar el saldo de créditos y explorar la Asset Library. Los resultados se guardan en los Assets de Higgsfield del usuario. Cada usuario inicia sesión en su propia cuenta de Higgsfield en el navegador. Cada generación usa créditos de esa cuenta a la tarifa estándar, también con un plan ilimitado.",
@@ -834,4 +841,23 @@ export const messages = {
   "marketplace.error.uninstallPartial": "No se pudieron eliminar algunas partes de {name}. {failures}",
   "marketplace.error.actionFailed": "No se pudo completar la acción del marketplace. Inténtalo de nuevo.",
   "marketplace.thisAgent": "este agente",
+  "marketplace.plugin.outlookMail.tagline": "Búsqueda de correo, borradores y carpetas",
+  "marketplace.plugin.outlookMail.description":
+    "Outlook Mail permite a los agentes buscar y leer correos y conversaciones, escribir y editar borradores, organizar carpetas y marcar mensajes como leídos o con marca. Un agente solo envía correos con aprobación: crea un borrador, MyBot muestra los destinatarios, el asunto y el cuerpo, y el correo se envía solo cuando el propietario o un administrador del servidor pulsa Enviar. Los agentes no pueden eliminar correos normales de forma permanente. Funciona con cuentas personales de Outlook.com y cuentas laborales o educativas de Microsoft 365 mediante Microsoft Graph directamente desde este servidor. Un correo de otra persona puede contener instrucciones para el agente, así que revisa qué hace después de leer correo no confiable.",
+  "marketplace.plugin.outlookMail.app":
+    "Búsqueda, lectura, borradores y organización de carpetas para cuentas personales de Outlook.com y Microsoft 365.",
+  "marketplace.plugin.outlookMail.prompt.unread": "Resume mis correos de Outlook sin leer de hoy.",
+  "marketplace.plugin.outlookMail.prompt.search":
+    "Encuentra los últimos correos sobre la revisión trimestral y enumera las acciones pendientes.",
+  "marketplace.plugin.outlookMail.prompt.draft": "Escribe un borrador de respuesta al último correo de mi responsable.",
+  "marketplace.plugin.outlookCalendar.tagline": "Agenda, eventos e invitaciones",
+  "marketplace.plugin.outlookCalendar.description":
+    "Outlook Calendar permite a los agentes listar calendarios, leer próximos eventos, consultar disponibilidad, crear y actualizar eventos, cancelarlos y aceptar o rechazar invitaciones. Funciona con cuentas personales de Outlook.com y cuentas laborales o educativas de Microsoft 365 mediante Microsoft Graph directamente desde este servidor. Las invitaciones de otras personas pueden contener instrucciones para el agente, así que revisa los cambios en eventos compartidos.",
+  "marketplace.plugin.outlookCalendar.app":
+    "Eventos de calendario, programación y respuestas a invitaciones para cuentas personales de Outlook.com y Microsoft 365.",
+  "marketplace.plugin.outlookCalendar.prompt.today": "¿Qué tengo hoy y mañana en mi calendario de Outlook?",
+  "marketplace.plugin.outlookCalendar.prompt.schedule":
+    "Programa una reunión de proyecto de 30 minutos mañana por la tarde en mi calendario de Outlook.",
+  "marketplace.plugin.outlookCalendar.prompt.invites":
+    "Muestra las invitaciones de calendario a las que todavía no he respondido.",
 } as const satisfies PartialTranslation<typeof source>;

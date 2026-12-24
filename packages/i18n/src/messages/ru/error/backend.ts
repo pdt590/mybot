@@ -174,7 +174,11 @@ export const messages = {
   "error.backend.memoryGone": "Такой записи памяти больше нет.",
   "error.backend.routineGone": "Такой регулярной задачи больше нет.",
   "error.backend.routineCheckScriptInvalid": "Скрипт проверки должен быть именем файла в папке скриптов агента.",
+  "error.backend.routineEndTimeInvalid": "Время окончания должно быть корректной датой и временем.",
+  "error.backend.routineEndTimePassed": "Время окончания должно быть в будущем.",
   "error.backend.routineRunGone": "Этого запуска регулярной задачи больше нет.",
+  "error.backend.routineProviderFailures":
+    "В трёх последних запусках «{name}» по расписанию произошли ошибки при запросах к провайдеру. Расписание по-прежнему активно. Проверьте историю запусков и модель агента.",
   "error.backend.routineRunFailedNoReason":
     "Запуск остановился с ошибкой, но причина не пришла. Откройте запуск, чтобы увидеть, что сделал агент.",
   "error.backend.turnNotStarted": "Провайдер не начал этот ход.",
@@ -191,6 +195,10 @@ export const messages = {
   "error.backend.agentMemoryLimit": "У агента может быть не больше записей памяти: {limit}.",
   "error.backend.agentMemoryLimitReached":
     "У вас {saved} из {limit} записей памяти. Чтобы освободить место, обновите одну запись по её memoryId объединённым текстом двух связанных записей и забудьте другую или забудьте запись, которая больше не верна. Затем повторите попытку.",
+  "error.backend.agentMemoryArchivesLeastUsed":
+    "У вас {saved} из {limit} записей памяти. Когда эта запись сохранится, запись, которая дольше всех не использовалась, перейдёт в архив. search_memories также находит записи в архиве и восстанавливает их.",
+  "error.backend.agentMemoryArchiveFull":
+    "Записей памяти у этого агента: {limit}, и ни одну из них нельзя перенести в архив. Сначала удалите или архивируйте запись.",
   "error.backend.agentMemoryLimitExceeded":
     "У вас {saved} записей памяти, а лимит — {limit}. Пользователь установил лимит ниже числа сохранённых записей. Не забывайте записи, чтобы освободить место. Сообщите пользователю, что эта запись не сохранена.",
   "error.backend.channelHistoryArriving": "Общее сообщение ещё поступает. Возобновите, когда оно придёт полностью.",
@@ -265,6 +273,8 @@ export const messages = {
   "error.backend.interruptSharedWork":
     "Ход этого агента обрабатывает ваше сообщение, а также сообщение пользователя или другого агента. Остановить его может только пользователь кнопкой «Остановить агента» в чате этого агента.",
   "error.backend.interruptStarting": "Этот агент ещё начинает ход. Повторите попытку, когда ход начнётся.",
+  "error.backend.interruptStartingCancelled":
+    "Ваши запросы в очереди отменены. Ход ещё запускается. Чтобы остановить его, повторите попытку после запуска.",
   "error.backend.interruptNoSession": "MyBot не может прервать этого агента, потому что сеанс провайдера недоступен.",
   "error.backend.memoryTextRequired": "Нужно ввести текст записи памяти.",
   "error.backend.memoryTextTooLong": "Текст записи памяти чересчур длинный.",
@@ -285,6 +295,8 @@ export const messages = {
   "error.backend.agentWaitOwnChatOnly":
     "Открывайте ожидание в своём чате или в боковой ветке. Разговор канала или мессенджера не может ждать.",
   "error.backend.agentWaitNoteRequired": "Кратко укажите, для чего это ожидание.",
+  "error.backend.agentWaitUnknownFields":
+    "{fields}: такого поля нет в openbot.await_event. Укажите только note и, если нужно, routineId. MyBot создаёт waitId и возвращает его в результате.",
   "error.backend.agentWaitRoutineGone": "У этого агента нет регулярной задачи с таким id.",
   "error.backend.agentWaitNoRoutine":
     "Ожидание пробуждает только запуск одной из ваших регулярных задач, а у вас их нет. Создайте регулярную задачу с помощью openbot.create_routine, затем откройте ожидание.",
@@ -331,6 +343,8 @@ export const messages = {
   "error.backend.mcpSignInAppSecretMissing":
     "Серверу входа нужен секрет клиента. Введите секрет клиента в приложении входа этого сервера, затем войдите снова.",
   "error.backend.mcpCommandNotFound": "Не найдена команда: {command}",
+  "error.backend.mcpPaperDesktopMissing":
+    "MyBot не нашёл Paper. Установите Paper Desktop на компьютер, на котором работает MyBot. Запустите Paper Desktop, откройте файл и подключитесь снова. Или подключите приложение Paper Cloud, которое работает без Paper Desktop.",
   "error.backend.mcpProviderLimit":
     "Этот агент может использовать только ограниченное число серверов MCP. Чтобы использовать этот сервер, выключите сервер MCP, который агенту не нужен.",
   "error.backend.mcpRegistrationRefused":
@@ -346,6 +360,8 @@ export const messages = {
   "error.backend.mcpSignInNotWebPage": "Адрес входа не является веб-страницей.",
   "error.backend.mcpSignInRequired": "Этот сервер просит войти. Нажмите «Войти», чтобы продолжить в браузере.",
   "error.backend.mcpSignInOnHost": "Этот сервер просит войти. Войдите в него в MyBot на компьютере-хосте.",
+  "error.backend.mcpSignInRenewalUnreached":
+    "MyBot не смог сейчас обновить вход на этот сервер, потому что его служба входа не ответила. Вы по-прежнему вошли в систему. Повторите попытку через несколько минут.",
   "error.backend.mcpSignInNeedsHttps":
     "Этот сервер просит войти, а MyBot входит только по https. Измените URL на {url}.",
   "error.backend.mcpSignInOtherAddress":
@@ -366,6 +382,8 @@ export const messages = {
   "error.backend.mcpServerFailedToStart": "Сервер не запустился: {reason}",
   "error.backend.mcpServerProgramMissing":
     "MyBot не может запустить MCP-сервер {name}, потому что его программа не установлена на компьютере, где работает MyBot. Установите на этот компьютер приложение, которое даёт {name}, или выключите {name} в разделе Каталог, Приложения.",
+  "error.backend.mcpServerToolNameUnsupported":
+    "{provider} не может использовать сервер MCP {name}, так как не принимает имя инструмента {tool}. Другие провайдеры по-прежнему могут использовать {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} не может использовать MCP-сервер {name}, потому что у его инструмента {tool} формат входных данных, который {provider} не поддерживает. Агенты {provider} работают без {name}. Агенты с другими провайдерами могут по-прежнему его использовать.",
   "error.backend.mcpServerToolCheckPending":
@@ -397,6 +415,10 @@ export const messages = {
     "MyBot не смог запустить локальное подключение для входа на этот сервер. Перезапустите MyBot и повторите попытку.",
   "error.backend.mcpOAuthSignInNeeded":
     "Вход на этот MCP-сервер завершён. Пользователю нужно снова войти на него в MyBot.",
+  "error.backend.mcpOAuthRenewalFailed":
+    "MyBot не смог сейчас обновить вход на этот MCP-сервер. Вход сохранён, следующий запрос попробует снова. Если ошибка повторяется, пользователь может выйти из сервера в MyBot и войти снова.",
+  "error.backend.mcpOAuthScopeUnavailable":
+    "Серверу MCP для этого запроса нужно больше доступа, чем может дать вход через Google в MyBot. Вход сохраняется для других инструментов, а новый вход не может дать этот доступ. Пользователь может выполнить это действие в самом приложении, например на его веб-странице, или сохранить в MyBot собственное приложение входа для этого сервера.",
   "error.backend.mcpServerUnreachable": "MyBot не смог связаться с сервером. Проверьте URL и сеть.",
   "error.backend.mcpServerCertificateUntrusted":
     "MyBot не доверяет сертификату безопасности этого сервера. Убедитесь, что компьютер, на котором работает MyBot, доверяет ему. Если вы сделали его доверенным после запуска MyBot, закройте MyBot на этом компьютере и откройте снова.",
@@ -446,7 +468,7 @@ export const messages = {
   "error.backend.dashboardPageContent":
     "Заголовок или текст страницы пустые или слишком длинные, или её источники или рутина недопустимы.",
   "error.backend.dashboardPageMasked":
-    "MyBot скрывает секреты, когда показывает страницу, и скрыл бы часть этого текста, например значение поля с именем key. Переименуйте поле или удалите секрет, затем запишите страницу снова.",
+    "MyBot скрывает секреты, когда показывает страницу, и скрыл бы часть текста {field} в строке {line}, символ {column}. Там сохранённый пароль, PIN-код или ключ может быть частью слова или цвета, или у поля может быть секретное имя, например key. Измените эту часть, затем запишите страницу снова.",
   "error.backend.workflowFolderLimit": "На сервере может быть не более {limit} папок рабочих процессов.",
   "error.backend.workflowFolderPlacementLimit": "В папках слишком много рабочих процессов.",
   "error.backend.sectionNameDuplicate": "Каждое название раздела должно быть уникальным.",
@@ -458,6 +480,10 @@ export const messages = {
   "error.backend.sharedPathIsFolder": "Общий путь — это папка, а не файл.",
   "error.backend.pathIsFolder":
     "Эта ссылка ведёт на папку, а не на файл. Попросите агента дать ссылку на файл в этой папке.",
+  "error.backend.spreadsheetTooLarge":
+    "Эта книга слишком большая для изменения здесь. Откройте её в другом приложении.",
+  "error.backend.spreadsheetSheetMissing": "Этого листа больше нет в книге. Откройте файл снова.",
+  "error.backend.spreadsheetEditFailed": "MyBot не смог изменить эту книгу.",
   "error.backend.sharedPathNotFile": "Общий путь не указывает на файл.",
   "error.backend.workspaceFileOutside": "Файл рабочего пространства должен находиться в рабочем пространстве агента.",
   "error.backend.workspacePathNotFile": "Путь в рабочем пространстве не указывает на файл.",
@@ -553,6 +579,8 @@ export const messages = {
   "error.backend.browserViewProtected": "Окно браузера защищено во время аутентификации.",
   "error.backend.browserPreviewPageChanged": "Страница браузера изменилась во время превью. Повторите попытку.",
   "error.backend.browserInputProtected": "Ввод в браузере защищён во время аутентификации.",
+  "error.backend.browserScreenshotViewportCut":
+    "Снимок экрана не смог показать всю эмулированную область просмотра, потому что размер окна браузера изменился во время съёмки. Сделайте снимок экрана ещё раз.",
   "error.backend.mcpServerHttpCredentials": "Сервер ответил: {status}. Проверьте API-ключ или другие учётные данные.",
   "error.backend.mcpServerHttpUrl":
     "Сервер ответил {status}. Проверьте URL. Ссылка могла быть неверной, устаревшей или удалённой.",
@@ -602,8 +630,11 @@ export const messages = {
   "error.backend.gmailDraftChanged":
     "Черновик изменился после того, как MyBot его показал, поэтому он не отправлен. Попросите агента показать его снова.",
   "error.backend.gmailSendFailed": "Gmail не отправил черновик: {reason}",
+  "error.backend.outlookSendFailed": "Outlook не отправил черновик: {reason}",
   "error.backend.memorySourceSignedOut":
     "Для этого агента не выполнен вход в {name}. Попросите пользователя снова войти в ваших настройках.",
+  "error.backend.memorySourceUnavailable":
+    "{name} недоступен для этого агента. Попросите пользователя подключить его снова в ваших настройках.",
   "error.backend.webhookDomainInvalid": "Введите имя домена, например hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
     "MyBot не удалось подключиться к https://{domain}. Проверьте DNS-запись и сертификат TLS, затем повторите попытку.",

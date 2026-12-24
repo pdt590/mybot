@@ -160,4 +160,22 @@ export const messages = {
   "mcp.signIn.relaySend": "Manda",
   "mcp.panel.callbackUrlRelayed":
     "La pagina di accesso si apre nel browser, e MyBot sul tuo computer invia l'accesso a {host}. Aggiungi questo URL esatto agli URL di reindirizzamento consentiti dell'app.",
+  "mcp.installLink.title": "Aggiungi un server MCP da un link",
+  "mcp.installLink.refusedTitle": "MyBot non può usare questo link MCP",
+  "mcp.installLink.description":
+    "Un’app esterna a MyBot ha inviato questo link. MyBot compila il modulo. Non salva nulla finché non controlli i valori e scegli Salva.",
+  "mcp.installLink.noServer":
+    "Non puoi aggiungere server MCP sui tuoi server MyBot. Chiedi l’accesso a un admin del server.",
+  "mcp.installLink.server": "Server a cui aggiungerlo",
+  "mcp.installLink.noticeTitle": "Questi valori vengono da un link",
+  "mcp.installLink.notice":
+    "Un’app esterna a MyBot ha inviato questo nome e questo indirizzo. Controllali prima di salvare. Aggiungi solo server di cui ti fidi.",
+  "mcp.installLink.refused.config": "Il link è danneggiato o incompleto.",
+  "mcp.installLink.refused.name": "Il nome nel link manca, è troppo lungo o MyBot lo usa già.",
+  "mcp.installLink.refused.stdio":
+    "Il link chiede a MyBot di eseguire un comando. MyBot aggiunge da un link solo server MCP HTTP.",
+  "mcp.installLink.refused.transport": "Il server usa SSE. MyBot si connette solo a server MCP Streamable HTTP.",
+  "mcp.installLink.refused.credentials":
+    "Il link contiene header o variabili d’ambiente. MyBot non accetta chiavi da un link. Il server deve usare l’accesso.",
+  "mcp.installLink.refused.url": "L’indirizzo del server nel link non è un indirizzo http o https valido.",
 } as const satisfies PartialTranslation<typeof source>;

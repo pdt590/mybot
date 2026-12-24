@@ -430,6 +430,8 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
   // MyBot: a photo avatar has no plush face, so the plush choices preview the agent's own plush.
   const photoSelected = () => !avatarUrl() && mybotPhotoIdFromSeed(draft.avatar.seed) !== null;
   const plushSeed = () => (mybotPhotoIdFromSeed(draft.avatar.seed) ? props.agent.id : draft.avatar.seed);
+  const workspaceAvailable = () =>
+    !props.modelOptions.some((option) => option.provider === knownProvider() && option.workspaceOnlyUnavailable);
   const avatarFace = createMemo(() => bloubAvatarProfile(plushSeed(), null));
   const avatarStyle = createMemo(() => avatarStyleForSeed(draft.avatar.seed));
   // MyBot: "Reset to ID" picks the photo that the agent ID maps to.
@@ -1395,6 +1397,7 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
               </SettingsField>
               <SettingsLinkGroup inset class="agent-settings-runtime-rows" title={t("agentSettings.groups.brain")}>
                 <ProviderModelPicker
+                  portalClass="agent-settings-model-popover"
                   variant="field"
                   icon={
                     <span class="settings-link-icon">
@@ -1417,6 +1420,7 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                   onManageProviders={props.onManageProviders}
                   disabledReason={t("agentSettings.runtime.modelUnavailable")}
                   accountChoice
+                  confirmsSelection
                   providerAccountId={agentNextProviderAccountId(props.agent)}
                   workspaceOnly={workspaceAccessEnforced(props.agent)}
                   onChange={(nextModel, provider, accountId, effort) =>
@@ -1507,7 +1511,7 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                 <SettingsLinkGroup inset class="agent-settings-runtime-rows">
                   <Select<AgentPermissionLevel>
                     class="agent-settings-runtime-select"
-                    options={[...agentPermissionLevels(knownProvider(), currentPermission())]}
+                    options={[...agentPermissionLevels(knownProvider(), currentPermission(), workspaceAvailable())]}
                     value={draft.permission}
                     onChange={(next) => {
                       if (!next || next === draft.permission) return;
@@ -1781,7 +1785,7 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                   </div>
                 )}
               </Show>
-              <Show when={props.onDeleteAgent}>
+              <Show when={!props.agent.setupGuide && props.onDeleteAgent}>
                 <div class="agent-settings-notifications">
                   <div>
                     <strong>{t("agentSettings.deleteAgent.title")}</strong>
@@ -1829,7 +1833,7 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
             />
           )}
         </Show>
-        <Show when={props.onDeleteAgent && agentToDelete()}>
+        <Show when={!props.agent.setupGuide && props.onDeleteAgent && agentToDelete()}>
           {(agent) => (
             <AgentDeleteDialog
               agent={agent()}

@@ -59,6 +59,7 @@ export const messages = defineMessages("status.messaging", {
     "MyBot could not connect this group. Possible causes: the link expired, the MyBot server has the maximum number of chats, or a different MyBot account is connected to this group. In MyBot, go to Marketplace → Apps → Telegram and select Add to a group again.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Answers in Telegram and asks the team",
+  "status.messaging.whatsappGroupFailed": "I could not complete your request.",
   // MyBot: text that an agent's own Telegram bot posts. Telegram users read it.
   "status.messaging.telegramBotLinked": "Connected. Your messages here now go to the agent.",
   "status.messaging.telegramBotPairing":

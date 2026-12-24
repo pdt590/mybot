@@ -376,7 +376,7 @@ export const messages = {
   "mobile.server.settings.leave": "退出该服务器",
   "mobile.server.settings.removeTitle": "要移除 {name} 吗？",
   "mobile.server.settings.removeBody":
-    "这会把该服务器从账户服务中为所有成员移除。其所在电脑上的文件和聊天会保留。如需再次使用，请在那台电脑上重新注册。",
+    "这会在你的所有设备上为所有成员从你的账号中移除该服务器。其所在电脑上的文件和对话会保留。如需再次使用，请在那台电脑的 MyBot 应用中打开服务器选项 > 成员管理，然后开启“发布此服务器”。如果那台电脑没有 MyBot 窗口，请在其上运行 openbot mobile-connect。其他成员需要新的邀请。",
   "mobile.server.settings.remove": "移除该服务器",
   "mobile.server.settings.hide": "隐藏服务器",
   "mobile.server.settings.show": "显示服务器",
@@ -1342,7 +1342,7 @@ export const messages = {
   "mobile.server.providers.keyOptional": "可选。添加密钥后可使用付费模型。",
   "mobile.server.providers.geminiKeyInUse": "Gemini 使用该密钥，而不是你的 Google AI 套餐。不显示该套餐的用量。",
   "mobile.server.providers.claudeKeyInUse":
-    "Anthropic 从该密钥的 API 额度计费，而不是你的 Claude 套餐。在助手的模型菜单中选择 API 密钥账户。Claude 未登录时，所有助手都使用该密钥。",
+    "Anthropic 从该密钥的 API 额度计费，而不是你的 Claude 套餐。在助手的模型菜单中选择 API 密钥账户。如果你从未登录 Claude，或断开了它的连接，所有助手都使用该密钥。如果你的 Claude 登录过期，该账户上的助手会停止，直到你再次登录。",
   "mobile.server.providers.codexKeyInUse":
     "ChatGPT 使用该密钥，而不是你的 ChatGPT 套餐。OpenAI 按每个请求向该密钥计费。不显示套餐用量。",
   "mobile.server.providers.codexKeyAlternative": "或使用 OpenAI API 密钥登录。OpenAI 按每个请求向该密钥计费。",
@@ -1729,7 +1729,7 @@ export const messages = {
   "mobile.server.transfer.loading": "正在读取助手…",
   "mobile.server.transfer.loadFailed": "无法读取该服务器的助手。",
   "mobile.server.transfer.contains": "文件内容",
-  "mobile.server.transfer.filesSize": "{size} 的文件",
+  "mobile.server.transfer.filesSize": "{size} 的工作区文件",
   "mobile.server.transfer.noFiles": "无文件",
   "mobile.server.transfer.settings": "服务器设置",
   "mobile.server.transfer.noSettings": "无服务器设置",

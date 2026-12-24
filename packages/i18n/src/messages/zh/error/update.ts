@@ -14,6 +14,7 @@ export const messages = {
     "MyBot 无法自行安装更新，因为 macOS 需要管理员密码才能替换 MyBot。请在这台电脑上点击“重启”，然后输入密码。",
   "error.update.downloadFailed": "无法下载更新。请重试。",
   "error.update.signatureNotConfirmed": "MyBot 无法验证此更新，请重试。",
+  "error.update.macSignatureRejected": "macOS 无法验证更新的签名。",
   "error.update.checkFailed": "无法检查更新。请重试。",
   "error.update.checkStalled": "更新检查没有响应。请重试。",
   "error.update.checkOffline": "无法连接更新服务。请检查你的网络连接，然后重试。",

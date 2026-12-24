@@ -295,7 +295,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.handoff": "ส่งมอบไฟล์ checkout: แสดงรายการหน้าจอ คอมโพเนนต์ และสไตล์",
   "marketplace.plugin.figma.prompt.audit": "ตรวจไฟล์นี้หาระยะห่างและการใช้สีที่ไม่สม่ำเสมอ",
   "marketplace.plugin.figma.prompt.assets": "ส่งออกไอคอนการตลาดที่ 2x สำหรับแพ็กเกจแอป",
-  "marketplace.plugin.paper.tagline": "ผืนผ้าใบออกแบบที่สร้างบน HTML และ CSS",
+  "marketplace.plugin.paper.tagline": "ใช้ Paper Desktop",
   "marketplace.plugin.paper.description":
     "Paper ช่วยให้เอเจนต์อ่านและเขียนไฟล์ออกแบบที่เปิดอยู่ใน Paper Desktop: ตรวจดู artboard ส่วนที่เลือก สไตล์ที่คำนวณแล้ว JSX และโทเค็น และสร้างหรือเปลี่ยนเฟรม ข้อความ และสไตล์ ติดตั้ง Paper Desktop เปิดหนึ่งครั้ง และเปิดไฟล์ก่อนเริ่ม MyBot จะเริ่ม Paper CLI ที่ Paper Desktop ติดตั้งไว้ Paper ไม่ต้องใช้คีย์ เครื่องมือเขียนจะเปลี่ยนไฟล์ที่เปิดอยู่ ดังนั้นให้ตรวจสอบการเขียนแต่ละครั้งก่อนอนุมัติ",
   "marketplace.plugin.paper.app":
@@ -303,6 +303,12 @@ export const messages = {
   "marketplace.plugin.paper.prompt.implement": "สร้างเฟรม Paper ที่เลือกในโค้ดเบสนี้ ตามแนวทางการเขียนโค้ดของเรา",
   "marketplace.plugin.paper.prompt.codeToDesign": "ใช้สไตล์ในรีโพสิทอรีนี้และออกแบบหน้าการตั้งค่าใน Paper",
   "marketplace.plugin.paper.prompt.tokens": "แสดงรายการโทเค็นการออกแบบในไฟล์ Paper ที่เปิดอยู่และเปรียบเทียบกับธีมของเรา",
+  "marketplace.plugin.paperCloud.tagline": "ไม่ต้องใช้ Paper Desktop",
+  "marketplace.plugin.paperCloud.description":
+    "Paper ช่วยให้เอเจนต์อ่านและเขียนไฟล์ออกแบบ Paper ของคุณ: ตรวจดู artboard ส่วนที่เลือก สไตล์ที่คำนวณแล้ว JSX และโทเค็น และสร้างหรือเปลี่ยนเฟรม ข้อความ และสไตล์ ลงชื่อเข้าใช้ด้วยบัญชี Paper ของคุณ MyBot เชื่อมต่อกับเซิร์ฟเวอร์ MCP ระยะไกลของ Paper คุณจึงไม่ต้องใช้ Paper Desktop แม้เอเจนต์ของคุณจะทำงานบนเซิร์ฟเวอร์ Paper ระบุว่าเซิร์ฟเวอร์นี้เป็นการเข้าถึงก่อนเปิดตัว เครื่องมือเขียนจะเปลี่ยนไฟล์ของคุณ ดังนั้นให้ตรวจสอบการเขียนแต่ละครั้งก่อนอนุมัติ",
+  "marketplace.plugin.paperCloud.app":
+    "อ่านและเขียนไฟล์ Paper ของคุณ ผ่านเซิร์ฟเวอร์ MCP ระยะไกลของ Paper ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Paper ของตัวเอง",
+  "marketplace.plugin.paperCloud.prompt.tokens": "แสดงรายการโทเค็นการออกแบบในไฟล์ Paper ของฉันและเปรียบเทียบกับธีมของเรา",
   "marketplace.plugin.higgsfield.tagline": "รูปภาพ วิดีโอ และเสียงด้วย AI",
   "marketplace.plugin.higgsfield.description":
     "Higgsfield ช่วยให้เอเจนต์สร้างรูปภาพ วิดีโอ ตัวละคร และเสียงด้วยโมเดลของ Higgsfield เช่น Seedance, Kling, Veo และ MiniMax Hailuo ตรวจสอบยอดเครดิต และเรียกดู Asset Library ผลลัพธ์จะบันทึกไว้ใน Higgsfield Assets ของผู้ใช้ ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Higgsfield ของตัวเองผ่านเบราว์เซอร์ การสร้างทุกครั้งใช้เครดิตของบัญชีนั้นในอัตรามาตรฐาน แม้ในแพ็กเกจไม่จำกัด",
@@ -745,4 +751,20 @@ export const messages = {
   "marketplace.error.uninstallPartial": "นำบางส่วนของ {name} ออกไม่สำเร็จ {failures}",
   "marketplace.error.actionFailed": "ดำเนินการในมาร์เก็ตเพลสไม่สำเร็จ ลองอีกครั้ง",
   "marketplace.thisAgent": "เอเจนต์นี้",
+  "marketplace.plugin.outlookMail.tagline": "ค้นหาอีเมล ฉบับร่าง และโฟลเดอร์",
+  "marketplace.plugin.outlookMail.description":
+    "Outlook Mail ช่วยให้เอเจนต์ค้นหาและอ่านอีเมลและบทสนทนา เขียนและแก้ไขฉบับร่าง จัดระเบียบโฟลเดอร์ และทำเครื่องหมายว่าอ่านแล้วหรือติดธง เอเจนต์จะส่งอีเมลเมื่อได้รับอนุมัติเท่านั้น โดยจะสร้างฉบับร่างแล้ว MyBot จะแสดงผู้รับ หัวเรื่อง และเนื้อหา อีเมลจะถูกส่งเมื่อเจ้าของเซิร์ฟเวอร์หรือผู้ดูแลกดส่งเท่านั้น เอเจนต์ไม่สามารถลบอีเมลปกติแบบถาวรได้ ใช้งานได้กับบัญชี Outlook.com ส่วนตัวและบัญชีงานหรือโรงเรียนของ Microsoft 365 ผ่าน Microsoft Graph โดยตรงจากเซิร์ฟเวอร์นี้ อีเมลจากผู้อื่นอาจมีคำสั่งแฝงสำหรับเอเจนต์ จึงควรตรวจสอบการทำงานของเอเจนต์หลังอ่านอีเมลที่ไม่น่าเชื่อถือ",
+  "marketplace.plugin.outlookMail.app":
+    "ค้นหา อ่าน สร้างฉบับร่าง และจัดโฟลเดอร์อีเมลสำหรับบัญชี Outlook.com ส่วนตัวและ Microsoft 365",
+  "marketplace.plugin.outlookMail.prompt.unread": "สรุปอีเมล Outlook ที่ยังไม่ได้อ่านของวันนี้ให้หน่อย",
+  "marketplace.plugin.outlookMail.prompt.search": "ค้นหาอีเมลล่าสุดเกี่ยวกับการทบทวนรายไตรมาสและสรุปรายการงานที่ค้างอยู่",
+  "marketplace.plugin.outlookMail.prompt.draft": "เขียนฉบับร่างตอบกลับอีเมลล่าสุดจากหัวหน้าของฉัน",
+  "marketplace.plugin.outlookCalendar.tagline": "ตารางเวลา กิจกรรม และคำเชิญ",
+  "marketplace.plugin.outlookCalendar.description":
+    "Outlook Calendar ช่วยให้เอเจนต์ดูรายการปฏิทิน อ่านกิจกรรมที่กำลังจะมาถึง ตรวจสอบเวลาว่าง สร้างและอัปเดตกิจกรรม ยกเลิกกิจกรรม และตอบรับหรือปฏิเสธคำเชิญ ใช้งานได้กับบัญชี Outlook.com ส่วนตัวและบัญชีงานหรือโรงเรียนของ Microsoft 365 ผ่าน Microsoft Graph โดยตรงจากเซิร์ฟเวอร์นี้ คำเชิญกิจกรรมจากผู้อื่นอาจมีคำสั่งแฝงสำหรับเอเจนต์ จึงควรตรวจสอบการเปลี่ยนแปลงของกิจกรรมที่แชร์ร่วมกัน",
+  "marketplace.plugin.outlookCalendar.app":
+    "กิจกรรมปฏิทิน การจัดตารางเวลา และการตอบคำเชิญสำหรับบัญชี Outlook.com ส่วนตัวและ Microsoft 365",
+  "marketplace.plugin.outlookCalendar.prompt.today": "วันนี้และพรุ่งนี้มีอะไรในปฏิทิน Outlook ของฉันบ้าง?",
+  "marketplace.plugin.outlookCalendar.prompt.schedule": "นัดประชุมซิงก์โปรเจกต์ 30 นาทีช่วงบ่ายพรุ่งนี้ในปฏิทิน Outlook ของฉัน",
+  "marketplace.plugin.outlookCalendar.prompt.invites": "แสดงคำเชิญในปฏิทินที่ฉันยังไม่ได้ตอบกลับ",
 } as const satisfies PartialTranslation<typeof source>;

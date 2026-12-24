@@ -18,6 +18,7 @@ export const messages = {
     "macOS が MyBot の置き換えに管理者パスワードを求めるため、MyBot はアップデートを自動でインストールできませんでした。このコンピュータで「再起動」をクリックし、パスワードを入力してください。",
   "error.update.downloadFailed": "アップデートをダウンロードできませんでした。もう一度お試しください。",
   "error.update.signatureNotConfirmed": "MyBot はアップデートを検証できませんでした。もう一度お試しください。",
+  "error.update.macSignatureRejected": "macOS でアップデートの署名を確認できませんでした。",
   "error.update.checkFailed": "アップデートを確認できませんでした。もう一度お試しください。",
   "error.update.checkStalled": "アップデートの確認が応答しなくなりました。もう一度お試しください。",
   "error.update.checkOffline":

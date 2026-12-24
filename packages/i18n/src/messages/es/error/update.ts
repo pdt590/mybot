@@ -17,6 +17,7 @@ export const messages = {
     "MyBot no pudo instalar la actualización por sí solo, porque macOS pide una contraseña de administrador para reemplazar MyBot. Haz clic en Reiniciar en este ordenador y luego introduce la contraseña.",
   "error.update.downloadFailed": "No se pudo descargar la actualización. Inténtalo de nuevo.",
   "error.update.signatureNotConfirmed": "MyBot no pudo verificar la actualización. Inténtalo de nuevo.",
+  "error.update.macSignatureRejected": "macOS no pudo verificar la firma de la actualización.",
   "error.update.checkFailed": "No se pudieron buscar actualizaciones. Inténtalo de nuevo.",
   "error.update.checkStalled": "La búsqueda de actualizaciones dejó de responder. Inténtalo de nuevo.",
   "error.update.checkOffline":

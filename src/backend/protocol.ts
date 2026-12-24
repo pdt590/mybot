@@ -13,6 +13,7 @@ import {
   isOneOf,
   isString,
 } from "@openbot/contracts/runtime-values";
+import { piOpenBotToolName } from "./pi-mcp-names";
 
 export type RequestId = string | number;
 
@@ -76,6 +77,13 @@ export const PROVIDER_STOPPED_WAITING = "provider-stopped-waiting";
 export const CLAUDE_API_KEY_ACCOUNT_TYPE = "claude-api-key";
 
 export const CLAUDE_CLI_API_KEY_ACCOUNT_TYPE = "claude-cli-api-key";
+
+export const CREDENTIAL_REFUSAL_KINDS = ["sign-in", "saved-key", "variable"] as const;
+
+export interface CredentialRefusal {
+  readonly kind: (typeof CREDENTIAL_REFUSAL_KINDS)[number];
+  readonly reason: string;
+}
 
 export const CODEX_MODEL_PROVIDER_ACCOUNT_TYPE = "codex-model-provider";
 
@@ -364,6 +372,12 @@ export function decodeThreadResponse(value: unknown): ThreadResponse {
   return { thread: decodeThreadRecord(record.thread) };
 }
 
+export function decodeRequestedTurnId(params: unknown): string | null {
+  if (!isRecord(params)) return null;
+  if (isString(params.clientTurnId)) return params.clientTurnId;
+  return isString(params.clientUserMessageId) ? params.clientUserMessageId : null;
+}
+
 export function decodeTurnResponse(value: unknown): TurnResponse {
   const record = decodeRecord(value, "turn response");
   const turn = decodeRecord(record.turn, "turn");
@@ -554,7 +568,8 @@ export function getRecord(record: unknown, key: string): DynamicRecord | null {
 
 export function bridgedToolName(item: ThreadItem): string | null {
   const tool = getString(item, "tool") ?? getString(item, "name");
-  if (tool !== "tool_call" && tool !== "mcp__openbot__tool_call") return null;
+  if (tool !== "tool_call" && tool !== "mcp__openbot__tool_call" && piOpenBotToolName(tool) !== "tool_call")
+    return null;
   const args = getRecord(item, "arguments");
   const name = getString(args, "name") ?? getString(args, "tool");
   return name === null ? null : qualifiedToolName(name);

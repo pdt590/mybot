@@ -159,4 +159,23 @@ export const messages = {
   "mcp.signIn.relaySend": "Gönder",
   "mcp.panel.callbackUrlRelayed":
     "Oturum açma sayfası tarayıcınızda açılır ve bilgisayarınızdaki MyBot oturum açmayı {host} sunucusuna gönderir. Bu URL'yi tam olarak uygulamanın izin verilen yönlendirme URL'lerine ekleyin.",
+  "mcp.installLink.title": "Bağlantıdan MCP sunucusu ekle",
+  "mcp.installLink.refusedTitle": "MyBot bu MCP bağlantısını kullanamıyor",
+  "mcp.installLink.description":
+    "Bu bağlantıyı MyBot dışındaki bir uygulama gönderdi. MyBot formu doldurur. Değerleri kontrol edip Kaydet'i seçene kadar hiçbir şey kaydedilmez.",
+  "mcp.installLink.noServer":
+    "MyBot sunucularında MCP sunucusu ekleyemezsin. Sunucunun bir yöneticisinden erişim iste.",
+  "mcp.installLink.server": "Eklenecek sunucu",
+  "mcp.installLink.noticeTitle": "Bu değerler bir bağlantıdan geldi",
+  "mcp.installLink.notice":
+    "Bu adı ve adresi MyBot dışındaki bir uygulama gönderdi. Kaydetmeden önce kontrol et. Yalnızca güvendiğin sunucuları ekle.",
+  "mcp.installLink.refused.config": "Bağlantı bozuk veya eksik.",
+  "mcp.installLink.refused.name": "Bağlantıdaki ad eksik, çok uzun ya da MyBot tarafından zaten kullanılıyor.",
+  "mcp.installLink.refused.stdio":
+    "Bağlantı MyBot'tan bir komut çalıştırmasını istiyor. MyBot bağlantıdan yalnızca HTTP MCP sunucuları ekler.",
+  "mcp.installLink.refused.transport":
+    "Sunucu SSE kullanıyor. MyBot yalnızca Streamable HTTP MCP sunucularına bağlanır.",
+  "mcp.installLink.refused.credentials":
+    "Bağlantıda başlıklar veya ortam değişkenleri var. MyBot bağlantıdan anahtar almaz. Sunucu oturum açmayı kullanmalı.",
+  "mcp.installLink.refused.url": "Bağlantıdaki sunucu adresi geçerli bir http veya https adresi değil.",
 } as const satisfies PartialTranslation<typeof source>;

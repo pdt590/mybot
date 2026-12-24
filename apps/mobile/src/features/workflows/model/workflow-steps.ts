@@ -87,6 +87,8 @@ const REPEAT_LABEL = {
   monthly: "mobile.agent.record.repeat.monthly",
   yearly: "mobile.agent.record.repeat.yearly",
   custom: "mobile.agent.trigger.custom",
+  // MyBot: the shared routine schedule has an interval kind (upstream v0.95.0).
+  interval: "mobile.agent.trigger.interval",
 } as const satisfies Record<RoutineDraftKind, MobileTextKey>;
 
 const TRIGGER_TEXT = {

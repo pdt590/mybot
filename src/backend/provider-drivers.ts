@@ -33,6 +33,7 @@ import {
 import {
   ANTIGRAVITY_ACP_FLAVOR,
   antigravityGeminiHome,
+  antigravitySignInRefusal,
   GEMINI_DIR_FLAG,
   geminiSavedKeyLimitFailure,
 } from "./acp-flavor-antigravity";
@@ -52,7 +53,7 @@ import { readMuseAccount } from "./agent/muse-login";
 import { claudeModelName, modelsAfterOpenCodeDiscoveryFailure, serviceTierFields } from "./agent/provider-models";
 import type { TurnContext } from "./agent/turn-context";
 import type { AgentClient } from "./agent-client";
-import { ANTIGRAVITY_TOKEN_FILE, importAntigravityToken, readAntigravityEmail } from "./antigravity-token-import";
+import { antigravitySignInFile, importAntigravityToken, readAntigravityEmail } from "./antigravity-token-import";
 import { readAntigravityUsage } from "./antigravity-usage";
 import { CodexAppServerClient } from "./app-server-client";
 import { ClaudeAgentClient, claudeHasOwnWeeklyLimit } from "./claude-client";
@@ -63,6 +64,8 @@ import {
   antigravityTakesStateFolders,
   COPILOT_ENV,
   cliPathEnvironment,
+  compareReleases,
+  isVersion,
   kimiLoginArgs,
   resolveAntigravityCli,
   resolveClaudeCli,
@@ -82,18 +85,14 @@ import {
 import { clineFreeModels } from "./cline-free-models";
 import { trustCursorFolder } from "./cursor-mcp-disabled";
 import { checkCursorApiKey, readCursorUsage } from "./cursor-usage";
-import {
-  CustomAcpAgentsClient,
-  type CustomAgentConfig,
-  type CustomAgentSource,
-  isDeniedWriteLine,
-} from "./custom-acp-agents-client";
+import { CustomAcpAgentsClient, type CustomAgentConfig, type CustomAgentSource } from "./custom-acp-agents-client";
 import { isMissingFileError } from "./file-errors";
 import { GrokAgentClient } from "./grok-client";
 import { hermesSettingsEnvironment } from "./hermes-settings";
 import { carryKimiSignIn, kimiCodeCarriedSessionId } from "./kimi-code-carry-over";
 import { isPythonKimiCli, kimiPythonLoginEnv, kimiPythonSavedRegionEnv, type SignInRegion } from "./kimi-region";
 import { kimiSavedSignInCheck, kimiSavedSignInVersion } from "./kimi-sign-in-check";
+import { kimiTurnFailure } from "./kimi-turn-failure";
 import { readKimiUsage } from "./kimi-usage";
 import type { McpOAuthAuthority } from "./mcp-oauth-provider";
 import type { McpOAuthProxySettingsStore } from "./mcp-oauth-proxy";
@@ -126,13 +125,16 @@ import {
   openCodeModelName,
   openCodeSignInMessage,
 } from "./opencode-config";
+import { openCodeGoKeyPlugin, openCodeKeepsOwnGoKey } from "./opencode-go-key-plugin";
 import {
+  checkOpenCodeGoKey,
   hasOpenCodeMediaSignIn,
   hasOpenCodeProviderKey,
   readOpenCodeGoUsage,
   readOpenCodeMediaProviders,
-  readOpenCodeRefusalStatus,
+  readOpenCodeRefusal,
   readOpenCodeStoredKey,
+  readOpenCodeTruncatedReplyTokens,
 } from "./opencode-usage";
 import { openCodeWindowsShellEnv } from "./opencode-windows-shell";
 import { openRouterServiceTiers } from "./openrouter-service-tiers";
@@ -153,6 +155,7 @@ import {
   grokSignInFile,
   hermesHome,
   hermesStatePaths,
+  isDeniedWriteLine,
   kimiCodeStatePaths,
   kimiStatePaths,
   mistralHomeDirectory,
@@ -206,6 +209,8 @@ const CLI_LOGIN_TIMEOUT_MS = 10 * 60_000;
 const CODEX_KEY_CHECK_TIMEOUT_MS = 15_000;
 
 const CURSOR_KEY_ACCOUNTS_MIN_VERSION = "2026.10.01";
+const OPENCODE_ACCOUNT_KEY_VARIABLE = "OPENBOT_OPENCODE_GO_KEY";
+const NO_OPENCODE_USAGE: AccountRateLimitsReadResult = { rateLimits: null, rateLimitsByLimitId: null };
 
 export interface ProviderHomeAccountSupport {
   readonly homeVariable: string;
@@ -240,6 +245,8 @@ export interface ProviderHomeAccountSupport {
 export interface ProviderKeyAccountSupport {
   readonly keyEnvironment: (key: string) => Readonly<Record<string, string>>;
   readonly checkKey?: (key: string) => Effect.Effect<boolean, { readonly cause: unknown }>;
+  readonly readPlanUsage?: (key: string) => Effect.Effect<AccountRateLimitsReadResult, { readonly cause: unknown }>;
+  readonly keyCoversSomeModels?: true;
   supports?(cli: AgentCliInfo): boolean;
 }
 
@@ -300,6 +307,7 @@ interface AcpAuthenticateSignIn {
   readonly argv: AcpArgv;
   readonly env?: Readonly<Record<string, string>>;
   readonly timeoutMs: number;
+  readonly refusal?: (argv: readonly string[]) => () => Promise<string | null>;
 }
 
 type ProviderCodeSignIn =
@@ -309,7 +317,15 @@ type ProviderCodeSignIn =
   | (Omit<AcpAuthenticateSignIn, "kind"> & { readonly kind: "acp-delegated" });
 
 function antigravityTokenFile(context: ProviderClientContext): string {
-  return join(antigravityAppDataDir({ ...process.env, ...context.accountEnvironment }), ANTIGRAVITY_TOKEN_FILE);
+  const env = { ...process.env, ...context.accountEnvironment };
+  return antigravitySignInFile(antigravityAppDataDir(env), {
+    ...env,
+    ...context.providerEnvironment?.("antigravity"),
+  }).tokenFile;
+}
+
+function ownAntigravityTokenFile(): string {
+  return antigravitySignInFile(antigravityAppDataDir(process.env), process.env).tokenFile;
 }
 
 function antigravityUsesSavedKey(context: ProviderClientContext): boolean {
@@ -404,6 +420,12 @@ const antigravityArgv = (env: Readonly<Record<string, string | undefined>>): rea
   `--app-data-dir=${ANTIGRAVITY_APP_DATA}`,
 ];
 
+function antigravityCommandHooks(version: string, directory: string | undefined): string[] {
+  if (!directory || !isVersion(version) || compareReleases(version, "1.6.0") < 0) return [];
+  const root = join(directory, "antigravity", process.platform === "win32" ? "windows" : "posix");
+  return existsSync(join(root, ".agents", "hooks.json")) ? [`--add-dir=${root}`] : [];
+}
+
 function antigravityAccountStatePaths(context: ProviderClientContext) {
   const state = antigravityStatePaths({ ...process.env, ...context.accountEnvironment });
   if (context.accountEnvironment)
@@ -428,6 +450,7 @@ const ANTIGRAVITY_SIGN_IN: AcpAuthenticateSignIn = {
   argv: antigravityArgv,
   env: ANTIGRAVITY_ENV,
   timeoutMs: CLI_LOGIN_TIMEOUT_MS,
+  refusal: antigravitySignInRefusal,
 };
 
 const ANTIGRAVITY_LINK_ONLY_ENV = { ...ANTIGRAVITY_ENV, SSH_CONNECTION: "127.0.0.1 0 127.0.0.1 0" };
@@ -547,6 +570,7 @@ export interface ProviderClientContext {
   readonly mcpOAuthProxySettings?: McpOAuthProxySettingsStore;
   readonly appVersion?: string;
   servesModel?(modelId: string): boolean;
+  readonly agentRuntimeDirectory?: string;
   readonly providerStateDirectory?: string;
   readonly providerTempDirectory?: string;
   readonly availableDiskBytes?: (path: string) => number;
@@ -561,9 +585,11 @@ export interface ProviderClientContext {
   readonly claudeUserSetup?: () => boolean;
   readonly promptSuggestions?: () => boolean;
   readonly launchProcess?: ProcessLaunch;
+  readonly hostedPlan?: boolean;
   readonly waitsForPerson?: (threadId: string, turnId: string) => boolean;
   readonly claudeCompactWindow?: () => number | null;
   readonly codexTurnContext?: TurnContext;
+  readonly claudeTurnContext?: TurnContext;
   readonly providerEnvironment?: (provider: ProviderEnvironmentProvider) => Readonly<Record<string, string>>;
   readonly fitImage?: ImageFitter | null;
 }
@@ -602,9 +628,9 @@ function claudeAgentEnvironment(
       ...((context.promptCacheTtl?.() ?? DEFAULT_PROMPT_CACHE_TTL.ttl) === "1h"
         ? { ENABLE_PROMPT_CACHING_1H: "1" }
         : {}),
-      ...(compactWindow === null ? {} : { CLAUDE_CODE_AUTO_COMPACT_WINDOW: String(compactWindow) }),
       ...environment?.(inherited, "count"),
       ...claudeProviderVariables(context, Boolean(ownKey)),
+      ...(compactWindow === null ? {} : { CLAUDE_CODE_AUTO_COMPACT_WINDOW: String(compactWindow) }),
       ...(ownKey ? { ANTHROPIC_API_KEY: ownKey } : {}),
     };
   };
@@ -667,10 +693,11 @@ export interface BuiltInProviderDriver {
   signIn: ProviderSignIn;
   signInFiles?(): readonly string[];
   rechecksFirstSignInFailure?: boolean;
+  retriesUsageAfterRecovery?: boolean;
   hasSavedSignIn?(): boolean;
   codeSignIn?: ProviderCodeSignIn;
   accounts?: ProviderAccountSupport;
-  signOut?: ProviderCliCommand;
+  signOut?: ProviderCliCommand | ((cli: AgentCliInfo) => ProviderCliCommand);
   cliProvider?: AgentProviderId;
   catalog?: ProviderModelCatalog;
   resolveCli(options?: {
@@ -756,6 +783,22 @@ function isLocalModelServer(baseUrl: string): boolean {
 function openCodeEndpointSecrets(context: ProviderClientContext): () => readonly string[] {
   const endpoints = openCodeEndpoints(context);
   return () => customProviderSecretValues(endpoints());
+}
+
+function openCodeGoKey(context: ProviderClientContext): string | null {
+  return context.accountEnvironment
+    ? context.accountEnvironment[OPENCODE_ACCOUNT_KEY_VARIABLE] || null
+    : context.apiKey("opencode");
+}
+
+function savedGoKeyPlugin(cli: AgentCliInfo, context: ProviderClientContext): string | null {
+  return openCodeGoKey(context) ? openCodeGoKeyPlugin(context.providerStateDirectory, cli.version) : null;
+}
+
+function openCodeSecrets(context: ProviderClientContext): () => readonly string[] {
+  const endpointSecrets = openCodeEndpointSecrets(context);
+  const accountKey = context.accountEnvironment?.[OPENCODE_ACCOUNT_KEY_VARIABLE];
+  return () => (accountKey ? [...endpointSecrets(), accountKey] : endpointSecrets());
 }
 
 function piProfileClient(
@@ -950,6 +993,9 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
         context.waitsForPerson,
         claudeUserSetupDirectory(context),
         context.promptSuggestions,
+        context.claudeTurnContext,
+        context.claudeCompactWindow,
+        context.accountEnvironment?.ANTHROPIC_API_KEY,
       ),
     authState: (account) => ({ kind: "claude", email: account?.email ?? null }),
     validateAccount: () => undefined,
@@ -1039,20 +1085,27 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
       fallback: modelsAfterOpenCodeDiscoveryFailure,
     },
     resolveCli: resolveOpencodeCli,
+    accounts: {
+      keyEnvironment: (key) => ({ [OPENCODE_ACCOUNT_KEY_VARIABLE]: key }),
+      checkKey: checkOpenCodeGoKey,
+      readPlanUsage: (key) => readOpenCodeGoUsage(key),
+      keyCoversSomeModels: true,
+    },
     createClient: (cli, timeout, context, confinement) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         promptSuggestions: context.promptSuggestions,
         provider: "opencode",
         flavor: OPENCODE_ACP_FLAVOR,
         argv: ["acp"],
         env: {},
         encodesModelIds: "afterProvider",
-        redactValues: openCodeEndpointSecrets(context),
+        redactValues: openCodeSecrets(context),
         ...(confinement ? { confine: (target) => confineSpawnTarget(target, confinement, openCodeStatePaths()) } : {}),
         extraEnv: () => {
           const agentEnvironment = context.agentEnvironment?.();
-          const keyEnv = clearedInheritedOpenCodeKeyEnv(context.apiKey("opencode"));
+          const keyEnv = clearedInheritedOpenCodeKeyEnv(openCodeGoKey(context));
           const processEnv = { ...process.env, ...agentEnvironment, ...keyEnv };
           const media = Effect.runSync(readOpenCodeMediaProviders(processEnv));
           const mediaSignIn =
@@ -1072,7 +1125,8 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
             ...openCodeConfigEnv(
               openCodeAgentConfig(mediaSignIn, openCodeUserExperimental(processEnv)),
               openCodeEndpoints(context),
-              context.apiKey("opencode"),
+              openCodeGoKey(context),
+              savedGoKeyPlugin(cli, context),
             ),
             ...keyEnv,
             ...(confinement ? OPENCODE_CONFINED_ENV : {}),
@@ -1101,16 +1155,21 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
           return endpoint ? isLocalModelServer(endpoint.baseUrl) : OPENCODE_LOCAL_SERVER_MODEL.test(modelId ?? "");
         },
         savedKey: (modelId) =>
-          Boolean(context.apiKey("opencode")) && (modelId?.toLowerCase().startsWith("opencode-go/") ?? false),
+          Boolean(openCodeGoKey(context)) && (modelId?.toLowerCase().startsWith("opencode-go/") ?? false),
         providerKeyStored: (provider) =>
           Effect.runSync(hasOpenCodeProviderKey(provider, { ...process.env, ...context.agentEnvironment?.() })),
-        providerRefusalStatus: (sessionId) =>
-          Effect.runSync(readOpenCodeRefusalStatus(sessionId, { ...process.env, ...context.agentEnvironment?.() })),
+        providerRefusal: (sessionId) =>
+          Effect.runSync(readOpenCodeRefusal(sessionId, { ...process.env, ...context.agentEnvironment?.() })),
+        truncatedReplyTokens: (sessionId) =>
+          Effect.runSync(
+            readOpenCodeTruncatedReplyTokens(sessionId, { ...process.env, ...context.agentEnvironment?.() }),
+          ),
         savedKeyShadowed: () => {
+          if (!openCodeKeepsOwnGoKey(cli.version) || savedGoKeyPlugin(cli, context)) return false;
           const ownKey = Effect.runSync(
             readOpenCodeStoredKey(OPENCODE_GO_PROVIDER, { ...process.env, ...context.agentEnvironment?.() }),
           );
-          return ownKey !== null && ownKey !== context.apiKey("opencode");
+          return ownKey !== null && ownKey !== openCodeGoKey(context);
         },
         servesModel: context.servesModel,
         mcpServers: context.mcpServers,
@@ -1120,9 +1179,10 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
         mcpEndpoint: context.mcpEndpoint,
         mcpReconnect: context.mcpReconnect,
         readRateLimits: () =>
-          readOpenCodeGoUsage(context.apiKey("opencode")).pipe(
-            Effect.mapError((failure) => providerFailure(failure.cause)),
-          ),
+          (context.accountEnvironment && !openCodeGoKey(context)
+            ? Effect.succeed(NO_OPENCODE_USAGE)
+            : readOpenCodeGoUsage(openCodeGoKey(context))
+          ).pipe(Effect.mapError((failure) => providerFailure(failure.cause))),
         steer: steerAcpSession,
         steers: acpSessionSteers,
         history: context.history?.("opencode"),
@@ -1130,17 +1190,23 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createProfileClient: (cli, timeout, context) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         provider: "opencode",
         flavor: OPENCODE_ACP_FLAVOR,
         argv: ["acp"],
         profileGeneration: true,
         env: {},
         encodesModelIds: "afterProvider",
-        redactValues: openCodeEndpointSecrets(context),
+        redactValues: openCodeSecrets(context),
         extraEnv: () => ({
           ...opencodeEnv(cli),
-          ...openCodeConfigEnv(OPENCODE_PROFILE_CONFIG, openCodeEndpoints(context), context.apiKey("opencode")),
-          ...clearedInheritedOpenCodeKeyEnv(context.apiKey("opencode")),
+          ...openCodeConfigEnv(
+            OPENCODE_PROFILE_CONFIG,
+            openCodeEndpoints(context),
+            openCodeGoKey(context),
+            savedGoKeyPlugin(cli, context),
+          ),
+          ...clearedInheritedOpenCodeKeyEnv(openCodeGoKey(context)),
         }),
         signInMessage: openCodeSignInMessage(openCodeEndpoints(context)().length),
         modelName: (id, name) => openCodeModelName(id, name, openCodeEndpoints(context)),
@@ -1153,7 +1219,8 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     id: "antigravity",
     signIn: ANTIGRAVITY_SIGN_IN,
     rechecksFirstSignInFailure: true,
-    hasSavedSignIn: () => existsSync(join(antigravityAppDataDir(process.env), ANTIGRAVITY_TOKEN_FILE)),
+    retriesUsageAfterRecovery: true,
+    hasSavedSignIn: () => existsSync(ownAntigravityTokenFile()),
     codeSignIn: { kind: "cli", flow: "paste", command: ANTIGRAVITY_CODE_SIGN_IN },
     accounts: {
       homeVariable: "GEMINI_HOME",
@@ -1163,7 +1230,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
       supports: (cli) => antigravityTakesStateFolders(cli.version),
       usageLeavesSession: true,
       readIdleUsage: readAntigravityPlanUsage,
-      readOwnEmail: () => readAntigravityEmail(join(antigravityAppDataDir(process.env), ANTIGRAVITY_TOKEN_FILE)),
+      readOwnEmail: () => readAntigravityEmail(ownAntigravityTokenFile()),
     },
     signOut: {
       argv: antigravityArgv(process.env),
@@ -1182,10 +1249,14 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createClient: (cli, timeout, context, confinement) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         promptSuggestions: context.promptSuggestions,
         provider: "antigravity",
         flavor: ANTIGRAVITY_ACP_FLAVOR,
-        argv: antigravityArgv({ ...process.env, ...context.accountEnvironment }),
+        argv: [
+          ...antigravityArgv({ ...process.env, ...context.accountEnvironment }),
+          ...antigravityCommandHooks(cli.version, context.agentRuntimeDirectory),
+        ],
         env: ANTIGRAVITY_ENV,
         encodesModelIds: "whole",
         discoveryCwd: () => discoveryFolder("antigravity"),
@@ -1211,6 +1282,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createProfileClient: (cli, timeout, context) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         provider: "antigravity",
         flavor: ANTIGRAVITY_ACP_FLAVOR,
         argv: antigravityArgv({ ...process.env, ...context.accountEnvironment }),
@@ -1244,6 +1316,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createClient: (cli, timeout, context, confinement) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         promptSuggestions: context.promptSuggestions,
         provider: "cursor",
         flavor: CURSOR_ACP_FLAVOR,
@@ -1274,6 +1347,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createProfileClient: (cli, timeout, context) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         provider: "cursor",
         flavor: CURSOR_ACP_FLAVOR,
         argv: ["acp"],
@@ -1305,6 +1379,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createClient: (cli, timeout, context, confinement) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         promptSuggestions: context.promptSuggestions,
         provider: "cline",
         flavor: CLINE_ACP_FLAVOR,
@@ -1326,6 +1401,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createProfileClient: (cli, timeout, context) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         provider: "cline",
         flavor: CLINE_ACP_FLAVOR,
         argv: CLINE_ARGV,
@@ -1361,12 +1437,17 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
         timeoutMs: CLI_LOGIN_TIMEOUT_MS,
       },
     },
-    signOut: { argv: ["logout"], env: () => ({ ...KIMI_ENV }), timeoutMs: 30_000 },
+    signOut: (cli) => ({
+      ...(isPythonKimiCli(cli) ? { argv: ["logout"] } : { argv: ["acp"], acpLogout: true }),
+      env: () => ({ ...KIMI_ENV }),
+      timeoutMs: 30_000,
+    }),
     catalog: { thinkingVariantFirst: true },
     resolveCli: resolveKimiCli,
     createClient: (cli, timeout, context, confinement) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         promptSuggestions: context.promptSuggestions,
         provider: "kimi",
         flavor: isPythonKimiCli(cli) ? KIMI_CLI_ACP_FLAVOR : KIMI_ACP_FLAVOR,
@@ -1396,8 +1477,18 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
           readKimiUsage(isPythonKimiCli(cli), { ...process.env, ...context.agentEnvironment?.() }).pipe(
             Effect.mapError((failure) => providerFailure(failure.cause)),
           ),
+        diagnoseTurnFailure: (session, sentAt, requestCode) =>
+          kimiTurnFailure(
+            { ...process.env, ...context.agentEnvironment?.() },
+            isPythonKimiCli(cli),
+            session,
+            sentAt,
+            requestCode,
+          ),
         ...(isPythonKimiCli(cli)
-          ? { savedSignInCheck: kimiSavedSignInCheck(() => ({ ...process.env, ...context.agentEnvironment?.() })) }
+          ? {
+              savedSignInCheck: kimiSavedSignInCheck(() => ({ ...process.env, ...context.agentEnvironment?.() })),
+            }
           : {
               carriedSessionId: kimiCodeCarriedSessionId(cli, () => ({
                 ...process.env,
@@ -1409,6 +1500,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createProfileClient: (cli, timeout, context) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         provider: "kimi",
         flavor: KIMI_ACP_FLAVOR,
         argv: ["acp"],
@@ -1430,6 +1522,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createClient: (cli, timeout, context, confinement) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         promptSuggestions: context.promptSuggestions,
         provider: "devin",
         flavor: DEVIN_ACP_FLAVOR,
@@ -1454,6 +1547,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createProfileClient: (cli, timeout, context) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         provider: "devin",
         flavor: DEVIN_ACP_FLAVOR,
         argv: DEVIN_ARGV,
@@ -1489,6 +1583,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createClient: (cli, timeout, context, confinement) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         promptSuggestions: context.promptSuggestions,
         provider: "copilot",
         flavor: COPILOT_ACP_FLAVOR,
@@ -1514,6 +1609,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createProfileClient: (cli, timeout, context) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         provider: "copilot",
         flavor: COPILOT_ACP_FLAVOR,
         argv: COPILOT_ARGV,
@@ -1548,6 +1644,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createClient: (cli, timeout, context, confinement) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         promptSuggestions: context.promptSuggestions,
         provider: "mistral",
         flavor: MISTRAL_ACP_FLAVOR,
@@ -1572,6 +1669,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createProfileClient: (cli, timeout, context) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         provider: "mistral",
         flavor: MISTRAL_ACP_FLAVOR,
         argv: MISTRAL_ARGV,
@@ -1605,6 +1703,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createClient: (cli, timeout, context, confinement) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         promptSuggestions: context.promptSuggestions,
         provider: "hermes",
         flavor: HERMES_ACP_FLAVOR,
@@ -1636,6 +1735,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
     createProfileClient: (cli, timeout, context) =>
       new AcpAgentClient(cli, timeout, {
         launchProcess: context.launchProcess,
+        hostedPlan: context.hostedPlan,
         provider: "hermes",
         flavor: HERMES_ACP_FLAVOR,
         argv: HERMES_ARGV,
@@ -1659,27 +1759,28 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
       modelFields: steeringFields,
     },
     resolveCli: () => Effect.succeed(CUSTOM_AGENTS_CLI),
-    createClient: (_cli, timeout, context, confinement) =>
-      new CustomAcpAgentsClient(
-        () => savedCustomAgents(context),
-        (config, executable, folder, history, launchPath) =>
-          customAgentChild(config, executable, folder, timeout, context, confinement, false, history, launchPath),
-        undefined,
-        context.history?.("acp"),
-        confinement !== undefined,
-      ),
-    createProfileClient: (_cli, timeout, context) =>
-      new CustomAcpAgentsClient(
-        () => savedCustomAgents(context),
-        (config, executable, folder, history, launchPath) =>
-          customAgentChild(config, executable, folder, timeout, context, undefined, true, history, launchPath),
-        undefined,
-        context.history?.("acp"),
-      ),
+    createClient: (_cli, timeout, context, confinement) => customAgentClient(timeout, context, false, confinement),
+    createProfileClient: (_cli, timeout, context) => customAgentClient(timeout, context, true),
     authState: () => ({ kind: "acp", email: null }),
     validateAccount: () => undefined,
   },
 ] as const;
+
+function customAgentClient(
+  timeout: number,
+  context: ProviderClientContext,
+  profile: boolean,
+  confinement?: ProcessConfinement,
+) {
+  return new CustomAcpAgentsClient(
+    () => savedCustomAgents(context),
+    (config, executable, folder, history, launchPath) =>
+      customAgentChild(config, executable, folder, timeout, context, confinement, profile, history, launchPath),
+    undefined,
+    context.history?.("acp"),
+    confinement !== undefined,
+  );
+}
 
 function customAgentChild(
   config: CustomAgentConfig,
@@ -1692,19 +1793,24 @@ function customAgentChild(
   history?: AcpHistoryPersistence,
   launchPath?: string | null,
 ): AgentClient {
-  const env = {
-    ...(launchPath ? { PATH: launchPath } : {}),
-    ...Object.fromEntries(config.env.map((entry) => [entry.name, entry.value])),
-  };
-  const values = config.env.map((entry) => entry.value);
+  const entries = new Map<string, string>();
+  if (launchPath) entries.set("PATH", launchPath);
+  const values: string[] = [];
+  for (const { name, value } of config.env) {
+    entries.set(name, value);
+    values.push(value);
+  }
+  const env = Object.fromEntries(entries);
   return new AcpAgentClient({ executable, version: "", source: "system" }, timeout, {
     launchProcess: context.launchProcess,
+    hostedPlan: context.hostedPlan,
     promptSuggestions: profileGeneration ? undefined : context.promptSuggestions,
     provider: "acp",
     flavor: customAgentFlavor(config.command),
     label: config.name,
     allowNoModels: true,
     discoveryCwd: () => folder ?? discoveryFolder(config.id),
+    skipsModelEfforts: folder !== null,
     redactValues: () => values,
     argv: config.args,
     env,

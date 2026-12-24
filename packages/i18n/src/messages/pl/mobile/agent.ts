@@ -153,8 +153,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "Ten host nie obsługuje umiejętności. Zaktualizuj MyBot na hoście.",
   "mobile.agent.info.noSkills": "Brak umiejętności.",
   "mobile.agent.info.skillsManaged": "Umiejętnościami tego agenta zarządza się na hoście.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "Użyj +, aby utworzyć umiejętność z tym agentem. Umiejętności z Marketplace dodasz w MyBot na komputerze lub w aplikacji webowej.",
   "mobile.agent.info.filesUnsupported": "Ten host nie obsługuje zarządzania plikami. Zaktualizuj MyBot na hoście.",
   "mobile.agent.info.memoryGone": "To wspomnienie nie jest już dostępne.",
   "mobile.agent.info.routineGone": "Ta rutyna nie jest już dostępna.",
@@ -497,7 +495,7 @@ export const messages = {
   "mobile.agent.newChat.unsupported": "Ten host nie może rozpocząć nowego czatu ze zdalnego urządzenia.",
   "mobile.agent.agentNewChat.title": "Agent rozpoczyna nowe czaty",
   "mobile.agent.agentNewChat.footer":
-    "Agent może rozpocząć nowy czat, gdy jego czat staje się długi. Najpierw zapisuje notatki.",
+    "Agent może rozpocząć nowy czat, gdy jego czat staje się długi. Najpierw zapisuje notatki. Inni agenci też mogą rozpocząć nowy czat za niego.",
   "mobile.agent.tables.title": "Tabele",
   "mobile.agent.tables.loading": "Wczytywanie tabel…",
   "mobile.agent.tables.failed": "Nie udało się wczytać tabel.",
@@ -864,4 +862,8 @@ export const messages = {
   "mobile.agent.record.resultDestination.saveFailedTitle": "Nie udało się zmienić miejsca odpowiedzi",
   "mobile.agent.edit.offlineBody":
     "Możesz wprowadzać zmiany, gdy serwer się połączy. Twoje zmiany zostaną, dopóki nie zamkniesz tego okna.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "Użyj +, aby utworzyć umiejętność z tym agentem. Umiejętności z Marketplace dodasz w MyBot na komputerze lub w aplikacji webowej.",
+  "mobile.agent.trigger.interval": "Interwał",
+  "mobile.agent.trigger.intervalDescription": "W stałych odstępach czasu",
 } as const satisfies PartialTranslation<typeof source>;

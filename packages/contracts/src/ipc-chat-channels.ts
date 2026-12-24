@@ -19,6 +19,16 @@ export interface ChannelRetry {
 export const CHANNEL_TASK_CANCEL_CAPABILITY = "channel-task-cancel-v1";
 export const SIGNED_OUT_CHANNEL_MEMBER_ID = "local";
 export const CHANNEL_PARALLEL_LIMIT = 2;
+export const CHANNEL_PARALLEL_LIMIT_MAX = 8;
+export const CHANNEL_PARALLEL_LIMIT_CAPABILITY = "channel-parallel-limit-v1";
+
+export function isChannelParallelLimit(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= CHANNEL_PARALLEL_LIMIT_MAX;
+}
+
+export function channelParallelLimit(channel: { parallelLimit?: number }): number {
+  return channel.parallelLimit ?? CHANNEL_PARALLEL_LIMIT;
+}
 export const CHANNEL_ASSIGNMENT_LIMIT = 8;
 export const CHANNEL_ASSIGNMENT_LIMIT_ERROR =
   "The automatic assignment limit was reached. Continue or reassign this task.";
@@ -98,6 +108,7 @@ export function withBrowserMember<T extends ChannelDraft>(channel: T): T {
 
 export interface Channel extends ChannelDraft {
   retryRule?: ChannelRetryRule;
+  parallelLimit?: number;
   id: string;
   archived: boolean;
   revision: number;
@@ -196,7 +207,11 @@ export type ChannelTaskWait =
       folderName?: string;
       holderAgentId?: string;
     }
-  | { taskId: string; agentId: string; reason: "agent-working" };
+  | { taskId: string; agentId: string; reason: "agent-working" }
+  | { taskId: string; agentId: string; reason: "queue-held"; hold?: ChannelQueueHold };
+
+export const CHANNEL_QUEUE_HOLDS = ["task-limit", "agent-restarting", "server-busy", "agent-busy", "one-turn"] as const;
+export type ChannelQueueHold = (typeof CHANNEL_QUEUE_HOLDS)[number];
 
 export interface ChannelPage {
   channel: Channel;
@@ -212,6 +227,7 @@ export interface ChannelPage {
 
 export type ChannelCommand =
   | { type: "set-retry"; operationId: string; channelId: string; rule: ChannelRetryRule }
+  | { type: "set-parallel-limit"; operationId: string; channelId: string; limit: number }
   | { type: "retry-now" | "pause-retry"; operationId: string; channelId: string; taskId: string; revision: number }
   | {
       type: "save";
@@ -364,6 +380,7 @@ export function isChannel(value: unknown): value is Channel {
     isChannelDraft(value, INPUT_LIMITS.storedChannelInstructions) &&
     isIdentifier(value.id) &&
     (value.retryRule === undefined || isChannelRetryRule(value.retryRule)) &&
+    (value.parallelLimit === undefined || isChannelParallelLimit(value.parallelLimit)) &&
     typeof value.archived === "boolean" &&
     sequence(value.revision) &&
     isBoundedString(value.createdAt, 80) &&
@@ -548,6 +565,7 @@ export function decodeChannelPage(value: unknown): ChannelPage {
 function isChannelTaskWait(value: unknown): value is ChannelTaskWait {
   if (!isDynamicRecord(value) || !isIdentifier(value.taskId) || !isIdentifier(value.agentId)) return false;
   if (value.reason === "agent-working") return true;
+  if (value.reason === "queue-held") return value.hold === undefined || isOneOf(CHANNEL_QUEUE_HOLDS, value.hold);
   if (value.reason === "channel-full")
     return (
       value.workingAgentIds === undefined ||
@@ -632,6 +650,8 @@ export function parseChannelCommand(value: unknown): ChannelCommand {
   const common = { operationId: value.operationId, channelId: value.channelId };
   if (value.type === "set-retry" && isChannelRetryRule(value.rule))
     return { ...common, type: value.type, rule: value.rule };
+  if (value.type === "set-parallel-limit" && isChannelParallelLimit(value.limit))
+    return { ...common, type: value.type, limit: value.limit };
   if (
     (value.type === "retry-now" || value.type === "pause-retry") &&
     isIdentifier(value.taskId) &&

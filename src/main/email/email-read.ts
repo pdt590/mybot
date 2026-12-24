@@ -19,7 +19,7 @@ import {
   type TextPart,
   textPart,
 } from "./email-structure";
-import { clip, collapseBlankLines, htmlToText, mailHtml, messageIds } from "./email-text";
+import { clip, collapseBlankLines, htmlToText, mailHtml, messageIds, parseHeaderBlock } from "./email-text";
 
 const FULL_SOURCE_LIMIT = 5 * 1024 * 1024;
 const INLINE_SOURCE_BYTES = 256 * 1024;
@@ -297,7 +297,7 @@ export const readOneMessage = Effect.fn("EmailRead.one")(function* (
   return read[0]?.message ?? null;
 });
 
-export const findMessageUid = Effect.fn("EmailRead.findUid")(function* (
+const findMessageUid = Effect.fn("EmailRead.findUid")(function* (
   session: ImapSession,
   folderPath: string,
   messageId: string,
@@ -306,6 +306,25 @@ export const findMessageUid = Effect.fn("EmailRead.findUid")(function* (
     session.call((client) => client.search({ header: { "message-id": messageId } }, { uid: true })),
   );
   return [...(found || [])].sort((left, right) => right - left)[0] ?? null;
+});
+
+function refreshOpenMailbox(session: ImapSession, folderPath: string): Effect.Effect<void, EmailError> {
+  if (!session.client.mailbox || session.client.mailbox.path !== folderPath) return Effect.void;
+  return session.withMailbox(folderPath, () => session.call((client) => client.noop()));
+}
+
+export const readArrivalMessage = Effect.fn("EmailRead.arrival")(function* (
+  session: ImapSession,
+  arrival: { folderPath: string; uid: number | null; messageId: string | null },
+  owner: EmailOwner,
+) {
+  yield* refreshOpenMailbox(session, arrival.folderPath);
+  const uid =
+    arrival.uid ?? (arrival.messageId ? yield* findMessageUid(session, arrival.folderPath, arrival.messageId) : null);
+  if (uid === null) return null;
+  const ref = { folderPath: arrival.folderPath, uid };
+  const message = yield* readOneMessage(session, ref, owner);
+  return message ? { ref, text: message.text, truncated: message.truncated } : null;
 });
 
 const readFolder = Effect.fn("EmailRead.folder")(function* (
@@ -382,6 +401,66 @@ const findReplies = Effect.fn("EmailRead.replies")(function* (
         .map((message) => message.uid)
         .sort((left, right) => right - left);
     }),
+  );
+});
+
+export const earlierRecipient = Effect.fn("EmailRead.earlierRecipient")(function* (
+  inFolder: InFolder,
+  sent: string,
+  incoming: ReadMessage,
+  owner: EmailOwner,
+) {
+  const { folderPath, uid } = incoming.message.ref;
+  const parent = yield* inFolder(folderPath, (session) =>
+    session.withMailbox(folderPath, () =>
+      session.call(async (client) => {
+        const [message] = await client.fetchAll([uid], REPLY_HEADER_FIELDS, { uid: true });
+        const envelope = message?.envelope;
+        if (
+          !message ||
+          message.uid !== uid ||
+          !envelope ||
+          envelope.from?.length !== 1 ||
+          messageIds(envelope.messageId)[0] !== incoming.messageId ||
+          person(envelope.from[0]).address.toLowerCase() !== incoming.message.from.address.toLowerCase()
+        )
+          return null;
+        const headers = parseHeaderBlock(message.headers);
+        const parents = messageIds(envelope.inReplyTo ?? headers.get("in-reply-to"));
+        if (parents.length) return parents.length === 1 ? parents[0] : null;
+        return messageIds(headers.get("references")).at(-1) ?? null;
+      }),
+    ),
+  );
+  if (!parent || parent.length > 512 || incoming.message.replyTo?.length) return null;
+  return yield* inFolder(sent, (session) =>
+    session.withMailbox(sent, () =>
+      session.call(async (client) => {
+        const matches = await client.search({ header: { "message-id": parent } }, { uid: true });
+        if (!Array.isArray(matches) || matches.length !== 1) return null;
+        const [message] = await client.fetchAll(matches, { uid: true, envelope: true }, { uid: true });
+        const envelope = message?.envelope;
+        if (
+          !message ||
+          !envelope ||
+          envelope.from?.length !== 1 ||
+          envelope.cc?.length ||
+          envelope.bcc?.length ||
+          messageIds(envelope.messageId)[0] !== parent ||
+          !messageTime(message) ||
+          messageTime(message) >= incoming.at ||
+          !canSendFromEmailAddress(owner, person(envelope.from?.[0]).address)
+        )
+          return null;
+        const to = (envelope.to ?? []).slice(0, EMAIL_LIMITS.recipients).map(person);
+        const name = to.length === 1 ? to[0]?.name : null;
+        return {
+          recipients: to.map((recipient) => recipient.address),
+          ...(name ? { sentName: name } : {}),
+          ...(envelope.subject ? { sentSubject: envelope.subject } : {}),
+        };
+      }),
+    ),
   );
 });
 

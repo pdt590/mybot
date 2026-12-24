@@ -108,11 +108,13 @@ const PRICES: Readonly<Record<string, Price>> = {
   "claude:claude-fable-5-2": { ...claude(8, 0.2, 40), verified: "2026-12-04" },
   "claude:claude-fable-5-1": claude(10, 0.25, 50),
   "claude:claude-fable-5": claude(10, 1, 50),
+  "claude:claude-opus-5-6": { ...claude(4, 0.2, 20), verified: "2026-12-22" },
   "claude:claude-opus-5-5": claude(4, 0.2, 20),
   "claude:claude-opus-5": claude(5, 0.5, 25),
   "claude:claude-opus-4-8": claude(5, 0.5, 25),
   "claude:claude-opus-4-7": claude(5, 0.5, 25),
   "claude:claude-opus-4-6": claude(5, 0.5, 25),
+  "claude:claude-sonnet-5-6": { ...claude(2, 0.1, 10), verified: "2026-12-22" },
   "claude:claude-sonnet-5-5": claude(2, 0.1, 10),
   "claude:claude-sonnet-5": claude(2, 0.2, 10),
   "claude:claude-sonnet-4-6": claude(3, 0.3, 15),
@@ -154,11 +156,16 @@ const PRICES: Readonly<Record<string, Price>> = {
   "antigravity:claude-sonnet-5-5": antigravityClaude(2, 0.1, 10),
 };
 
+const ANTIGRAVITY_PRICED_AS: Readonly<Record<string, string>> = {
+  "gemini-pro-orchestrator-neon": "gemini-4-neon",
+};
+
 function priceOf(provider: string, model: string): Price | undefined {
   const price = PRICES[`${provider}:${provider === "claude" ? model.replace(/\[1m\]$/, "") : model}`];
   if (price || provider !== "antigravity") return price;
   const effort = /-(minimal|low|medium|high)$/.exec(model);
-  return effort ? PRICES[`${provider}:${model.slice(0, effort.index)}`] : undefined;
+  const base = effort ? model.slice(0, effort.index) : model;
+  return PRICES[`${provider}:${ANTIGRAVITY_PRICED_AS[base] ?? base}`];
 }
 
 export function inputPrice(provider: string, model: string): number | null {

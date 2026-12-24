@@ -7,6 +7,13 @@ export const messages = {
   "status.host.identityUpdated": "Идентификатор сервера изменён.",
   "status.host.starting": "Хост WebRTC запускается…",
   "status.host.ready": "Этот MyBot готов к подключениям через WebRTC.",
+  "status.host.readyEmailSubject": "Ваш сервер MyBot готов",
+  "status.host.readyEmailTitle": "Ваш сервер готов",
+  "status.host.readyEmailInstructions":
+    "Войдите в MyBot с этим адресом электронной почты. Затем выберите {name} в списке серверов.",
+  "status.host.readyEmailOpen": "Перейти в MyBot",
+  "status.host.readyEmailHelp": "Нужна помощь? Ответьте на это письмо.",
+  "status.host.readyEmailFooter": "Вы получили это письмо, потому что заказали сервер с индивидуальной конфигурацией.",
   "status.host.signalLost": "Другие устройства сейчас не могут подключиться к этому MyBot. Он подключается снова.",
   "status.host.stopping": "Перевод этого MyBot в приватный режим…",
   "status.host.private": "Этот MyBot закрыт для подключений.",

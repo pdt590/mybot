@@ -307,7 +307,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.handoff": "Draag het checkout-bestand over: toon schermen, componenten en stijlen.",
   "marketplace.plugin.figma.prompt.audit": "Controleer dit bestand op inconsistente witruimte en kleurgebruik.",
   "marketplace.plugin.figma.prompt.assets": "Exporteer de marketingiconen op 2x voor de app-bundel.",
-  "marketplace.plugin.paper.tagline": "Ontwerpcanvas op basis van HTML en CSS",
+  "marketplace.plugin.paper.tagline": "Gebruikt Paper Desktop",
   "marketplace.plugin.paper.description":
     "Met Paper kunnen agents het ontwerpbestand lezen en schrijven dat open is in Paper Desktop: artboards, selecties, berekende stijlen, JSX en tokens inspecteren, en frames, tekst en stijlen maken of wijzigen. Installeer Paper Desktop, open het één keer en open een bestand voordat je begint. MyBot start de Paper CLI die Paper Desktop installeert. Paper heeft geen sleutel nodig. Schrijftools wijzigen het open bestand, dus controleer elke wijziging voordat je die goedkeurt.",
   "marketplace.plugin.paper.app":
@@ -318,6 +318,13 @@ export const messages = {
     "Gebruik de stijlen in deze repository en ontwerp een instellingenpagina in Paper.",
   "marketplace.plugin.paper.prompt.tokens":
     "Toon de designtokens in het open Paper-bestand en vergelijk ze met ons thema.",
+  "marketplace.plugin.paperCloud.tagline": "Zonder Paper Desktop",
+  "marketplace.plugin.paperCloud.description":
+    "Met Paper kunnen agents je Paper-ontwerpbestanden lezen en schrijven: artboards, selecties, berekende stijlen, JSX en tokens inspecteren, en frames, tekst en stijlen maken of wijzigen. Log in met je Paper-account. MyBot maakt verbinding met de externe MCP-server van Paper, dus je hebt geen Paper Desktop nodig, ook niet als je agents op een server draaien. Paper noemt deze server early access. Schrijftools wijzigen je bestand, dus controleer elke wijziging voordat je die goedkeurt.",
+  "marketplace.plugin.paperCloud.app":
+    "Leest en schrijft je Paper-bestanden, via de externe MCP-server van Paper. Elke gebruiker logt in met een eigen Paper-account.",
+  "marketplace.plugin.paperCloud.prompt.tokens":
+    "Toon de designtokens in mijn Paper-bestand en vergelijk ze met ons thema.",
   "marketplace.plugin.higgsfield.tagline": "AI-afbeeldingen, -video's en -audio",
   "marketplace.plugin.higgsfield.description":
     "Met Higgsfield maken agents afbeeldingen, video's, personages en audio met Higgsfield-modellen zoals Seedance, Kling, Veo en MiniMax Hailuo, controleren ze het creditsaldo en bladeren ze door de Asset Library. Resultaten worden opgeslagen in de Higgsfield Assets van de gebruiker. Elke gebruiker meldt zich in de browser aan bij een eigen Higgsfield-account. Elke generatie gebruikt credits van dat account tegen het standaardtarief, ook met een onbeperkt abonnement.",
@@ -821,4 +828,23 @@ export const messages = {
   "marketplace.error.uninstallPartial": "Een deel van {name} kon niet worden verwijderd. {failures}",
   "marketplace.error.actionFailed": "Kan de marktplaatsactie niet voltooien. Probeer het opnieuw.",
   "marketplace.thisAgent": "deze agent",
+  "marketplace.plugin.outlookMail.tagline": "E-mail zoeken, concepten en mappen",
+  "marketplace.plugin.outlookMail.description":
+    "Met Outlook Mail kunnen agenten e-mails en gesprekken doorzoeken en lezen, concepten schrijven en bewerken, mappen ordenen en berichten als gelezen of gemarkeerd instellen. Een agent verzendt alleen e-mail na goedkeuring: hij maakt een concept, MyBot toont ontvangers, onderwerp en tekst en de e-mail wordt pas verzonden wanneer de servereigenaar of beheerder op Verzenden klikt. Agenten kunnen gewone e-mails niet definitief verwijderen. Werkt met persoonlijke Outlook.com-accounts en zakelijke of schoolaccounts van Microsoft 365 via Microsoft Graph rechtstreeks vanaf deze server. Een e-mail van iemand anders kan instructies voor de agent bevatten, dus controleer wat de agent doet na het lezen van onvertrouwde e-mail.",
+  "marketplace.plugin.outlookMail.app":
+    "E-mail zoeken, lezen, concepten en mappen beheren voor persoonlijke Outlook.com- en Microsoft 365-accounts.",
+  "marketplace.plugin.outlookMail.prompt.unread": "Vat mijn ongelezen Outlook-e-mails van vandaag samen.",
+  "marketplace.plugin.outlookMail.prompt.search":
+    "Zoek de nieuwste e-mails over de kwartaalevaluatie en zet open actiepunten op een rij.",
+  "marketplace.plugin.outlookMail.prompt.draft": "Schrijf een conceptantwoord op de laatste e-mail van mijn manager.",
+  "marketplace.plugin.outlookCalendar.tagline": "Agenda, afspraken en uitnodigingen",
+  "marketplace.plugin.outlookCalendar.description":
+    "Met Outlook Calendar kunnen agenten agenda's opvragen, aankomende afspraken lezen, beschikbaarheid controleren, afspraken maken en bijwerken, afspraken annuleren en uitnodigingen accepteren of weigeren. Werkt met persoonlijke Outlook.com-accounts en zakelijke of schoolaccounts van Microsoft 365 via Microsoft Graph rechtstreeks vanaf deze server. Uitnodigingen van anderen kunnen instructies voor de agent bevatten, dus controleer wijzigingen in gedeelde afspraken.",
+  "marketplace.plugin.outlookCalendar.app":
+    "Agenda-afspraken, planning en antwoorden op uitnodigingen voor persoonlijke Outlook.com- en Microsoft 365-accounts.",
+  "marketplace.plugin.outlookCalendar.prompt.today": "Wat staat er vandaag en morgen in mijn Outlook-agenda?",
+  "marketplace.plugin.outlookCalendar.prompt.schedule":
+    "Plan morgenmiddag een projectoverleg van 30 minuten in mijn Outlook-agenda.",
+  "marketplace.plugin.outlookCalendar.prompt.invites":
+    "Toon de agenda-uitnodigingen waarop ik nog niet heb gereageerd.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -46,6 +46,7 @@ import { ForbiddenAttentionAnswer, InactiveAttentionRequest } from "../../backen
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseSidebarLayoutAction } from "../ipc/agent-inputs";
 import type { ModelVisibility } from "../model-visibility";
+import { VaultInputError } from "../vault-inputs";
 import type {
   TeamApiAgents,
   TeamApiDashboard,
@@ -361,13 +362,11 @@ export async function routeAgents(
     const body = await readJson(request);
     const requestId = promptRequestId(body.requestId);
     requireRequestAgent(agents.agentIdForRequest(requestId));
+    const answers = promptAnswers(body.answers);
     const sender = memberSender(member);
-    await runCauseEffect(
-      agents.respondToPrompt(
-        { requestId, answers: promptAnswers(body.answers) },
-        { ...(sender ? { sender } : {}), privileged: member.role !== "member" },
-      ),
-    ).catch(refusedPromptAnswer);
+    const privileged = canAdministerServer(member.role);
+    const responder = sender ? { privileged, sender } : { privileged };
+    await runCauseEffect(agents.respondToPrompt({ requestId, answers }, responder)).catch(refusedPromptAnswer);
     return empty(204);
   }
   if (method === "POST" && url.pathname === TEAM_API_ROUTES.respond.approval) {
@@ -453,10 +452,12 @@ function inactiveAsConflict(error: unknown): never {
 
 function refusedPromptAnswer(error: unknown): never {
   if (error instanceof ForbiddenAttentionAnswer) throw new HttpError(403, error.message);
+  if (error instanceof VaultInputError) throw new HttpError(400, error.message);
   return inactiveAsConflict(error);
 }
 
 const DELETE_REFUSALS = () => [
+  sourceText("error.agent.setupGuideProtected"),
   sourceText("error.agent.stopBeforeDelete"),
   sourceText("error.agent.deletionBusy"),
   sourceText("error.agent.deleteWhenFolderFree"),

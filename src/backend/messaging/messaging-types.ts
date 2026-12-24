@@ -319,6 +319,10 @@ export const WhatsAppPostNeedsConfirmation = Context.Reference<boolean>("openbot
   defaultValue: () => false,
 });
 
+export const WhatsAppFailureSend = Context.Reference<(() => boolean) | null>("openbot/WhatsAppFailureSend", {
+  defaultValue: () => null,
+});
+
 export class WhatsAppPostUnconfirmed extends Error {
   readonly messageId: string;
   constructor(messageId: string) {

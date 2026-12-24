@@ -173,7 +173,7 @@ export const messages = {
   "mobile.settings.appearance.showMemoryChanges": "Mostra i ricordi salvati",
   "mobile.settings.appearance.fullVisuals": "Mostra anteprime visive complete",
   "mobile.settings.appearance.fullVisualsFooter":
-    "Un elemento visivo di un agente appare nella chat a piena altezza. Se è disattivato, un elemento alto viene tagliato: toccalo per vederlo tutto.",
+    "Un elemento visivo, un'anteprima di HTML o un grafico di un agente appare nella chat a piena altezza. Se è disattivato, un elemento alto viene tagliato: toccalo per vederlo tutto.",
   "mobile.settings.animations.title": "Animazioni",
   "mobile.settings.animations.fullMotion": "Movimento completo",
   "mobile.settings.animations.reduced": "Ridotto",
@@ -720,9 +720,10 @@ export const messages = {
   "mobile.settings.shortcuts.list.detail": "Tutti gli agenti, con pulsanti per voce e messaggi",
   "mobile.settings.shortcuts.useWith": "Usa con",
   "mobile.settings.shortcuts.actionButton.title": "Tasto Azione",
-  "mobile.settings.shortcuts.actionButton.detail": "Impostazioni > Tasto Azione > Comando rapido",
+  "mobile.settings.shortcuts.actionButton.detail":
+    "Impostazioni > Tasto Azione > Comando rapido > MyBot > Talk to Agent",
   "mobile.settings.shortcuts.siri.title": "Siri",
-  "mobile.settings.shortcuts.siri.detail": "Chiedi a Siri di parlare con il tuo agente",
+  "mobile.settings.shortcuts.siri.detail": "“Siri, talk to my agent in MyBot”",
   "mobile.settings.shortcuts.app.title": "App Comandi rapidi",
   "mobile.settings.shortcuts.app.detail": "Aggiungi azioni di MyBot ai tuoi comandi rapidi",
   "mobile.settings.shortcuts.send.sent": "Inviato",

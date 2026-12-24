@@ -61,6 +61,7 @@ export const messages = {
     "MyBot konnte diese Gruppe nicht verbinden. Mögliche Ursachen: Der Link ist abgelaufen, der MyBot-Server hat die maximale Anzahl an Chats, oder ein anderes MyBot-Konto ist mit dieser Gruppe verbunden. Gehe in MyBot zu Marketplace → Apps → Telegram und wähle erneut „Zu Gruppe hinzufügen“.",
   "status.messaging.telegramOrchestratorName": "Telegram-Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Antwortet in Telegram und fragt das Team",
+  "status.messaging.whatsappGroupFailed": "Ich konnte deine Anfrage nicht abschließen.",
   "status.messaging.whatsappNoAgent":
     "Hier kann noch kein Agent antworten. Füge den WhatsApp-Orchestrator in MyBot hinzu.",
   "status.messaging.whatsappApprovalMenu": "Antworte 1 zum Genehmigen oder 2 zum Ablehnen.",

@@ -335,6 +335,7 @@ export const messages = {
   "connector.whatsapp.descriptionHost": "אפשר לקשר מספר WhatsApp לשרת הזה. מתזמר WhatsApp פונה לסוכן המתאים ועונה.",
   "connector.whatsapp.statusConnected": "מחובר",
   "connector.whatsapp.statusAttention": "דורש תשומת לב",
+  "connector.whatsapp.statusReconnecting": "מתחבר מחדש",
   "connector.whatsapp.summaryConnected": {
     one: "מספר אחד · מתזמר WhatsApp עונה",
     two: "שני מספרים · מתזמר WhatsApp עונה",
@@ -345,6 +346,7 @@ export const messages = {
     two: "שני מספרים · אין עדיין סוכן שעונה",
     other: "{count} מספרים · אין עדיין סוכן שעונה",
   },
+  "connector.whatsapp.summaryReconnecting": "MyBot מתחבר מחדש ל-WhatsApp",
   "connector.whatsapp.attentionTitle": {
     one: "מספר אחד דורש תשומת לב",
     two: "שני מספרים דורשים תשומת לב",
@@ -362,6 +364,8 @@ export const messages = {
   "connector.whatsapp.helpLoggedOut": "WhatsApp הסיר את המחשב הזה מהמכשירים המקושרים. יש לקשר את המספר שוב.",
   "connector.whatsapp.helpLoggedOutHost": "WhatsApp הסיר את השרת הזה מהמכשירים המקושרים. יש לקשר את המספר שוב.",
   "connector.whatsapp.helpError": "MyBot לא מצליח להגיע ל-WhatsApp במספר הזה. יש לחבר מחדש או לנתק את המספר.",
+  "connector.whatsapp.helpReconnecting":
+    "MyBot איבד את החיבור ל-WhatsApp ומתחבר מחדש לבד. פרסומים של סוכנים ממתינים כמה דקות.",
   "connector.whatsapp.helpKeysUnreadable":
     "MyBot לא מצליח לקרוא את המפתחות השמורים של המספר הזה. יש לקשר את המספר שוב.",
   "connector.whatsapp.retryAt": "WhatsApp ביקש מ-MyBot להמתין. הוא ינסה שוב ב-{time}.",
@@ -384,6 +388,10 @@ export const messages = {
   "connector.whatsapp.statusReactions": "תגובות סטטוס",
   "connector.whatsapp.statusReactionsDescription":
     "MyBot מגיב עם 👀 כשהודעה מגיעה ועם ✅ כשהתשובה מוכנה. יש לכבות כדי לא לשלוח תגובות.",
+  "connector.whatsapp.privateGroupFailures": "שליחת הודעות כשל מקבוצות באופן פרטי",
+  "connector.whatsapp.privateGroupFailuresDescription":
+    "MyBot שולח את ההודעה, שם הקבוצה והשעה אל ״הודעה לעצמך״. הקבוצה לא מקבלת את ההודעה או את התגובה ❌.",
+  "connector.whatsapp.failureLanguage": "שפת ההודעה",
   "connector.whatsapp.orchestratorTitle": "מתזמר WhatsApp",
   "connector.whatsapp.orchestratorDescription":
     "הסוכן הזה מקבל את ההודעות ל-MyBot מכל המספרים המקושרים שלך. הוא עונה בעצמו על הודעות קצרות, מעביר עבודה אחרת לסוכן המתאים ועונה ב-WhatsApp.",

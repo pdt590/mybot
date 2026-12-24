@@ -416,14 +416,14 @@ export function createMainWindowController({
 
     if (onTilingLinuxDesktop) window.webContents.setZoomMode("isolated");
     window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
-    window.webContents.on("did-navigate", onRendererLoadStarted);
     window.webContents.on("did-navigate", () => {
+      onRendererLoadStarted();
       applyMainWindowZoom(window);
       applyMainWindowMinimumSize(window);
     });
-    window.webContents.on("render-process-gone", onRendererGone);
     window.webContents.once("destroyed", onRendererGone);
     window.webContents.on("render-process-gone", (_event, details) => {
+      onRendererGone();
       logger.warn("The main window renderer stopped.", { reason: details.reason, exitCode: details.exitCode });
       if (firstLoadPending) firstLoadRendererExits.push(isBlockedSandboxedRenderer(details));
       const now = Date.now();
@@ -837,7 +837,7 @@ function x11AboveAppsWindowType(): "splash" | "dock" {
   return process.env.HYPRLAND_INSTANCE_SIGNATURE ? "splash" : "dock";
 }
 
-export function createDynamicIslandWindow(bounds: Rectangle, _display: Display): BrowserWindow {
+export function createDynamicIslandWindow(bounds: Rectangle, translate: AppTranslate): BrowserWindow {
   const x11 = process.platform === "linux";
   const window = new BrowserWindow({
     ...bounds,
@@ -868,7 +868,11 @@ export function createDynamicIslandWindow(bounds: Rectangle, _display: Display):
   });
   preventPanelActivation(window);
   hidePanelFromWindowSwitchers(window);
-  keepOverlayOnAllHyprlandWorkspaces(window, process.env);
+  keepOverlayOnAllHyprlandWorkspaces(
+    window,
+    process.env,
+    `${app.name} — ${translate("settings.tab.dynamicIsland.title")}`,
+  );
   window.webContents.setZoomMode("isolated");
   window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   window.webContents.on("will-navigate", (event, targetUrl) => {
@@ -877,7 +881,8 @@ export function createDynamicIslandWindow(bounds: Rectangle, _display: Display):
   return window;
 }
 
-function createAgentPanel(bounds: Rectangle, selection: boolean): BrowserWindow {
+function createAgentPanel(bounds: Rectangle, kind: "dock" | "screen" | "speech", label: string): BrowserWindow {
+  const selection = kind === "screen";
   const x11 = process.platform === "linux";
   const window = new BrowserWindow({
     ...bounds,
@@ -885,11 +890,12 @@ function createAgentPanel(bounds: Rectangle, selection: boolean): BrowserWindow 
     transparent: true,
     frame: false,
     alwaysOnTop: true,
-    focusable: selection || x11,
+    focusable: selection || (x11 && kind === "dock"),
+    acceptFirstMouse: kind === "speech",
     enableLargerThanScreen: selection,
     hiddenInMissionControl: true,
     resizable: false,
-    movable: false,
+    movable: kind === "speech",
     minimizable: false,
     maximizable: false,
     fullscreenable: false,
@@ -909,21 +915,31 @@ function createAgentPanel(bounds: Rectangle, selection: boolean): BrowserWindow 
   preventPanelActivation(window);
   hidePanelFromWindowSwitchers(window);
   keepPanelThroughAppHide(window);
-  keepOverlayOnAllHyprlandWorkspaces(window, process.env);
+  keepOverlayOnAllHyprlandWorkspaces(window, process.env, `${app.name} — ${label}`);
   window.webContents.setZoomMode("isolated");
   window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   window.webContents.on("will-navigate", (event, targetUrl) => {
-    if (selection || !isTrustedRendererUrl(targetUrl)) event.preventDefault();
+    if (kind !== "dock" || !isTrustedRendererUrl(targetUrl)) event.preventDefault();
   });
   return window;
 }
 
-export function createAgentDockWindow(bounds: Rectangle): BrowserWindow {
-  return createAgentPanel(bounds, false);
+export function createAgentDockWindow(bounds: Rectangle, translate: AppTranslate): BrowserWindow {
+  return createAgentPanel(bounds, "dock", translate("settings.tab.agentDock.title"));
 }
 
-export function createScreenAskWindow(bounds: Rectangle): BrowserWindow {
-  const window = createAgentPanel(bounds, true);
+export function createSelectionSpeechWindow(bounds: Rectangle, translate: AppTranslate): BrowserWindow {
+  const window = createAgentPanel(bounds, "speech", translate("chat.actions.readAloud"));
+  window.setAlwaysOnTop(true, process.platform === "darwin" ? "floating" : "normal");
+  window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true });
+  keepPanelStationary(window);
+  showPanelWithoutAnimation(window);
+  window.webContents.setZoomFactor(1);
+  return window;
+}
+
+export function createScreenAskWindow(bounds: Rectangle, translate: AppTranslate): BrowserWindow {
+  const window = createAgentPanel(bounds, "screen", translate("agent.screenAsk.title"));
   window.setAlwaysOnTop(true, process.platform === "darwin" ? "screen-saver" : "normal");
   window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true });
   keepPanelStationary(window);
@@ -1267,6 +1283,12 @@ export function showMainWindow(window: BrowserWindow): void {
     presentMainWindow(window, process.platform, () => app.show(), waylandWindows);
     app.focus({ steal: true });
   });
+}
+
+export function loadSelectionSpeechRenderer(window: BrowserWindow): Promise<void> {
+  const url = helperRendererUrl(process.env.ELECTRON_RENDERER_URL);
+  url.searchParams.set("surface", "selection-speech");
+  return window.loadURL(url.toString());
 }
 
 export function loadScreenAskRenderer(window: BrowserWindow): Promise<void> {

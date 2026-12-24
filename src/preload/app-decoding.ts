@@ -145,7 +145,11 @@ import {
   type RemoteDesktopTestStatus,
   type RemoteNetworkRouteState,
   type RemoteSessionReusePreference,
+  SETUP_HISTORY_LIMIT,
+  SETUP_HISTORY_ROLES,
+  SETUP_HISTORY_TOOLS,
   type SentMessageStats,
+  type SetupHistorySummary,
   type SpeechAudio,
   type SpeechModelStatus,
   type SpeechSettings,
@@ -183,6 +187,7 @@ import {
   isMarketplaceSkillSlug,
   type MarketplaceListingLink,
 } from "@openbot/contracts/marketplace-links";
+import { isMcpInstallRequest, type McpInstallRequest } from "@openbot/contracts/mcp-install-links";
 import { decodeOwnerTransfer, type OwnerTransfer } from "@openbot/contracts/owner-transfer";
 import { isPluginSlug } from "@openbot/contracts/plugin-links";
 import { parseReferralState, type ReferralState } from "@openbot/contracts/referral";
@@ -193,6 +198,7 @@ import {
   isNumber,
   isOneOf,
   isString,
+  isValueArray,
 } from "@openbot/contracts/runtime-values";
 
 export function decodeAppInfo(value: unknown): AppInfo {
@@ -204,6 +210,7 @@ export function decodeAppInfo(value: unknown): AppInfo {
     analyticsInstallId,
     telemetryOff,
     softwareRendering,
+    meetEnabled,
     hourCycle,
     aboveAppsSupport,
     dynamicIslandUnavailable,
@@ -215,6 +222,7 @@ export function decodeAppInfo(value: unknown): AppInfo {
   if (analyticsInstallId !== undefined && !isString(analyticsInstallId))
     throw new Error("Invalid analytics install ID.");
   if (telemetryOff !== undefined && telemetryOff !== true) throw new Error("Invalid telemetry switch.");
+  if (meetEnabled !== undefined && !isBoolean(meetEnabled)) throw new Error("Invalid Meet availability.");
   if (softwareRendering !== undefined && !isBoolean(softwareRendering))
     throw new Error("Invalid software rendering flag.");
   if (hourCycle !== undefined && !isOneOf(["h12", "h23"] as const, hourCycle)) throw new Error("Invalid hour cycle.");
@@ -233,6 +241,7 @@ export function decodeAppInfo(value: unknown): AppInfo {
     ...(analyticsCaptureUrl === undefined ? {} : { analyticsCaptureUrl }),
     ...(analyticsInstallId === undefined ? {} : { analyticsInstallId }),
     ...(telemetryOff === undefined ? {} : { telemetryOff }),
+    ...(meetEnabled === undefined ? {} : { meetEnabled }),
     ...(softwareRendering === undefined ? {} : { softwareRendering }),
     ...(hourCycle === undefined ? {} : { hourCycle }),
     ...(aboveAppsSupport === undefined ? {} : { aboveAppsSupport }),
@@ -253,6 +262,26 @@ export function decodeAppSetupState(value: unknown): AppSetupState {
   if (preferredProvider !== null && !isAgentProvider(preferredProvider)) throw new Error("Invalid preferredProvider.");
   if (preferredModel !== null && !isAgentModel(preferredModel)) throw new Error("Invalid preferredModel.");
   return { completed: requiredBoolean(state, "completed"), preferredProvider, preferredModel };
+}
+
+export function decodeSetupHistory(value: unknown): SetupHistorySummary | null {
+  if (value === null) return null;
+  const summary = decodeRecord(value, "setup history");
+  const requests = requiredNumber(summary, "requests");
+  if (!Number.isInteger(requests) || requests < 0 || requests > SETUP_HISTORY_LIMIT)
+    throw new Error("Invalid setup history count.");
+  if (!isValueArray(summary.matches) || summary.matches.length > 3) throw new Error("Invalid setup history matches.");
+  const matches = decodeList(summary.matches, "setup history matches", (match) => {
+    const { role, tools } = match;
+    const count = requiredNumber(match, "count");
+    if (!isOneOf(SETUP_HISTORY_ROLES, role) || !Number.isInteger(count) || count < 1 || count > requests)
+      throw new Error("Invalid setup history match.");
+    if (!isValueArray(tools) || tools.length > 2 || !tools.every((tool) => isOneOf(SETUP_HISTORY_TOOLS, tool)))
+      throw new Error("Invalid setup history tools.");
+    return { role, count, tools };
+  });
+  if (new Set(matches.map((item) => item.role)).size !== matches.length) throw new Error("Duplicate setup role.");
+  return { requests, matches };
 }
 
 export function decodeAnalyticsPreference(value: unknown): AnalyticsPreference {
@@ -608,9 +637,8 @@ export function decodeExternalLinkFallback(value: unknown): ExternalLinkFallback
 }
 
 export function decodeRemoteSessionReusePreference(value: unknown): RemoteSessionReusePreference {
-  return {
-    keepBetweenRuns: requiredBoolean(decodeRecord(value, "remote session preference"), "keepBetweenRuns"),
-  };
+  const preference = decodeRecord(value, "remote session preference");
+  return { keepBetweenRuns: requiredBoolean(preference, "keepBetweenRuns") };
 }
 
 export function decodeRemoteNetworkRouteState(value: unknown): RemoteNetworkRouteState {
@@ -821,6 +849,13 @@ export function decodePendingMarketplaceListing(value: unknown): MarketplaceList
   return null;
 }
 
+export function decodePendingMcpInstall(value: unknown): McpInstallRequest | null {
+  if (!isMcpInstallRequest(value)) return null;
+  return value.status === "ready"
+    ? { status: "ready", server: { name: value.server.name, url: value.server.url } }
+    : { status: "refused", reason: value.reason, name: value.name };
+}
+
 export function decodeAgentImportSkill(value: unknown): string {
   if (!isString(value) || !value) throw new Error("Invalid export skill response.");
   return value;
@@ -934,6 +969,8 @@ export function decodeCreditMediaCatalog(value: unknown): CreditMediaCatalog {
   if (!catalog) throw new Error("Invalid credit media catalog response.");
   return catalog;
 }
+
+export const decodeLicenseReminderClaim = guardedDecoder(isBoolean, "license reminder claim");
 
 export function decodeLicenseState(value: unknown): LicenseState {
   const state = parseLicenseState(value);

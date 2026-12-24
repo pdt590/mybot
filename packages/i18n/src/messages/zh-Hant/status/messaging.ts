@@ -57,6 +57,7 @@ export const messages = {
     "MyBot 無法連線該群組。可能的原因：連結已過期、MyBot 伺服器的聊天數已達上限，或另一個 MyBot 帳戶已連線到該群組。請在 MyBot 中前往 市場 → 應用 → Telegram，然後再次選擇「加入群組」。",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "在 Telegram 中回答並詢問團隊",
+  "status.messaging.whatsappGroupFailed": "我未能完成你的請求。",
   "status.messaging.whatsappNoAgent": "這裡還沒有助手能回答。請在 MyBot 中新增 WhatsApp 排程助手。",
   "status.messaging.whatsappApprovalMenu": "回覆 1 批准，回覆 2 拒絕。",
   "status.messaging.whatsappStopMenu": "回覆「stop」即可停止。",

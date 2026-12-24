@@ -61,6 +61,7 @@ export const messages = {
     "O MyBot não conseguiu conectar este grupo. Causas possíveis: o link expirou, o servidor do MyBot tem o número máximo de chats ou outra conta do MyBot está conectada a este grupo. No MyBot, vá em Loja → Apps → Telegram e selecione de novo “Adicionar a um grupo”.",
   "status.messaging.telegramOrchestratorName": "Orquestrador do Telegram",
   "status.messaging.telegramOrchestratorTitle": "Responde no Telegram e consulta a equipe",
+  "status.messaging.whatsappGroupFailed": "Não consegui concluir sua solicitação.",
   "status.messaging.whatsappNoAgent":
     "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do WhatsApp no MyBot.",
   "status.messaging.whatsappApprovalMenu": "Responda 1 para aprovar ou 2 para recusar.",

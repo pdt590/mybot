@@ -70,9 +70,10 @@ export const messages = {
   "mobile.browser.help.zoom.body": "雙指捏合可縮放。放大後，兩根手指用於平移，而不是捲動。",
   "mobile.browser.help.pages": "頁面和分頁",
   "mobile.browser.help.navigate.title": "後退和前進",
-  "mobile.browser.help.navigate.body": "輕點底部欄中的箭頭。「重新載入頁面」在 ··· 選單中。",
+  "mobile.browser.help.navigate.body":
+    "手機橫屏時，輕點向上箭頭即可顯示導航按鈕和剪貼簿。輕點底部欄中的箭頭。「重新載入頁面」在 ··· 選單中。",
   "mobile.browser.help.tabs.title": "分頁管理",
-  "mobile.browser.help.tabs.body": "輕點底部欄中的分頁按鈕，即可切換分頁、開啟新分頁或關閉目前分頁。",
+  "mobile.browser.help.tabs.body": "輕點底部欄中的分頁數量，即可編輯地址、切換分頁、開啟新分頁或關閉分頁。",
   "mobile.browser.help.typing": "輸入和剪貼簿",
   "mobile.browser.help.type.title": "輸入文字",
   "mobile.browser.help.type.body": "輕點底部欄中的鍵盤按鈕。",

@@ -150,4 +150,20 @@ export const messages = {
   "mcp.signIn.relaySend": "שליחה",
   "mcp.panel.callbackUrlRelayed":
     "דף ההתחברות נפתח בדפדפן שלך, ו-MyBot במחשב שלך שולח את ההתחברות ל-{host}. יש להוסיף את ה-URL המדויק הזה ל-URL של ההפניה המותרים באפליקציה.",
+  "mcp.installLink.title": "הוספת שרת MCP מקישור",
+  "mcp.installLink.refusedTitle": "MyBot לא יכול להשתמש בקישור ה-MCP הזה",
+  "mcp.installLink.description":
+    "אפליקציה מחוץ ל-MyBot שלחה את הקישור הזה. MyBot ממלא את הטופס. שום דבר לא נשמר עד שתבדוק את הערכים ותבחר שמירה.",
+  "mcp.installLink.noServer": "אין לך אפשרות להוסיף שרתי MCP בשרתי ה-MyBot שלך. בקש גישה ממנהל השרת.",
+  "mcp.installLink.server": "השרת שאליו להוסיף",
+  "mcp.installLink.noticeTitle": "הערכים האלה הגיעו מקישור",
+  "mcp.installLink.notice":
+    "אפליקציה מחוץ ל-MyBot שלחה את השם והכתובת האלה. בדוק אותם לפני השמירה. הוסף רק שרתים שאתה סומך עליהם.",
+  "mcp.installLink.refused.config": "הקישור פגום או חלקי.",
+  "mcp.installLink.refused.name": "השם בקישור חסר, ארוך מדי או ש-MyBot כבר משתמש בו.",
+  "mcp.installLink.refused.stdio": "הקישור מבקש מ-MyBot להריץ פקודה. מקישור MyBot מוסיף רק שרתי MCP מסוג HTTP.",
+  "mcp.installLink.refused.transport": "השרת משתמש ב-SSE. MyBot מתחבר רק לשרתי MCP מסוג Streamable HTTP.",
+  "mcp.installLink.refused.credentials":
+    "הקישור מכיל כותרות או משתני סביבה. MyBot לא מקבל מפתחות מקישור. השרת חייב להשתמש בכניסה.",
+  "mcp.installLink.refused.url": "כתובת השרת בקישור אינה כתובת http או https תקינה.",
 } as const satisfies PartialTranslation<typeof source>;

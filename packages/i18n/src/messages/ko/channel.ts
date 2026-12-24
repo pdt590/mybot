@@ -3,6 +3,8 @@ import type { messages as source } from "../en/channel";
 
 export const messages = {
   "channel.retry.backupModel": "예비 모델",
+  "channel.parallel.label": "동시 작업 에이전트",
+  "channel.parallel.default": "{count}(기본값)",
   "channel.retry.when": "에이전트가 응답하지 않을 때",
   "channel.retry.wait": "직접 재개할 때까지 대기",
   "channel.retry.backup": "재시도 후 예비 모델 사용",
@@ -46,6 +48,11 @@ export const messages = {
   "channel.conversation.waitLimitReset": "대기 중 - {name}이(가) {reset}까지 사용 한도에 도달했어요",
   "channel.conversation.askSomeoneElse": "다른 멤버에게 묻기",
   "channel.conversation.waitWork": "대기 중 - 지금 하는 작업이 끝나면 {name}이(가) 시작해요",
+  "channel.conversation.waitStart": "대기 중 - {name}이(가) 아직 시작하지 않았어요",
+  "channel.conversation.waitRestart": "대기 중 - 다시 시작되면 {name}이(가) 시작해요",
+  "channel.conversation.waitServerBusy":
+    "대기 중 - 이 컴퓨터가 스레드를 하나 더 실행할 수 있으면 {name}이(가) 시작해요",
+  "channel.conversation.waitOneTurn": "대기 중 - {name}의 제공자는 한 번에 한 턴씩 실행해요",
   "channel.conversation.waitingCount": { other: "{count}명 대기 중" },
   "channel.conversation.waitReasonHere": "다른 작업을 먼저 끝내요",
   "channel.conversation.waitReasonElsewhere": "{channel}에서 작업 중이에요",
@@ -54,6 +61,10 @@ export const messages = {
   "channel.conversation.waitReasonFolder": "{holder}이(가) 폴더 {folder}을(를) 먼저 사용해요",
   "channel.conversation.waitReasonBrowser": "{holder}이(가) 브라우저를 먼저 사용해요",
   "channel.conversation.waitReasonWork": "지금 하는 작업이 끝나면 시작해요",
+  "channel.conversation.waitReasonStart": "아직 시작하지 않았어요",
+  "channel.conversation.waitReasonRestart": "다시 시작되면 시작해요",
+  "channel.conversation.waitReasonServerBusy": "스레드를 하나 더 실행할 수 있으면 시작해요",
+  "channel.conversation.waitReasonOneTurn": "제공자가 한 번에 한 턴씩 실행해요",
   "channel.conversation.waitReasonLimit": "사용 한도에 도달했어요",
   "channel.conversation.waitReasonLimitReset": "{reset}까지 사용 한도에 도달했어요",
   "channel.conversation.workingNow": "작업 중: {names}",

@@ -136,8 +136,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "המארח הזה לא תומך במיומנויות. יש לעדכן את MyBot במארח.",
   "mobile.agent.info.noSkills": "אין מיומנויות עדיין.",
   "mobile.agent.info.skillsManaged": "המיומנויות של הסוכן הזה מנוהלות במארח.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "אפשר ללחוץ על + כדי ליצור מיומנות עם הסוכן הזה. מיומנויות מהחנות מוסיפים ב-MyBot במחשב או באפליקציית האינטרנט.",
   "mobile.agent.info.filesUnsupported": "המארח הזה לא תומך בניהול קבצים. יש לעדכן את MyBot במארח.",
   "mobile.agent.info.memoryGone": "הזיכרון הזה כבר לא זמין.",
   "mobile.agent.info.routineGone": "השגרה הזאת כבר לא זמינה.",
@@ -460,7 +458,8 @@ export const messages = {
   "mobile.agent.newChat.failedBody": "המארח לא הצליח להתחיל צ'אט חדש.",
   "mobile.agent.newChat.unsupported": "המארח הזה לא יכול להתחיל צ'אט חדש מהתקן מרוחק.",
   "mobile.agent.agentNewChat.title": "הסוכן מתחיל צ'אטים חדשים",
-  "mobile.agent.agentNewChat.footer": "מאפשר לסוכן להתחיל צ'אט חדש כשהצ'אט שלו ארוך. הוא שומר הערות קודם.",
+  "mobile.agent.agentNewChat.footer":
+    "מאפשר לסוכן להתחיל צ'אט חדש כשהצ'אט שלו ארוך. הוא שומר הערות קודם. גם סוכנים אחרים יכולים להתחיל לו צ'אט חדש.",
   "mobile.agent.tables.title": "טבלאות",
   "mobile.agent.tables.loading": "טוען טבלאות…",
   "mobile.agent.tables.failed": "לא ניתן לטעון את הטבלאות.",
@@ -791,4 +790,8 @@ export const messages = {
   "mobile.agent.record.changeFailedTitle": "לא ניתן לשנות את השגרה",
   "mobile.agent.record.resultDestination.saveFailedTitle": "לא ניתן לשנות לאן התשובות נשלחות",
   "mobile.agent.edit.offlineBody": "אפשר לבצע שינויים כשהשרת יתחבר. העריכות שלך נשמרות עד לסגירת החלונית הזו.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "אפשר ללחוץ על + כדי ליצור מיומנות עם הסוכן הזה. מיומנויות מהחנות מוסיפים ב-MyBot במחשב או באפליקציית האינטרנט.",
+  "mobile.agent.trigger.interval": "מרווח זמן",
+  "mobile.agent.trigger.intervalDescription": "במרווח זמן קבוע",
 } as const satisfies PartialTranslation<typeof source>;

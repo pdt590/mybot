@@ -7,6 +7,7 @@ import {
   type ConversationTurnTrace,
   isConversationTurnTrace,
   NO_ANSWER_NOTICE_ITEM_TYPE,
+  routineReportMessageId,
   TURN_FAILURE_NOTICE_ITEM_TYPE,
 } from "@openbot/contracts/ipc";
 import { ORDER_KEY_COLUMNS, ORDER_KEY_DESC } from "./conversation-queries";
@@ -21,6 +22,13 @@ import {
   requiredStringColumn,
 } from "./database-rows";
 
+const RESET_MEMO_THREADS = 4096;
+
+interface ThreadReset {
+  readonly sequence: number;
+  readonly messageId: string | null;
+}
+
 export interface AgentHistorySelection {
   before?: string;
   messageId?: string;
@@ -29,6 +37,7 @@ export interface AgentHistorySelection {
   notices?: boolean;
   acrossResets?: boolean;
   activeUserMessages?: boolean;
+  excludeRoutineReports?: boolean;
   limit: number;
 }
 
@@ -40,15 +49,15 @@ export class HistoryReferenceUnavailable extends Error {
 
 export class AgentHistoryQueries {
   readonly #core: DatabaseCore;
-  readonly #lastReset = new WeakMap<DatabaseSync, { threadId: string; sequence: number; messageId: string | null }>();
+  readonly #lastResets = new WeakMap<DatabaseSync, Map<string, ThreadReset>>();
 
   constructor(core: DatabaseCore) {
     this.#core = core;
   }
 
   #resetMessageId(threadId: string, sequence: number | null): string | null {
-    const previous = this.#lastReset.get(this.#core.connection);
-    if (previous?.threadId === threadId && sequence === previous.sequence) return previous.messageId;
+    const previous = this.#lastResets.get(this.#core.connection)?.get(threadId);
+    if (previous && sequence === previous.sequence) return previous.messageId;
     const reset = databaseRow(
       this.#core
         .statement(
@@ -60,9 +69,16 @@ export class AgentHistoryQueries {
         .get(threadId, CONTEXT_RESET_ITEM_TYPE),
     );
     const resetMessageId = reset ? requiredStringColumn(reset, "message_id") : null;
-    if (sequence !== null)
-      this.#lastReset.set(this.#core.connection, { threadId, sequence, messageId: resetMessageId });
+    if (sequence !== null) this.#rememberReset(threadId, { sequence, messageId: resetMessageId });
     return resetMessageId;
+  }
+
+  #rememberReset(threadId: string, reset: ThreadReset): void {
+    const connection = this.#core.connection;
+    const resets = this.#lastResets.get(connection) ?? new Map<string, ThreadReset>();
+    if (resets.size >= RESET_MEMO_THREADS) resets.clear();
+    resets.set(threadId, reset);
+    this.#lastResets.set(connection, resets);
   }
 
   read(agentId: string, threadId: string, selection: AgentHistorySelection) {
@@ -121,6 +137,7 @@ export class AgentHistoryQueries {
           OR (? AND author = 'user' AND json_extract(message_json, '$.source') = 'user'
             AND json_extract(message_json, '$.delivery.status') IN ('starting', 'running')))
         AND (? IS NULL OR author = ?)
+        ${selection.excludeRoutineReports ? `AND message_id NOT GLOB '${routineReportMessageId("*")}'` : ""}
         ${messageId ? "AND message_id = ?" : ""}
         ${before ? `AND (${ORDER_KEY_COLUMNS}) < (SELECT ${ORDER_KEY_COLUMNS} FROM allowed WHERE message_id = ?)` : ""}
       ORDER BY ${ORDER_KEY_DESC} LIMIT ?`)

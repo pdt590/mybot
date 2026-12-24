@@ -61,6 +61,7 @@ export const messages = {
     "MyBot kon deze groep niet verbinden. Mogelijke oorzaken: de link is verlopen, de MyBot-server heeft het maximale aantal chats, of een ander MyBot-account is verbonden met deze groep. Ga in MyBot naar Marktplaats → Apps → Telegram en kies opnieuw 'Toevoegen aan een groep'.",
   "status.messaging.telegramOrchestratorName": "Telegram-orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Antwoordt in Telegram en vraagt het team",
+  "status.messaging.whatsappGroupFailed": "Ik kon je verzoek niet voltooien.",
   "status.messaging.whatsappNoAgent":
     "Er kan hier nog geen agent antwoorden. Voeg de WhatsApp-orchestrator toe in MyBot.",
   "status.messaging.whatsappApprovalMenu": "Antwoord 1 om goed te keuren of 2 om te weigeren.",

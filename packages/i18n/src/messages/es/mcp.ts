@@ -160,4 +160,22 @@ export const messages = {
   "mcp.signIn.relaySend": "Enviar",
   "mcp.panel.callbackUrlRelayed":
     "La página de inicio de sesión se abre en tu navegador y MyBot en tu equipo envía el inicio de sesión a {host}. Añade exactamente esta URL a las URL de redirección permitidas de la app.",
+  "mcp.installLink.title": "Añadir un servidor MCP desde un enlace",
+  "mcp.installLink.refusedTitle": "MyBot no puede usar este enlace MCP",
+  "mcp.installLink.description":
+    "Una app ajena a MyBot envió este enlace. MyBot rellena el formulario. No guarda nada hasta que revises los valores y selecciones Guardar.",
+  "mcp.installLink.noServer":
+    "No puedes añadir servidores MCP en tus servidores de MyBot. Pide acceso a un administrador del servidor.",
+  "mcp.installLink.server": "Servidor al que se añade",
+  "mcp.installLink.noticeTitle": "Estos valores vienen de un enlace",
+  "mcp.installLink.notice":
+    "Una app ajena a MyBot envió este nombre y esta dirección. Revísalos antes de guardar. Añade solo servidores en los que confíes.",
+  "mcp.installLink.refused.config": "El enlace está dañado o incompleto.",
+  "mcp.installLink.refused.name": "Falta el nombre del enlace, es demasiado largo u MyBot ya lo usa.",
+  "mcp.installLink.refused.stdio":
+    "El enlace pide a MyBot que ejecute un comando. MyBot solo añade servidores MCP HTTP desde un enlace.",
+  "mcp.installLink.refused.transport": "El servidor usa SSE. MyBot solo se conecta a servidores MCP Streamable HTTP.",
+  "mcp.installLink.refused.credentials":
+    "El enlace contiene encabezados o variables de entorno. MyBot no acepta claves desde un enlace. El servidor debe usar inicio de sesión.",
+  "mcp.installLink.refused.url": "La dirección del servidor en el enlace no es una dirección http o https válida.",
 } as const satisfies PartialTranslation<typeof source>;

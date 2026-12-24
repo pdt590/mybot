@@ -140,8 +140,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "Dieser Host unterstützt keine Fähigkeiten. Aktualisiere MyBot auf dem Host.",
   "mobile.agent.info.noSkills": "Noch keine Fähigkeiten.",
   "mobile.agent.info.skillsManaged": "Die Fähigkeiten dieses Agenten werden auf dem Host verwaltet.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "Verwende +, um mit diesem Agenten eine Fähigkeit zu erstellen. Füge Fähigkeiten aus dem Marketplace in MyBot auf einem Computer oder in der Web-App hinzu.",
   "mobile.agent.info.filesUnsupported":
     "Dieser Host unterstützt keine Dateiverwaltung. Aktualisiere MyBot auf dem Host.",
   "mobile.agent.info.memoryGone": "Diese Erinnerung ist nicht mehr verfügbar.",
@@ -477,7 +475,7 @@ export const messages = {
   "mobile.agent.newChat.unsupported": "Dieser Host kann keinen neuen Chat von einem Remote-Gerät aus starten.",
   "mobile.agent.agentNewChat.title": "Agent startet neue Chats",
   "mobile.agent.agentNewChat.footer":
-    "Der Agent darf einen neuen Chat starten, wenn sein Chat lang wird. Er speichert vorher Notizen.",
+    "Der Agent darf einen neuen Chat starten, wenn sein Chat lang wird. Er speichert vorher Notizen. Andere Agenten können auch einen für ihn starten.",
   "mobile.agent.tables.title": "Tabellen",
   "mobile.agent.tables.loading": "Tabellen werden geladen…",
   "mobile.agent.tables.failed": "Die Tabellen konnten nicht geladen werden.",
@@ -804,4 +802,8 @@ export const messages = {
   "mobile.agent.record.resultDestination.saveFailedTitle": "Das Ziel der Antworten konnte nicht geändert werden",
   "mobile.agent.edit.offlineBody":
     "Du kannst Änderungen vornehmen, sobald der Server verbunden ist. Deine Änderungen bleiben, bis du dieses Fenster schließt.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "Verwende +, um mit diesem Agenten eine Fähigkeit zu erstellen. Füge Fähigkeiten aus dem Marketplace in MyBot auf einem Computer oder in der Web-App hinzu.",
+  "mobile.agent.trigger.interval": "Intervall",
+  "mobile.agent.trigger.intervalDescription": "In festem Zeitabstand",
 } as const satisfies PartialTranslation<typeof source>;

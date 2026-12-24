@@ -142,8 +142,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "此主机不支持技能。请在主机上更新 MyBot。",
   "mobile.agent.info.noSkills": "暂无技能。",
   "mobile.agent.info.skillsManaged": "此智能体的技能在主机上管理。",
-  "mobile.agent.info.skillsAddOnComputer":
-    "点 + 可与此智能体一起创建技能。市场中的技能请在电脑上的 MyBot 或网页应用中添加。",
   "mobile.agent.info.filesUnsupported": "此主机不支持文件管理。请在主机上更新 MyBot。",
   "mobile.agent.info.memoryGone": "此记忆已不可用。",
   "mobile.agent.info.routineGone": "此自动化任务已不可用。",
@@ -457,7 +455,8 @@ export const messages = {
   "mobile.agent.newChat.failedBody": "主机无法开始新聊天。",
   "mobile.agent.newChat.unsupported": "此主机无法通过远程设备开始新聊天。",
   "mobile.agent.agentNewChat.title": "助手自行开始新对话",
-  "mobile.agent.agentNewChat.footer": "对话变长时，让助手自行开始新对话。它会先保存笔记。",
+  "mobile.agent.agentNewChat.footer":
+    "对话变长时，让助手自行开始新对话。它会先保存笔记。其他助手也可以为它开启新对话。",
   "mobile.agent.tables.title": "数据表",
   "mobile.agent.tables.loading": "数据表加载中…",
   "mobile.agent.tables.failed": "数据表加载失败。",
@@ -761,4 +760,8 @@ export const messages = {
   "mobile.agent.record.changeFailedTitle": "无法更改自动化任务",
   "mobile.agent.record.resultDestination.saveFailedTitle": "无法更改回答的发送位置",
   "mobile.agent.edit.offlineBody": "服务器连接后即可更改。你的修改会保留到你关闭此页面为止。",
+  "mobile.agent.info.skillsAddOnComputer":
+    "点 + 可与此智能体一起创建技能。市场中的技能请在电脑上的 MyBot 或网页应用中添加。",
+  "mobile.agent.trigger.interval": "固定间隔",
+  "mobile.agent.trigger.intervalDescription": "按固定时间间隔",
 } as const satisfies PartialTranslation<typeof source>;

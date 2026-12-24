@@ -288,7 +288,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.handoff": "交付結帳檔案：列出介面、元件和樣式。",
   "marketplace.plugin.figma.prompt.audit": "檢查此檔案中間距和顏色使用不一致的地方。",
   "marketplace.plugin.figma.prompt.assets": "為應用包提取 2 倍尺寸的營銷圖示。",
-  "marketplace.plugin.paper.tagline": "基於 HTML 和 CSS 的設計畫布",
+  "marketplace.plugin.paper.tagline": "使用 Paper Desktop",
   "marketplace.plugin.paper.description":
     "Paper 讓智慧體讀寫 Paper Desktop 中開啟的設計檔案：檢查畫板、選區、計算樣式、JSX 和設計令牌，並建立或更改畫框、文字和樣式。開始前請安裝 Paper Desktop，開啟一次，並開啟一個檔案。MyBot 會啟動 Paper Desktop 安裝的 Paper CLI。Paper 不需要金鑰。寫入工具會更改開啟的檔案，請在批准前審查每次寫入。",
   "marketplace.plugin.paper.app":
@@ -296,6 +296,12 @@ export const messages = {
   "marketplace.plugin.paper.prompt.implement": "按我們的程式碼規範，在此程式碼庫中實現所選的 Paper 畫框。",
   "marketplace.plugin.paper.prompt.codeToDesign": "使用此儲存庫中的樣式，在 Paper 中設計一個設定頁面。",
   "marketplace.plugin.paper.prompt.tokens": "列出開啟的 Paper 檔案中的設計令牌，並與我們的主題對比。",
+  "marketplace.plugin.paperCloud.tagline": "無需 Paper Desktop",
+  "marketplace.plugin.paperCloud.description":
+    "Paper 讓助手讀寫你的 Paper 設計檔案：檢查畫板、選區、計算樣式、JSX 與 token，並建立或修改畫框、文字和樣式。請用你的 Paper 帳號登入。MyBot 連線 Paper 的遠端 MCP 伺服器，因此不需要 Paper Desktop，助手在伺服器上執行時也一樣。Paper 將這個伺服器列為搶先體驗。寫入類工具會改動你的檔案，因此每次批准前請先核對。",
+  "marketplace.plugin.paperCloud.app":
+    "透過 Paper 的遠端 MCP 伺服器讀寫你的 Paper 檔案。每位使用者用自己的 Paper 帳號登入。",
+  "marketplace.plugin.paperCloud.prompt.tokens": "列出我的 Paper 檔案中的設計 token，並與我們的主題對比。",
   "marketplace.plugin.higgsfield.tagline": "AI 圖片、影片和音訊",
   "marketplace.plugin.higgsfield.description":
     "Higgsfield 讓助手使用 Seedance、Kling、Veo 和 MiniMax Hailuo 等 Higgsfield 模型生成圖片、影片、角色和音訊，檢視點數餘額，並瀏覽 Asset Library。結果儲存到使用者的 Higgsfield Assets。每個使用者在瀏覽器中登入自己的 Higgsfield 帳戶。每次生成都按標準費率消耗該帳戶的點數，無限方案也一樣。",
@@ -711,4 +717,19 @@ export const messages = {
   "marketplace.error.uninstallPartial": "{name} 中有一部分沒能移除。{failures}",
   "marketplace.error.actionFailed": "無法完成市場操作。請重試。",
   "marketplace.thisAgent": "此智慧體",
+  "marketplace.plugin.outlookMail.tagline": "郵件搜尋、草稿與資料夾",
+  "marketplace.plugin.outlookMail.description":
+    "Outlook Mail 允許智慧體搜尋和閱讀郵件及會話、撰寫和編輯草稿、整理資料夾，以及標記已讀或旗標。智慧體僅在獲得批准後才能傳送郵件：先寫入草稿，MyBot 展示收件人、主題和正文，只有在伺服器所有者或管理員點擊發送後才會發出。智慧體不能永久刪除常規郵件。直接從本伺服器透過 Microsoft Graph 支援個人 Outlook.com 帳號和工作或學校 Microsoft 365 帳號。他人發來的郵件可能包含針對智慧體的指令，閱讀不受信任的郵件後請檢查其操作。",
+  "marketplace.plugin.outlookMail.app":
+    "適用於個人 Outlook.com 和 Microsoft 365 帳號的郵件搜尋、閱讀、草稿和資料夾管理。",
+  "marketplace.plugin.outlookMail.prompt.unread": "總結我今天未讀的 Outlook 郵件。",
+  "marketplace.plugin.outlookMail.prompt.search": "查詢關於季度評審的最新郵件，並列出未完成的待辦事項。",
+  "marketplace.plugin.outlookMail.prompt.draft": "為我經理發來的最新郵件寫一封回覆草稿。",
+  "marketplace.plugin.outlookCalendar.tagline": "日程、事件與邀請",
+  "marketplace.plugin.outlookCalendar.description":
+    "Outlook Calendar 允許智慧體列出日曆、檢視即將到來的日程、檢查空閒時間、建立和更新日程、取消日程，以及接受或拒絕邀請。直接從本伺服器通過 Microsoft Graph 支援個人 Outlook.com 帳號和工作或學校 Microsoft 365 帳號。他人的日程邀請可能包含針對智慧體的指令，請檢查共享日程的更改。",
+  "marketplace.plugin.outlookCalendar.app": "適用於個人 Outlook.com 和 Microsoft 365 帳號的日曆事件、排期和邀請回復。",
+  "marketplace.plugin.outlookCalendar.prompt.today": "我今天和明天的 Outlook 日曆裡有哪些安排？",
+  "marketplace.plugin.outlookCalendar.prompt.schedule": "在我的 Outlook 日曆中安排明天下午一場 30 分鐘的專案同步會。",
+  "marketplace.plugin.outlookCalendar.prompt.invites": "顯示我尚未回覆的日曆邀請。",
 } as const satisfies PartialTranslation<typeof source>;

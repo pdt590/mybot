@@ -15,6 +15,7 @@ export const messages = {
     "macOS가 MyBot을 교체하려면 관리자 암호를 요구해서 MyBot이 업데이트를 스스로 설치하지 못했어요. 이 컴퓨터에서 다시 시작을 클릭한 다음 암호를 입력해 주세요.",
   "error.update.downloadFailed": "업데이트를 다운로드할 수 없었어요. 다시 시도해 주세요.",
   "error.update.signatureNotConfirmed": "MyBot이 업데이트를 확인할 수 없었어요. 다시 시도해 주세요.",
+  "error.update.macSignatureRejected": "macOS에서 업데이트 서명을 확인할 수 없습니다.",
   "error.update.checkFailed": "업데이트를 확인할 수 없었어요. 다시 시도해 주세요.",
   "error.update.checkStalled": "업데이트 확인이 응답하지 않아요. 다시 시도해 주세요.",
   "error.update.checkOffline": "업데이트 서비스에 연결할 수 없어요. 인터넷 연결을 확인한 후 다시 시도해 주세요.",

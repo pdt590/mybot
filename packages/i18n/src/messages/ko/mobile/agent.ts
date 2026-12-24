@@ -137,8 +137,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "이 호스트는 스킬을 지원하지 않아요. 호스트의 MyBot을 업데이트해 주세요.",
   "mobile.agent.info.noSkills": "아직 스킬이 없어요.",
   "mobile.agent.info.skillsManaged": "이 에이전트의 스킬은 호스트에서 관리해요.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "+를 눌러 이 에이전트와 함께 스킬을 만들 수 있어요. 마켓플레이스 스킬은 컴퓨터의 MyBot 또는 웹 앱에서 추가해 주세요.",
   "mobile.agent.info.filesUnsupported": "이 호스트는 파일 관리를 지원하지 않아요. 호스트의 MyBot을 업데이트해 주세요.",
   "mobile.agent.info.memoryGone": "이 메모리는 더 이상 사용할 수 없어요.",
   "mobile.agent.info.routineGone": "이 루틴은 더 이상 사용할 수 없어요.",
@@ -462,7 +460,8 @@ export const messages = {
   "mobile.agent.newChat.failedBody": "호스트가 새 채팅을 시작하지 못했어요.",
   "mobile.agent.newChat.unsupported": "이 호스트는 원격 기기에서 새 채팅을 시작할 수 없어요.",
   "mobile.agent.agentNewChat.title": "에이전트가 새 채팅 시작",
-  "mobile.agent.agentNewChat.footer": "채팅이 길어지면 에이전트가 새 채팅을 시작하도록 허용해요. 먼저 메모를 저장해요.",
+  "mobile.agent.agentNewChat.footer":
+    "채팅이 길어지면 에이전트가 새 채팅을 시작하도록 허용해요. 먼저 메모를 저장해요. 다른 에이전트도 이 에이전트의 새 채팅을 시작할 수 있어요.",
   "mobile.agent.tables.title": "테이블",
   "mobile.agent.tables.loading": "테이블 불러오는 중…",
   "mobile.agent.tables.failed": "테이블을 불러올 수 없어요.",
@@ -769,4 +768,8 @@ export const messages = {
   "mobile.agent.record.changeFailedTitle": "루틴을 변경할 수 없어요",
   "mobile.agent.record.resultDestination.saveFailedTitle": "답변 보낼 곳을 변경할 수 없어요",
   "mobile.agent.edit.offlineBody": "서버가 연결되면 변경할 수 있어요. 수정한 내용은 이 시트를 닫을 때까지 유지돼요.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "+를 눌러 이 에이전트와 함께 스킬을 만들 수 있어요. 마켓플레이스 스킬은 컴퓨터의 MyBot 또는 웹 앱에서 추가해 주세요.",
+  "mobile.agent.trigger.interval": "일정 간격",
+  "mobile.agent.trigger.intervalDescription": "정해진 간격으로",
 } as const satisfies PartialTranslation<typeof source>;

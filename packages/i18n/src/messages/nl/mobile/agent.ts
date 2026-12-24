@@ -140,8 +140,6 @@ export const messages = {
   "mobile.agent.info.skillsUnsupported": "Deze host ondersteunt geen vaardigheden. Werk MyBot bij op de host.",
   "mobile.agent.info.noSkills": "Nog geen vaardigheden.",
   "mobile.agent.info.skillsManaged": "Vaardigheden voor deze agent worden op de host beheerd.",
-  "mobile.agent.info.skillsAddOnComputer":
-    "Gebruik + om met deze agent een vaardigheid te maken. Voeg vaardigheden uit de marktplaats toe in MyBot op een computer of in de web-app.",
   "mobile.agent.info.filesUnsupported": "Deze host ondersteunt geen bestandsbeheer. Werk MyBot bij op de host.",
   "mobile.agent.info.memoryGone": "Deze herinnering is niet meer beschikbaar.",
   "mobile.agent.info.routineGone": "Deze routine is niet meer beschikbaar.",
@@ -470,7 +468,7 @@ export const messages = {
   "mobile.agent.newChat.unsupported": "Deze host kan geen nieuwe chat starten vanaf een extern apparaat.",
   "mobile.agent.agentNewChat.title": "Agent start nieuwe chats",
   "mobile.agent.agentNewChat.footer":
-    "Laat de agent een nieuwe chat starten als de chat lang wordt. Hij slaat eerst notities op.",
+    "Laat de agent een nieuwe chat starten als de chat lang wordt. Hij slaat eerst notities op. Andere agents kunnen er ook een voor hem starten.",
   "mobile.agent.tables.title": "Tabellen",
   "mobile.agent.tables.loading": "Tabellen laden…",
   "mobile.agent.tables.failed": "Kan tabellen niet laden.",
@@ -799,4 +797,8 @@ export const messages = {
   "mobile.agent.record.resultDestination.saveFailedTitle": "Kan niet wijzigen waar antwoorden heen gaan",
   "mobile.agent.edit.offlineBody":
     "Je kunt wijzigingen maken zodra de server verbonden is. Je wijzigingen blijven tot je dit venster sluit.",
+  "mobile.agent.info.skillsAddOnComputer":
+    "Gebruik + om met deze agent een vaardigheid te maken. Voeg vaardigheden uit de marktplaats toe in MyBot op een computer of in de web-app.",
+  "mobile.agent.trigger.interval": "Interval",
+  "mobile.agent.trigger.intervalDescription": "Met een vaste tussentijd",
 } as const satisfies PartialTranslation<typeof source>;

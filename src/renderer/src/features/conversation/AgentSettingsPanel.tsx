@@ -59,7 +59,7 @@ import { type AgentFilesOptions, AgentFilesSettings } from "../files/AgentFilesS
 import { filesPort } from "../files/files-port";
 import { createStorageUsage } from "../files/storage-usage";
 import { AgentMemoriesSettings } from "./AgentMemoriesSettings";
-import { AgentRoutinesSettings, type DetailLeaveGuard, type RoutineSelectionRequest } from "./AgentRoutinesSettings";
+import { AgentRoutinesSettings, type DetailLeaveGuard } from "./AgentRoutinesSettings";
 import { AgentSkillsModal, type AgentSkillsMode, type SkillDetail } from "./AgentSkillsModal";
 // MyBot: the agent's own Telegram bot.
 import { AgentTelegramBotView, telegramBotPort } from "./AgentTelegramBotView";
@@ -69,6 +69,7 @@ import { agentCheckInOn, setAgentCheckIn } from "./agent-check-in";
 import { createAgentEmailSend, desktopAgentEmailSendCalls } from "./agent-email-send";
 import { conversationPort, type SharedTableCalls } from "./conversation-port";
 import type { AgentEmailSendCalls, AgentNotificationLevelCalls, ConversationRuntime } from "./conversation-runtime";
+import type { RoutineSelectionRequest } from "./conversation-types";
 import { type AgentMemoriesApi, agentMemoriesPort, type MemoriesPort } from "./memories-port";
 import { desktopMemorySourceApi, memorySourcePort } from "./memory-source-port";
 import type { EventRoutinesApi } from "./routine-webhooks-api";
@@ -101,6 +102,7 @@ interface AgentSettingsPanelProps
   sessionSettingsEditable?: boolean;
   emailSendEditable?: boolean;
   memorySourceEditable?: boolean;
+  memorySourceSelfHosted?: boolean;
   serverName?: string | undefined;
   memoryLimit?: number | undefined;
   adminCalls?: ConversationRuntime["admin"] | undefined;
@@ -127,11 +129,14 @@ interface AgentSettingsPanelProps
   eventRoutines?: EventRoutinesApi | undefined;
   routines?: AgentRoutinesApi | undefined;
   routineRunPlace?: boolean | undefined;
+  routineCards?: boolean | undefined;
   routinesOnce?: boolean | undefined;
   routineCheckScripts?: boolean | undefined;
+  routineEndTimes?: boolean | undefined;
   routineRunCommand?: ((input: TestRoutineInput) => Promise<string>) | undefined;
   routineResultsServerId?: string | RoutineResultsCalls | undefined;
   memoriesApi?: AgentMemoriesApi | undefined;
+  memoryArchive?: boolean | undefined;
   onCreateSkill?: (() => void) | undefined;
   onTrySkill?: ((skill: SkillDetail) => void) | undefined;
   previewWorkspaceFile?: ((path: string) => Promise<FilePreview>) | undefined;
@@ -205,7 +210,7 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
   const memorySource = createMemo((): AgentMemorySourceApi | undefined => {
     if (!props.memorySourceEditable) return undefined;
     if (props.remoteClient) return props.adminCalls?.memorySource;
-    return desktopMemorySourceApi(memorySourcePort(), props.skillsServerId);
+    return desktopMemorySourceApi(memorySourcePort(), props.skillsServerId, props.memorySourceSelfHosted === true);
   });
   const [panelWidth, setPanelWidth] = createSidePanelWidth();
   const [draft, setDraft] = createStore({
@@ -266,7 +271,13 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
     };
   };
   const memoriesPort = createMemo(() =>
-    agentMemoriesPort(props.agent.id, props.agent.name, props.memoryLimit ?? null, props.memoriesApi),
+    agentMemoriesPort(
+      props.agent.id,
+      props.agent.name,
+      props.memoryLimit ?? null,
+      props.memoriesApi,
+      props.memoryArchive === true,
+    ),
   );
   const memoriesShown = () => !props.remoteClient || props.memoriesApi !== undefined;
   const routinesShown = () => !props.remoteClient || props.routines !== undefined;
@@ -314,22 +325,23 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
     },
   );
   const legacyRoutinesPort = createMemo(() =>
-    agentRoutinesPort(
-      props.agent.id,
-      (
+    agentRoutinesPort(props.agent.id, {
+      runCommand: (
         props.localHost === true
           ? agentAutomationAllowed(props.agent, props.agentDefaults ?? DEFAULT_AGENT_DEFAULTS)
           : props.agent.allowAutomation === true
       )
         ? props.routineRunCommand
         : undefined,
-      props.localHost === true,
-      props.routines,
-      props.localHost === true || props.routineRunPlace === true,
-      props.routineResultsServerId,
-      props.localHost === true || props.routinesOnce === true,
-      props.localHost === true || props.routineCheckScripts === true,
-    ),
+      localHost: props.localHost,
+      api: props.routines,
+      runPlace: props.routineRunPlace,
+      resultsServerId: props.routineResultsServerId,
+      onceSchedule: props.routinesOnce,
+      checkScripts: props.routineCheckScripts,
+      endTimes: props.routineEndTimes,
+      routineCards: props.routineCards,
+    }),
   );
   const routinesPort = createMemo(() => {
     const eventApi = props.eventRoutines ?? props.adminCalls?.eventRoutines;
@@ -404,12 +416,11 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
   createEffect(
     () => ({
       agentId: currentAgentId(),
-      remoteClient: untrack(() => props.remoteClient === true),
       tablesVisible: untrack(() => props.tablesVisible !== false),
       memories: untrack(memoriesShown),
       routines: untrack(routinesShown),
     }),
-    ({ agentId, remoteClient, tablesVisible, memories, routines }) => {
+    ({ agentId, tablesVisible, memories, routines }) => {
       setDraft((state) => {
         state.tables.open = false;
         state.memories.open = false;
@@ -421,7 +432,7 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
         state.skills.open = false;
         state.skills.reopenAfterMarketplace = false;
       });
-      if (!remoteClient || tablesVisible) {
+      if (tablesVisible) {
         void tableCalls()
           .listTables()
           .catch(() => [])

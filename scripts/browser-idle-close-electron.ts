@@ -1,22 +1,25 @@
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { redactText } from "@openbot/logging";
-import { app, BrowserWindow } from "electron";
+import { app, type BrowserWindow } from "electron";
 import { z } from "zod";
 import { BrowserHost } from "../src/backend/browser-host";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { DynamicToolCallParams, DynamicToolResult } from "../src/backend/protocol";
+import {
+  argument,
+  destroyFixture,
+  fixturePaths,
+  fixtureProgress,
+  hiddenFixtureWindow,
+  launchFixture,
+  listenOnLoopback,
+  writeFixtureReport,
+} from "./browser-electron-fixture";
 import { parseBrowserToolText } from "./browser-snapshot-text";
 
-const argument = (name: string) => {
-  const value = process.argv.find((item) => item.startsWith(`--${name}=`))?.slice(name.length + 3);
-  if (!value) throw new Error(`Missing ${name}.`);
-  return value;
-};
-const fixtureRoot = argument("fixture-root");
-const reportPath = argument("report-path");
+const { fixtureRoot, reportPath } = fixturePaths();
 const runId = argument("run-id");
 
 const CLOSE_MS = 1_500;
@@ -36,7 +39,7 @@ const LAUNCH_PAGE = `<!doctype html><meta charset="utf-8"><title>launcher</title
 
 const openedSchema = z.object({ tabId: z.string().min(1) });
 
-const cases: string[] = [];
+const { cases, phase, recordCases, currentPhase } = fixtureProgress(runId);
 const measurements: Record<string, number> = {};
 const server = createServer((request, response) => {
   response.setHeader("Content-Type", "text/html; charset=utf-8");
@@ -46,35 +49,17 @@ const server = createServer((request, response) => {
 let browser: BrowserHost | undefined;
 let window: BrowserWindow | undefined;
 let sequence = 0;
-let currentPhase = "entry";
 
-void main().catch((error) => {
-  process.stderr.write(`${redactText(String(error))}\n`);
-  app.exit(1);
-});
+void launchFixture(fixtureRoot, main);
 
 async function main(): Promise<void> {
-  app.setPath("userData", join(fixtureRoot, "profile"));
-  app.setPath("sessionData", join(fixtureRoot, "session"));
-  if (process.platform === "darwin") app.setActivationPolicy("accessory");
   phase("entry-start");
   try {
-    await new Promise<void>((resolve, reject) => {
-      server.once("error", reject);
-      server.listen(0, "127.0.0.1", resolve);
-    });
-    const address = server.address();
-    assert(address && typeof address === "object", "Fixture server address missing.");
-    const origin = `http://127.0.0.1:${address.port}`;
+    const fixturePort = await listenOnLoopback(server);
+    const origin = `http://127.0.0.1:${fixturePort}`;
     await app.whenReady();
     phase("electron-ready");
-    window = new BrowserWindow({
-      show: false,
-      width: 1024,
-      height: 768,
-      focusable: false,
-      webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
-    });
+    window = hiddenFixtureWindow();
     const statePath = join(fixtureRoot, "tabs.json");
     const running = new Set<string>([THREAD_ID]);
     const agentChat = () => ({ agentId: AGENT_ID, sideThread: null });
@@ -94,6 +79,7 @@ async function main(): Promise<void> {
     phase("idle-tab-closes");
     const personTab = await runCauseEffect(host.open(`${origin}/person`, THREAD_ID, AGENT_ID));
     const draftTab = await agentOpen(host, THREAD_ID, `${origin}/draft`);
+    const keptTab = await agentOpen(host, THREAD_ID, `${origin}/kept`, true);
     const typed = await call(host, THREAD_ID, "type", {
       tabId: draftTab,
       target: { kind: "css", selector: "#draft" },
@@ -113,6 +99,8 @@ async function main(): Promise<void> {
     recordCases("person-opened-tab-stays");
     assert(isOpen(host, draftTab), "A tab with typed text closed.");
     recordCases("tab-with-typed-text-stays");
+    assert(isOpen(host, keptTab), "A tab that the agent opened with keep closed.");
+    recordCases("kept-agent-tab-stays");
 
     phase("shown-tab-stays");
     running.add(THREAD_ID);
@@ -167,6 +155,9 @@ async function main(): Promise<void> {
     assert(isOpen(restored, personTab.id), "The tab that the person opened was not restored.");
     await stayOpen(restored, personTab.id, "A restored tab that the person opened closed.");
     recordCases("restored-person-tab-stays");
+    assert(isOpen(restored, keptTab), "The tab that the agent kept was not restored.");
+    await stayOpen(restored, keptTab, "A restored tab that the agent kept closed.");
+    recordCases("restored-kept-tab-stays");
     await runCauseEffect(restored.destroy());
     browser = undefined;
 
@@ -223,21 +214,23 @@ async function main(): Promise<void> {
       cases,
       measurements,
       scope:
-        "Owned hidden native process, temporary profile, and a loopback page. BrowserHost idle tab close with a short delay, the running chat check, tabs that the person opened, typed text, the shown tab, restore, and the tab limit. No provider calls.",
+        "Owned hidden native process, temporary profile, and a loopback page. BrowserHost idle tab close with a short delay, the running chat check, tabs that the person opened, tabs that the agent kept, typed text, the shown tab, restore, and the tab limit. No provider calls.",
     };
-    await mkdir(dirname(reportPath), { recursive: true });
-    await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+    await writeFixtureReport(reportPath, report);
   } catch (error) {
-    await mkdir(dirname(reportPath), { recursive: true });
-    await writeFile(
-      reportPath,
-      `${JSON.stringify({ status: "failed", runId, sourceSha: argument("source-sha"), phase: currentPhase, cases, measurements, reason: redactText(String(error)) }, null, 2)}\n`,
-    );
+    await writeFixtureReport(reportPath, {
+      status: "failed",
+      runId,
+      sourceSha: argument("source-sha"),
+      phase: currentPhase(),
+      cases,
+      measurements,
+      reason: redactText(String(error)),
+    });
     process.exitCode = 1;
   } finally {
     phase("native-cleanup");
-    if (browser) await runCauseEffect(browser.destroy());
-    if (window && !window.isDestroyed()) window.destroy();
+    await destroyFixture(browser, window);
     server.closeAllConnections();
     await new Promise<void>((resolve) => server.close(() => resolve()));
     app.exit(Number(process.exitCode ?? 0));
@@ -265,8 +258,8 @@ function call(
   return runCauseEffect(host.handleDynamicTool(params(threadId, tool, args)));
 }
 
-async function agentOpen(host: BrowserHost, threadId: string, url: string): Promise<string> {
-  const result = await call(host, threadId, "open", { url });
+async function agentOpen(host: BrowserHost, threadId: string, url: string, keep = false): Promise<string> {
+  const result = await call(host, threadId, "open", keep ? { url, keep } : { url });
   assert(result.success, `The agent could not open ${url}: ${text(result)}`);
   return openedSchema.parse(parseBrowserToolText(text(result))).tabId;
 }
@@ -318,16 +311,4 @@ function text(result: DynamicToolResult): string {
   const item = result.contentItems.find((content) => content.type === "inputText");
   assert(item?.type === "inputText", "Missing fixture tool text.");
   return item.text;
-}
-
-function phase(name: string): void {
-  currentPhase = name;
-  process.stdout.write(`${JSON.stringify({ runId, phase: name, status: "running" })}\n`);
-}
-
-function recordCases(...names: string[]): void {
-  for (const name of names) {
-    cases.push(name);
-    process.stdout.write(`${JSON.stringify({ runId, case: name, status: "passed" })}\n`);
-  }
 }

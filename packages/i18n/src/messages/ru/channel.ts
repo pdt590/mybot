@@ -3,6 +3,8 @@ import type { messages as source } from "../en/channel";
 
 export const messages = {
   "channel.retry.backupModel": "Резервная модель",
+  "channel.parallel.label": "Агентов одновременно",
+  "channel.parallel.default": "{count} (по умолчанию)",
   "channel.retry.when": "Агент не ответил",
   "channel.retry.wait": "Ждать меня",
   "channel.retry.backup": "Повторить, затем использовать запасную модель",
@@ -46,6 +48,11 @@ export const messages = {
   "channel.conversation.waitLimitReset": "Ожидание — {name} достиг лимита использования до {reset}",
   "channel.conversation.askSomeoneElse": "Спросить другого",
   "channel.conversation.waitWork": "Ожидание — {name} начнёт, когда закончит текущую работу",
+  "channel.conversation.waitStart": "Ожидание — {name}: работа ещё не началась",
+  "channel.conversation.waitRestart": "Ожидание — {name} начнёт после перезапуска",
+  "channel.conversation.waitServerBusy":
+    "Ожидание — {name} начнёт, когда этот компьютер сможет запустить ещё одну ветку",
+  "channel.conversation.waitOneTurn": "Ожидание — провайдер агента {name} выполняет один ход за раз",
   "channel.conversation.waitingCount": {
     one: "{count} ждёт",
     few: "{count} ждут",
@@ -59,6 +66,10 @@ export const messages = {
   "channel.conversation.waitReasonFolder": "Сначала папку {folder} использует {holder}",
   "channel.conversation.waitReasonBrowser": "Сначала браузер использует {holder}",
   "channel.conversation.waitReasonWork": "Начнёт, когда закончит текущую работу",
+  "channel.conversation.waitReasonStart": "Работа ещё не началась",
+  "channel.conversation.waitReasonRestart": "Начнёт после перезапуска",
+  "channel.conversation.waitReasonServerBusy": "Начнёт, когда компьютер сможет запустить ещё одну ветку",
+  "channel.conversation.waitReasonOneTurn": "Провайдер выполняет один ход за раз",
   "channel.conversation.waitReasonLimit": "Достиг лимита использования",
   "channel.conversation.waitReasonLimitReset": "Достиг лимита использования до {reset}",
   "channel.conversation.workingNow": "Сейчас работают: {names}",

@@ -158,7 +158,11 @@ export const messages = {
   "error.backend.memoryGone": "هذه الذكرى لم تعد موجودة.",
   "error.backend.routineGone": "هذه المهمة الدورية لم تعد موجودة.",
   "error.backend.routineCheckScriptInvalid": "يجب أن يكون نص الفحص اسم ملف في مجلد السكربتات الخاص بالوكيل.",
+  "error.backend.routineEndTimeInvalid": "يجب أن يكون وقت الانتهاء تاريخًا ووقتًا صالحين.",
+  "error.backend.routineEndTimePassed": "يجب أن يكون وقت الانتهاء في المستقبل.",
   "error.backend.routineRunGone": "تشغيل المهمة الدورية هذا لم يعد موجودًا.",
+  "error.backend.routineProviderFailures":
+    "فشلت طلبات المزوّد في آخر ثلاث عمليات تشغيل مجدولة للروتين «{name}». لا يزال الجدول نشطًا. تحقق من سجل التشغيل ونموذج الوكيل.",
   "error.backend.routineRunFailedNoReason":
     "توقف التشغيل بسبب خطأ، لكن لم يصل معه أي سبب. افتح التشغيل لترى ما فعله الوكيل.",
   "error.backend.turnNotStarted": "لم يبدأ المزوّد هذا الدور.",
@@ -173,6 +177,10 @@ export const messages = {
   "error.backend.agentMemoryLimit": "يمكن أن يكون للوكيل {limit} ذكريات كحد أقصى.",
   "error.backend.agentMemoryLimitReached":
     "لديك {saved} من {limit} ذكريات. لإفساح المجال، حدّث ذكرى واحدة بواسطة memoryId بالنص المدمج لذكريين مرتبطتين، ثم انسَ الأخرى، أو انسَ ذكرى لم تعد صحيحة. ثم حاول مرة أخرى.",
+  "error.backend.agentMemoryArchivesLeastUsed":
+    "لديك {saved} من {limit} ذكريات. عند حفظ هذه الذكرى، تنتقل الذكرى الأقل استخدامًا مؤخرًا إلى الأرشيف. تعثر search_memories أيضًا على الذكريات المؤرشفة وتستعيدها.",
+  "error.backend.agentMemoryArchiveFull":
+    "لدى هذا الوكيل {limit} ذكريات، ولا يمكن نقل أي منها إلى الأرشيف. احذف ذكرى أو أرشفها أولًا.",
   "error.backend.agentMemoryLimitExceeded":
     "لديك {saved} ذكريات، والحد هو {limit}. عيّن المستخدم الحد أقل من عدد الذكريات المحفوظة. لا تنسَ ذكريات لإفساح المجال. أخبر المستخدم أن هذه الذكرى لم تُحفظ.",
   "error.backend.channelHistoryArriving": "لا تزال رسالة مشتركة قيد الوصول. استأنف عند اكتمالها.",
@@ -244,6 +252,8 @@ export const messages = {
   "error.backend.interruptSharedWork":
     "يعمل دور هذا الوكيل على رسالتك وأيضًا على رسالة من المستخدم أو من وكيل آخر. المستخدم وحده يمكنه إيقافه، باستخدام إيقاف الوكيل في محادثة ذلك الوكيل.",
   "error.backend.interruptStarting": "لا يزال هذا الوكيل يبدأ دورًا. حاول مرة أخرى بعد بدء الدور.",
+  "error.backend.interruptStartingCancelled":
+    "أُلغيت طلباتك في قائمة الانتظار. لا يزال الدور قيد البدء. لإيقافه، حاول مرة أخرى بعد أن يبدأ.",
   "error.backend.interruptNoSession": "لا يمكن لـ MyBot مقاطعة هذا الوكيل لأن جلسة المزوّد غير متاحة.",
   "error.backend.memoryTextRequired": "يلزم نص الذكرى.",
   "error.backend.memoryTextTooLong": "نص الذكرى طويل جدًا.",
@@ -262,6 +272,8 @@ export const messages = {
   "error.backend.agentWaitOwnChatOnly":
     "افتح انتظارًا في دردشتك أو في سلسلة جانبية. لا يمكن لمحادثة قناة أو مراسلة أن تنتظر.",
   "error.backend.agentWaitNoteRequired": "اكتب ملاحظة قصيرة توضح سبب الانتظار.",
+  "error.backend.agentWaitUnknownFields":
+    "{fields}: ليس حقلًا في openbot.await_event. أدخل note فقط، وroutineId عند الحاجة. ينشئ MyBot قيمة waitId ويعيدها في النتيجة.",
   "error.backend.agentWaitRoutineGone": "ليس لدى هذا الوكيل مهمة دورية بهذا المعرّف.",
   "error.backend.agentWaitNoRoutine":
     "لا يوقظ الانتظار إلا تشغيل إحدى مهامك الدورية، وليس لديك أي مهمة دورية. أنشئ واحدة باستخدام openbot.create_routine، ثم افتح الانتظار.",
@@ -305,6 +317,8 @@ export const messages = {
   "error.backend.mcpSignInAppSecretMissing":
     "يحتاج خادم تسجيل الدخول إلى Client secret. أدخل Client secret في تطبيق تسجيل الدخول لهذا الخادم، ثم سجّل الدخول مرة أخرى.",
   "error.backend.mcpCommandNotFound": "لم يتم العثور على الأمر: {command}",
+  "error.backend.mcpPaperDesktopMissing":
+    "لم يعثر MyBot على Paper. ثبّت Paper Desktop على الكمبيوتر الذي يعمل عليه MyBot. شغّل Paper Desktop وافتح ملفًا، ثم أعد الاتصال. أو اربط تطبيق Paper Cloud الذي يعمل من دون Paper Desktop.",
   "error.backend.mcpProviderLimit":
     "يمكن لهذا الوكيل استخدام عدد محدود فقط من خوادم MCP. لاستخدام هذا الخادم، أوقف خادم MCP لا يحتاجه الوكيل.",
   "error.backend.mcpRegistrationRefused":
@@ -320,6 +334,8 @@ export const messages = {
   "error.backend.mcpSignInNotWebPage": "عنوان تسجيل الدخول ليس صفحة ويب.",
   "error.backend.mcpSignInRequired": "يطلب منك هذا الخادم تسجيل الدخول. اختر «تسجيل الدخول» للمتابعة في متصفحك.",
   "error.backend.mcpSignInOnHost": "يطلب هذا الخادم تسجيل الدخول. سجّل الدخول إليه في MyBot على الحاسوب المضيف.",
+  "error.backend.mcpSignInRenewalUnreached":
+    "تعذّر على MyBot تجديد تسجيل الدخول إلى هذا الخادم الآن، لأن خدمة تسجيل الدخول الخاصة به لم تستجب. ما زلت مسجّلًا الدخول. حاول مرة أخرى بعد بضع دقائق.",
   "error.backend.mcpSignInNeedsHttps":
     "يطلب هذا الخادم تسجيل الدخول، ولا يسجّل MyBot الدخول إلا عبر https. غيّر URL إلى {url}.",
   "error.backend.mcpSignInOtherAddress":
@@ -339,6 +355,8 @@ export const messages = {
   "error.backend.mcpServerFailedToStart": "لم يبدأ الخادم: {reason}",
   "error.backend.mcpServerProgramMissing":
     "تعذّر على MyBot تشغيل خادم MCP {name}، لأن برنامجه غير مثبّت على الكمبيوتر الذي يشغّل MyBot. ثبّت التطبيق الذي يوفّر {name} على ذلك الكمبيوتر، أو أوقف {name} في المتجر، التطبيقات.",
+  "error.backend.mcpServerToolNameUnsupported":
+    "لا يمكن لـ {provider} استخدام خادم MCP ‏{name} لأنه لا يقبل اسم الأداة {tool}. لا يزال بإمكان المزوّدين الآخرين استخدام {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "لا يمكن لـ {provider} استخدام خادم MCP {name}، لأن أداته {tool} لها تنسيق إدخال لا يدعمه {provider}. يعمل وكلاء {provider} بدون {name}. ولا يزال بإمكان الوكلاء مع مزوّدين آخرين استخدامه.",
   "error.backend.mcpServerToolCheckPending":
@@ -370,6 +388,10 @@ export const messages = {
     "تعذّر على MyBot بدء اتصال تسجيل الدخول المحلي لهذا الخادم. أعد تشغيل MyBot، ثم حاول مرة أخرى.",
   "error.backend.mcpOAuthSignInNeeded":
     "انتهى تسجيل الدخول إلى خادم MCP هذا. يجب على المستخدم تسجيل الدخول إليه مرة أخرى في MyBot.",
+  "error.backend.mcpOAuthRenewalFailed":
+    "تعذّر على MyBot تجديد تسجيل الدخول إلى خادم MCP هذا الآن. يبقى تسجيل الدخول محفوظًا، وسيحاول الطلب التالي مرة أخرى. إذا استمر هذا الخطأ، يمكن للمستخدم تسجيل الخروج من الخادم في MyBot ثم تسجيل الدخول مرة أخرى.",
+  "error.backend.mcpOAuthScopeUnavailable":
+    "يحتاج خادم MCP لهذا الطلب إلى وصول أكثر مما يستطيع تسجيل دخول Google في MyBot أن يمنحه. يبقى تسجيل الدخول للأدوات الأخرى، ولا يستطيع تسجيل دخول جديد أن يمنح هذا الوصول. يستطيع المستخدم تنفيذ هذا الإجراء في التطبيق نفسه، مثلًا في صفحته على الويب، أو حفظ تطبيق تسجيل دخول خاص به لهذا الخادم في MyBot.",
   "error.backend.mcpServerUnreachable": "تعذّر على MyBot الوصول إلى الخادم. تحقق من URL ومن شبكتك.",
   "error.backend.mcpServerCertificateUntrusted":
     "لا يثق MyBot بشهادة الأمان لهذا الخادم. تأكد من أن الكمبيوتر الذي يشغّل MyBot يثق بها. إذا وثقت بها بعد بدء MyBot، فأغلق MyBot على ذلك الكمبيوتر ثم افتحه مرة أخرى.",
@@ -416,7 +438,7 @@ export const messages = {
   "error.backend.dashboardPagePublishUnavailable": "سجّل الدخول إلى MyBot لنشر صفحة.",
   "error.backend.dashboardPageContent": "عنوان الصفحة أو نصها فارغ أو طويل جدًا، أو مصادرها أو روتينها غير صالحة.",
   "error.backend.dashboardPageMasked":
-    "يخفي MyBot الأسرار عندما يعرض صفحة، وكان سيخفي جزءًا من هذا النص، مثل قيمة حقل اسمه key. غيّر اسم الحقل أو أزل السر، ثم اكتب الصفحة مرة أخرى.",
+    "يخفي MyBot الأسرار عندما يعرض صفحة، وكان سيخفي جزءًا من نص {field} عند السطر {line}، الحرف {column}. قد تكون هناك كلمة مرور أو رمز PIN أو مفتاح محفوظ جزءًا من كلمة أو لون، أو قد يحمل حقل هناك اسمًا سريًا مثل key. غيّر هذا الجزء، ثم اكتب الصفحة مرة أخرى.",
   "error.backend.workflowFolderLimit": "يمكن أن يحتوي الخادم على {limit} من مجلدات مسارات العمل كحد أقصى.",
   "error.backend.workflowFolderPlacementLimit": "توجد مسارات عمل كثيرة جدًا في المجلدات.",
   "error.backend.sectionNameDuplicate": "يجب أن تكون أسماء الأقسام فريدة.",
@@ -427,6 +449,9 @@ export const messages = {
   "error.backend.sharedFileOutside": "يجب أن يكون الملف المشترك داخل الدليل المشترك.",
   "error.backend.sharedPathIsFolder": "المسار المشترك مجلد، وليس ملفًا.",
   "error.backend.pathIsFolder": "يشير هذا الرابط إلى مجلد، وليس إلى ملف. اطلب من الوكيل رابطًا إلى ملف داخل المجلد.",
+  "error.backend.spreadsheetTooLarge": "هذا المصنف كبير جدًا لتعديله هنا. افتحه في تطبيق آخر.",
+  "error.backend.spreadsheetSheetMissing": "لم تعد هذه الورقة موجودة في المصنف. افتح الملف مرة أخرى.",
+  "error.backend.spreadsheetEditFailed": "تعذر على MyBot تغيير هذا المصنف.",
   "error.backend.sharedPathNotFile": "المسار المشترك ليس ملفًا.",
   "error.backend.workspaceFileOutside": "يجب أن يكون ملف مساحة العمل داخل مساحة عمل الوكيل.",
   "error.backend.workspacePathNotFile": "مسار مساحة العمل ليس ملفًا.",
@@ -523,6 +548,8 @@ export const messages = {
     "نقلت الصفحة التركيز بعيدًا عن الهدف قبل الكتابة. لم تتم كتابة أي شيء. التقط لقطة جديدة.",
   "error.backend.browserTypingFocusMovedWhileTyping":
     "نقلت الصفحة التركيز بعيدًا قبل كتابة النص كله. الجزء الأول فقط من النص موجود في الحقل. التقط لقطة جديدة وتحقق من الحقل قبل أن تكتب مرة أخرى.",
+  "error.backend.browserScreenshotViewportCut":
+    "تعذّر أن تعرض لقطة الشاشة منفذ العرض المحاكى بالكامل، لأن حجم عرض المتصفح تغيّر أثناء الالتقاط. التقط لقطة الشاشة مرة أخرى.",
   "error.backend.browserTypingSubmitSkipped":
     "النص موجود في الحقل، لكن الصفحة نقلت التركيز بعيدًا، لذا لم يتم إرسال Enter. لا تكتب النص مرة أخرى. التقط لقطة جديدة.",
   "error.backend.mcpServerHttpCredentials": "أجاب الخادم بـ {status}. تحقق من مفتاح API أو بيانات الاعتماد الأخرى.",
@@ -568,8 +595,10 @@ export const messages = {
   "error.backend.uiBlockActionRunning": "لا يزال MyBot ينفّذ هذا. انتظر حتى ينتهي.",
   "error.backend.gmailDraftChanged": "تغيّرت المسودة بعد أن عرضها MyBot، لذلك لم تُرسل. اطلب من الوكيل عرضها مرة أخرى.",
   "error.backend.gmailSendFailed": "لم يرسل Gmail المسودة: {reason}",
+  "error.backend.outlookSendFailed": "لم يرسل Outlook المسودة: {reason}",
   "error.backend.memorySourceSignedOut":
     "لم يتم تسجيل الدخول إلى {name} لهذا الوكيل. اطلب من المستخدم تسجيل الدخول مرة أخرى في إعداداتك.",
+  "error.backend.memorySourceUnavailable": "{name} غير متاح لهذا الوكيل. اطلب من المستخدم إعادة توصيله في إعداداتك.",
   "error.backend.webhookDomainInvalid": "أدخل اسم نطاق، مثل hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
     "تعذّر على MyBot الوصول إلى https://{domain}. تحقق من سجل DNS وشهادة TLS، ثم حاول مرة أخرى.",
