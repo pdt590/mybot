@@ -30,7 +30,7 @@ import {
   TelegramCallError,
   type TelegramGateway,
 } from "../messaging-types";
-import { telegramDriver } from "../telegram/telegram-driver";
+import { TELEGRAM_MESSAGE_CHARACTERS, telegramDriver } from "../telegram/telegram-driver";
 import { telegramPlacement } from "../telegram/telegram-updates";
 import type { TelegramBotAccess } from "./telegram-bot-access";
 import { directTelegramGateway, TelegramBotApi, type TelegramFetch, TelegramUnreachable } from "./telegram-bot-api";
@@ -169,6 +169,10 @@ class TelegramBotAdapter implements MessagingAdapter {
         };
       }),
     );
+  }
+
+  fits(body: MessageBody): boolean {
+    return body.text.length <= TELEGRAM_MESSAGE_CHARACTERS;
   }
 
   post(target: MessageTarget, body: MessageBody): Effect.Effect<string, MessagingAdapterError> {

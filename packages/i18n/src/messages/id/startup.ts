@@ -22,6 +22,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "MyBot terbaru gagal dibuka",
   "startup.newerDataLoopBody":
     "Versi MyBot yang lebih baru menyimpan data Anda dan versi ini ({version}) tidak dapat membukanya. MyBot {loopVersion} berhenti sebelum terbuka beberapa kali berturut-turut sehingga tidak dipasang ulang.\n\nPasang versi yang lebih baru dari {loopVersion} saat tersedia. Untuk mendapatkan bantuan, buka panduan.\n\nData lokal Anda tidak direset atau ditimpa.",
+  "startup.missingDataTitle": "MyBot tidak menemukan agen dan chat Anda",
+  "startup.missingDataBody":
+    "Komputer ini memiliki folder agen dari penggunaan MyBot sebelumnya, tetapi file data MyBot tidak ada. Jika Anda melanjutkan, MyBot dimulai tanpa agen dan tanpa chat. Folder agen tetap ada.\n\nJika Anda memiliki cadangan, keluar dari MyBot dan pulihkan folder data MyBot terlebih dahulu.",
+  "startup.missingDataStart": "Mulai kosong",
   "startup.windowBlockedTitle": "MyBot gagal membuka jendelanya",
   "startup.windowBlockedBody":
     "Perangkat lunak keamanan di komputer ini mungkin memblokir jendela MyBot. Pasang MyBot versi terbaru, lalu jalankan kembali. Jika MyBot masih tidak terbuka, tambahkan MyBot.exe sebagai aplikasi tepercaya di perangkat lunak keamanan Anda. Smart App Control di Windows Security tidak menyediakan pengaturan ini.\n\nData lokal Anda tidak direset atau ditimpa.",
@@ -45,7 +49,10 @@ export const messages = {
   "startup.recoveryQuit": "Keluar",
   "startup.recoveryDiagnosticsSaved": "File diagnostik disimpan.",
   "startup.recoveryActionFailed": "MyBot gagal melakukan tindakan ini.",
-  "startup.databaseCheckTitle": "Memeriksa basis data",
-  "startup.databaseCheckBody":
-    "MyBot memeriksa data Anda sebelum dibuka. Untuk basis data besar, proses ini dapat memakan waktu beberapa menit.",
+  "startup.databaseTitle": "Menyiapkan data Anda",
+  "startup.databaseBody": "MyBot akan terbuka sendiri setelah selesai.",
+  "startup.databaseReading": "Membaca data Anda",
+  "startup.databaseReadAmount": "{read} dari {total}",
+  "startup.databaseUpdating": "Memperbarui data Anda untuk versi ini",
+  "startup.databaseChecking": "Memeriksa kerusakan pada data Anda",
 } as const satisfies PartialTranslation<typeof source>;

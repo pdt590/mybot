@@ -7,9 +7,10 @@ export const messages = {
   "error.update.restartFailed": "تعذّر على MyBot إعادة التشغيل لتثبيت التحديث.",
   "error.update.downloadStalled": "توقف تنزيل التحديث عن الاستجابة. حاول مرة أخرى.",
   "error.update.downloadStopped": "توقف تنزيل التحديث. تحقق من الاتصال بالإنترنت، ثم حاول مرة أخرى.",
+  "error.update.downloadNotChecked": "نزّل MyBot التحديث، لكن تعذّر عليه إنهاء التحقق منه. حاول مرة أخرى.",
   "error.update.installFailed": "تعذّر تثبيت التحديث. أغلق MyBot وأعد فتحه، ثم حاول مرة أخرى.",
   "error.update.notInstalled": "لم تُثبِّت إعادة التشغيل الأخيرة التحديث. أعد التشغيل للمحاولة مرة أخرى.",
-  "error.update.notInstalledAgain": "لم يُثبَّت التحديث مرة أخرى. أعد التشغيل لفتح صفحة التنزيل، ثم ثبِّت MyBot منها.",
+  "error.update.notInstalledAgain": "لم يُثبَّت التحديث مرة أخرى. نزّل MyBot من openbot.run/download وثبّته يدويًا.",
   "error.update.needsAdministrator":
     "لم يتمكن MyBot من تثبيت التحديث بنفسه، لأن macOS يطلب كلمة مرور المسؤول لاستبدال MyBot. انقر على «إعادة التشغيل» على هذا الكمبيوتر، ثم أدخل كلمة المرور.",
   "error.update.downloadFailed": "تعذّر تنزيل التحديث. حاول مرة أخرى.",
@@ -19,7 +20,10 @@ export const messages = {
   "error.update.checkStalled": "توقف التحقق من التحديثات عن الاستجابة. حاول مرة أخرى.",
   "error.update.checkOffline": "تعذّر الوصول إلى خدمة التحديث. تحقق من اتصالك بالإنترنت، ثم حاول مرة أخرى.",
   "error.update.checkUnavailable": "لم تستجب خدمة التحديث. سيحاول MyBot مرة أخرى تلقائيًا خلال بضع دقائق.",
+  "error.update.checkUnavailableLater": "لم تستجب خدمة التحديث. سيحاول MyBot مرة أخرى تلقائيًا خلال ساعة تقريبًا.",
   "error.update.checkNoRelease": "لم يُعثر على تحديث منشور لهذه المنصة. سيحاول MyBot مرة أخرى تلقائيًا خلال بضع دقائق.",
+  "error.update.checkNoReleaseLater":
+    "لم يُعثر على تحديث منشور لهذه المنصة. سيحاول MyBot مرة أخرى تلقائيًا خلال ساعة تقريبًا.",
   "error.update.managedByNix": "يثبّت Nix التحديثات لهذه النسخة من MyBot. حدّثها باستخدام Nix.",
   "error.update.managedByHost": "يثبّت المضيف التحديثات على جهاز Mac هذا. يبقى التحديث جاهزًا حتى تُجرى صيانة المضيف.",
   "error.update.siblingSession":

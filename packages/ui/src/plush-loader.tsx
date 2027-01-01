@@ -3,15 +3,14 @@ import { For } from "solid-js";
 import ballLilac from "./assets/plush/ball-lilac.webp";
 import ballMint from "./assets/plush/ball-mint.webp";
 import ballPink from "./assets/plush/ball-pink.webp";
-import { cx } from "./utils";
 
 export type PlushMascotFace = "idle" | "wide" | "wink" | "happy";
 
 const BALLS = [ballLilac, ballMint, ballPink];
 
-export function PlushMascot(props: { face?: PlushMascotFace; class?: string }) {
+export function PlushMascot(props: { face?: PlushMascotFace }) {
   return (
-    <span class={cx("ui-plush-mascot", props.class)} data-face={props.face ?? "idle"} aria-hidden="true">
+    <span class="ui-plush-mascot" data-face={props.face ?? "idle"} aria-hidden="true">
       {/* MyBot: the MyBot logo in place of the plush body and eyes. */}
       <span class="ui-plush-body">
         <AppLogo variant="production" class="ui-plush-body-image" />
@@ -24,13 +23,12 @@ export interface PlushLoaderProps {
   size?: number;
   layout?: "row" | "stack";
   label?: string;
-  class?: string;
 }
 
 export function PlushLoader(props: PlushLoaderProps) {
   return (
     <span
-      class={cx("ui-plush-loader", props.class)}
+      class="ui-plush-loader"
       data-layout={props.layout ?? "row"}
       style={{ "--ui-plush-size": `${props.size ?? 32}px` }}
       role="status"

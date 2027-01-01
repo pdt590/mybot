@@ -230,6 +230,7 @@ export const mobileIconShapes = {
   ],
   Shield: [shield],
   ShieldAlert: [shield, path("M10 6.5V10m0 3v.1")],
+  // MyBot: the unsynced mobile app still shows this icon.
   SquareMenu: [
     ["rect", { x: "2.25", y: "2.25", width: "15.5", height: "15.5", rx: "3.25" }],
     path("M6 6.5h8M6 10h8m-8 3.5h8"),

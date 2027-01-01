@@ -11,7 +11,10 @@ export const messages = {
   "error.attachment.unavailable": "Dit bestand is niet meer beschikbaar.",
   "error.attachment.noApp":
     "Geen app op deze computer heeft dit bestand geopend. Download het en open het daarna vanuit je bestandsbeheer.",
+  "error.attachment.downloadsUnavailable":
+    "MyBot kan je map Downloads niet vinden of maken. Controleer de map en probeer het opnieuw.",
   "error.attachment.tooMany": "Kies maximaal {limit} bestanden.",
+  "error.attachment.hiddenFiles": "Meer bestanden in dit bericht ({total}): {names}. Werk MyBot bij om ze te zien.",
   "error.attachment.mediaUnsupported":
     "Deze server ondersteunt geen MP3- of MOV-bijlagen. Werk MyBot bij op de host en probeer het opnieuw.",
   "error.attachment.emlUnsupported":

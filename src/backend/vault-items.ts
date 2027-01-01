@@ -1,5 +1,6 @@
 import type {
   VaultCardBrand,
+  VaultCardPayment,
   VaultContactFields,
   VaultItemKind,
   VaultItemOrigin,
@@ -25,6 +26,17 @@ interface VaultCardForAgent extends VaultItemOrigin {
   expiry: string;
   hasSecurityCode: boolean;
   billingContactId: string | null;
+  limitUsd: { perPayment: number; perDay: number; leftToday: number } | null;
+}
+
+export interface VaultCardCharge {
+  cardId: string;
+  agentId: string;
+  page: string;
+  frames: readonly string[];
+  amountCents: number | null;
+  ownerApproved: boolean;
+  alreadyCharged: boolean;
 }
 
 interface VaultContactForAgent extends VaultContactFields, VaultItemOrigin {
@@ -68,6 +80,7 @@ export interface VaultTypedLogin {
   origin: string;
   username: string;
   password: string;
+  keepOtherPassword?: true;
 }
 
 export interface VaultAgent {
@@ -97,12 +110,18 @@ export function vaultClosedText(status: VaultStatus | undefined) {
   return "No Vault is available on this computer. Ask the user.";
 }
 
+export interface VaultEnteredAgentKey {
+  agentId: string;
+  name: string;
+}
+
 export interface VaultItems {
   ready(): boolean;
   status(): VaultStatus;
   reload(): Effect.Effect<VaultStatus>;
   apiKeys(agentId: string): VaultAgentKey[];
   sharedApiKeys(): Omit<VaultAgentKey, "own">[];
+  apiKeyAgentIds(): string[];
   hasCards(agentId: string): boolean;
   hasContacts(agentId: string): boolean;
   listForAgent(agentId: string): {
@@ -110,8 +129,10 @@ export interface VaultItems {
     cards: VaultCardForAgent[];
     contacts: VaultContactForAgent[];
   };
+  hiddenFromAgent(agentId: string): number;
   cardSecret(cardId: string, agentId: string): VaultCardSecret | null;
-  cardFillApproved(cardId: string, page: string, frames: readonly string[]): boolean;
+  chargeCard(charge: VaultCardCharge): Effect.Effect<boolean, PasswordVaultError>;
+  holdCardPayment(payment: VaultCardPayment): () => void;
   approveCardFill(cardId: string, page: string, frames: readonly string[]): Effect.Effect<void, PasswordVaultError>;
   save(
     change: VaultAgentChange,
@@ -121,7 +142,7 @@ export interface VaultItems {
   saveLogin(
     login: VaultTypedLogin,
     agent: VaultAgent,
-  ): Effect.Effect<VaultAgentResult & { created: boolean; changed: boolean }, PasswordVaultError>;
+  ): Effect.Effect<VaultAgentResult & { created: boolean; changed: boolean; keptOther?: true }, PasswordVaultError>;
   saveApiKey(
     apiKey: VaultAgentApiKey,
     agent: VaultAgent,

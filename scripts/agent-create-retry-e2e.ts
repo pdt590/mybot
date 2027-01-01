@@ -133,7 +133,7 @@ await writeFile(fakeState, "ready");
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
-const { newAgentRefusal } = await import("../src/backend/agent/new-agent-refusal");
+const { providerRefusal } = await import("../src/backend/agent/provider-refusal");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
 const { OpenBotDatabase } = await import("../src/backend/openbot-database");
@@ -258,6 +258,8 @@ const teamBrowser: TeamApiBrowser = {
   dispatchViewInput: unused,
   copyViewSelection: unused,
   answerViewDialog: unused,
+  answerViewFileChooser: unused,
+  clearSiteData: unused,
   importSignIn: unused,
   answerHttpSignIn: unused,
   changeElementNotes: unused,
@@ -730,12 +732,12 @@ try {
 
   await step("a signed-out provider keeps its own catalog instruction", async () => {
     const instruction = sourceText("error.provider.deepseekSignIn");
-    assert.equal(newAgentRefusal(new Error(instruction), "deepseek")?.message, instruction);
+    assert.equal(providerRefusal(new Error(instruction), "deepseek")?.message, instruction);
     assert.equal(
-      newAgentRefusal(new Error(PRIVATE_REASON), "deepseek")?.message,
+      providerRefusal(new Error(PRIVATE_REASON), "deepseek")?.message,
       sourceText("error.agent.providerNotConnected", { provider: "DeepSeek" }),
     );
-    assert.equal(newAgentRefusal(new Error(instruction), null), null);
+    assert.equal(providerRefusal(new Error(instruction), null), null);
     return { instruction };
   });
 

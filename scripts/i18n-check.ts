@@ -1,10 +1,14 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve, sep } from "node:path";
+import { BUILT_IN_MCP_PLUGINS } from "@openbot/contracts/built-in-mcp-plugins";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import type { Message, PluralMessage } from "@openbot/i18n";
 import { TRANSLATED_LOCALES } from "@openbot/i18n";
 import { matchingSourceKeys } from "@openbot/i18n/source";
 import { createOpenBotLogger } from "@openbot/logging";
+import { MARKETPLACE_PLUGINS } from "../src/renderer/src/features/settings/marketplace-plugin-catalog";
+import { pluginCatalogTexts } from "../src/renderer/src/features/settings/marketplace-plugin-text";
+import { t3CodePlugin } from "../src/renderer/src/features/settings/t3-code-app";
 import { HANT_LOCALE, HANT_SOURCE_LOCALE, staleHantFiles, writeHantCatalog } from "./i18n-hant";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -24,17 +28,29 @@ const CODE_ROOTS = [
 const CODE_EXTENSIONS = /\.(?:ts|tsx)$/;
 const SKIPPED_DIRECTORIES = new Set(["node_modules", "dist", "build", "out", ".expo"]);
 const RELEASED_SOURCE_KEYS = new Set([
+  // MyBot: only the mobile app reads these, and it is not synced. Released versions still send them.
+  "error.provider.piSignIn",
+  "error.provider.museSignIn",
+  "error.provider.inceptionSignIn",
+  "error.provider.openrouterSignIn",
+  "error.provider.opencodeContextTooSmall",
+  "error.agent.deleteFolderInUse",
+  "error.agent.deleteFolderLocked",
+  "error.agent.deleteFolderNoPermission",
+  "error.agent.deleteWhenFolderFree",
+  "error.team.serverNameHostname",
   "status.agent.feedbackSending",
+  "status.agent.deleteAgents",
   "error.update.downloadStalled",
-  "error.agent.noStartingModel",
   "error.agent.queueEditRejected",
   "error.agent.claudeSandboxUnavailable",
+  "error.agent.waitBeforeClearContext",
   "error.provider.claudeSafetyBlocked",
   "error.provider.claudeSafetyBlockedKept",
-  "error.provider.cliBusyUpdate",
+  "error.provider.codexSafetyBlocked",
+  "error.provider.codexSafetyBlockedKept",
+  "error.backend.channelLeadBlocked",
   "error.provider.startStopped",
-  "error.backend.taskNotFound",
-  "error.backend.taskStillRunning",
   "error.backend.taskClosed",
   "error.backend.taskTitleRequired",
   "error.backend.taskOpenLimitReached",
@@ -43,24 +59,29 @@ const RELEASED_SOURCE_KEYS = new Set([
   "error.backend.channelHistoryArriving",
   "error.backend.channelHistoryLeadRequired",
   "error.backend.channelRoutingUnreadable",
-  "error.backend.channelLeadTimedOut",
   "error.backend.channelRequestMemberRequired",
   "error.backend.recipientHidden",
   "error.provider.customEndpointKeyRefused",
+  "error.provider.endpointSecretUnreadable",
+  "error.provider.endpointsReadOnly",
   "error.provider.noAnswerAfterSteps",
   "error.connector.protonPassPlan",
   "error.remote.fileSetTooLarge",
   "error.connector.onePasswordRateLimited",
   "error.voice.prepareRequired",
   "error.skill.disableModified",
+  "error.skill.publishLocalFirst",
+  "error.skill.publishGithub",
   "error.provider.codeLoginRefused",
+  "error.backend.googleAppsNoCredits",
+  "error.vault.unreadable",
+  "error.skill.installPathSymlink",
 ]);
 
 const logger = createOpenBotLogger("i18n-check");
 const failures: string[] = [];
 const OBJECT_START = "export const messages = {";
 const LEADING_KEY = /^(?:\s|\/\/[^\n]*)*"([^"\\]+)"\s*:/;
-const KEY_TEXT = /^[\w.-]+$/;
 const KEY_LITERAL = /(["'`])([\w.-]+)(?=\1)/g;
 
 function files(directory: string, match: RegExp): string[] {
@@ -208,9 +229,9 @@ const untranslated: Record<string, string[]> = {};
 const outOfOrder: string[] = [];
 const fix = process.argv.includes("--fix");
 
-if (fix) {
-  writeHantCatalog();
-} else {
+if (fix) writeHantCatalog();
+// MyBot: no check of the native names of the mobile app. The mobile app is not synced and has no such file.
+if (!fix) {
   for (const path of staleHantFiles()) {
     failures.push(`${path} is not made from ${HANT_SOURCE_LOCALE}. Run \`bun run i18n:check --fix\`.`);
   }
@@ -328,15 +349,23 @@ const codeTexts = CODE_ROOTS.flatMap((root) => files(resolve(ROOT, root), CODE_E
   .filter((path) => !path.startsWith(MESSAGES))
   .map((path) => readFileSync(path, "utf8"));
 const literals = new Set(codeTexts.flatMap((text) => Array.from(text.matchAll(KEY_LITERAL), (match) => match[2])));
-let joinedCode: string | undefined;
-function usedInCode(key: string): boolean {
-  if (KEY_TEXT.test(key)) return literals.has(key);
-  joinedCode ??= codeTexts.join("\n");
-  return joinedCode.includes(`"${key}"`) || joinedCode.includes(`'${key}'`) || joinedCode.includes(`\`${key}\``);
+const pluginTexts = [...MARKETPLACE_PLUGINS, ...BUILT_IN_MCP_PLUGINS, t3CodePlugin(undefined)].flatMap((plugin) =>
+  pluginCatalogTexts(plugin),
+);
+const pluginTextKeys = new Set(pluginTexts.map(([key]) => key));
+// MyBot: the catalog keeps the upstream name, and the messages say MyBot.
+const branded = (text: string) => text.replace(/\ban OpenBot\b/g, "a MyBot").replace(/(?<![\w@])OpenBot\b/g, "MyBot");
+for (const [key, text] of pluginTexts) {
+  const name = owner.get(key);
+  if (name === undefined || english.get(name)?.[key] !== branded(text)) {
+    failures.push(
+      `${key}: add it to en/marketplace.ts with the Marketplace catalog text ${JSON.stringify(branded(text))}.`,
+    );
+  }
 }
 for (const [key, name] of owner) {
   if (RELEASED_SOURCE_KEYS.has(key)) continue;
-  if (!usedInCode(key)) {
+  if (!literals.has(key) && !pluginTextKeys.has(key)) {
     failures.push(`en/${name}.ts: ${key} is not used. Remove it, or name it as a literal where it renders.`);
   }
 }

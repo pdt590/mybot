@@ -11,6 +11,10 @@ export const messages = {
   "status.messaging.stalled":
     "L’agente non ha mostrato progressi per molto tempo, quindi MyBot ha terminato questa richiesta. Invia di nuovo il messaggio.",
   "status.messaging.noAnswer": "MyBot ha terminato senza una risposta scritta.",
+  "status.messaging.answerNotPosted":
+    "L’agente ha finito, ma MyBot non ha potuto confermare che la risposta sia stata pubblicata qui. Se non la vedi, invia di nuovo il messaggio.",
+  "status.messaging.answerNotConfirmed":
+    "MyBot non ha potuto confermare che questa risposta sia stata pubblicata, quindi la persona potrebbe non averla ricevuta.",
   "status.messaging.noAgent":
     "Qui non c’è ancora nessun agente in grado di rispondere. Aggiungi lo Slack Orchestrator da MyBot.",
   "status.messaging.delegated": "Un membro del team ci sta lavorando. La risposta arriva qui.",
@@ -34,6 +38,8 @@ export const messages = {
   "status.messaging.requestInactive": "Questa richiesta non è più valida.",
   "status.messaging.onlyRequester": "Solo {user} può farlo. Può rispondere anche l’host MyBot.",
   "status.messaging.hostOnly": "Solo l’host MyBot può rispondere a questa richiesta.",
+  "status.messaging.approvalTooLong":
+    "Questa richiesta è troppo lunga per essere mostrata qui. Leggila per intero in MyBot, sull’host MyBot, per consentirla.",
   "status.messaging.filesSkipped": "Non sono stati inviati alcuni file: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Risponde in Slack e interpella il team",
@@ -49,24 +55,26 @@ export const messages = {
   "status.messaging.telegramLinked":
     "MyBot è collegato a questa chat. Per interpellare gli agenti, menziona {bot} oppure rispondi a un messaggio di MyBot.",
   "status.messaging.telegramNotLinked":
-    "MyBot non è collegato a questa chat. Per collegarlo, apri l’app MyBot, vai su Marketplace → App → Telegram e seleziona «Aggiungi a un gruppo» o «Apri una chat diretta».",
+    "MyBot non è collegato a questa chat. Per collegarlo, apri l’app MyBot, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Poi seleziona «Aggiungi in un gruppo» o «Avvia una chat diretta».",
   "status.messaging.telegramLinkTaken":
     "Un altro account MyBot è collegato a questa chat. Per collegarla al tuo MyBot, prima scollegala nell’altro account: Marketplace → App → Telegram → «Disconnetti».",
   "status.messaging.telegramLinkLimit":
     "Questo server MyBot ha il numero massimo di chat Telegram. Per collegare questa chat, scollega un’altra chat in MyBot: Marketplace → App → Telegram.",
   "status.messaging.telegramLinkExpired":
-    "Questo link è scaduto o è già stato usato. In MyBot, vai su Marketplace → App → Telegram e seleziona di nuovo «Apri una chat diretta» o «Aggiungi a un gruppo».",
+    "Questo link è scaduto o è già stato usato. In MyBot, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Poi seleziona di nuovo «Avvia una chat diretta» o «Aggiungi in un gruppo».",
   "status.messaging.telegramLinkFailed":
-    "MyBot non è riuscito a collegare questa chat. Attendi qualche minuto. Poi, in MyBot, vai su Marketplace → App → Telegram e seleziona di nuovo «Aggiungi a un gruppo» o «Apri una chat diretta».",
+    "MyBot non è riuscito a collegare questa chat. Attendi qualche minuto. Poi, in MyBot, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Quindi seleziona di nuovo «Aggiungi in un gruppo» o «Avvia una chat diretta».",
   "status.messaging.telegramLinkRefusedGroup":
-    "MyBot non è riuscito a collegare questo gruppo. Cause possibili: il link è scaduto, il server MyBot ha il numero massimo di chat oppure un altro account MyBot è collegato a questo gruppo. In MyBot, vai su Marketplace → App → Telegram e seleziona di nuovo «Aggiungi a un gruppo».",
+    "MyBot non è riuscito a collegare questo gruppo. Cause possibili: il link è scaduto, il server MyBot ha il numero massimo di chat oppure un altro account MyBot è collegato a questo gruppo. In MyBot, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Poi seleziona di nuovo «Aggiungi in un gruppo».",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Risponde in Telegram e interpella il team",
   "status.messaging.whatsappGroupFailed": "Non ho potuto completare la tua richiesta.",
   "status.messaging.whatsappNoAgent":
-    "Nessun agente può ancora rispondere qui. Aggiungi il WhatsApp Orchestrator in MyBot.",
+    "Nessun agente può ancora rispondere qui. In MyBot vai su Marketplace > App > WhatsApp e aggiungi il WhatsApp Orchestrator.",
   "status.messaging.whatsappApprovalMenu": "Rispondi 1 per approvare o 2 per rifiutare.",
+  "status.messaging.whatsappDenyMenu": "Rispondi 2 per rifiutare.",
   "status.messaging.whatsappStopMenu": "Rispondi «stop» per interrompere.",
+  "status.messaging.whatsappQuotedMedia": "Allegato",
   "status.messaging.whatsappPairingCode":
     "Questo numero risponde solo alle persone autorizzate dal proprietario. Dai questo codice al proprietario: {code}",
   "status.messaging.whatsappPairingApproved": "Ora puoi inviare richieste a questo numero.",

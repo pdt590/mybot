@@ -21,6 +21,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "MyBot เวอร์ชันล่าสุดเปิดไม่สำเร็จ",
   "startup.newerDataLoopBody":
     "MyBot เวอร์ชันที่ใหม่กว่าได้บันทึกข้อมูลของคุณไว้ และเวอร์ชันนี้ ({version}) เปิดข้อมูลนั้นไม่ได้ MyBot {loopVersion} หยุดทำงานก่อนเปิดเสร็จหลายครั้งติดต่อกัน จึงจะไม่ติดตั้งซ้ำอีก\n\nติดตั้งเวอร์ชันที่ใหม่กว่า {loopVersion} เมื่อมีให้ใช้ หากต้องการความช่วยเหลือ ให้เปิดคู่มือ\n\nข้อมูลในเครื่องของคุณไม่ได้ถูกรีเซ็ตหรือเขียนทับ",
+  "startup.missingDataTitle": "MyBot ไม่พบเอเจนต์และแชตของคุณ",
+  "startup.missingDataBody":
+    "คอมพิวเตอร์นี้มีโฟลเดอร์เอเจนต์จากการใช้ MyBot ครั้งก่อน แต่ไฟล์ข้อมูลของ MyBot หายไป หากดำเนินการต่อ MyBot จะเริ่มโดยไม่มีเอเจนต์และแชต โฟลเดอร์เอเจนต์จะยังอยู่\n\nหากคุณมีข้อมูลสำรอง ให้ออกจาก MyBot แล้วกู้คืนโฟลเดอร์ข้อมูลของ MyBot ก่อน",
+  "startup.missingDataStart": "เริ่มแบบว่าง",
   "startup.windowBlockedTitle": "MyBot เปิดหน้าต่างไม่ได้",
   "startup.windowBlockedBody":
     "ซอฟต์แวร์ความปลอดภัยในคอมพิวเตอร์เครื่องนี้อาจหยุดหน้าต่าง MyBot ไว้ ติดตั้ง MyBot เวอร์ชันล่าสุด แล้วเริ่มอีกครั้ง หาก MyBot ยังเปิดไม่ได้ ให้เพิ่ม MyBot.exe เป็นแอปพลิเคชันที่เชื่อถือได้ในซอฟต์แวร์ความปลอดภัย Smart App Control ในความปลอดภัยของ Windows ไม่มีการตั้งค่านี้\n\nข้อมูลในเครื่องของคุณไม่ได้ถูกรีเซ็ตหรือเขียนทับ",
@@ -43,6 +47,10 @@ export const messages = {
   "startup.recoveryQuit": "ออก",
   "startup.recoveryDiagnosticsSaved": "บันทึกไฟล์ข้อมูลวินิจฉัยแล้ว",
   "startup.recoveryActionFailed": "MyBot ไม่สามารถดำเนินการนี้ได้",
-  "startup.databaseCheckTitle": "กำลังตรวจสอบฐานข้อมูล",
-  "startup.databaseCheckBody": "MyBot ตรวจสอบข้อมูลของคุณก่อนเปิด หากฐานข้อมูลมีขนาดใหญ่ อาจใช้เวลาสองสามนาที",
+  "startup.databaseTitle": "กำลังเตรียมข้อมูลของคุณ",
+  "startup.databaseBody": "MyBot จะเปิดเองเมื่อเสร็จแล้ว",
+  "startup.databaseReading": "กำลังอ่านข้อมูลของคุณ",
+  "startup.databaseReadAmount": "{read} จาก {total}",
+  "startup.databaseUpdating": "กำลังอัปเดตข้อมูลของคุณสำหรับเวอร์ชันนี้",
+  "startup.databaseChecking": "กำลังตรวจสอบว่าข้อมูลของคุณเสียหายหรือไม่",
 } as const satisfies PartialTranslation<typeof source>;

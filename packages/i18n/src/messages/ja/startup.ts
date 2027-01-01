@@ -6,7 +6,7 @@ export const messages = {
   "startup.failedBody":
     "{message}\n\nお使いのデータは初期化も上書きもされていません。復旧の手順はトラブルシューティングガイドをご覧ください。",
   "startup.damagedDataBody":
-    "このコンピューターの MyBot のデータが破損しているため、MyBot はデータを開けません。お使いのデータは初期化も上書きもされていません。\n\nOpenBot のデータフォルダーは削除しないでください。もう一度試す前に、フォルダーのコピーを作成してください。何度か試しても MyBot が開かない場合は、復旧ウィンドウが表示されます。そこで診断情報を書き出し、そのファイルをレポートと一緒に送ってください。",
+    "このコンピューターの MyBot のデータが破損しているため、MyBot はデータを開けません。お使いのデータは初期化も上書きもされていません。\n\nMyBot のデータフォルダーは削除しないでください。もう一度試す前に、フォルダーのコピーを作成してください。何度か試しても MyBot が開かない場合は、復旧ウィンドウが表示されます。そこで診断情報を書き出し、そのファイルをレポートと一緒に送ってください。",
   "startup.archiveChangedTitle": "MyBot のファイルが変更されました",
   "startup.archiveChangedBody":
     "別のプログラムが MyBot のファイル app.asar を変更しました。MyBot は今は動作していますが、終了すると次は起動しません。\n\n修復するには、MyBot をもう一度インストールしてください。ローカルのデータはそのまま残ります。",
@@ -22,6 +22,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "最新の MyBot が開きませんでした",
   "startup.newerDataLoopBody":
     "新しいバージョンの MyBot がデータを保存したため、このバージョン ({version}) では開けません。MyBot {loopVersion} は開く前に何度も続けて停止したため、再インストールしません。\n\n{loopVersion} より新しいバージョンが公開されたら、それをインストールしてください。サポートが必要な場合は、ガイドを開いてください。\n\nローカルデータはリセットも上書きもされていません。",
+  "startup.missingDataTitle": "エージェントとチャットが見つかりません",
+  "startup.missingDataBody":
+    "このコンピュータには以前使用した MyBot のエージェントフォルダがありますが、MyBot のデータファイルがありません。続行すると、MyBot はエージェントもチャットもない状態で起動します。エージェントフォルダは残ります。\n\nバックアップがある場合は、MyBot を終了し、先に MyBot のデータフォルダを復元してください。",
+  "startup.missingDataStart": "空の状態で開始",
   "startup.windowBlockedTitle": "MyBot のウィンドウを開けませんでした",
   "startup.windowBlockedBody":
     "このコンピューターのセキュリティソフトが MyBot のウィンドウを停止した可能性があります。最新バージョンの MyBot をインストールしてから、もう一度起動してください。それでも開かない場合は、セキュリティソフトで MyBot.exe を信頼するアプリケーションに追加してください。Windows セキュリティのスマート アプリ コントロールには、この設定はありません。\n\nローカルデータはリセットも上書きもされていません。",
@@ -45,7 +49,10 @@ export const messages = {
   "startup.recoveryQuit": "終了",
   "startup.recoveryDiagnosticsSaved": "診断ファイルを保存しました。",
   "startup.recoveryActionFailed": "MyBot はこの操作を実行できませんでした。",
-  "startup.databaseCheckTitle": "データベースを確認しています",
-  "startup.databaseCheckBody":
-    "MyBot は起動前にデータを確認しています。データベースが大きい場合、数分かかることがあります。",
+  "startup.databaseTitle": "データを準備しています",
+  "startup.databaseBody": "完了すると MyBot が自動的に開きます。",
+  "startup.databaseReading": "データを読み込んでいます",
+  "startup.databaseReadAmount": "{total} 中 {read}",
+  "startup.databaseUpdating": "このバージョンに合わせてデータを更新しています",
+  "startup.databaseChecking": "データに破損がないか確認しています",
 } as const satisfies PartialTranslation<typeof source>;

@@ -10,9 +10,11 @@ import type {
   MessagingConnection,
   MessagingPlatform,
 } from "@openbot/contracts/ipc";
+import { connectionKind } from "@openbot/contracts/messaging-connections";
 import type { AppTextKey } from "@openbot/i18n";
 import {
   Alert,
+  AlertActions,
   AlertContent,
   AlertDescription,
   AlertIcon,
@@ -47,6 +49,7 @@ import {
   LogoTile,
   WizardDialog,
 } from "./IntegrationLayout";
+import { channelReconnecting } from "./messaging-reconnect";
 
 export type ChannelAgent = IntegrationAgent & { title: string };
 
@@ -75,6 +78,7 @@ export interface ChannelText {
   // MyBot: an agent's own Telegram bot or Zalo account has no connector page.
   attentionTitle: `connector.${Exclude<MessagingPlatform, AgentOwnedPlatform | "whatsapp-agent">}.attentionTitle`;
   attentionDescription: AppTextKey;
+  noAgentTitle: `connector.${Exclude<MessagingPlatform, AgentOwnedPlatform | "whatsapp-agent">}.noAgentTitle`;
   disconnectAllTitle: AppTextKey;
   disconnect: AppTextKey;
   reconnect: AppTextKey;
@@ -103,33 +107,32 @@ export interface ChannelText {
   close: AppTextKey;
 }
 
-export type ChannelRowKind = "live" | "setup" | "paused" | "attention";
-
-export function channelRowKind(connection: MessagingConnection): ChannelRowKind {
-  switch (connection.state) {
-    case "connected":
-      return "live";
-    case "paused":
-      return "paused";
-    case "connecting":
-    case "reconnecting":
-    case "rate_limited":
-      return "setup";
-    default:
-      return "attention";
-  }
-}
-
 export interface ChannelState {
   status: IntegrationStatus;
   label: AppTextKey;
   attention: number;
+  missingAgent: number;
 }
 
 export function pausedChannelState(connections: readonly MessagingConnection[]): ChannelState | null {
-  if (connections.length === 0 || connections.some((connection) => channelRowKind(connection) !== "paused"))
+  if (connections.length === 0 || connections.some((connection) => connectionKind(connection) !== "paused"))
     return null;
-  return { status: "attention", label: "marketplace.app.paused", attention: 0 };
+  return { status: "attention", label: "marketplace.app.paused", attention: 0, missingAgent: 0 };
+}
+
+export function messagingChannelState(
+  connections: readonly MessagingConnection[],
+  missingAgent: number,
+  label: { attention: AppTextKey; connected: AppTextKey },
+): ChannelState {
+  const attention = connections.filter((connection) => connectionKind(connection) === "attention").length;
+  if (attention > 0 || missingAgent > 0)
+    return { status: "attention", label: label.attention, attention, missingAgent };
+  if (connections.length === 0)
+    return { status: "idle", label: "marketplace.app.notConnected", attention, missingAgent };
+  if (channelReconnecting(connections))
+    return { status: "attention", label: "connector.statusReconnecting", attention, missingAgent };
+  return pausedChannelState(connections) ?? { status: "connected", label: label.connected, attention, missingAgent };
 }
 
 export function ChannelPage(
@@ -143,7 +146,7 @@ export function ChannelPage(
     loadError?: string | null | undefined;
     onRetry?: (() => void) | undefined;
     onConnect: () => void;
-    headerAction?: JSX.Element;
+    onAddAgent: () => void;
     lead?: JSX.Element;
     disconnectAllSummary: string;
     onDisconnectAll: () => void;
@@ -163,7 +166,7 @@ export function ChannelPage(
       subtitle={t(props.text.description)}
       actions={
         <Show when={!props.unknown}>
-          <Show when={!setUp()} fallback={props.headerAction}>
+          <Show when={!setUp()}>
             <Button type="button" size="sm" disabled={props.busy} onClick={props.onConnect}>
               {t(props.text.connect)}
             </Button>
@@ -174,20 +177,37 @@ export function ChannelPage(
       readError={props.loadError}
       onRetry={props.onRetry}
       alert={
-        <Show when={props.state.attention > 0}>
-          <Alert tone="warning" role="alert">
-            <AlertIcon>
-              <TriangleAlert />
-            </AlertIcon>
-            <AlertContent>
-              <AlertTitle>{t(props.text.attentionTitle, { count: props.state.attention })}</AlertTitle>
-              <AlertDescription>{t(props.text.attentionDescription)}</AlertDescription>
-            </AlertContent>
-          </Alert>
-        </Show>
+        <>
+          <Show when={props.state.attention > 0}>
+            <Alert tone="warning" role="alert">
+              <AlertIcon>
+                <TriangleAlert />
+              </AlertIcon>
+              <AlertContent>
+                <AlertTitle>{t(props.text.attentionTitle, { count: props.state.attention })}</AlertTitle>
+                <AlertDescription>{t(props.text.attentionDescription)}</AlertDescription>
+              </AlertContent>
+            </Alert>
+          </Show>
+          <Show when={props.state.missingAgent > 0}>
+            <Alert tone="warning" role="alert">
+              <AlertIcon>
+                <TriangleAlert />
+              </AlertIcon>
+              <AlertContent>
+                <AlertTitle>{t(props.text.noAgentTitle, { count: props.state.missingAgent })}</AlertTitle>
+                <AlertDescription>{t(props.text.orchestratorNoneDescription)}</AlertDescription>
+              </AlertContent>
+              <AlertActions>
+                <Button type="button" size="sm" variant="outline" disabled={props.busy} onClick={props.onAddAgent}>
+                  {t(props.text.addAgent)}
+                </Button>
+              </AlertActions>
+            </Alert>
+          </Show>
+        </>
       }
       tagline={props.tagline}
-      intro={props.intro}
       details={props.details}
       danger={
         <Show when={setUp()}>
@@ -215,13 +235,14 @@ export function ChannelConnectionRow(props: {
   note: string;
   busy: boolean;
   canReconnect?: boolean | undefined;
+  offersReconnect?: boolean | undefined;
   action?: JSX.Element;
   onReconnect: () => void;
   onSetEnabled: (enabled: boolean) => void;
   onDisconnect: () => void;
 }) {
   const { t } = useText();
-  const kind = () => channelRowKind(props.connection);
+  const kind = () => connectionKind(props.connection);
   const label = (action: string) => t(props.text.rowAction, { action, name: props.connection.workspaceName });
   const action = (text: string, onClick: () => void) => (
     <Button type="button" size="sm" variant="outline" disabled={props.busy} aria-label={label(text)} onClick={onClick}>
@@ -229,17 +250,17 @@ export function ChannelConnectionRow(props: {
     </Button>
   );
   return (
-    <Item class="settings-modal-row" data-status={kind()}>
+    <Item class="settings-modal-row channel-connection-row" data-status={kind()}>
       <ItemMedia>
         <LogoTile>{props.logo}</LogoTile>
       </ItemMedia>
       <ItemContent>
         <ItemTitle>{props.connection.workspaceName}</ItemTitle>
-        <ItemDescription>{props.note}</ItemDescription>
+        <ItemDescription class="channel-connection-note">{props.note}</ItemDescription>
       </ItemContent>
       <ItemActions>
         <Switch>
-          <Match when={kind() === "attention" && props.canReconnect !== false}>
+          <Match when={props.offersReconnect || (kind() === "attention" && props.canReconnect !== false)}>
             {action(t(props.text.reconnect), props.onReconnect)}
           </Match>
           <Match when={kind() === "paused"}>{action(t(props.text.resume), () => props.onSetEnabled(true))}</Match>

@@ -13,4 +13,6 @@ export const messages = {
   "error.app.finishLocalTest": "أكمل الاختبار المحلي قبل تبديل الشاشات.",
   "error.app.windowBlockedBySecuritySoftware":
     "من المحتمل أن برنامج الحماية على هذا الكمبيوتر أوقف نافذة MyBot. في برنامج الحماية، مثل Kaspersky، أضف MyBot.exe كتطبيق موثوق. ثم شغّل MyBot مرة أخرى.",
+  "error.app.fileWindowUnavailable":
+    "لا يستطيع MyBot فتح نافذة ملفات، لأن سطح مكتب Linux هذا لا يستطيع تحميل الصور لها. ثبّت bubblewrap أو أصلحه، وثبّت بوابة سطح مكتب فيها منتقي ملفات، مثل xdg-desktop-portal-gtk. ثم أعد تشغيل MyBot.",
 } as const satisfies PartialTranslation<typeof source>;

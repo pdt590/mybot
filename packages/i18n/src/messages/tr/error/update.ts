@@ -8,10 +8,11 @@ export const messages = {
   "error.update.downloadStalled": "Güncelleme indirmesi yanıt vermeyi bıraktı. Tekrar deneyin.",
   "error.update.downloadStopped":
     "Güncelleme indirmesi durdu. İnternet bağlantısını kontrol edin, ardından yeniden deneyin.",
+  "error.update.downloadNotChecked": "MyBot güncellemeyi indirdi ancak denetimini tamamlayamadı. Tekrar deneyin.",
   "error.update.installFailed": "Güncelleme kurulamadı. MyBot'tan çıkıp yeniden açın, sonra tekrar deneyin.",
   "error.update.notInstalled": "Son yeniden başlatma güncellemeyi yüklemedi. Tekrar denemek için yeniden başlatın.",
   "error.update.notInstalledAgain":
-    "Güncelleme yine yüklenmedi. İndirme sayfasını açmak için yeniden başlatın ve MyBot'u oradan yükleyin.",
+    "Güncelleme yine yüklenmedi. MyBot’u openbot.run/download adresinden indirip elle yükleyin.",
   "error.update.needsAdministrator":
     "macOS, MyBot'u değiştirmek için yönetici parolası istediğinden MyBot güncellemeyi kendisi yükleyemedi. Bu bilgisayarda Yeniden başlat'a tıklayın, ardından parolayı girin.",
   "error.update.downloadFailed": "Güncelleme indirilemedi. Yeniden deneyin.",
@@ -22,8 +23,12 @@ export const messages = {
   "error.update.checkOffline": "Güncelleme hizmetine ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",
   "error.update.checkUnavailable":
     "Güncelleme hizmeti yanıt vermedi. MyBot birkaç dakika içinde kendiliğinden yeniden dener.",
+  "error.update.checkUnavailableLater":
+    "Güncelleme hizmeti yanıt vermedi. MyBot yaklaşık bir saat içinde kendiliğinden yeniden dener.",
   "error.update.checkNoRelease":
     "Bu platform için yayımlanmış bir güncelleme bulunamadı. MyBot birkaç dakika içinde kendiliğinden yeniden dener.",
+  "error.update.checkNoReleaseLater":
+    "Bu platform için yayımlanmış bir güncelleme bulunamadı. MyBot yaklaşık bir saat içinde kendiliğinden yeniden dener.",
   "error.update.managedByNix": "Bu MyBot kopyasının güncellemelerini Nix yükler. Nix ile güncelleyin.",
   "error.update.managedByHost":
     "Bu Mac'teki güncellemeleri ana makine kurar. Güncelleme, ana makinenin bakımı çalışana kadar hazır bekler.",

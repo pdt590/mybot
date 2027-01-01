@@ -35,6 +35,13 @@ export const messages = {
   "update.scheduled.title": "Обновление MyBot запланировано: {name}",
   "update.scheduled.automaticTitle": "Установка обновления MyBot",
   "update.scheduled.whenIdle": "MyBot перезапустится, как только агенты закончат работу.",
+  "update.scheduled.whenAway": "MyBot перезапустится, когда вас не будет за компьютером, а агенты закончат работу.",
+  "update.automatic.onTitle": "Теперь MyBot устанавливает обновления, пока вас нет",
+  "update.automatic.onDescription":
+    "Он ждёт, пока агенты закончат работу и не останется ничего открытого или несохранённого. Это можно отключить.",
+  "update.automatic.offerTitle": "MyBot может устанавливать обновления, пока вас нет",
+  "update.automatic.offerDescription":
+    "Включите автоматические обновления, чтобы всегда получать последние исправления.",
   "update.scheduled.now": "MyBot перезапустится, когда обновление скачается.",
   "update.scheduled.cancel": "Не обновлять",
   "update.scheduled.cancelFailed": "Отменить обновление не удалось.",

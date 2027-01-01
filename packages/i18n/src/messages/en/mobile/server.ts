@@ -2295,4 +2295,5 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.roles.setAllLabel": "Set all: access of {role} to all agents",
   "mobile.server.roles.mixed": "Mixed",
   "mobile.server.incomingMcp.title": "MCP access",
+  "mobile.server.route.experimental": "Experimental",
 });

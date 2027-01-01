@@ -11,7 +11,10 @@ export const messages = {
   "error.attachment.unavailable": "Il file non è più disponibile.",
   "error.attachment.noApp":
     "Nessuna app su questo computer ha aperto questo file. Scaricalo, poi aprilo dal tuo gestore di file.",
+  "error.attachment.downloadsUnavailable":
+    "MyBot non riesce a trovare né a creare la cartella Download. Controlla la cartella, poi riprova.",
   "error.attachment.tooMany": "Seleziona fino a {limit} file.",
+  "error.attachment.hiddenFiles": "Altri file in questo messaggio ({total}): {names}. Aggiorna MyBot per vederli.",
   "error.attachment.mediaUnsupported":
     "Questo server non supporta gli allegati MP3 o MOV. Aggiorna MyBot sull’host e riprova.",
   "error.attachment.emlUnsupported": "Questo server non supporta gli allegati EML. Aggiorna MyBot sull'host e riprova.",

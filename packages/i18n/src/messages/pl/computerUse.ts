@@ -12,6 +12,8 @@ export const messages = {
   "computerUse.permission.accessibility.stillMissing":
     "Jeśli przełącznik jest już włączony, usuń MyBot z Dostępności przyciskiem − i dodaj go ponownie.",
   "computerUse.permission.accessibility.pane": "Dostępność",
+  "computerUse.permission.accessibility.newName":
+    "W macOS 27 strona „Dostępność” nazywa się „Obejście ochrony systemowej i aplikacji”.",
   "computerUse.error.check": "MyBot nie mógł sprawdzić Sterowania komputerem.",
   "computerUse.error.openSettings": "MyBot nie mógł otworzyć Ustawień systemowych.",
   "computerUse.error.startDriver": "MyBot nie mógł uruchomić sterownika Sterowania komputerem.",
@@ -41,8 +43,14 @@ export const messages = {
   "computerUse.manageLabel": "Zarządzaj: {permission}",
   "computerUse.grantLabel": "Przyznaj: {permission}",
   "computerUse.help.title": "Włącz: {permission}",
+  "computerUse.help.macos27Title": "Zezwól {name}",
   "computerUse.help.enabled": "Włączono {permission}",
   "computerUse.help.enableApp": "Włącz przełącznik obok {name}.",
+  "computerUse.help.macos27Drag": "Przeciągnij {name} do „Obejście ochrony systemowej i aplikacji”.",
+  "computerUse.help.alreadyListed": "Już na liście?",
+  "computerUse.help.resetEntry": "Resetuj wpis",
+  "computerUse.help.resetDone": "Wpis wyczyszczony. Teraz przeciągnij {name} na listę.",
+  "computerUse.help.resetFailed": "MyBot nie mógł zresetować wpisu uprawnienia.",
   "computerUse.help.ifMissing": "Jeśli aplikacji nie ma na liście, przeciągnij ją tam.",
   "computerUse.help.select": "Naciśnij {shortcut}, aby zaznaczyć obszar.",
   "computerUse.help.reopen": "Jeśli macOS o to poprosi, zamknij i ponownie otwórz {name}.",

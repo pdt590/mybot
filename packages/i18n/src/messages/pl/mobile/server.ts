@@ -2248,4 +2248,5 @@ export const messages = {
   "mobile.server.roles.setAll": "Ustaw wszystkie",
   "mobile.server.roles.setAllLabel": "Ustaw wszystkie: dostęp roli {role} do wszystkich agentów",
   "mobile.server.roles.mixed": "Różne",
+  "mobile.server.route.experimental": "Eksperymentalne",
 } as const satisfies PartialTranslation<typeof source>;

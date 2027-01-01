@@ -4,7 +4,7 @@ import type { messages as source } from "../en/connector";
 export const messages = {
   "connector.github.title": "GitHub",
   "connector.github.description":
-    "Każdy agent na tym komputerze może używać twoich repozytoriów, zgłoszeń i pull requestów z GitHub oraz gh i git.",
+    "Agenci na tym komputerze mogą używać twoich repozytoriów, zgłoszeń i pull requestów z GitHub oraz gh i git.",
   "connector.github.connect": "Połącz GitHub",
   "connector.github.pendingTitle": "Wpisz ten kod w GitHub",
   "connector.github.pendingDescription": "GitHub otworzył się w przeglądarce. Wpisz tam kod, aby się połączyć.",
@@ -17,6 +17,8 @@ export const messages = {
   "connector.github.repositoriesTitle": "Repozytoria",
   "connector.github.repositoriesDescription":
     "Agenci mogą używać tylko repozytoriów, w których zainstalowano MyBot GitHub App.",
+  "connector.github.agentsNote":
+    "Dotyczy narzędzi GitHub, gh i git. Agent nadal może znaleźć dane logowania do GitHub zapisane na komputerze, na którym działa.",
   "connector.github.chooseRepositories": "Wybierz repozytoria",
   "connector.github.repositoriesLoading": "Odczytywanie repozytoriów z GitHub",
   "connector.github.repositoriesFailed": "MyBot nie mógł odczytać repozytoriów z GitHub.",
@@ -54,10 +56,10 @@ export const messages = {
   "connector.github.failedTitle": "Nie udało się połączyć z GitHub",
   "connector.github.cancelConnecting": "Anuluj łączenie z GitHub",
   "connector.github.connectedSummary": {
-    one: "{count} repozytorium · każdy agent na tym komputerze",
-    few: "{count} repozytoria · każdy agent na tym komputerze",
-    many: "{count} repozytoriów · każdy agent na tym komputerze",
-    other: "{count} repozytorium · każdy agent na tym komputerze",
+    one: "{count} repozytorium",
+    few: "{count} repozytoria",
+    many: "{count} repozytoriów",
+    other: "{count} repozytorium",
   },
   "connector.github.done": "Gotowe",
   "connector.github.later": "Później",
@@ -67,13 +69,7 @@ export const messages = {
   "connector.github.disconnectEffectRevoke": "Potem otworzy się GitHub, gdzie możesz cofnąć dostęp dla MyBot.",
   "connector.github.disconnectEffectKept": "Czaty, pliki i pamięć agentów zostają na tym komputerze.",
   "connector.github.descriptionHost":
-    "Każdy agent na serwerze {host} może używać twoich repozytoriów, zgłoszeń i pull requestów z GitHub oraz gh i git.",
-  "connector.github.connectedSummaryHost": {
-    one: "{count} repozytorium · każdy agent na serwerze {host}",
-    few: "{count} repozytoria · każdy agent na serwerze {host}",
-    many: "{count} repozytoriów · każdy agent na serwerze {host}",
-    other: "{count} repozytorium · każdy agent na serwerze {host}",
-  },
+    "Agenci na serwerze {host} mogą używać twoich repozytoriów, zgłoszeń i pull requestów z GitHub oraz gh i git.",
   "connector.github.disconnectConfirmDescriptionHost": "Odłączenie usuwa logowanie @{login} z serwera {host}.",
   "connector.github.disconnectEffectKeptHost": "Czaty, pliki i pamięć agentów zostają na serwerze {host}.",
   "connector.github.keepConnected": "Nie odłączaj",
@@ -94,6 +90,9 @@ export const messages = {
   "connector.dangerZone": "Strefa zagrożenia",
   "connector.statusUnknown": "Nieznany",
   "connector.readFailed": "Nie udało się odczytać stanu tego połączenia.",
+  "connector.statusReconnecting": "Ponowne łączenie",
+  "connector.summaryReconnecting": "MyBot ponownie łączy się z {app}",
+  "connector.helpReconnecting": "MyBot sam ponownie łączy się z {app}. Do tego czasu nie odpowiada tam na wiadomości.",
 
   "connector.slack.title": "Slack",
   "connector.slack.description":
@@ -109,6 +108,12 @@ export const messages = {
     other: "{count} obszaru roboczego wymaga uwagi",
   },
   "connector.slack.attentionDescription": "Poniższy status wyjaśnia, co zrobić.",
+  "connector.slack.noAgentTitle": {
+    one: "{count} obszar roboczy bez agenta",
+    few: "{count} obszary robocze bez agenta",
+    many: "{count} obszarów roboczych bez agenta",
+    other: "{count} obszaru roboczego bez agenta",
+  },
   "connector.slack.connect": "Połącz Slack",
   "connector.slack.addAgent": "Dodaj agenta",
   "connector.slack.actionFailed": "Slack nie przyjął zmiany",
@@ -144,6 +149,8 @@ export const messages = {
   "connector.slack.connectStepReturn": "To okno przejdzie dalej, gdy Slack skończy",
   "connector.slack.connectInSlack": "Połącz w Slacku",
   "connector.slack.connectWaiting": "Czekanie na Slack. Dokończ instalację w przeglądarce.",
+  "connector.slack.connectFailed":
+    "Łączenie z Slack nie zostało ukończone. Wybierz przycisk poniżej, aby spróbować ponownie.",
   "connector.slack.agentStepTitle": "Dodaj Slack Orchestrator",
   "connector.slack.agentStepDescription":
     "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @OpenBot w obszarze roboczym {workspace}.",
@@ -195,6 +202,12 @@ export const messages = {
     other: "{count} serwera Discord wymaga uwagi",
   },
   "connector.discord.attentionDescription": "Poniższy status wyjaśnia, co zrobić.",
+  "connector.discord.noAgentTitle": {
+    one: "{count} serwer Discord bez agenta",
+    few: "{count} serwery Discord bez agenta",
+    many: "{count} serwerów Discord bez agenta",
+    other: "{count} serwera Discord bez agenta",
+  },
   "connector.discord.connect": "Połącz Discord",
   "connector.discord.addAgent": "Dodaj agenta",
   "connector.discord.actionFailed": "Discord nie przyjął zmiany",
@@ -229,6 +242,14 @@ export const messages = {
   "connector.discord.connectStepReturn": "To okno przejdzie dalej, gdy Discord skończy",
   "connector.discord.connectInDiscord": "Połącz w Discordzie",
   "connector.discord.connectWaiting": "Czekanie na Discord. Dokończ autoryzację w przeglądarce.",
+  "connector.discord.connectFailed":
+    "Łączenie z Discord nie zostało ukończone. Wybierz przycisk poniżej, aby spróbować ponownie.",
+  "connector.messaging.pasteLinkLabel": "Link ze strony w przeglądarce",
+  "connector.messaging.pasteLinkHint":
+    "MyBot nie otworzył się z przeglądarki? Na tej stronie wybierz Otwórz MyBot, potem Kopiuj link, i wklej link tutaj.",
+  "connector.messaging.pasteLinkFinish": "Zakończ łączenie",
+  "connector.messaging.pasteLinkFailed":
+    "Ten link nie zadziałał. Skopiuj link ponownie ze strony w przeglądarce albo zamknij to okno i połącz ponownie.",
   "connector.discord.agentStepTitle": "Dodaj Discord Orchestrator",
   "connector.discord.agentStepDescription":
     "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @OpenBot na serwerze {workspace}.",
@@ -305,6 +326,12 @@ export const messages = {
     other: "{count} czatu wymaga uwagi",
   },
   "connector.telegram.attentionDescription": "Poniższy status wyjaśnia, co zrobić.",
+  "connector.telegram.noAgentTitle": {
+    one: "{count} czat bez agenta",
+    few: "{count} czaty bez agenta",
+    many: "{count} czatów bez agenta",
+    other: "{count} czatu bez agenta",
+  },
   "connector.telegram.connect": "Połącz Telegram",
   "connector.telegram.addAgent": "Dodaj agenta",
   "connector.telegram.actionFailed": "Telegram nie przyjął zmiany",
@@ -347,10 +374,15 @@ export const messages = {
   "connector.telegram.connectTitle": "Połącz czat Telegram",
   "connector.telegram.connectDescription":
     "Dodaj bota MyBot do grupy lub otwórz z nim czat prywatny. Jeden bot obsługuje wszystkie twoje czaty.",
-  "connector.telegram.connectStepBrowser": "Telegram otworzy się w przeglądarce",
+  "connector.telegram.connectStepBrowser": "Przeglądarka otworzy link do Telegrama",
   "connector.telegram.connectStepPick": "Wybierz grupę lub naciśnij Start w czacie prywatnym",
   "connector.telegram.connectStepReturn": "To okno przejdzie dalej, gdy czat zostanie połączony",
   "connector.telegram.connectWaiting": "Czekanie na Telegram. Wybierz czat w Telegramie.",
+  "connector.telegram.qrLabel": "Kod QR linku do Telegrama",
+  "connector.telegram.linkScan": "Telegram się nie otworzył? Zeskanuj ten kod aplikacją Telegram w telefonie.",
+  "connector.telegram.copyLink": "Kopiuj link",
+  "connector.telegram.openAgain": "Otwórz ponownie",
+  "connector.telegram.linkExpired": "Link wygasł. Wybierz przycisk poniżej, aby dostać nowy link.",
   "connector.telegram.agentStepTitle": "Dodaj Telegram Orchestrator",
   "connector.telegram.agentStepDescription":
     "Ten nowy agent odpowiada na wiadomości do MyBot w czacie {chat} i w każdym czacie, który połączysz później.",
@@ -378,7 +410,6 @@ export const messages = {
     "Połącz numer WhatsApp z tym serwerem. WhatsApp Orchestrator pyta odpowiedniego agenta i odpowiada.",
   "connector.whatsapp.statusConnected": "Połączono",
   "connector.whatsapp.statusAttention": "Wymaga uwagi",
-  "connector.whatsapp.statusReconnecting": "Ponowne łączenie",
   "connector.whatsapp.summaryConnected": {
     one: "{count} numer · odpowiada WhatsApp Orchestrator",
     few: "{count} numery · odpowiada WhatsApp Orchestrator",
@@ -391,7 +422,6 @@ export const messages = {
     many: "{count} numerów · żaden agent jeszcze nie odpowiada",
     other: "{count} numeru · żaden agent jeszcze nie odpowiada",
   },
-  "connector.whatsapp.summaryReconnecting": "MyBot ponownie łączy się z WhatsApp",
   "connector.whatsapp.attentionTitle": {
     one: "{count} numer wymaga uwagi",
     few: "{count} numery wymagają uwagi",
@@ -399,6 +429,12 @@ export const messages = {
     other: "{count} numeru wymaga uwagi",
   },
   "connector.whatsapp.attentionDescription": "Poniższy status wyjaśnia, co zrobić.",
+  "connector.whatsapp.noAgentTitle": {
+    one: "{count} numer bez agenta",
+    few: "{count} numery bez agenta",
+    many: "{count} numerów bez agenta",
+    other: "{count} numeru bez agenta",
+  },
   "connector.whatsapp.connect": "Połącz WhatsApp",
   "connector.whatsapp.addAgent": "Dodaj agenta",
   "connector.whatsapp.actionFailed": "WhatsApp nie przyjął zmiany",
@@ -427,13 +463,15 @@ export const messages = {
     "Wszystkie numery zostaną odłączone. Nikt nie dotrze już do Twoich agentów przez WhatsApp.",
   "connector.whatsapp.disconnectAllSummaryOrchestrator":
     "Wszystkie numery zostaną odłączone. WhatsApp Orchestrator i jego rozmowy zostaną usunięte z MyBot.",
+  "connector.whatsapp.disconnectAllSummaryKept":
+    "Wszystkie numery zostaną odłączone. Rozmowy i WhatsApp Orchestrator zostają w MyBot. Możesz usunąć agenta, jeśli nie jest już potrzebny.",
   "connector.whatsapp.rowAction": "{action}: {name}",
   "connector.whatsapp.ownNumber": "Numer prywatny",
   "connector.whatsapp.ownNumberDescription":
     "Pisać mogą tylko twój czat „Wiadomość do siebie” i osoby, którym pozwolisz. Inne osoby nie dostają odpowiedzi. Gdy jest wyłączone, MyBot odpowiada nieznanym osobom kodem.",
   "connector.whatsapp.workingMessage": "Wiadomość „Pracuję nad tym…”",
   "connector.whatsapp.workingMessageDescription":
-    "MyBot wysyła ją, gdy agent pracuje, a potem zastępuje odpowiedzią. Żądanie, które czeka na wcześniejsze, też dostaje wiadomość o oczekiwaniu. Te wiadomości dostaje tylko twój czat „Wiadomość do siebie”, a nie inne czaty i grupy. Wyłącz, aby wysyłać tylko odpowiedź.",
+    "MyBot wysyła ją, gdy agent pracuje, a potem zastępuje odpowiedzią. Żądanie, które czeka na wcześniejsze, też dostaje wiadomość o oczekiwaniu. Te wiadomości dostaje tylko twój czat „Wiadomość do siebie”, a nie inne czaty i grupy. Gdy „Numer prywatny” jest wyłączony, czat bezpośredni nadal dostaje twój własny tekst „Przekazano członkowi zespołu” oraz krótką wiadomość, gdy żądanie zostanie zatrzymane lub zakończy się bez odpowiedzi. Wyłącz, aby wysyłać tylko odpowiedź.",
   "connector.whatsapp.statusReactions": "Reakcje stanu",
   "connector.whatsapp.statusReactionsDescription":
     "MyBot reaguje 👀, gdy przychodzi wiadomość, i ✅, gdy odpowiedź jest gotowa. Wyłącz, aby nie wysyłać reakcji.",
@@ -486,6 +524,8 @@ export const messages = {
   "connector.whatsapp.failedRefused": "WhatsApp odrzucił połączenie. Odczekaj kilka minut i spróbuj ponownie.",
   "connector.whatsapp.failedBusy": "Trwa inne łączenie. Poczekaj, aż się skończy, i spróbuj ponownie.",
   "connector.whatsapp.failedUnavailable": "MyBot nie może połączyć się z WhatsApp. Sprawdź połączenie z internetem.",
+  "connector.whatsapp.failedDeclined":
+    "WhatsApp nie przyjął połączenia z MyBot. Odczekaj kilka minut i spróbuj ponownie.",
   "connector.whatsapp.tryAgain": "Ponów",
   "connector.whatsapp.agentStepTitle": "Dodaj WhatsApp Orchestrator",
   "connector.whatsapp.agentStepDescription":
@@ -504,6 +544,8 @@ export const messages = {
   "connector.whatsapp.disconnectEffect":
     "Ludzie nie będą już mogli kontaktować się z twoimi agentami przez numer {number}.",
   "connector.whatsapp.removeEffectKept": "Rozmowy i WhatsApp Orchestrator zostają w MyBot.",
+  "connector.whatsapp.removeEffectKeptLast":
+    "Rozmowy i WhatsApp Orchestrator zostają w MyBot. Możesz usunąć agenta, jeśli nie jest już potrzebny.",
   "connector.whatsapp.removeEffectDeleted":
     "To ostatni numer, więc WhatsApp Orchestrator i jego rozmowy zostaną usunięte z MyBot.",
   "connector.whatsapp.keep": "Nie odłączaj",
@@ -512,6 +554,7 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "Te kontakty i grupy mogą zlecać pracę twoim agentom.",
   "connector.whatsapp.sendersEmpty": "Tylko ty możesz pisać. Dodaj kontakt lub grupę.",
   "connector.whatsapp.sendersLimit": "Numer może dopuścić maksymalnie {count} kontaktów i grup.",
+  "connector.whatsapp.sendersPaused": "Ten numer jest wstrzymany. Aby dodać grupę, najpierw kliknij „{action}”.",
   "connector.whatsapp.senderGroup": "Grupa",
   "connector.whatsapp.removeSender": "Usuń",
   "connector.whatsapp.senderAccess": "Dostęp: {name}",
@@ -519,6 +562,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "Tylko odczyt",
   "connector.whatsapp.senderMentions": "Tylko wzmianki",
   "connector.whatsapp.senderEveryMessage": "Każda wiadomość",
+  "connector.whatsapp.everyMessageDetail":
+    "Agent czyta każdą wiadomość i odpowiada na prośby. Powitania, podziękowania i rozmowy między ludźmi pozostają bez odpowiedzi. Oznacz ten numer, aby zawsze dostać odpowiedź.",
   "connector.whatsapp.addContact": "Dodaj kontakt",
   "connector.whatsapp.addGroup": "Dodaj grupę",
   "connector.whatsapp.contactTitle": "Dodaj kontakt",

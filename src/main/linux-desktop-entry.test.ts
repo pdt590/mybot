@@ -38,6 +38,7 @@ describe("MyBot Linux desktop entry", () => {
         iconPath,
         isPackaged: true,
         executablePath: appImage,
+        appVersion: "0.99.0",
       }),
     );
     expect(path).toBe(join(applications, "mybot.desktop"));
@@ -59,6 +60,7 @@ describe("MyBot Linux desktop entry", () => {
         iconPath,
         isPackaged: true,
         executablePath: appImage,
+        appVersion: "0.99.0",
       }),
     );
     expect(readFileSync(join(applications, "openbot.desktop"), "utf8")).toBe(openBot);

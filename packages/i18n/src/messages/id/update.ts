@@ -34,6 +34,12 @@ export const messages = {
   "update.scheduled.title": "{name} menjadwalkan pembaruan MyBot",
   "update.scheduled.automaticTitle": "MyBot memasang pembaruan",
   "update.scheduled.whenIdle": "MyBot dimulai ulang saat agen tidak aktif.",
+  "update.scheduled.whenAway": "MyBot dimulai ulang saat Anda tidak di komputer dan agen tidak aktif.",
+  "update.automatic.onTitle": "MyBot kini memasang pembaruan saat Anda tidak di komputer",
+  "update.automatic.onDescription":
+    "MyBot menunggu hingga agen tidak aktif dan tidak ada yang terbuka atau belum disimpan. Anda dapat menonaktifkannya.",
+  "update.automatic.offerTitle": "MyBot dapat memasang pembaruan saat Anda tidak di komputer",
+  "update.automatic.offerDescription": "Aktifkan pembaruan otomatis agar selalu mendapat perbaikan terbaru.",
   "update.scheduled.now": "MyBot dimulai ulang setelah pembaruan diunduh.",
   "update.scheduled.cancel": "Batalkan pembaruan",
   "update.scheduled.cancelFailed": "Gagal membatalkan pembaruan.",

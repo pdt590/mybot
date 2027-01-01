@@ -32,6 +32,9 @@ export const messages = {
   "followUps.goalDetail": "“Mau saya buatkan daftar periksa untuk peluncuran Anda?”",
   "followUps.ideaDetail": "Simpan saran untuk nanti tanpa mengirim peringatan.",
   "followUps.agentChats": "Obrolan agen",
+  "followUps.channels": "Saluran",
+  "followUps.channelsDetail":
+    "Hanya pesan Anda di saluran yang dicentang yang menjadi sumber. Jika centang saluran dihapus, MyBot tidak menggunakannya.",
   "followUps.checkNow": "Periksa sekarang",
   "followUps.sourceNotice":
     "Penyedia model Anda melihat sebagian pesan dan prioritas Anda. Pemeriksaan dapat menggunakan kuota paket atau kredit Anda. MyBot tidak pernah mengirim draf.",
@@ -84,7 +87,7 @@ export const messages = {
   "followUps.approvalUnconfirmed": "Hingga tenggat, saya belum dapat memastikan bahwa {person} menyetujui “{subject}”.",
   "followUps.next": "Pemeriksaan berikutnya {time}",
   "followUps.watchAgain": "Pantau lagi",
-  "followUps.pending": "Menunggu tinjauan · {total}",
+  "followUps.pending": "Pesan yang akan diperiksa agen Anda · {total}",
   "followUps.provider": "Model tidak dapat menyelesaikan tinjauan. MyBot akan mencoba lagi nanti.",
   "followUps.capacity": "Menunggu agen yang tersedia.",
   "followUps.budget": "Batas tinjauan harian tercapai. Pemeriksaan dilanjutkan besok.",
@@ -97,6 +100,7 @@ export const messages = {
   "followUps.hide": "Sembunyikan detail",
   "followUps.noDeadline": "Tanpa tenggat",
   "followUps.withTime": "Sertakan waktu",
+  "followUps.mailbox": "Kotak surat",
   "followUps.checkBack": "Apakah ini masih terbuka?",
   "followUps.full": "Daftar Anda penuh. Selesaikan atau abaikan satu item untuk memberi ruang.",
   "followUps.allAgents": "Semua agen saat ini dan yang baru",
@@ -147,6 +151,7 @@ export const messages = {
   "followUps.reserveUnknown":
     "Penyedia tidak melaporkan sisa kuota. Atur cadangan ke 0% untuk mengizinkan pemeriksaan.",
   "followUps.modelPause": "Pilih ulang agen dan model untuk melanjutkan pemeriksaan.",
+  "followUps.selectAgain": "Pilih ulang",
   "followUps.reviewFailed": "Model tidak dapat menyelesaikan pemeriksaan ini.",
   "followUps.conflict": "Jadwal bentrok",
   "followUps.conflictTiming": "Rapat Anda dimulai pukul {meeting}. Anda tiba pukul {arrival}.",
@@ -164,5 +169,36 @@ export const messages = {
   "followUps.alerts": "Peringatan tindak lanjut",
   "followUps.alertsTab": "Peringatan",
   "followUps.frequency": "Frekuensi saran",
-  "followUps.mailbox": "Kotak surat",
+
+  "followUps.anyAgent": "Semua agen",
+  "followUps.clearItems": "Bersihkan",
+  "followUps.clearOld": "Abaikan item lama · {total}",
+  "followUps.clearAll": "Abaikan semua · {total}",
+  "followUps.clearDone": "Selesaikan semua · {total}",
+  "followUps.clearHint":
+    "Item lama sudah melewati tenggat lebih dari sehari atau tidak berubah selama seminggu. Item yang disematkan dan ditunda tidak dianggap lama.",
+  "followUps.cleared": "Dihapus dari daftar · {total}",
+  "followUps.comingUp": "Akan datang",
+  "followUps.attention": "Tingkat peringatan",
+  "followUps.attentionOff": "Tanpa peringatan",
+  "followUps.attentionLow": "Ringkasan harian",
+  "followUps.attentionHigh": "Lebih awal",
+  "followUps.attentionOffDetail": "Tindak lanjut tetap ada di daftar.",
+  "followUps.attentionLowDetail":
+    "Satu ringkasan saat jam peringatan Anda dimulai. Item mendesak tetap bisa datang terpisah.",
+  "followUps.attentionNormalDetail": "Peringatan datang menjelang tenggat.",
+  "followUps.attentionHighDetail":
+    "Peringatan datang lebih awal, juga untuk item dengan tenggat pada hari tertentu tanpa jam.",
+  "followUps.calendar": "Periksa rapat di kalender",
+  "followUps.calendars": "Kalender",
+  "followUps.calendarDetail":
+    "MyBot membaca rapat 2 hari ke depan dan tidak pernah mengubahnya. Model melihat judul, waktu, dan nama tamunya.",
+  "followUps.calendarAgent": "Agen untuk kalender ini",
+  "followUps.calendarConnect": "Untuk memeriksa rapat, hubungkan Google Calendar atau Outlook Calendar di Aplikasi.",
+  "followUps.calendarIssue": "Gagal memeriksa kalender. Periksa koneksi di Aplikasi.",
+  "followUps.calendarAccess": "Kalender menolak akses. Masuk lagi di Aplikasi.",
+  "followUps.addMailbox": "Tambah kotak surat",
+  "followUps.addCalendar": "Tambah kalender",
+  "followUps.makePrimary": "Jadikan agen utama",
+  "followUps.primarySaved": "{agent} sekarang menjadi agen utama.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -13,4 +13,6 @@ export const messages = {
   "error.app.finishLocalTest": "Ekran değiştirmeden önce yerel testi tamamlayın.",
   "error.app.windowBlockedBySecuritySoftware":
     "Bu bilgisayardaki güvenlik yazılımı muhtemelen MyBot penceresini durdurdu. Güvenlik yazılımınızda, örneğin Kaspersky'de, MyBot.exe dosyasını güvenilir uygulama olarak ekleyin. Ardından MyBot'u yeniden başlatın.",
+  "error.app.fileWindowUnavailable":
+    "Bu Linux masaüstü dosya penceresinin resimlerini yükleyemediği için MyBot dosya penceresi açamıyor. bubblewrap paketini yükleyin veya onarın ve dosya seçicisi olan bir masaüstü portalı yükleyin, örneğin xdg-desktop-portal-gtk. Ardından MyBot'u yeniden başlatın.",
 } as const satisfies PartialTranslation<typeof source>;

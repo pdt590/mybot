@@ -71,4 +71,6 @@ export const messages = defineMessages("mobile.watch", {
   "mobile.watch.android.empty": "No agents yet. Add an agent in MyBot on your phone.",
   "mobile.watch.android.error.timeout": "Your phone did not answer. Try again.",
   "mobile.watch.android.error.asleep": "MyBot on your phone is closed. Open it one time, then try again.",
+  "mobile.watch.offline.network": "The watch cannot connect. Check its Wi-Fi or mobile data.",
+  "mobile.watch.offline.phoneUpdate": "Open MyBot on iPhone near the watch to update.",
 });

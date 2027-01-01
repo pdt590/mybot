@@ -11,7 +11,11 @@ export const messages = {
   "error.attachment.unavailable": "このファイルはもう利用できません。",
   "error.attachment.noApp":
     "このコンピューターのアプリでこのファイルを開けませんでした。ダウンロードしてから、ファイルマネージャーで開いてください。",
+  "error.attachment.downloadsUnavailable":
+    "MyBot がダウンロードフォルダーを見つけられず、作成もできません。フォルダーを確認してから、もう一度お試しください。",
   "error.attachment.tooMany": "選択できるファイルは {limit} 個までです。",
+  "error.attachment.hiddenFiles":
+    "このメッセージにはほかのファイルもあります（{total}）: {names}。表示するには MyBot を更新してください。",
   "error.attachment.mediaUnsupported":
     "このサーバーは MP3 または MOV の添付ファイルに対応していません。ホストの MyBot をアップデートしてから、もう一度お試しください。",
   "error.attachment.emlUnsupported":

@@ -5,6 +5,8 @@ export const messages = defineMessages("error.kind", {
   "error.kind.timeout": "The request took too long. Check whether the action completed before you try again.",
   "error.kind.storage":
     "There is not enough storage space. Free some space on the computer running MyBot, then try again.",
+  "error.kind.databaseBusy":
+    "MyBot could not save because its database is busy. Wait a moment, then try again. Another program on the computer running MyBot can cause this.",
   "error.kind.filePermission":
     "MyBot does not have permission to complete this action. Check the file or folder permissions, then try again.",
   "error.kind.notFound":

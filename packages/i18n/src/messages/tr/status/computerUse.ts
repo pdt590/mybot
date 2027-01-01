@@ -8,6 +8,10 @@ export const messages = {
   "status.computerUse.driverStopped": "Bilgisayar Kullanımı sürücüsü kapandı.",
   "status.computerUse.unsupported": "Bilgisayar Kullanımı macOS, Windows ve Linux'ta kullanılabilir.",
   "status.computerUse.driverMissing": "Bu MyBot derlemesinde Bilgisayar Kullanımı sürücüsü yok.",
+  "status.computerUse.restartServer":
+    "Her iki izin de açık olduğu halde macOS tıklamayı ve yazmayı engelliyor. Bu Mac'teki MyBot'ta bu sunucuya sağ tıklayıp “Sunucuyu yeniden başlat”ı seçin. Yine olursa MyBot'u “Erişilebilirlik”ten (macOS 27'de “Sistem ve Uygulama Korumasını Geçersiz Kılma”) kaldırın, yeniden ekleyin ve sunucuyu yeniden başlatın.",
+  "status.computerUse.restartApp":
+    "Her iki izin de açık olduğu halde macOS tıklamayı ve yazmayı engelliyor. Bu Mac'teki MyBot'ta Ayarlar > Bilgisayar Kullanımı'nı açıp “MyBot'u yeniden başlat”ı seçin. Yine olursa MyBot'u “Erişilebilirlik”ten (macOS 27'de “Sistem ve Uygulama Korumasını Geçersiz Kılma”) kaldırın, yeniden ekleyin ve MyBot'u yeniden başlatın.",
   "status.computerUse.inputRefused":
     "Bu masaüstünde MyBot diğer uygulamalarda yazamaz veya tıklayamaz. Web sitelerindeki görevler için ajandan MyBot tarayıcısını kullanmasını isteyin.",
   "status.computerUse.progressActing": "Bu bilgisayarda bir uygulama kullanılıyor…",

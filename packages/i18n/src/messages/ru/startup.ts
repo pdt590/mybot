@@ -22,6 +22,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "Последняя версия MyBot не открылась",
   "startup.newerDataLoopBody":
     "Более новая версия MyBot сохранила ваши данные, и эта версия ({version}) не может их открыть. MyBot {loopVersion} несколько раз подряд останавливался до открытия, поэтому он не будет установлен снова.\n\nУстановите версию новее {loopVersion}, когда она появится. Чтобы получить помощь, откройте руководство.\n\nВаши локальные данные не были сброшены или перезаписаны.",
+  "startup.missingDataTitle": "MyBot не находит ваших агентов и чаты",
+  "startup.missingDataBody":
+    "На этом компьютере есть папки агентов от прежнего использования MyBot, но файл данных MyBot отсутствует. Если продолжить, MyBot запустится без агентов и чатов. Папки агентов останутся.\n\nЕсли у вас есть резервная копия, закройте MyBot и сначала восстановите папку данных MyBot.",
+  "startup.missingDataStart": "Начать с нуля",
   "startup.windowBlockedTitle": "MyBot не смог открыть окно",
   "startup.windowBlockedBody":
     "Вероятно, защитная программа на этом компьютере остановила окно MyBot. Установите последнюю версию MyBot и запустите его снова. Если MyBot всё ещё не открывается, добавьте MyBot.exe в доверенные программы в защитной программе. У интеллектуального управления приложениями в «Безопасности Windows» нет такой настройки.\n\nВаши локальные данные не были сброшены или перезаписаны.",
@@ -48,7 +52,10 @@ export const messages = {
   "startup.recoveryQuit": "Выйти",
   "startup.recoveryDiagnosticsSaved": "Файл диагностики сохранён.",
   "startup.recoveryActionFailed": "MyBot не удалось выполнить это действие.",
-  "startup.databaseCheckTitle": "Проверка базы данных",
-  "startup.databaseCheckBody":
-    "MyBot проверяет ваши данные перед запуском. Для большой базы данных это может занять несколько минут.",
+  "startup.databaseTitle": "Подготовка ваших данных",
+  "startup.databaseBody": "MyBot откроется сам, когда всё будет готово.",
+  "startup.databaseReading": "Чтение данных",
+  "startup.databaseReadAmount": "{read} из {total}",
+  "startup.databaseUpdating": "Обновление данных для этой версии",
+  "startup.databaseChecking": "Проверка данных на повреждения",
 } as const satisfies PartialTranslation<typeof source>;

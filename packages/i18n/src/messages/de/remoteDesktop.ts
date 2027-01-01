@@ -82,6 +82,9 @@ export const messages = {
   "remoteDesktop.host.deny": "Ablehnen",
   "remoteDesktop.host.startedTitle": "Fernsteuerung gestartet",
   "remoteDesktop.host.startedBody": "{name} steuert jetzt diesen Computer.",
+  "remoteDesktop.host.publishedForPhoneTitle": "Dein Smartphone kann diesen Computer nutzen",
+  "remoteDesktop.host.publishedForPhoneBody":
+    "MyBot hat diesen Computer für das Smartphone in deinem Konto veröffentlicht. Um das zu beenden, deaktiviere Server veröffentlichen unter Servereinstellungen > Mitglieder.",
   "remoteDesktop.host.trayTooltip": "MyBot: Fernsteuerung aktiv",
   "remoteDesktop.host.trayControlledBy": "{name} steuert diesen Computer",
   "remoteDesktop.host.stopAll": "Alle Fernsteuerungen beenden",

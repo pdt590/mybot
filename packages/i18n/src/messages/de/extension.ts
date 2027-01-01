@@ -13,9 +13,17 @@ export const messages = {
   "extension.signIn.tipFirewall": "Lass Chrome durch deine Firewall.",
   "extension.signIn.connected": "Mit MyBot verbunden",
   "extension.home.settings": "Einstellungen",
+  "extension.chat.queued": "In der Warteschlange",
+  "extension.browserStep.title": "{name} wartet auf dich",
+  "extension.browserStep.body": "Öffne diesen Chat auf openbot.run und schließe den Browser-Schritt dort ab.",
+  "extension.browserStep.desktopBody":
+    "Diese Website akzeptiert keine Anmeldung vom Server. Öffne diesen Chat in der MyBot-Desktop-App auf deinem Computer und melde dich dort an.",
+  "extension.chat.sendNowFailed":
+    "Die Nachricht konnte jetzt nicht gesendet werden. Der Agent erhält sie, wenn er fertig ist.",
   "extension.browser.shareTabs": "Browser-Tabs teilen",
   "extension.browser.shareTabsDescription":
     "Erlaube Agenten, geöffnete Tab-Titel und Seitenadressen ohne Abfrageparameter zu sehen und vor der Nutzung eines Tabs zu fragen.",
+  "extension.browser.action.select": "Option in {detail} auswählen",
   "extension.signIn.withApp": "An meine MyBot-Apps senden",
   "extension.signIn.appDescription": "Wir senden eine Anmeldeanfrage a MyBot auf deinem Computer und deinem Handy.",
   "extension.signIn.email": "E-Mail",
@@ -29,6 +37,8 @@ export const messages = {
   "extension.signIn.expiredTitle": "Anfrage abgelaufen",
   "extension.signIn.expiredBody": "Niemand hat in 5 Minuten geantwortet. Niemand wurde angemeldet.",
   "extension.signIn.rateLimited": "Zu viele Anmeldeanfragen. Versuche es in {minutes} Min. erneut.",
+  "extension.signIn.appHint":
+    "Nur MyBot-Apps mit der eingegebenen E-Mail-Adresse erhalten die Anfrage. Prüfe die E-Mail-Adresse in MyBot unter Einstellungen → Profil. Wenn Anmeldeanfragen dort pausiert sind, klicke auf Wieder einschalten.",
   "extension.obsidian.open": "Chat öffnen",
   "extension.obsidian.ask": "Zum markierten Text fragen",
   "extension.obsidian.service": "URL des Kontodienstes",

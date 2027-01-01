@@ -7,11 +7,13 @@ export const messages = {
   "error.update.restartFailed": "MyBot gagal dimulai ulang untuk menginstal pembaruan.",
   "error.update.downloadStalled": "Unduhan pembaruan berhenti merespons. Coba lagi.",
   "error.update.downloadStopped": "Unduhan pembaruan terhenti. Periksa koneksi internet, lalu coba lagi.",
+  "error.update.downloadNotChecked":
+    "MyBot sudah mengunduh pembaruan, tetapi gagal menyelesaikan pemeriksaannya. Coba lagi.",
   "error.update.installFailed": "Gagal menginstal pembaruan. Tutup dan buka kembali MyBot, lalu coba lagi.",
   "error.update.notInstalled":
     "Pembaruan tidak terinstal saat terakhir kali dimulai ulang. Mulai ulang untuk mencoba lagi.",
   "error.update.notInstalledAgain":
-    "Pembaruan kembali gagal diinstal. Mulai ulang untuk membuka halaman unduhan dan instal MyBot dari sana.",
+    "Pembaruan kembali gagal diinstal. Unduh MyBot dari openbot.run/download dan instal secara manual.",
   "error.update.needsAdministrator":
     "MyBot gagal menginstal pembaruan secara otomatis karena macOS meminta kata sandi administrator untuk mengganti MyBot. Klik Mulai ulang di komputer ini, lalu masukkan kata sandi.",
   "error.update.downloadFailed": "Gagal mengunduh pembaruan. Coba lagi.",
@@ -22,8 +24,12 @@ export const messages = {
   "error.update.checkOffline": "Gagal menghubungi layanan pembaruan. Periksa koneksi internet Anda, lalu coba lagi.",
   "error.update.checkUnavailable":
     "Layanan pembaruan tidak merespons. MyBot akan mencoba lagi secara otomatis dalam beberapa menit.",
+  "error.update.checkUnavailableLater":
+    "Layanan pembaruan tidak merespons. MyBot akan mencoba lagi secara otomatis dalam waktu sekitar satu jam.",
   "error.update.checkNoRelease":
     "Tidak ditemukan pembaruan yang dipublikasikan untuk platform ini. MyBot akan mencoba lagi secara otomatis dalam beberapa menit.",
+  "error.update.checkNoReleaseLater":
+    "Tidak ditemukan pembaruan yang dipublikasikan untuk platform ini. MyBot akan mencoba lagi secara otomatis dalam waktu sekitar satu jam.",
   "error.update.managedByNix": "Nix menginstal pembaruan untuk salinan MyBot ini. Perbarui dengan Nix.",
   "error.update.managedByHost":
     "Host menginstal pembaruan di Mac ini. Pembaruan tetap siap hingga host menjalankan pemeliharaan.",

@@ -11,11 +11,10 @@ import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import {
   decodeVoiceServerWav,
   encodeVoiceServerWav,
-  OPENAI_VOICES,
+  serverAddressHost,
   shortVoiceServerModel,
   transcriptWithoutPromptEcho,
   VOICE_SERVER_VOICE_PATHS,
-  voiceServerHost,
   voiceServerModelLists,
   voiceServerVoiceNames,
   voiceTranscriptionPrompt,
@@ -27,6 +26,9 @@ import { File, Paths } from "expo-file-system";
 import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";
 import { saveVoiceSettings, useVoiceSettings } from "./voice-settings";
+
+// MyBot: the shared list is not exported since upstream v0.99.0.
+const OPENAI_VOICES = ["alloy", "ash", "coral", "echo", "fable", "nova", "onyx", "sage", "shimmer"];
 
 const PROBE_TIMEOUT_MS = 8_000;
 const TRANSCRIPTION_TIMEOUT_MS = 120_000;
@@ -152,7 +154,7 @@ async function exchange<T extends string | Uint8Array>(
   signal?: AbortSignal,
   refused?: (status: number) => string | null,
 ): Promise<T> {
-  const host = voiceServerHost(target.address);
+  const host = serverAddressHost(target.address);
   let url: URL;
   try {
     url = new URL(target.address);
@@ -224,7 +226,7 @@ async function exchange<T extends string | Uint8Array>(
 function invalidAnswer(target: Target): VoiceServerError {
   return new VoiceServerError(
     "address",
-    sourceText("error.voice.server.invalidAnswer", { host: voiceServerHost(target.address) }),
+    sourceText("error.voice.server.invalidAnswer", { host: serverAddressHost(target.address) }),
   );
 }
 
@@ -265,7 +267,7 @@ export async function probeVoiceServer(address: string, apiKey: string | null): 
   if (!lists)
     throw new VoiceServerError(
       "address",
-      sourceText("error.provider.discoveryInvalid", { host: voiceServerHost(address) }),
+      sourceText("error.provider.discoveryInvalid", { host: serverAddressHost(address) }),
     );
   const voices = lists.speech.length > 0 ? await listVoices(target) : [];
   return { ...lists, voices };
@@ -308,7 +310,7 @@ export async function transcribeWithVoiceServer(
         (status) =>
           status === 404
             ? sourceText("error.voice.server.modelUnsupported", {
-                host: voiceServerHost(target.address),
+                host: serverAddressHost(target.address),
                 model: shortVoiceServerModel(model),
               })
             : null,
@@ -348,7 +350,7 @@ export async function voiceServerSpeech(text: string, signal: AbortSignal, voice
   if (!audio)
     throw new VoiceServerError(
       "address",
-      sourceText("error.voice.server.invalidAudio", { host: voiceServerHost(server.address) }),
+      sourceText("error.voice.server.invalidAudio", { host: serverAddressHost(server.address) }),
     );
   return audio;
 }

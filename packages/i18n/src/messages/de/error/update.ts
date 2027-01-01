@@ -8,12 +8,14 @@ export const messages = {
   "error.update.downloadStalled": "Der Download der Aktualisierung reagiert nicht mehr. Versuche es erneut.",
   "error.update.downloadStopped":
     "Der Download der Aktualisierung wurde unterbrochen. Prüfe die Internetverbindung und versuche es dann erneut.",
+  "error.update.downloadNotChecked":
+    "MyBot hat die Aktualisierung heruntergeladen, konnte die Prüfung aber nicht abschließen. Versuche es erneut.",
   "error.update.installFailed":
     "Die Aktualisierung konnte nicht installiert werden. Beende und öffne MyBot erneut und versuche es noch einmal.",
   "error.update.notInstalled":
     "Beim letzten Neustart wurde die Aktualisierung nicht installiert. Starte neu, um es noch einmal zu versuchen.",
   "error.update.notInstalledAgain":
-    "Die Aktualisierung wurde wieder nicht installiert. Starte neu, um die Downloadseite zu öffnen, und installiere MyBot von dort.",
+    "Die Aktualisierung wurde wieder nicht installiert. Lade MyBot von openbot.run/download herunter und installiere es manuell.",
   "error.update.needsAdministrator":
     "MyBot konnte die Aktualisierung nicht selbst installieren, weil macOS ein Administratorpasswort verlangt, um MyBot zu ersetzen. Klicke auf diesem Computer auf „Neu starten“ und gib dann das Passwort ein.",
   "error.update.downloadFailed": "Die Aktualisierung konnte nicht heruntergeladen werden. Versuche es erneut.",
@@ -25,8 +27,12 @@ export const messages = {
     "Der Aktualisierungsdienst konnte nicht erreicht werden. Prüfe deine Internetverbindung und versuche es erneut.",
   "error.update.checkUnavailable":
     "Der Aktualisierungsdienst hat nicht geantwortet. MyBot versucht es in einigen Minuten automatisch erneut.",
+  "error.update.checkUnavailableLater":
+    "Der Aktualisierungsdienst hat nicht geantwortet. MyBot versucht es in etwa einer Stunde automatisch erneut.",
   "error.update.checkNoRelease":
     "Für diese Plattform wurde keine veröffentlichte Aktualisierung gefunden. MyBot versucht es in einigen Minuten automatisch erneut.",
+  "error.update.checkNoReleaseLater":
+    "Für diese Plattform wurde keine veröffentlichte Aktualisierung gefunden. MyBot versucht es in etwa einer Stunde automatisch erneut.",
   "error.update.managedByNix": "Nix installiert Aktualisierungen für diese Kopie von MyBot. Aktualisiere sie mit Nix.",
   "error.update.managedByHost":
     "Aktualisierungen auf diesem Mac werden vom Host installiert. Die Aktualisierung bleibt bereit, bis die Host-Wartung ausgeführt wird.",

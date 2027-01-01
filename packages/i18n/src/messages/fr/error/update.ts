@@ -9,10 +9,12 @@ export const messages = {
   "error.update.downloadStalled": "Le téléchargement de la mise à jour ne répond plus. Réessayez.",
   "error.update.downloadStopped":
     "Le téléchargement de la mise à jour s’est arrêté. Vérifiez la connexion Internet, puis réessayez.",
+  "error.update.downloadNotChecked":
+    "MyBot a téléchargé la mise à jour, mais n’a pas pu terminer sa vérification. Réessayez.",
   "error.update.installFailed": "Impossible d’installer la mise à jour. Quittez puis rouvrez MyBot, et réessayez.",
   "error.update.notInstalled": "Le dernier redémarrage n’a pas installé la mise à jour. Redémarrez pour réessayer.",
   "error.update.notInstalledAgain":
-    "La mise à jour ne s’est toujours pas installée. Redémarrez pour ouvrir la page de téléchargement, puis installez MyBot depuis cette page.",
+    "La mise à jour ne s’est toujours pas installée. Téléchargez MyBot sur openbot.run/download et installez-le manuellement.",
   "error.update.needsAdministrator":
     "MyBot n’a pas pu installer la mise à jour tout seul, car macOS demande un mot de passe administrateur pour remplacer MyBot. Cliquez sur Redémarrer sur cet ordinateur, puis saisissez le mot de passe.",
   "error.update.downloadFailed": "Impossible de télécharger la mise à jour. Réessayez.",
@@ -24,8 +26,12 @@ export const messages = {
     "Impossible de joindre le service de mise à jour. Vérifiez votre connexion Internet, puis réessayez.",
   "error.update.checkUnavailable":
     "Le service de mise à jour n’a pas répondu. MyBot réessaiera de lui-même dans quelques minutes.",
+  "error.update.checkUnavailableLater":
+    "Le service de mise à jour n’a pas répondu. MyBot réessaiera de lui-même dans environ une heure.",
   "error.update.checkNoRelease":
     "Aucune mise à jour publiée n’a été trouvée pour cette plateforme. MyBot réessaiera de lui-même dans quelques minutes.",
+  "error.update.checkNoReleaseLater":
+    "Aucune mise à jour publiée n’a été trouvée pour cette plateforme. MyBot réessaiera de lui-même dans environ une heure.",
   "error.update.managedByNix": "Nix installe les mises à jour de cette copie d’MyBot. Mettez-la à jour avec Nix.",
   "error.update.managedByHost":
     "Sur ce Mac, l’hôte installe les mises à jour. La mise à jour reste prête jusqu’à la maintenance de l’hôte.",

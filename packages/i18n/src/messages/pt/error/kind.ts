@@ -6,6 +6,8 @@ export const messages = {
   "error.kind.timeout": "A solicitação demorou demais. Verifique se a ação foi concluída antes de tentar de novo.",
   "error.kind.storage":
     "Não há espaço de armazenamento suficiente. Libere espaço no computador que executa o MyBot e tente de novo.",
+  "error.kind.databaseBusy":
+    "O MyBot não conseguiu salvar porque o banco de dados dele está ocupado. Aguarde um momento e tente novamente. Outro programa no computador que executa o MyBot pode ser a causa.",
   "error.kind.filePermission":
     "O MyBot não tem permissão para concluir esta ação. Verifique as permissões do arquivo ou da pasta e tente de novo.",
   "error.kind.notFound":

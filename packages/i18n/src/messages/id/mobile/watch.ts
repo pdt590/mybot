@@ -75,4 +75,6 @@ export const messages = {
   "mobile.watch.android.empty": "Belum ada agen. Tambahkan agen di MyBot di ponsel Anda.",
   "mobile.watch.android.error.timeout": "Ponsel Anda tidak merespons. Coba lagi.",
   "mobile.watch.android.error.asleep": "MyBot di ponsel ditutup. Buka sekali, lalu coba lagi.",
+  "mobile.watch.offline.network": "Jam tangan tidak dapat terhubung. Periksa Wi-Fi atau data selulernya.",
+  "mobile.watch.offline.phoneUpdate": "Buka MyBot di iPhone di dekat jam tangan untuk memperbarui.",
 } as const satisfies PartialTranslation<typeof source>;

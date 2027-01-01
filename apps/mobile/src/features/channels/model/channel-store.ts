@@ -925,7 +925,7 @@ export class MobileChannelStore {
   }
   async delete(serverId: string, channelId: string) {
     const entry = this.entry(serverId);
-    if (!entry.state.canDelete) throw new Error(sourceText("error.remote.channelDeleteUnsupported"));
+    if (!entry.state.canDelete) throw new Error(sourceText("error.team.channelDeleteUnsupported"));
     await this.request("POST", CHANNEL_ROUTES.delete, () => undefined, { channelId }, serverId);
     entry.writes += 1;
     const pages = new Map(entry.state.pages);

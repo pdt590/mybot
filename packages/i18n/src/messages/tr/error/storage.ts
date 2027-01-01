@@ -5,4 +5,5 @@ export const messages = {
   "error.storage.unsupported": "Bu sunucu depolamayı desteklemiyor.",
   "error.storage.agentMissing": "Ajan yok.",
   "error.storage.unreadableFile": "MyBot {path} dosyasını okuyamıyor. Dosya bozuk.",
+  "error.storage.studioToolsInUse": "App Studio şu anda araçlarını kullanıyor. İşi bitince yeniden deneyin.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -31,6 +31,9 @@ export const messages = {
   "followUps.goalDetail": "‘Wil je een checklist voor je lancering?’",
   "followUps.ideaDetail": "Bewaar suggesties voor later zonder meldingen.",
   "followUps.agentChats": "Chats met agenten",
+  "followUps.channels": "Kanalen",
+  "followUps.channelsDetail":
+    "Alleen jouw berichten in de aangevinkte kanalen zijn een bron. Kanalen zonder vinkje gebruikt MyBot niet.",
   "followUps.checkNow": "Nu controleren",
   "followUps.sourceNotice":
     "Je modelaanbieder ziet delen van je berichten en je prioriteiten. Controles kunnen je abonnement of tegoed gebruiken. MyBot verstuurt nooit concepten.",
@@ -84,7 +87,7 @@ export const messages = {
   "followUps.approvalUnconfirmed": "Ik kon niet op tijd bevestigen dat {person} ‘{subject}’ had goedgekeurd.",
   "followUps.next": "Volgende controle · {time}",
   "followUps.watchAgain": "Weer volgen",
-  "followUps.pending": "Wachten op controle · {total}",
+  "followUps.pending": "Berichten die je agent nog controleert · {total}",
   "followUps.provider": "Het model kon de controle niet afronden. MyBot probeert het later opnieuw.",
   "followUps.capacity": "Wachten op een beschikbare agent.",
   "followUps.budget": "De dagelijkse limiet voor controles is bereikt. De controles worden morgen hervat.",
@@ -97,6 +100,7 @@ export const messages = {
   "followUps.hide": "Details verbergen",
   "followUps.noDeadline": "Geen deadline",
   "followUps.withTime": "Tijd toevoegen",
+  "followUps.mailbox": "Mailbox",
   "followUps.checkBack": "Staat dit nog open?",
   "followUps.full": "Je lijst is vol. Rond een actiepunt af of negeer het om ruimte te maken.",
   "followUps.allAgents": "Alle huidige en nieuwe agenten",
@@ -148,6 +152,7 @@ export const messages = {
   "followUps.reserveUnknown":
     "De aanbieder meldt niet hoeveel tegoed er nog is. Stel de reserve in op 0% om controles toe te staan.",
   "followUps.modelPause": "Kies opnieuw de agent en het model om de controles te hervatten.",
+  "followUps.selectAgain": "Kies opnieuw",
   "followUps.reviewFailed": "Het model kon deze controle niet afronden.",
   "followUps.conflict": "Overlappende afspraken",
   "followUps.conflictTiming": "Je afspraak begint om {meeting}. Je komt om {arrival} aan.",
@@ -164,5 +169,36 @@ export const messages = {
   "followUps.alerts": "Meldingen over vervolgacties",
   "followUps.alertsTab": "Meldingen",
   "followUps.frequency": "Frequentie van suggesties",
-  "followUps.mailbox": "Mailbox",
+
+  "followUps.anyAgent": "Alle agenten",
+  "followUps.clearItems": "Opruimen",
+  "followUps.clearOld": "Oude negeren · {total}",
+  "followUps.clearAll": "Alles negeren · {total}",
+  "followUps.clearDone": "Alles afronden · {total}",
+  "followUps.clearHint":
+    "Oude actiepunten zijn meer dan een dag over de deadline of een week niet gewijzigd. Vastgemaakte en uitgestelde actiepunten gelden niet als oud.",
+  "followUps.cleared": "Van de lijst verwijderd · {total}",
+  "followUps.comingUp": "Binnenkort",
+  "followUps.attention": "Hoeveel meldingen",
+  "followUps.attentionOff": "Geen meldingen",
+  "followUps.attentionLow": "Dagoverzicht",
+  "followUps.attentionHigh": "Vroeg",
+  "followUps.attentionOffDetail": "Lopende zaken blijven in de lijst staan.",
+  "followUps.attentionLowDetail":
+    "Eén overzicht aan het begin van je meldingstijden. Een dringend actiepunt kan nog steeds apart komen.",
+  "followUps.attentionNormalDetail": "Meldingen komen kort voor de deadline.",
+  "followUps.attentionHighDetail":
+    "Meldingen komen eerder, ook voor actiepunten met een deadline op een dag zonder tijd.",
+  "followUps.calendar": "Afspraken in je agenda controleren",
+  "followUps.calendars": "Agenda",
+  "followUps.calendarDetail":
+    "MyBot leest de afspraken van de komende 2 dagen en wijzigt ze nooit. Het model ziet de titels, tijden en namen van de gasten.",
+  "followUps.calendarAgent": "Agent voor deze agenda",
+  "followUps.calendarConnect": "Koppel Google Calendar of Outlook Calendar in Apps om afspraken te controleren.",
+  "followUps.calendarIssue": "Kan de agenda niet controleren. Controleer de verbinding in Apps.",
+  "followUps.calendarAccess": "De agenda heeft de toegang geweigerd. Meld je opnieuw aan in Apps.",
+  "followUps.addMailbox": "Mailbox toevoegen",
+  "followUps.addCalendar": "Agenda toevoegen",
+  "followUps.makePrimary": "Primaire agent maken",
+  "followUps.primarySaved": "{agent} is nu de primaire agent.",
 } as const satisfies PartialTranslation<typeof source>;

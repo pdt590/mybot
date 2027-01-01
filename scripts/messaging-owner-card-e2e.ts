@@ -217,12 +217,14 @@ const agents = new AgentService({
   feedbackFacts: { platform: bugReportPlatform(process.platform), version: "0.0.0-e2e", os: "e2e (arm64)" },
   feedback: {
     signedIn: () => true,
-    similar: (title) => Effect.succeed(title === "Search unavailable" ? null : []),
     followUp: (number) =>
       Effect.promise(async () => {
         checkedIssues.push(number);
         await questionReady.promise;
-        return number === 9001 ? { id: 901, question: "frequency" as const } : null;
+        return {
+          followUp: number === 9001 ? { id: 901, question: "frequency" as const } : null,
+          status: null,
+        };
       }),
     send: (feedback) =>
       Effect.sync(() => {
@@ -469,13 +471,6 @@ try {
       reply.frequency === "Every time" &&
       reply.regression === "Yes" &&
       reply.foundBy === "agent",
-  );
-  const searchIndex = toolLogs().length;
-  await runCauseEffect(agents.sendMessage({ agentId: agent.id, text: callText("Search unavailable") }, PERSON));
-  const unavailable = await logged("search unavailable", searchIndex);
-  pass(
-    "A failed search does not create an issue or ask for approval",
-    unavailable.text.includes("search_unavailable") && approvals.length === 3 && sent.length === 2,
   );
   for (const [title, verification] of [
     ["Provider returned HTTP 503", "external"],

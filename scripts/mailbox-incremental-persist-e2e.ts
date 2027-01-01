@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -82,9 +82,8 @@ class MirroredDatabase extends OpenBotDatabase {
     state: MailboxProjectionState,
     eventType: string,
     fileDeletions: string[] = [],
-    rebaseHistory = false,
   ): boolean {
-    const wrote = super.replaceMailboxState(commandId, state, eventType, fileDeletions, rebaseHistory);
+    const wrote = super.replaceMailboxState(commandId, state, eventType, fileDeletions);
     report.fullWrites += 1;
     this.#reference.replaceMailboxState(commandId, structuredClone(state), eventType);
     return wrote;
@@ -138,9 +137,9 @@ async function enqueue(
   );
 }
 
-async function draft(mailbox: MailboxStore, name: string): Promise<string> {
+async function draft(mailbox: MailboxStore, name: string, mimeType = "text/plain"): Promise<string> {
   const [prepared] = await runCauseEffect(
-    mailbox.prepareImportedAttachments([], [{ name, mimeType: "text/plain", bytes: Buffer.from(name) }]),
+    mailbox.prepareImportedAttachments([], [{ name, mimeType, bytes: Buffer.from(name) }]),
   );
   assert.ok(prepared);
   return prepared.id;
@@ -150,6 +149,30 @@ function deliveryOf(receipt: { deliveries: Array<{ id: string; recipientAgentId:
   const delivery = receipt.deliveries.find((candidate) => candidate.recipientAgentId === AGENT);
   assert.ok(delivery);
   return delivery.id;
+}
+
+async function refusedRemoval(
+  step: string,
+  database: OpenBotDatabase,
+  mailbox: MailboxStore,
+  reference: OpenBotDatabase,
+  remove: () => Promise<unknown>,
+): Promise<void> {
+  const key = `refused:${step}`;
+  const receipt = await enqueue(mailbox, step, { idempotencyKey: key });
+  const before = projectionRows(database);
+  database.connection.exec(
+    "CREATE TEMP TRIGGER refuse_removal BEFORE DELETE ON main.projection_mailbox_messages BEGIN SELECT RAISE(ABORT, 'refused removal'); END",
+  );
+  try {
+    await assert.rejects(remove, /refused removal/u);
+  } finally {
+    database.connection.exec("DROP TRIGGER temp.refuse_removal");
+  }
+  assert.deepEqual(projectionRows(database), before);
+  assert.equal((await enqueue(mailbox, step, { idempotencyKey: key })).messageId, receipt.messageId);
+  await enqueue(mailbox, `after ${step}`);
+  check(`own write after a refused removal: ${step}`, database, reference);
 }
 
 async function parity(root: string): Promise<void> {
@@ -237,6 +260,37 @@ async function parity(root: string): Promise<void> {
     }),
   );
   await runCauseEffect(committed.revert);
+
+  const spokenDraft = await draft(mailbox, "spoken.wav", "audio/wav");
+  const spokenInput = { channelId: CHANNEL, text: "spoken", draftIds: [], voiceRecordingDraftId: spokenDraft };
+  await assert.rejects(
+    runCauseEffect(
+      mailbox.commitChannelAttachments({
+        ...spokenInput,
+        messageId: crypto.randomUUID(),
+        voiceRecordingDraftId: channelDraft,
+      }),
+    ),
+    /Invalid voice recording draft/,
+  );
+  const spoken = await runCauseEffect(
+    mailbox.commitChannelAttachments({ ...spokenInput, messageId: crypto.randomUUID() }),
+  );
+  check("channel voice recording committed", database, reference);
+  assert.deepEqual(spoken.attachments, []);
+  const spokenId = spoken.voiceRecording?.id ?? "";
+  const spokenFile = await runCauseEffect(mailbox.resolveAttachment(spokenId));
+  assert.ok(spokenFile);
+  assert.equal(readFileSync(spokenFile.path, "utf8"), "spoken.wav");
+  await runCauseEffect(spoken.revert);
+  check("channel voice recording reverted", database, reference);
+  assert.equal(existsSync(spokenFile.path), false);
+  const spokenAgain = await runCauseEffect(
+    mailbox.commitChannelAttachments({ ...spokenInput, messageId: crypto.randomUUID() }),
+  );
+  await runCauseEffect(spokenAgain.accept);
+  check("channel voice recording sent again", database, reference);
+
   await enqueue(mailbox, "channel message", { channelId: CHANNEL });
   check("channel message sent after a replayed command", database, reference);
 
@@ -245,7 +299,7 @@ async function parity(root: string): Promise<void> {
   );
   check("generated attachment stored", database, reference);
   const staged = await runCauseEffect(
-    mailbox.stageGeneratedBytes({ bytes: PNG, name: "staged.png", mimeType: "image/png", ownerAgentId: AGENT }),
+    mailbox.stageGenerated({ bytes: PNG, name: "staged.png", mimeType: "image/png", ownerAgentId: AGENT }),
   );
   mailbox.persistGeneratedAttachmentsWithConversation(
     { agentId: AGENT, threadId: null, activeTurnId: null, revision: 0, messages: [] },
@@ -305,6 +359,32 @@ async function parity(root: string): Promise<void> {
   mailbox.forgetIdempotencyKeys("routine:", new Date(Date.now() + 60_000));
   await runCauseEffect(mailbox.setReaction(AGENT, first.messageId, { kind: "user" }, "👍"));
   check("expired keys forgotten before an unrelated write", database, reference);
+
+  const inTask = deliveryOf(await enqueue(mailbox, "in a task"));
+  await runCauseEffect(mailbox.moveToTask(AGENT, inTask, "task-2"));
+  await runCauseEffect(mailbox.markStarting(inTask));
+  await runCauseEffect(mailbox.markTerminal(inTask, "completed"));
+  await runCauseEffect(
+    mailbox.commitChannelAttachments({
+      channelId: CHANNEL,
+      messageId: crypto.randomUUID(),
+      text: "kept for the channel",
+      draftIds: [await draft(mailbox, "kept channel.txt")],
+    }),
+  );
+  const removals = {
+    "task messages": () => runCauseEffect(mailbox.deleteTaskMessages(AGENT, "task-2")),
+    "shown message": () => runCauseEffect(mailbox.deleteShownMessages(AGENT, [firstDelivery])),
+    "channel copies": () => runCauseEffect(mailbox.deleteChannelMessageCopies(CHANNEL, "all")),
+    "channel data": () => runCauseEffect(mailbox.deleteChannelData(CHANNEL)),
+    "agent data": () => runCauseEffect(mailbox.deleteAgentData(AGENT)),
+  };
+  for (const [step, remove] of Object.entries(removals))
+    await refusedRemoval(step, database, mailbox, reference, remove);
+  await removals["task messages"]();
+  check("task messages deleted", database, reference);
+  await removals["shown message"]();
+  check("shown message deleted", database, reference);
 
   await runCauseEffect(mailbox.deleteChannelData(CHANNEL));
   check("channel data deleted", database, reference);

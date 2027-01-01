@@ -11,7 +11,10 @@ export const messages = {
   "error.attachment.unavailable": "Этого файла больше нет.",
   "error.attachment.noApp":
     "Ни одно приложение на этом компьютере не открыло этот файл. Скачайте его, а затем откройте в файловом менеджере.",
+  "error.attachment.downloadsUnavailable":
+    "MyBot не может найти или создать папку «Загрузки». Проверьте папку и повторите попытку.",
   "error.attachment.tooMany": "Выберите не больше файлов: {limit}.",
+  "error.attachment.hiddenFiles": "Другие файлы в этом сообщении ({total}): {names}. Обновите MyBot, чтобы их увидеть.",
   "error.attachment.mediaUnsupported":
     "Вложения MP3 и MOV на этом сервере не поддерживаются. Обновите MyBot на хосте и повторите.",
   "error.attachment.emlUnsupported":

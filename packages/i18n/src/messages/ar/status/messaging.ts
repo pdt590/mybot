@@ -10,6 +10,10 @@ export const messages = {
   "status.messaging.failed": "تعذّر على MyBot إنهاء هذا الطلب. التفاصيل لدى مضيف MyBot.",
   "status.messaging.stalled": "لم يُظهر الوكيل أي تقدّم لمدة طويلة، لذا أنهى MyBot هذا الطلب. أرسل الرسالة مرة أخرى.",
   "status.messaging.noAnswer": "انتهى MyBot دون إجابة مكتوبة.",
+  "status.messaging.answerNotPosted":
+    "أنهى الوكيل عمله، لكن MyBot لم يتمكن من التأكد من نشر الإجابة هنا. إذا لم ترها، أرسل رسالتك مرة أخرى.",
+  "status.messaging.answerNotConfirmed":
+    "لم يتمكن MyBot من التأكد من نشر هذه الإجابة، لذا قد لا يكون الشخص قد استلمها.",
   "status.messaging.noAgent": "لا يوجد وكيل يستطيع الإجابة هنا بعد. أضف Slack Orchestrator في MyBot.",
   "status.messaging.delegated": "يعمل زميل على ذلك. ستصل الإجابة هنا.",
   "status.messaging.delegatedBehindOtherWork": "سيبدأ زميل العمل على ذلك بعد إنهاء عمله الحالي. ستصل الإجابة هنا.",
@@ -30,6 +34,7 @@ export const messages = {
   "status.messaging.requestInactive": "لم يعد هذا الطلب نشطًا.",
   "status.messaging.onlyRequester": "لا يستطيع فعل ذلك إلا {user}. يستطيع مضيف MyBot أيضًا الإجابة.",
   "status.messaging.hostOnly": "لا يستطيع الإجابة على هذا الطلب إلا مضيف MyBot.",
+  "status.messaging.approvalTooLong": "هذا الطلب أطول من أن يُعرض هنا. اقرأه كاملًا في MyBot على مضيف MyBot للسماح به.",
   "status.messaging.filesSkipped": "لم تُرسَل بعض الملفات: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "يجيب في Slack ويسأل الفريق",
@@ -43,23 +48,26 @@ export const messages = {
     "لا يوجد وكيل يستطيع الإجابة هنا بعد. في MyBot، افتح المتجر > التطبيقات > Telegram وانقر على إضافة وكيل.",
   "status.messaging.telegramLinked": "MyBot متصل بهذه الدردشة. اذكر {bot} أو ردّ على رسالة من MyBot لسؤال الوكلاء.",
   "status.messaging.telegramNotLinked":
-    "MyBot غير متصل بهذه الدردشة. لربطه، افتح تطبيق MyBot وانتقل إلى المتجر ← التطبيقات ← Telegram، ثم اختر «إضافة إلى مجموعة» أو «فتح دردشة مباشرة».",
+    "MyBot غير متصل بهذه الدردشة. لربطه، افتح تطبيق MyBot وانتقل إلى المتجر ← التطبيقات ← Telegram. على الكمبيوتر، اختر أولًا «ربط Telegram»، أو «ربط دردشة» إذا كانت لديك دردشات مرتبطة. ثم اختر «إضافة إلى مجموعة» أو «فتح دردشة مباشرة».",
   "status.messaging.telegramLinkTaken":
     "حساب MyBot آخر متصل بهذه الدردشة. لربطها بحسابك في MyBot، اقطع الاتصال أولًا في الحساب الآخر: المتجر ← التطبيقات ← Telegram ← «قطع الاتصال».",
   "status.messaging.telegramLinkLimit":
     "وصل خادم MyBot هذا إلى الحد الأقصى لدردشات Telegram. لربط هذه الدردشة، اقطع الاتصال بدردشة أخرى في MyBot: المتجر ← التطبيقات ← Telegram.",
   "status.messaging.telegramLinkExpired":
-    "انتهت صلاحية هذا الرابط أو سبق استخدامه. في MyBot، انتقل إلى المتجر ← التطبيقات ← Telegram واختر «فتح دردشة مباشرة» أو «إضافة إلى مجموعة» مرة أخرى.",
+    "انتهت صلاحية هذا الرابط أو سبق استخدامه. في MyBot، انتقل إلى المتجر ← التطبيقات ← Telegram. على الكمبيوتر، اختر أولًا «ربط Telegram»، أو «ربط دردشة» إذا كانت لديك دردشات مرتبطة. ثم اختر «فتح دردشة مباشرة» أو «إضافة إلى مجموعة» مرة أخرى.",
   "status.messaging.telegramLinkFailed":
-    "تعذّر على MyBot ربط هذه الدردشة. انتظر بضع دقائق، ثم في MyBot انتقل إلى المتجر ← التطبيقات ← Telegram واختر «إضافة إلى مجموعة» أو «فتح دردشة مباشرة» مرة أخرى.",
+    "تعذّر على MyBot ربط هذه الدردشة. انتظر بضع دقائق، ثم في MyBot انتقل إلى المتجر ← التطبيقات ← Telegram. على الكمبيوتر، اختر أولًا «ربط Telegram»، أو «ربط دردشة» إذا كانت لديك دردشات مرتبطة. بعد ذلك اختر «إضافة إلى مجموعة» أو «فتح دردشة مباشرة» مرة أخرى.",
   "status.messaging.telegramLinkRefusedGroup":
-    "تعذّر على MyBot ربط هذه المجموعة. الأسباب المحتملة: انتهت صلاحية الرابط، أو وصل خادم MyBot إلى الحد الأقصى للدردشات، أو أن حساب MyBot آخر متصل بهذه المجموعة. في MyBot، انتقل إلى المتجر ← التطبيقات ← Telegram واختر «إضافة إلى مجموعة» مرة أخرى.",
+    "تعذّر على MyBot ربط هذه المجموعة. الأسباب المحتملة: انتهت صلاحية الرابط، أو وصل خادم MyBot إلى الحد الأقصى للدردشات، أو أن حساب MyBot آخر متصل بهذه المجموعة. في MyBot، انتقل إلى المتجر ← التطبيقات ← Telegram. على الكمبيوتر، اختر أولًا «ربط Telegram»، أو «ربط دردشة» إذا كانت لديك دردشات مرتبطة. ثم اختر «إضافة إلى مجموعة» مرة أخرى.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "يجيب في Telegram ويسأل الفريق",
   "status.messaging.whatsappGroupFailed": "تعذّر عليّ إكمال طلبك.",
-  "status.messaging.whatsappNoAgent": "لا يوجد وكيل يستطيع الإجابة هنا بعد. أضف WhatsApp Orchestrator في MyBot.",
+  "status.messaging.whatsappNoAgent":
+    "لا يوجد وكيل يستطيع الإجابة هنا بعد. في MyBot، انتقل إلى المتجر ← التطبيقات ← WhatsApp وأضف WhatsApp Orchestrator.",
   "status.messaging.whatsappApprovalMenu": "أرسل 1 للموافقة أو 2 للرفض.",
+  "status.messaging.whatsappDenyMenu": "أرسل 2 للرفض.",
   "status.messaging.whatsappStopMenu": "أرسل stop للإيقاف.",
+  "status.messaging.whatsappQuotedMedia": "مرفق",
   "status.messaging.whatsappPairingCode":
     "يجيب هذا الرقم عن الأشخاص الذين سمح لهم مالكه فقط. أعطِ المالك هذا الرمز: {code}",
   "status.messaging.whatsappPairingApproved": "يمكنك الآن إرسال الطلبات إلى هذا الرقم.",
