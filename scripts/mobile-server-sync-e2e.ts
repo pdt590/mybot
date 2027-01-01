@@ -264,6 +264,8 @@ const teamBrowser: TeamApiBrowser = {
   dispatchViewInput: unused,
   copyViewSelection: unused,
   answerViewDialog: unused,
+  answerViewFileChooser: unused,
+  clearSiteData: unused,
   importSignIn: unused,
   answerHttpSignIn: unused,
   changeElementNotes: unused,

@@ -9,7 +9,7 @@ export const messages = {
   "mcp.connect.getKey": "קבלת מפתח",
   "mcp.connect.useKey": "שימוש במפתח API במקום זאת",
   "mcp.connect.useSignIn": "התחברות במקום זאת",
-  "mcp.connect.keyDescription": "יש להדביק אישור גישה מחשבון {name} שלך. MyBot מתחבר באמצעותו ושומר אותו ב-{host}.",
+  "mcp.connect.keyDescription": "יש להדביק את אישור הגישה עבור {name}. MyBot מתחבר באמצעותו ושומר אותו ב-{host}.",
   "mcp.connect.thisComputer": "המחשב הזה",
   "mcp.connect.noCredentialDescription": "{name} לא דורש אישור גישה. MyBot מתחבר פעם אחת כדי לראות אילו כלים הוא מציע.",
   "mcp.connect.connect": "חיבור",
@@ -22,11 +22,14 @@ export const messages = {
   "mcp.local.address": "כתובת",
   "mcp.local.docs": "מדריך הגדרה",
   "mcp.signIn.description": "יש להתחבר לחשבון {name} שלך. MyBot מקבל את הכלים שהחשבון הזה יכול להגיע אליהם, ולא סיסמה.",
+  "mcp.signIn.preparing": "מכין את ההתחברות…",
   "mcp.signIn.waiting": "ממתין לדפדפן…",
   "mcp.signIn.continue": "המשך אל {name}",
+  "mcp.signIn.connectAgain": "חיבור מחדש",
   "mcp.signIn.pageDescription": "הדף הזה פתוח בדפדפן ב-{host}. יש להתחבר כאן.",
   "mcp.signIn.copyHint": "אם הדף לא נטען, יש להעתיק את הקישור ולפתוח אותו בדפדפן אחר.",
   "mcp.signIn.copyLink": "העתקת קישור",
+  "mcp.signIn.otherDevice": "התחברת במכשיר אחר?",
   "mcp.signIn.pasteHint": "אם מתחברים במכשיר אחר, יש להעתיק את הכתובת שהדפדפן שלו מציג בסוף ולהדביק אותה כאן.",
   "mcp.test.connected": { one: "מחובר · כלי אחד", two: "מחובר · שני כלים", other: "מחובר · {count} כלים" },
   "mcp.test.noTools": "מחובר, אבל השרת לא מציג כלים. יש לבדוק אילו כלים מופעלים בהגדרות של השירות עצמו ואז לבדוק שוב.",
@@ -43,7 +46,7 @@ export const messages = {
   "mcp.status.noAnswer": "אין תשובה",
   "mcp.status.didNotStart": "לא הופעל",
   "mcp.status.unreachable": "לא זמין",
-  "mcp.server.providerLimitNote": "Claude ו-Codex בלבד: שרת עם ספריית עבודה לא ניתן לספקים האחרים.",
+  "mcp.server.providerLimitNote": "חלק מהספקים לא מקבלים את השרת הזה, כי הם לא יכולים להפעיל אותו בספריית עבודה.",
   "mcp.server.runtimeDownloading": "מוריד את סביבת ההרצה שבה מופעל שרת STDIO. ייתכן ששרת לא יופעל עד שההורדה תסתיים.",
   "mcp.server.runtimeDownloadingProgress":
     "מוריד את סביבת ההרצה שבה מופעל שרת STDIO ({percent}%). ייתכן ששרת לא יופעל עד שההורדה תסתיים.",
@@ -80,7 +83,7 @@ export const messages = {
   "mcp.panel.removePassthroughVariable": "הסרת משתנה מועבר {position}",
   "mcp.panel.workingDirectory": "ספריית עבודה",
   "mcp.panel.workingDirectoryDescription":
-    "סוכני Claude ו-Codex ובדיקת החיבור מפעילים את השרת כאן. אם משאירים ריק, השרת ניתן לכל הספקים: הספקים האחרים לא יכולים להגדיר ספרייה, ולכן הם מדלגים על שרת שמציין אחת.",
+    "הסוכנים ובדיקת החיבור מפעילים את השרת כאן. אם משאירים ריק, השרת ניתן לכל הספקים: חלק מהספקים לא יכולים להגדיר ספרייה, ולכן הם מדלגים על שרת שמציין אחת.",
   "mcp.panel.endpointTitle": "נקודת קצה",
   "mcp.panel.endpointDescription": "כל ספק יכול להשתמש בשרת MCP של HTTP.",
   "mcp.panel.serverUrl": "URL של השרת",
@@ -97,20 +100,25 @@ export const messages = {
   "mcp.panel.notTested": "עדיין לא נבדק.",
   "mcp.panel.signIn": "התחברות",
   "mcp.panel.signOut": "התנתקות",
+  "mcp.panel.alreadySignedIn": "MyBot כבר מחובר אל {name}. כדי להתחבר שוב, יש לבחור ״התנתקות״ ואז ״התחברות״.",
   "mcp.panel.cancelSignIn": "ביטול התחברות",
   "mcp.panel.useAddress": "שימוש בכתובת הזו",
   "mcp.panel.signInTo": "התחברות ל-{name}",
   "mcp.panel.noSignInNeeded": "{name} לא צריך התחברות. הוא כבר עובד.",
+  "mcp.panel.signInAppNeeded":
+    "שרת ההתחברות אינו יכול לרשום את MyBot כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
+  "mcp.panel.signInAppNeededTools": {
+    one: "השרת עונה ויש לו כלי אחד. שרת ההתחברות שלו אינו יכול לרשום את MyBot כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
+    two: "השרת עונה ויש לו שני כלים. שרת ההתחברות שלו אינו יכול לרשום את MyBot כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
+    other:
+      "השרת עונה ויש לו {count} כלים. שרת ההתחברות שלו אינו יכול לרשום את MyBot כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
+  },
   "mcp.panel.signInWaiting": {
     one: "יש לסיים את ההתחברות בדפדפן. MyBot מפסיק להמתין אחרי דקה.",
     two: "יש לסיים את ההתחברות בדפדפן. MyBot מפסיק להמתין אחרי שתי דקות.",
     other: "יש לסיים את ההתחברות בדפדפן. MyBot מפסיק להמתין אחרי {count} דקות.",
   },
-  "mcp.panel.signInWaitingOn": {
-    one: "פותח את דף ההתחברות ב-{host}. MyBot מפסיק להמתין אחרי דקה.",
-    two: "פותח את דף ההתחברות ב-{host}. MyBot מפסיק להמתין אחרי שתי דקות.",
-    other: "פותח את דף ההתחברות ב-{host}. MyBot מפסיק להמתין אחרי {count} דקות.",
-  },
+  "mcp.panel.addSignInApp": "הוספת אפליקציית התחברות",
   "mcp.panel.appTitle": "אפליקציית התחברות",
   "mcp.panel.appDescription":
     "אפשר להשתמש באפליקציית OAuth שנרשמה אצל הספק של השרת. MyBot משתמש בה כשהשרת לא יכול לרשום את MyBot בעצמו. אם משאירים ריק, MyBot נרשם בעצמו.",
@@ -146,6 +154,10 @@ export const messages = {
   "mcp.signIn.relayPasteHint": "אם הדפדפן לא חוזר ל-MyBot, יש להעתיק את הכתובת שהוא מציג ולהדביק אותה כאן.",
   "mcp.signIn.relayPasteRequired":
     "MyBot לא יכול לקבל את ההתחברות מהדפדפן בעצמו. כשמסיימים, יש להעתיק את הכתובת שהדפדפן מציג ולהדביק אותה כאן.",
+  "mcp.signIn.relayStepAllow": "יש להתחבר ולאשר גישה.",
+  "mcp.signIn.relayStepNotLoaded": "הדף האחרון לא נטען. זה תקין.",
+  "mcp.signIn.relayStepCopy": "יש ללחוץ על שורת הכתובת ולהעתיק את הכתובת המלאה.",
+  "mcp.signIn.relayStepPaste": "יש לחזור ל-MyBot ולהדביק את הכתובת למטה.",
   "mcp.signIn.relayAddress": "כתובת הדפדפן",
   "mcp.signIn.relaySend": "שליחה",
   "mcp.panel.callbackUrlRelayed":

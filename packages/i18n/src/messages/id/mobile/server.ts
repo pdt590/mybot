@@ -2315,4 +2315,5 @@ export const messages = {
   "mobile.server.googleApps.app.calendar": "Google Kalender",
   "mobile.server.googleApps.app.drive": "Google Drive",
   "mobile.server.incomingMcp.title": "Akses MCP",
+  "mobile.server.route.experimental": "Eksperimental",
 } as const satisfies PartialTranslation<typeof source>;

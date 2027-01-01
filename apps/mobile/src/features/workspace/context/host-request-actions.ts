@@ -2054,13 +2054,14 @@ export function createHostRequestActions({
       runTeamRequest(
         startLiveVoice(capabilityApi(serverId, LIVE_VOICE_CAPABILITY, "mobile.chat.liveVoice.gptUnsupported"), input),
       ),
-    stopLiveVoice: async (sessionId, serverId) =>
-      runTeamRequest(
+    stopLiveVoice: async (sessionId, serverId) => {
+      await runTeamRequest(
         stopLiveVoice(
           capabilityApi(serverId, LIVE_VOICE_CAPABILITY, "mobile.chat.liveVoice.gptUnsupported"),
           sessionId,
         ),
-      ),
+      );
+    },
     compactContext: async (agentId, serverId, taskId) => {
       requireCapability(capabilities, serverId, CONTEXT_COMPACT_CAPABILITY, "mobile.agent.compact.unsupported");
       if (taskId === undefined)

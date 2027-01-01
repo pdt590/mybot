@@ -71,4 +71,6 @@ export const messages = {
   "mobile.watch.android.empty": "ยังไม่มีเอเจนต์ เพิ่มเอเจนต์ใน MyBot บนโทรศัพท์",
   "mobile.watch.android.error.timeout": "โทรศัพท์ไม่ตอบสนอง ลองอีกครั้ง",
   "mobile.watch.android.error.asleep": "MyBot บนโทรศัพท์ปิดอยู่ เปิดหนึ่งครั้ง แล้วลองอีกครั้ง",
+  "mobile.watch.offline.network": "นาฬิกาเชื่อมต่อไม่ได้ ตรวจสอบ Wi-Fi หรือเน็ตมือถือของนาฬิกา",
+  "mobile.watch.offline.phoneUpdate": "เปิด MyBot บน iPhone ใกล้นาฬิกาเพื่ออัปเดต",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1,4 +1,15 @@
 import type { CreditsState } from "@openbot/contracts/credits";
+import "./settings-mobile-connect.css";
+import "@openbot/ui/features/settings/profile.css";
+import "@openbot/ui/features/marketplace/marketplace.css";
+import "@openbot/ui/features/settings/logo-color-picker.css";
+import "@openbot/ui/features/settings/sound-choice-select.css";
+import "@openbot/ui/features/settings/agent-voices.css";
+import "@openbot/ui/features/settings/talk-key-recorder.css";
+import "@openbot/ui/features/settings/keyboard-shortcuts.css";
+import "@openbot/ui/features/settings/notification-matrix.css";
+import "@openbot/ui/features/settings/notification-rules.css";
+import "@openbot/ui/features/referral/referral.css";
 import type {
   AccountSession,
   AppInfo,
@@ -20,6 +31,7 @@ import type {
   ServerSummary,
   UpdateStatus,
 } from "@openbot/contracts/ipc";
+import { licenseOrganizations } from "@openbot/contracts/license";
 import {
   Alert,
   AlertActions,
@@ -36,17 +48,17 @@ import { LicenseSection } from "@openbot/ui/features/billing/LicenseSection";
 import { createLicenseStore } from "@openbot/ui/features/billing/license-store";
 import { CreditActivitySection } from "@openbot/ui/features/credits/CreditActivitySection";
 import { CreditsSection } from "@openbot/ui/features/credits/CreditsSection";
-import { createCreditsStore } from "@openbot/ui/features/credits/credits-store";
+import { type CreditServerPictures, createCreditsStore } from "@openbot/ui/features/credits/credits-store";
 import { type FollowUpSettingsAction, FollowUpSettingsPanel } from "@openbot/ui/features/follow-ups/FollowUpsPanel";
 import type { AccountDeletionCalls } from "@openbot/ui/features/settings/AccountDeletionRow";
 import type { GeneralSettingsValue } from "@openbot/ui/features/settings/app-settings";
 import type { ExtensionSignInSnoozeCalls } from "@openbot/ui/features/settings/ExtensionSignInSnoozeRow";
+import type { MobileInstallRequest } from "@openbot/ui/features/settings/MobileConnectDialogs";
 import {
   SettingsDialogShell,
   SettingsNavGroupLabel,
   type SettingsPagePlacement,
 } from "@openbot/ui/features/settings/SettingsDialogShell";
-import type { MobileInstallRequest } from "@openbot/ui/features/settings/SettingsMobileConnectTab";
 import { SettingsMobileConnectTab } from "@openbot/ui/features/settings/SettingsMobileConnectTab";
 import { SettingsProfileTab } from "@openbot/ui/features/settings/SettingsProfileTab";
 import { SettingsUpdatesTab } from "@openbot/ui/features/settings/SettingsUpdatesTab";
@@ -68,10 +80,21 @@ import { renderProfileShareImage } from "./profile-share-image";
 import { type AgentDockSettingsModel, SettingsAgentDockTab } from "./SettingsAgentDockTab";
 import { SettingsDynamicIslandTab } from "./SettingsDynamicIslandTab";
 import { SettingsGeneralTab, type TelemetrySwitchValue } from "./SettingsGeneralTab";
+import { SettingsGlideTab } from "./SettingsGlideTab";
 import { SettingsKeyboardTab } from "./SettingsKeyboardTab";
 import { SettingsNotificationsTab } from "./SettingsNotificationsTab";
+import { SettingsReadAloudTab } from "./SettingsReadAloudTab";
 import { SettingsVoiceTab } from "./SettingsVoiceTab";
-import { dynamicIslandSettingsShown, navItem, navItems, type SettingsTab, settingsTabShown } from "./settings-tabs";
+import { SettingsWisperTab } from "./SettingsWisperTab";
+import {
+  dynamicIslandSettingsShown,
+  mobileConnectServer,
+  navItem,
+  navItems,
+  networkRouteSettingShown,
+  type SettingsTab,
+  settingsTabShown,
+} from "./settings-tabs";
 import { createSettingsVoiceStore } from "./settings-voice-store";
 
 export interface SettingsModalProps {
@@ -95,7 +118,7 @@ export interface SettingsModalProps {
   onUpdateAction: () => Promise<void>;
   onOpenWhatsNew?: (() => void) | undefined;
   onCancelScheduledRestart?: () => Promise<void>;
-  onRestartWhenIdle?: () => Promise<void>;
+  onRestartWhenIdle: () => Promise<void>;
   onCancelIdleRestart?: () => Promise<void>;
   onRestartNow?: () => Promise<void>;
   account: CentralAuthUser;
@@ -117,7 +140,6 @@ export interface SettingsModalProps {
   onSignOut?: (() => Promise<void>) | undefined;
   extensionSignIn?: ExtensionSignInSnoozeCalls | undefined;
   extensionSignInReloadKey?: unknown;
-  processAvatarFile?: (file: File) => Promise<AvatarImageInput>;
   billingApi?: BillingDesktopApi;
   referralApi?: ReferralDesktopApi | undefined;
   licenseApi?: LicenseDesktopApi | undefined;
@@ -125,6 +147,7 @@ export interface SettingsModalProps {
   creditsChanges?: number | undefined;
   onCreditsChange?: ((credits: CreditsState) => void) | undefined;
   onBuyCredits?: ((serverId: string | null) => void) | undefined;
+  creditServerPictures?: CreditServerPictures | undefined;
   onContactUs?: (() => void) | undefined;
   hostedServersApi?: HostedServersDesktopApi | undefined;
   onAddHostedServer?: (() => void) | undefined;
@@ -159,9 +182,7 @@ export function SettingsModal(props: SettingsModalProps) {
     () => props.activeServer,
     (stats) => renderProfileShareImage(props.account, stats),
   );
-  const pairingServer = () =>
-    props.servers?.find((server) => server.mobileConnectAvailable) ??
-    props.servers?.find((server) => server.kind === "local");
+  const pairingServer = () => mobileConnectServer(props.servers);
   const canPairPhone = () => !props.servers || !!pairingServer();
   const pairingKey = () => JSON.stringify([props.account.id, props.activeServer?.id, pairingServer()?.id]);
   const pairingDescription = () => {
@@ -176,8 +197,9 @@ export function SettingsModal(props: SettingsModalProps) {
   );
   const license = createLicenseStore(
     () => props.licenseApi,
-    () => props.open && activeTab() === "billing",
+    () => props.open && (activeTab() === "billing" || activeTab() === "profile"),
     trackLicenseEvent,
+    () => props.account.id,
   );
   const credits = createCreditsStore(
     () => props.creditsApi,
@@ -192,7 +214,10 @@ export function SettingsModal(props: SettingsModalProps) {
     },
   );
   const hostedServers = createSettingsHostedServersStore(props, () => activeTab() === "billing");
-  const voice = createSettingsVoiceStore(() => props.open && activeTab() === "voice");
+  const voice = createSettingsVoiceStore(
+    () => props.open && (activeTab() === "voice" || activeTab() === "read-aloud" || activeTab() === "wisper"),
+    () => (props.servers ?? []).some((server) => server.kind === "local"),
+  );
   const notificationLevels = createNotificationLevelsStore({
     visible: () => props.open && activeTab() === "notifications",
     servers: () => (props.servers ?? []).filter((server) => !serverKeepsNotificationRules(server)),
@@ -229,6 +254,22 @@ export function SettingsModal(props: SettingsModalProps) {
   const agentDockShown = () =>
     settingsTabShown("agent-dock", { platform: props.appInfo?.platform, chatWindow: props.chatWindow === true }) &&
     props.agentDock !== undefined;
+  const glideShown = () =>
+    settingsTabShown("glide", { platform: appPlatform(), chatWindow: props.chatWindow === true });
+  const wisperShown = () =>
+    settingsTabShown("wisper", { platform: appPlatform(), chatWindow: props.chatWindow === true });
+  createEffect(
+    () => activeTab() === "glide" && !glideShown(),
+    (unavailable) => {
+      if (unavailable) setActiveTab("general");
+    },
+  );
+  createEffect(
+    () => activeTab() === "wisper" && !wisperShown(),
+    (unavailable) => {
+      if (unavailable) setActiveTab("general");
+    },
+  );
   createEffect(
     () => activeTab() === "proactivity" && !props.followUpSettings,
     (unavailable) => {
@@ -336,7 +377,6 @@ export function SettingsModal(props: SettingsModalProps) {
             variant={props.appInfo?.variant ?? "production"}
             platform={appPlatform()}
             onUpdateSetting={updateSetting}
-            onUpdateSettings={updateSettings}
             selectMount={modalElement}
             chatColor={props.account.chatColor ?? null}
             onSetChatColor={props.onSetChatColor}
@@ -351,7 +391,6 @@ export function SettingsModal(props: SettingsModalProps) {
             variant={props.appInfo?.variant ?? "production"}
             platform={appPlatform()}
             onUpdateSetting={updateSetting}
-            onUpdateSettings={updateSettings}
             selectMount={modalElement}
             chatColor={props.account.chatColor ?? null}
             onSetChatColor={props.onSetChatColor}
@@ -366,7 +405,6 @@ export function SettingsModal(props: SettingsModalProps) {
             variant={props.appInfo?.variant ?? "production"}
             platform={appPlatform()}
             onUpdateSetting={updateSetting}
-            onUpdateSettings={updateSettings}
             selectMount={modalElement}
             chatColor={props.account.chatColor ?? null}
             onSetChatColor={props.onSetChatColor}
@@ -419,7 +457,7 @@ export function SettingsModal(props: SettingsModalProps) {
         </Tabs.Content>
 
         <Tabs.Content value="keyboard" class="settings-modal-tab-panel" data-tab="keyboard">
-          <SettingsKeyboardTab selectMount={modalElement} />
+          <SettingsKeyboardTab />
         </Tabs.Content>
 
         <Show when={dynamicIslandShown()}>
@@ -445,6 +483,10 @@ export function SettingsModal(props: SettingsModalProps) {
           )}
         </Show>
 
+        <Tabs.Content value="read-aloud" class="settings-modal-tab-panel" data-tab="read-aloud">
+          <SettingsReadAloudTab store={voice} selectMount={modalElement} />
+        </Tabs.Content>
+
         <Tabs.Content value="computer-use" class="settings-modal-tab-panel" data-tab="computer-use">
           <ComputerUseSetup
             variant="settings"
@@ -453,10 +495,28 @@ export function SettingsModal(props: SettingsModalProps) {
           />
         </Tabs.Content>
 
+        <Show when={glideShown()}>
+          <Tabs.Content value="glide" class="settings-modal-tab-panel" data-tab="glide">
+            <SettingsGlideTab
+              platform={appPlatform()}
+              selectMount={modalElement}
+              onOpenVoice={() => setActiveTab("voice")}
+            />
+          </Tabs.Content>
+        </Show>
+
+        <Show when={wisperShown()}>
+          <Tabs.Content value="wisper" class="settings-modal-tab-panel" data-tab="wisper">
+            <SettingsWisperTab platform={appPlatform()} store={voice} selectMount={modalElement} />
+          </Tabs.Content>
+        </Show>
+
         <Tabs.Content value="profile" class="settings-modal-tab-panel profile-panel" data-tab="profile">
           <SettingsProfileTab
             store={profile}
             account={props.account}
+            licensed={license.state.license?.licensed === true}
+            licenseOrganizations={licenseOrganizations(license.state.license)}
             activity={profileActivity}
             canListSessions={Boolean(props.onListAccountSessions)}
             canRevokeSession={Boolean(props.onRevokeAccountSession)}
@@ -486,7 +546,11 @@ export function SettingsModal(props: SettingsModalProps) {
               <Show when={props.onBuyCredits}>
                 {(onBuy) => (
                   <>
-                    <CreditsSection store={credits} onBuy={(serverId) => onBuy()(serverId)} />
+                    <CreditsSection
+                      store={credits}
+                      serverPictures={props.creditServerPictures}
+                      onBuy={(serverId) => onBuy()(serverId)}
+                    />
                     <CreditActivitySection store={credits} />
                   </>
                 )}
@@ -512,6 +576,7 @@ export function SettingsModal(props: SettingsModalProps) {
                   }
                   canRevokeDevice={Boolean(props.onRevokeMobileConnectedDevice)}
                   canSetRoute={Boolean(props.onSetRemoteNetworkRoute)}
+                  routeShown={networkRouteSettingShown(props.servers)}
                   installRequest={props.open ? props.mobileInstallRequest : null}
                   onInstallRequestHandled={props.onMobileInstallRequestHandled}
                 />

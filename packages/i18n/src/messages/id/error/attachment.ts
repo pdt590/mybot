@@ -10,7 +10,10 @@ export const messages = {
   "error.attachment.unavailable": "File ini sudah tidak tersedia.",
   "error.attachment.noApp":
     "Tidak ada aplikasi di komputer ini yang membuka file ini. Unduh, lalu buka dari pengelola file.",
+  "error.attachment.downloadsUnavailable":
+    "MyBot tidak dapat menemukan atau membuat folder Unduhan. Periksa folder tersebut, lalu coba lagi.",
   "error.attachment.tooMany": "Pilih maksimal {limit} file.",
+  "error.attachment.hiddenFiles": "File lain dalam pesan ini ({total}): {names}. Perbarui MyBot untuk melihatnya.",
   "error.attachment.mediaUnsupported":
     "Server ini tidak mendukung lampiran MP3 atau MOV. Perbarui MyBot di host dan coba lagi.",
   "error.attachment.emlUnsupported": "Server ini tidak mendukung lampiran EML. Perbarui MyBot di host dan coba lagi.",

@@ -22,6 +22,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "La última versión de MyBot no se abrió",
   "startup.newerDataLoopBody":
     "Una versión más reciente de MyBot guardó tus datos y esta versión ({version}) no puede abrirlos. MyBot {loopVersion} se detuvo antes de abrirse varias veces seguidas, así que no se vuelve a instalar.\n\nInstala una versión más reciente que {loopVersion} cuando esté disponible. Para obtener ayuda, abre la guía.\n\nTus datos locales no se restablecieron ni se sobrescribieron.",
+  "startup.missingDataTitle": "MyBot no encuentra tus agentes ni tus chats",
+  "startup.missingDataBody":
+    "Este ordenador tiene carpetas de agentes de un uso anterior de MyBot, pero falta el archivo de datos de MyBot. Si continúas, MyBot se iniciará sin agentes ni chats. Las carpetas de los agentes se conservan.\n\nSi tienes una copia de seguridad, sal de MyBot y restaura primero la carpeta de datos de MyBot.",
+  "startup.missingDataStart": "Iniciar vacío",
   "startup.windowBlockedTitle": "MyBot no pudo abrir su ventana",
   "startup.windowBlockedBody":
     "Es probable que el software de seguridad de este ordenador haya detenido la ventana de MyBot. Instala la última versión de MyBot y vuelve a iniciarlo. Si MyBot sigue sin abrirse, añade MyBot.exe como aplicación de confianza en tu software de seguridad. El Control inteligente de aplicaciones de Seguridad de Windows no tiene un ajuste para esto.\n\nTus datos locales no se restablecieron ni se sobrescribieron.",
@@ -46,7 +50,10 @@ export const messages = {
   "startup.recoveryQuit": "Salir",
   "startup.recoveryDiagnosticsSaved": "El archivo de diagnóstico se guardó.",
   "startup.recoveryActionFailed": "MyBot no pudo realizar esta acción.",
-  "startup.databaseCheckTitle": "Comprobando la base de datos",
-  "startup.databaseCheckBody":
-    "MyBot comprueba tus datos antes de abrirse. Con una base de datos grande, esto puede tardar unos minutos.",
+  "startup.databaseTitle": "Preparando tus datos",
+  "startup.databaseBody": "MyBot se abrirá solo cuando termine.",
+  "startup.databaseReading": "Leyendo tus datos",
+  "startup.databaseReadAmount": "{read} de {total}",
+  "startup.databaseUpdating": "Actualizando tus datos para esta versión",
+  "startup.databaseChecking": "Comprobando si tus datos están dañados",
 } as const satisfies PartialTranslation<typeof source>;

@@ -37,7 +37,7 @@ import {
   type ZaloAccounts,
 } from "./zalo-personal-account";
 import { downloadZaloFile, type ZaloFetch, type ZaloOutgoing, ZaloSessionRefused } from "./zalo-personal-client";
-import { zaloChunks, zaloText } from "./zalo-personal-render";
+import { ZALO_TEXT_LIMIT, zaloChunks, zaloText } from "./zalo-personal-render";
 import { ZaloPersonalTransport } from "./zalo-personal-transport";
 
 /** Zalo refuses larger files from a web client. */
@@ -197,6 +197,10 @@ class ZaloPersonalAdapter implements MessagingAdapter {
       actions.has("stop") ? sourceText("status.messaging.whatsappStopMenu") : "",
     ].filter(Boolean);
     return [zaloText(body.text), ...menu].join("\n\n");
+  }
+
+  fits(body: MessageBody): boolean {
+    return this.#statusText(body).length <= ZALO_TEXT_LIMIT;
   }
 
   readonly post = Effect.fnUntraced(function* (this: ZaloPersonalAdapter, target: MessageTarget, body: MessageBody) {

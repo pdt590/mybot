@@ -1,4 +1,4 @@
-import { SERVER_MUTE_DURATIONS_MS, type ServerNotificationLevel } from "@openbot/contracts/ipc";
+import type { ServerNotificationLevel } from "@openbot/contracts/ipc";
 import type { MobileTextKey } from "@openbot/i18n/mobile";
 import { Typography } from "heroui-native";
 import { useUniwind } from "uniwind";
@@ -19,6 +19,9 @@ export const NOTIFICATION_LEVEL_KEYS = {
   "needs-me": "mobile.settings.notifications.level.needsMe",
   nothing: "mobile.settings.notifications.level.nothing",
 } as const satisfies Record<ServerNotificationLevel, MobileTextKey>;
+
+// MyBot: the shared list is gone since upstream v0.99.0. The order is the order of MUTE_KEYS.
+const SERVER_MUTE_DURATIONS_MS = [15, 60, 180, 480, 1_440].map((minutes) => minutes * 60_000);
 
 const MUTE_KEYS = [
   "mobile.settings.notifications.mute.for15Minutes",

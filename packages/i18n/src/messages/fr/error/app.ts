@@ -13,4 +13,6 @@ export const messages = {
   "error.app.finishLocalTest": "Terminez le test local avant de changer d’écran.",
   "error.app.windowBlockedBySecuritySoftware":
     "Un logiciel de sécurité de cet ordinateur a probablement arrêté la fenêtre d’MyBot. Dans votre logiciel de sécurité, par exemple Kaspersky, ajoutez MyBot.exe comme application de confiance. Puis redémarrez MyBot.",
+  "error.app.fileWindowUnavailable":
+    "MyBot ne peut pas ouvrir de fenêtre de fichiers, car ce bureau Linux ne peut pas en charger les images. Installez ou réparez bubblewrap, et installez un portail de bureau avec un sélecteur de fichiers, par exemple xdg-desktop-portal-gtk. Puis redémarrez MyBot.",
 } as const satisfies PartialTranslation<typeof source>;

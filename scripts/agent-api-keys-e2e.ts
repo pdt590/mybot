@@ -5,7 +5,11 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import type { AgentEvent, ConversationSnapshot } from "@openbot/contracts/ipc";
-import { type UiBlockSpec, uiBlockAnswersFromResponse } from "@openbot/contracts/ui-blocks";
+import {
+  UI_API_KEY_SCOPE_FIELD_ID as API_KEY_SCOPE_FIELD_ID,
+  type UiBlockSpec,
+  uiBlockAnswersFromResponse,
+} from "@openbot/contracts/ui-blocks";
 import { redactPostText, redactText } from "@openbot/logging";
 import { Effect } from "effect";
 
@@ -18,12 +22,7 @@ function runTool(command: string, args: readonly string[]): Promise<string> {
 }
 
 import { AttentionRegistry, type PromptResponder } from "../src/backend/agent/attention-registry";
-import {
-  API_KEY_FIELD_ID,
-  API_KEY_SCOPE_AGENT,
-  API_KEY_SCOPE_FIELD_ID,
-  apiKeyFormSpec,
-} from "../src/backend/agent/prompts";
+import { API_KEY_FIELD_ID, API_KEY_SCOPE_AGENT, apiKeyFormSpec } from "../src/backend/agent/prompts";
 import { AgentApiKeys } from "../src/backend/agent-api-keys";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";

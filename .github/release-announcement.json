@@ -1,10 +1,10 @@
 {
-  "version": "0.95.0",
+  "version": "0.99.0",
   "highlights": [
-    "Update your joined server to 0.95.0 to use the new server features and fixes.",
-    "Set the model and effort of all your agents on one page in Server settings > Agent defaults.",
-    "Set up OpenBot on a new computer in a short chat, with your AI plan or a free model.",
-    "OpenBot no longer closes soon after each start when a Codex or Claude chat has a very large turn.",
-    "Hosted servers no longer restart again and again when agents leave large temporary files."
+    "Update your joined server to 0.99.0. If a Claude agent moved from Opus to another model, select Opus again.",
+    "Let a Claude or ChatGPT agent work on another of your computers, also when this computer sleeps. This is experimental.",
+    "Talk with your agents in Fast voice. A quick model answers in a moment while your agent does the work.",
+    "Let agents on a joined server browse through your computer.",
+    "Get shorter, more natural replies from your agents again."
   ]
 }

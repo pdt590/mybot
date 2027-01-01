@@ -34,6 +34,12 @@ export const messages = {
   "update.scheduled.title": "Aktualizacja MyBot zaplanowana przez: {name}",
   "update.scheduled.automaticTitle": "MyBot instaluje aktualizację",
   "update.scheduled.whenIdle": "MyBot uruchomi się ponownie, gdy agenci będą bezczynni.",
+  "update.scheduled.whenAway": "MyBot uruchomi się ponownie, gdy cię nie będzie, a agenci będą bezczynni.",
+  "update.automatic.onTitle": "MyBot instaluje teraz aktualizacje, gdy cię nie ma",
+  "update.automatic.onDescription":
+    "Czeka, aż agenci będą bezczynni i nic nie będzie otwarte ani niezapisane. Możesz to wyłączyć.",
+  "update.automatic.offerTitle": "MyBot może instalować aktualizacje, gdy cię nie ma",
+  "update.automatic.offerDescription": "Włącz automatyczne aktualizacje, aby zawsze mieć najnowsze poprawki.",
   "update.scheduled.now": "MyBot uruchomi się ponownie po pobraniu aktualizacji.",
   "update.scheduled.cancel": "Anuluj aktualizację",
   "update.scheduled.cancelFailed": "Nie udało się anulować aktualizacji.",

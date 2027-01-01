@@ -22,6 +22,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "Najnowszy MyBot się nie otworzył",
   "startup.newerDataLoopBody":
     "Nowsza wersja MyBot zapisała Twoje dane, a ta wersja ({version}) nie może ich otworzyć. MyBot {loopVersion} kilka razy z rzędu zatrzymał się przed otwarciem, więc nie zostanie zainstalowany ponownie.\n\nZainstaluj wersję nowszą niż {loopVersion}, gdy będzie dostępna. Aby uzyskać pomoc, otwórz przewodnik.\n\nTwoje lokalne dane nie zostały zresetowane ani nadpisane.",
+  "startup.missingDataTitle": "MyBot nie może znaleźć Twoich agentów i czatów",
+  "startup.missingDataBody":
+    "Na tym komputerze są foldery agentów z wcześniejszego używania MyBot, ale brakuje pliku danych MyBot. Jeśli będziesz kontynuować, MyBot uruchomi się bez agentów i bez czatów. Foldery agentów pozostaną.\n\nJeśli masz kopię zapasową, zakończ MyBot i najpierw przywróć folder danych MyBot.",
+  "startup.missingDataStart": "Uruchom pusty",
   "startup.windowBlockedTitle": "MyBot nie mógł otworzyć okna",
   "startup.windowBlockedBody":
     "Oprogramowanie zabezpieczające na tym komputerze prawdopodobnie zatrzymało okno MyBot. Zainstaluj najnowszą wersję MyBot, a następnie uruchom go ponownie. Jeśli MyBot nadal się nie otwiera, dodaj MyBot.exe jako zaufaną aplikację w oprogramowaniu zabezpieczającym. Inteligentna kontrola aplikacji w Zabezpieczeniach Windows nie ma takiego ustawienia.\n\nTwoje lokalne dane nie zostały zresetowane ani nadpisane.",
@@ -48,7 +52,10 @@ export const messages = {
   "startup.recoveryQuit": "Zakończ",
   "startup.recoveryDiagnosticsSaved": "Plik diagnostyki został zapisany.",
   "startup.recoveryActionFailed": "MyBot nie mógł wykonać tej czynności.",
-  "startup.databaseCheckTitle": "Sprawdzanie bazy danych",
-  "startup.databaseCheckBody":
-    "MyBot sprawdza Twoje dane przed otwarciem. Przy dużej bazie danych może to potrwać kilka minut.",
+  "startup.databaseTitle": "Przygotowywanie Twoich danych",
+  "startup.databaseBody": "MyBot otworzy się sam, gdy to się skończy.",
+  "startup.databaseReading": "Odczytywanie danych",
+  "startup.databaseReadAmount": "{read} z {total}",
+  "startup.databaseUpdating": "Aktualizowanie danych do tej wersji",
+  "startup.databaseChecking": "Sprawdzanie, czy dane nie są uszkodzone",
 } as const satisfies PartialTranslation<typeof source>;

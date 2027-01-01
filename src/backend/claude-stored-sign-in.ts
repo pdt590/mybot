@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { constants } from "node:fs";
+import { access, lstat, readFile, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { homedir, platform, userInfo } from "node:os";
 import { join } from "node:path";
@@ -71,6 +72,11 @@ const StoredAccount = Schema.Struct({
 
 const CredentialManagerParts = Schema.Struct({ n: Schema.Int, l: Schema.Int });
 
+const decodeStoredCredentialJson = Schema.decodeUnknownOption(Schema.fromJsonString(StoredCredential));
+const decodeStoredAccount = Schema.decodeUnknownOption(StoredAccount);
+const decodeCredentialManagerPartsJson = Schema.decodeUnknownOption(Schema.fromJsonString(CredentialManagerParts));
+const decodeUnknownJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown));
+
 type CredentialRead = (target: string) => string | null;
 
 let windowsCredentialRead: CredentialRead | undefined;
@@ -113,7 +119,7 @@ function loadWindowsCredentialRead(): CredentialRead {
 
 function readCredentialManager(service: string, read: CredentialRead): string | null {
   const target = `${service}/${CREDENTIAL_MANAGER_NAME}`;
-  const parts = Schema.decodeUnknownOption(Schema.fromJsonString(CredentialManagerParts))(read(`${target}#m`) ?? "");
+  const parts = decodeCredentialManagerPartsJson(read(`${target}#m`) ?? "");
   if (Option.isNone(parts) || parts.value.n < 1 || parts.value.n > CREDENTIAL_MANAGER_MAX_PARTS) return read(target);
   const texts = Array.from({ length: parts.value.n }, (_, index) => read(`${target}#${index}`));
   const joined = texts.join("");
@@ -191,9 +197,9 @@ const readSettings = Effect.fn("ClaudeStoredSignIn.readSettings")(function* (
     Option.isSome(legacy) && legacy.value.length > 0
       ? legacy
       : yield* readText(join(environment.CLAUDE_CONFIG_DIR || homedir(), ".claude.json"));
-  const settings = Option.flatMap(text, Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown)));
+  const settings = Option.flatMap(text, decodeUnknownJson);
   if (Option.isNone(settings)) return { account: null, credentialManager: false };
-  const account = Schema.decodeUnknownOption(StoredAccount)(settings.value);
+  const account = decodeStoredAccount(settings.value);
   const flags = isDynamicRecord(settings.value) ? settings.value.cachedGrowthBookFeatures : undefined;
   return {
     account: Option.isSome(account) ? (account.value.oauthAccount ?? null) : null,
@@ -208,7 +214,7 @@ const settingsSignIn = Effect.fn("ClaudeStoredSignIn.settingsSignIn")(function* 
   overrideVariables: readonly string[] = AUTH_OVERRIDE_VARIABLES,
 ) {
   const text = yield* readText(join(configDirectory, "settings.json"));
-  const settings = Option.flatMap(text, Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown)));
+  const settings = Option.flatMap(text, decodeUnknownJson);
   if (Option.isNone(settings) || !isDynamicRecord(settings.value)) return false;
   const { apiKeyHelper, env } = settings.value;
   return (
@@ -245,6 +251,21 @@ export const readClaudeSavedKeySignIn = Effect.fn("ClaudeStoredSignIn.readSavedK
   });
 });
 
+export type ClaudeConfigFolderProblem = "unavailable" | "readOnly";
+
+const pathCheck = <A>(operation: () => Promise<A>) =>
+  Effect.tryPromise({ try: operation, catch: (cause) => new ClaudeStoredSignInFailed({ cause }) }).pipe(Effect.option);
+
+export const findClaudeConfigFolderProblem = Effect.fn("ClaudeStoredSignIn.findConfigFolderProblem")(function* (
+  directory: string,
+) {
+  if (Option.isNone(yield* pathCheck(() => lstat(directory)))) return null;
+  const target = yield* pathCheck(() => stat(directory));
+  if (Option.isNone(target) || !target.value.isDirectory()) return "unavailable" satisfies ClaudeConfigFolderProblem;
+  const writable = yield* pathCheck(() => access(directory, constants.W_OK));
+  return Option.isSome(writable) ? null : ("readOnly" satisfies ClaudeConfigFolderProblem);
+});
+
 export const readClaudeStoredSignIn = Effect.fn("ClaudeStoredSignIn.read")(function* (environment: NodeJS.ProcessEnv) {
   if (AUTH_OVERRIDE_VARIABLES.some((name) => environment[name])) return Option.none<DynamicRecord>();
   const customConfigDirectory = Boolean(environment.CLAUDE_CONFIG_DIR);
@@ -258,7 +279,7 @@ export const readClaudeStoredSignIn = Effect.fn("ClaudeStoredSignIn.read")(funct
     settings.credentialManager,
   );
   if (Option.isNone(text)) return Option.none<DynamicRecord>();
-  const credential = Schema.decodeUnknownOption(Schema.fromJsonString(StoredCredential))(text.value);
+  const credential = decodeStoredCredentialJson(text.value);
   if (Option.isNone(credential)) return Option.none<DynamicRecord>();
   const oauth = credential.value.claudeAiOauth;
   const refreshExpiresAt = oauth.refreshTokenExpiresAt ?? null;

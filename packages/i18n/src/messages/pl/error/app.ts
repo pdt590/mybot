@@ -13,4 +13,6 @@ export const messages = {
   "error.app.finishLocalTest": "Zakończ test lokalny przed przełączeniem ekranów.",
   "error.app.windowBlockedBySecuritySoftware":
     "Oprogramowanie zabezpieczające na tym komputerze prawdopodobnie zatrzymało okno MyBot. W oprogramowaniu zabezpieczającym, na przykład Kaspersky, dodaj MyBot.exe jako zaufaną aplikację. Następnie uruchom MyBot ponownie.",
+  "error.app.fileWindowUnavailable":
+    "MyBot nie może otworzyć okna plików, ponieważ ten pulpit Linux nie może wczytać jego obrazów. Zainstaluj lub napraw bubblewrap i zainstaluj portal pulpitu z wyborem plików, na przykład xdg-desktop-portal-gtk. Następnie uruchom MyBot ponownie.",
 } as const satisfies PartialTranslation<typeof source>;

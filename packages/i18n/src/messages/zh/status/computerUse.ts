@@ -8,6 +8,10 @@ export const messages = {
   "status.computerUse.driverStopped": "Computer Use 驱动程序已停止。",
   "status.computerUse.unsupported": "Computer Use 适用于 macOS、Windows 和 Linux。",
   "status.computerUse.driverMissing": "此 MyBot 构建不含 Computer Use 驱动程序。",
+  "status.computerUse.restartServer":
+    "虽然两项权限都已开启，macOS 仍在阻止点击和输入。请在这台 Mac 的 MyBot 中右键点击此服务器，然后选择“重新启动服务器”。如果再次出现，请从“辅助功能”（在 macOS 27 中为“系统与App保护覆盖”）中移除 MyBot，重新添加，然后重新启动服务器。",
+  "status.computerUse.restartApp":
+    "虽然两项权限都已开启，macOS 仍在阻止点击和输入。请在这台 Mac 的 MyBot 中打开“设置”>“Computer Use”，然后选择“重启 MyBot”。如果再次出现，请从“辅助功能”（在 macOS 27 中为“系统与App保护覆盖”）中移除 MyBot，重新添加，然后重启 MyBot。",
   "status.computerUse.inputRefused":
     "在此桌面上，MyBot 无法在其他应用中输入或点击。对于网站上的任务，请让智能体使用 MyBot 浏览器。",
   "status.computerUse.progressActing": "正在这台电脑上使用应用…",

@@ -6,6 +6,8 @@ export const messages = {
   "error.kind.timeout": "Permintaan terlalu lama. Periksa apakah tindakan sudah selesai sebelum mencoba lagi.",
   "error.kind.storage":
     "Ruang penyimpanan tidak cukup. Kosongkan sebagian ruang di komputer yang menjalankan MyBot, lalu coba lagi.",
+  "error.kind.databaseBusy":
+    "MyBot tidak dapat menyimpan karena basis datanya sedang sibuk. Tunggu sebentar, lalu coba lagi. Program lain di komputer yang menjalankan MyBot dapat menjadi penyebabnya.",
   "error.kind.filePermission":
     "MyBot tidak memiliki izin untuk menyelesaikan tindakan ini. Periksa izin file atau folder, lalu coba lagi.",
   "error.kind.notFound":

@@ -60,6 +60,7 @@ import type {
   BrowserProfileSummary,
   BrowserProxyList,
   BrowserProxySummary,
+  BrowsingMemoryPreference,
   ChannelFolderChange,
   ChannelFolderInput,
   ChannelFolderList,
@@ -86,7 +87,6 @@ import type {
   HostAgentMemoryLimit,
   HostAnalytics,
   HostAnalyticsInput,
-  HostBrowsingMemory,
   HostedSiteList,
   HostGitHubConnectorStatus,
   HostMemoryReview,
@@ -95,7 +95,6 @@ import type {
   HostPersonality,
   HostProviderAccounts,
   HostReleaseStatus,
-  HostRemoteChatContent,
   HostSetMessagingEnabledInput,
   HostSharedInstructions,
   HostSignalHomeSettings,
@@ -136,6 +135,7 @@ import type {
   QueueSnapshot,
   ReadAgentTaskPageInput,
   RemoteAgentImportResult,
+  RemoteChatContentPreference,
   RemoteInstanceTransferResult,
   RemoveNotificationExceptionInput,
   RemoveWhatsAppSenderInput,
@@ -523,13 +523,13 @@ export interface MobileWorkspaceContextValue {
   loadSkillLearning: (serverId: string) => Promise<HostSkillLearning>;
   setSkillLearning: (mode: string, serverId: string) => Promise<HostSkillLearning>;
   canManageBrowsingMemory: (serverId: string) => boolean;
-  loadBrowsingMemory: (serverId: string) => Promise<HostBrowsingMemory>;
-  setBrowsingMemory: (enabled: boolean, serverId: string) => Promise<HostBrowsingMemory>;
+  loadBrowsingMemory: (serverId: string) => Promise<BrowsingMemoryPreference>;
+  setBrowsingMemory: (enabled: boolean, serverId: string) => Promise<BrowsingMemoryPreference>;
   canManageRemoteChatContent: (serverId: string) => boolean;
   servesRemoteChatContent: (serverId: string) => boolean;
   predatesRemoteChatContent: (serverId: string) => boolean;
-  loadRemoteChatContent: (serverId: string) => Promise<HostRemoteChatContent>;
-  setRemoteChatContent: (enabled: boolean, serverId: string) => Promise<HostRemoteChatContent>;
+  loadRemoteChatContent: (serverId: string) => Promise<RemoteChatContentPreference>;
+  setRemoteChatContent: (enabled: boolean, serverId: string) => Promise<RemoteChatContentPreference>;
   canManageServerPersonality: (serverId: string) => boolean;
   servesServerPersonality: (serverId: string) => boolean;
   loadServerPersonality: (serverId: string) => Promise<HostPersonality>;

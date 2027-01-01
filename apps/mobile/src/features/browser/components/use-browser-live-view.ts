@@ -109,7 +109,7 @@ export function useBrowserLiveView(
               queue.push(input);
             });
           }
-        } else contextMenu.current(message);
+        } else if (message.type !== "fileChooser") contextMenu.current(message);
       } else {
         session.current = null;
         setStatus({ kind: "ended", reason: event.reason });

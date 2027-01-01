@@ -34,6 +34,12 @@ export const messages = {
   "update.scheduled.title": "جدول {name} تحديثًا لـ MyBot",
   "update.scheduled.automaticTitle": "يثبّت MyBot تحديثًا",
   "update.scheduled.whenIdle": "يعيد MyBot التشغيل عندما يكون الوكلاء في وضع الخمول.",
+  "update.scheduled.whenAway": "يعيد MyBot التشغيل عندما تكون بعيدًا ويكون الوكلاء في وضع الخمول.",
+  "update.automatic.onTitle": "يثبّت MyBot الآن التحديثات أثناء غيابك",
+  "update.automatic.onDescription":
+    "ينتظر حتى يكون الوكلاء في وضع الخمول ولا يكون هناك شيء مفتوح أو غير محفوظ. يمكنك إيقاف ذلك.",
+  "update.automatic.offerTitle": "يمكن لـ MyBot تثبيت التحديثات أثناء غيابك",
+  "update.automatic.offerDescription": "فعّل التحديثات التلقائية لتحصل دائمًا على أحدث الإصلاحات.",
   "update.scheduled.now": "يعيد MyBot التشغيل عند اكتمال تنزيل التحديث.",
   "update.scheduled.cancel": "إلغاء التحديث",
   "update.scheduled.cancelFailed": "تعذّر إلغاء التحديث.",

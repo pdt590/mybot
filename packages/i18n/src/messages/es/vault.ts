@@ -2,6 +2,25 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/vault";
 
 export const messages = {
+  "vault.agents.all": "Todos los agentes",
+  "vault.agents.some": "{chosen} de {total}",
+  "vault.agents.choose": "Elegir agentes para {name}: {agents}",
+  "vault.agents.list": "Agentes que pueden usar {name}",
+  "vault.unreadableTitle": "MyBot no puede leer el Vault",
+  "vault.unreadableDescription":
+    "El archivo del Vault sigue ahí, pero MyBot no puede descifrarlo. Esto puede ocurrir cuando el llavero del sistema está bloqueado o ha cambiado. En el equipo que guarda este Vault, desbloquea el llavero, luego sal de MyBot y ábrelo de nuevo. Restablece el Vault solo si eso no ayuda.",
+  "vault.reset": "Restablecer",
+  "vault.resetTitle": "¿Restablecer el Vault?",
+  "vault.resetDescription":
+    "Antes de restablecerlo, desbloquea el llavero del sistema, luego sal de MyBot y ábrelo de nuevo. Al restablecerlo se eliminan el archivo del Vault y todos sus elementos. No puedes deshacerlo.",
+  "vault.cardLimit.payment": "Límite por pago (USD)",
+  "vault.cardLimit.day": "Límite por día (USD)",
+  "vault.cardLimit.overDay": "Es más que el límite diario.",
+  "vault.cardLimit.underPayment": "Es menos que este pago.",
+  "vault.cardPayment.title": "¿Pagar {amount} a {site}?",
+  "vault.cardPayment.noAmount": "¿Pagar a {site}?",
+  "vault.cardPayment.alwaysBody":
+    "Los agentes usan {card} en {site} y en los demás sitios aprobados sin preguntar, hasta estos límites. Para los demás pagos, te seguirán preguntando en el chat.",
   "vault.near.tab": "Cripto",
   "vault.near.name": "Cartera cripto",
   "vault.near.open": "Abrir cartera cripto",
@@ -110,7 +129,7 @@ export const messages = {
   "vault.near.disconnectTitle": "¿Desconectar la cartera cripto?",
   "vault.near.disconnectDescription":
     "Los agentes ya no podrán pagar desde esta cartera y MyBot la olvidará. Los fondos se quedan en la cartera en NEAR Intents.",
-  "vault.near.payment": "{amount} {symbol}",
+  "vault.near.payment": "Pagar {amount} {symbol}",
   "vault.near.overLimit": "Supera el límite diario",
   "vault.near.approve": "Aprobar",
   "vault.near.reject": "Rechazar",

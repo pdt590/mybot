@@ -7,6 +7,8 @@ export const messages = {
     "Die Anfrage hat zu lange gedauert. Prüfe, ob die Aktion abgeschlossen wurde, bevor du es erneut versuchst.",
   "error.kind.storage":
     "Es ist nicht genug Speicherplatz vorhanden. Gib auf dem Computer, auf dem MyBot läuft, Speicherplatz frei und versuche es erneut.",
+  "error.kind.databaseBusy":
+    "MyBot konnte nicht speichern, weil seine Datenbank gerade belegt ist. Warte einen Moment und versuche es erneut. Ein anderes Programm auf dem Computer, auf dem MyBot läuft, kann die Ursache sein.",
   "error.kind.filePermission":
     "MyBot hat keine Berechtigung, diese Aktion abzuschließen. Prüfe die Datei- oder Ordnerberechtigungen und versuche es erneut.",
   "error.kind.notFound":

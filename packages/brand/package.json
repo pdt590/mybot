@@ -12,6 +12,8 @@
     "./bloub-avatar-motion": "./src/bloub-avatar-motion.ts",
     "./mybot-photo-avatars": "./src/mybot-photo-avatars.ts",
     "./mybot-logo-image": "./src/mybot-logo-image.ts",
+    "./glow-picture": "./src/glow-picture.ts",
+    "./svg-markup": "./src/svg-markup.ts",
     "./chat-colors": "./src/chat-colors.ts",
     "./email-html": "./src/email-html.ts",
     "./email-designs": "./src/email-designs.ts",

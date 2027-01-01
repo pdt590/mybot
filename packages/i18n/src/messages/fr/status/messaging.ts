@@ -11,6 +11,10 @@ export const messages = {
   "status.messaging.stalled":
     "L’agent n’a montré aucun progrès pendant longtemps, donc MyBot a arrêté cette demande. Envoyez le message à nouveau.",
   "status.messaging.noAnswer": "MyBot a terminé sans réponse écrite.",
+  "status.messaging.answerNotPosted":
+    "L’agent a terminé, mais MyBot n’a pas pu confirmer que la réponse a été publiée ici. Si vous ne la voyez pas, envoyez à nouveau votre message.",
+  "status.messaging.answerNotConfirmed":
+    "MyBot n’a pas pu confirmer que cette réponse a été publiée, la personne ne l’a donc peut-être pas reçue.",
   "status.messaging.noAgent": "Aucun agent ne peut encore répondre ici. Ajoutez l’Orchestrateur Slack dans MyBot.",
   "status.messaging.delegated": "Un coéquipier s’en occupe. La réponse arrivera ici.",
   "status.messaging.delegatedBehindOtherWork":
@@ -33,6 +37,8 @@ export const messages = {
   "status.messaging.requestInactive": "Cette demande n’est plus active.",
   "status.messaging.onlyRequester": "Seul {user} peut faire cela. L’hôte MyBot peut aussi répondre.",
   "status.messaging.hostOnly": "Seul l’hôte MyBot peut répondre à cette demande.",
+  "status.messaging.approvalTooLong":
+    "Cette demande est trop longue pour être affichée ici. Lisez-la en entier dans MyBot, sur l’hôte MyBot, pour l’autoriser.",
   "status.messaging.filesSkipped": "Certains fichiers n’ont pas été envoyés : {names}.",
   "status.messaging.orchestratorName": "Orchestrateur Slack",
   "status.messaging.orchestratorTitle": "Répond dans Slack et consulte l’équipe",
@@ -48,24 +54,26 @@ export const messages = {
   "status.messaging.telegramLinked":
     "MyBot est connecté à cette discussion. Mentionnez {bot} ou répondez à un message d’MyBot pour solliciter les agents.",
   "status.messaging.telegramNotLinked":
-    "MyBot n’est pas connecté à cette discussion. Pour le connecter, ouvrez l’app MyBot, allez dans Marketplace → Apps → Telegram et sélectionnez « Ajouter à un groupe » ou « Discuter en privé ».",
+    "MyBot n’est pas connecté à cette discussion. Pour le connecter, ouvrez l’app MyBot, allez dans Marketplace → Apps → Telegram. Sur un ordinateur, sélectionnez d’abord « Connecter Telegram », ou « Associer une discussion » si vous avez déjà des discussions associées. Ensuite, sélectionnez « Ajouter à un groupe » ou « Discuter en privé ».",
   "status.messaging.telegramLinkTaken":
     "Un autre compte MyBot est connecté à cette discussion. Pour la connecter à votre MyBot, déconnectez-la d’abord dans l’autre compte : Marketplace → Apps → Telegram → « Déconnecter ».",
   "status.messaging.telegramLinkLimit":
     "Ce serveur MyBot a atteint le nombre maximal de discussions Telegram. Pour connecter cette discussion, déconnectez-en une autre dans MyBot : Marketplace → Apps → Telegram.",
   "status.messaging.telegramLinkExpired":
-    "Ce lien a expiré ou a déjà été utilisé. Dans MyBot, allez dans Marketplace → Apps → Telegram et sélectionnez à nouveau « Discuter en privé » ou « Ajouter à un groupe ».",
+    "Ce lien a expiré ou a déjà été utilisé. Dans MyBot, allez dans Marketplace → Apps → Telegram. Sur un ordinateur, sélectionnez d’abord « Connecter Telegram », ou « Associer une discussion » si vous avez déjà des discussions associées. Ensuite, sélectionnez à nouveau « Discuter en privé » ou « Ajouter à un groupe ».",
   "status.messaging.telegramLinkFailed":
-    "MyBot n’a pas pu connecter cette discussion. Attendez quelques minutes. Ensuite, dans MyBot, allez dans Marketplace → Apps → Telegram et sélectionnez à nouveau « Ajouter à un groupe » ou « Discuter en privé ».",
+    "MyBot n’a pas pu connecter cette discussion. Attendez quelques minutes. Ensuite, dans MyBot, allez dans Marketplace → Apps → Telegram. Sur un ordinateur, sélectionnez d’abord « Connecter Telegram », ou « Associer une discussion » si vous avez déjà des discussions associées. Puis sélectionnez à nouveau « Ajouter à un groupe » ou « Discuter en privé ».",
   "status.messaging.telegramLinkRefusedGroup":
-    "MyBot n’a pas pu connecter ce groupe. Causes possibles : le lien a expiré, le serveur MyBot a atteint le nombre maximal de discussions, ou un autre compte MyBot est connecté à ce groupe. Dans MyBot, allez dans Marketplace → Apps → Telegram et sélectionnez à nouveau « Ajouter à un groupe ».",
+    "MyBot n’a pas pu connecter ce groupe. Causes possibles : le lien a expiré, le serveur MyBot a atteint le nombre maximal de discussions, ou un autre compte MyBot est connecté à ce groupe. Dans MyBot, allez dans Marketplace → Apps → Telegram. Sur un ordinateur, sélectionnez d’abord « Connecter Telegram », ou « Associer une discussion » si vous avez déjà des discussions associées. Ensuite, sélectionnez à nouveau « Ajouter à un groupe ».",
   "status.messaging.telegramOrchestratorName": "Orchestrateur Telegram",
   "status.messaging.telegramOrchestratorTitle": "Répond dans Telegram et consulte l’équipe",
   "status.messaging.whatsappGroupFailed": "Je n’ai pas pu traiter votre demande.",
   "status.messaging.whatsappNoAgent":
-    "Aucun agent ne peut encore répondre ici. Ajoutez l’Orchestrateur WhatsApp dans MyBot.",
+    "Aucun agent ne peut encore répondre ici. Dans MyBot, ouvrez Marketplace > Apps > WhatsApp et ajoutez le WhatsApp Orchestrator.",
   "status.messaging.whatsappApprovalMenu": "Répondez 1 pour approuver ou 2 pour refuser.",
+  "status.messaging.whatsappDenyMenu": "Répondez 2 pour refuser.",
   "status.messaging.whatsappStopMenu": "Répondez « stop » pour arrêter.",
+  "status.messaging.whatsappQuotedMedia": "Pièce jointe",
   "status.messaging.whatsappPairingCode":
     "Ce numéro répond uniquement aux personnes autorisées par son propriétaire. Donnez ce code au propriétaire : {code}",
   "status.messaging.whatsappPairingApproved": "Vous pouvez maintenant envoyer des demandes à ce numéro.",

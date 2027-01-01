@@ -10,6 +10,9 @@ export const messages = {
   "status.messaging.failed": "MyBot לא הצליח לסיים את הבקשה הזו. הפרטים נמצאים במארח MyBot.",
   "status.messaging.stalled": "הסוכן לא הראה התקדמות זמן רב, ולכן MyBot סיים את הבקשה הזו. שלח את ההודעה שוב.",
   "status.messaging.noAnswer": "MyBot סיים בלי תשובה כתובה.",
+  "status.messaging.answerNotPosted":
+    "הסוכן סיים, אבל MyBot לא הצליח לוודא שהתשובה פורסמה כאן. אם התשובה לא מופיעה, יש לשלוח את ההודעה שוב.",
+  "status.messaging.answerNotConfirmed": "MyBot לא הצליח לוודא שהתשובה הזו פורסמה, ולכן ייתכן שהאדם לא קיבל אותה.",
   "status.messaging.noAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את Slack Orchestrator ב-MyBot.",
   "status.messaging.delegated": "חבר צוות עובד על זה. התשובה תגיע לכאן.",
   "status.messaging.delegatedBehindOtherWork":
@@ -32,6 +35,8 @@ export const messages = {
   "status.messaging.requestInactive": "הבקשה הזו כבר אינה פעילה.",
   "status.messaging.onlyRequester": "רק {user} יכול לבצע זאת. אפשר גם לענות במארח MyBot.",
   "status.messaging.hostOnly": "רק מארח MyBot יכול לענות על הבקשה הזו.",
+  "status.messaging.approvalTooLong":
+    "הבקשה הזו ארוכה מכדי להציג אותה כאן. כדי לאשר אותה, יש לקרוא את כולה ב-MyBot במארח MyBot.",
   "status.messaging.filesSkipped": "חלק מהקבצים לא נשלחו: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "עונה ב-Slack ושואל את הצוות",
@@ -46,23 +51,26 @@ export const messages = {
   "status.messaging.telegramLinked":
     "MyBot מחובר לצ'אט הזה. אפשר לתייג את {bot} או להשיב להודעה של MyBot כדי לשאול את הסוכנים.",
   "status.messaging.telegramNotLinked":
-    "MyBot לא מחובר לצ'אט הזה. כדי לחבר אותו, יש לפתוח את אפליקציית MyBot, לעבור אל חנות ← אפליקציות ← Telegram ולבחור „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
+    "MyBot לא מחובר לצ'אט הזה. כדי לחבר אותו, יש לפתוח את אפליקציית MyBot, לעבור אל חנות ← אפליקציות ← Telegram. במחשב, יש לבחור קודם „חיבור Telegram”, או „קישור צ'אט” אם כבר יש צ'אטים מקושרים. לאחר מכן יש לבחור „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
   "status.messaging.telegramLinkTaken":
     "חשבון MyBot אחר מחובר לצ'אט הזה. כדי לחבר אותו ל-MyBot שלך, קודם יש לנתק אותו בחשבון האחר: חנות ← אפליקציות ← Telegram ← „ניתוק”.",
   "status.messaging.telegramLinkLimit":
     "בשרת MyBot הזה יש את המספר המרבי של צ'אטים ב-Telegram. כדי לחבר את הצ'אט הזה, יש לנתק צ'אט אחר ב-MyBot: חנות ← אפליקציות ← Telegram.",
   "status.messaging.telegramLinkExpired":
-    "תוקף הקישור הזה פג או שכבר השתמשו בו. ב-MyBot יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „פתיחת צ'אט ישיר” או „הוספה לקבוצה”.",
+    "תוקף הקישור הזה פג או שכבר השתמשו בו. ב-MyBot יש לעבור אל חנות ← אפליקציות ← Telegram. במחשב, יש לבחור קודם „חיבור Telegram”, או „קישור צ'אט” אם כבר יש צ'אטים מקושרים. לאחר מכן יש לבחור שוב „פתיחת צ'אט ישיר” או „הוספה לקבוצה”.",
   "status.messaging.telegramLinkFailed":
-    "ל-MyBot לא הצליח לחבר את הצ'אט הזה. יש להמתין כמה דקות, ואז ב-MyBot לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
+    "ל-MyBot לא הצליח לחבר את הצ'אט הזה. יש להמתין כמה דקות, ואז ב-MyBot לעבור אל חנות ← אפליקציות ← Telegram. במחשב, יש לבחור קודם „חיבור Telegram”, או „קישור צ'אט” אם כבר יש צ'אטים מקושרים. אחר כך יש לבחור שוב „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
   "status.messaging.telegramLinkRefusedGroup":
-    "ל-MyBot לא הצליח לחבר את הקבוצה הזו. סיבות אפשריות: תוקף הקישור פג, בשרת MyBot יש את המספר המרבי של צ'אטים, או שחשבון MyBot אחר מחובר לקבוצה הזו. ב-MyBot יש לעבור אל חנות ← אפליקציות ← Telegram ולבחור שוב „הוספה לקבוצה”.",
+    "ל-MyBot לא הצליח לחבר את הקבוצה הזו. סיבות אפשריות: תוקף הקישור פג, בשרת MyBot יש את המספר המרבי של צ'אטים, או שחשבון MyBot אחר מחובר לקבוצה הזו. ב-MyBot יש לעבור אל חנות ← אפליקציות ← Telegram. במחשב, יש לבחור קודם „חיבור Telegram”, או „קישור צ'אט” אם כבר יש צ'אטים מקושרים. לאחר מכן יש לבחור שוב „הוספה לקבוצה”.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "עונה ב-Telegram ושואל את הצוות",
   "status.messaging.whatsappGroupFailed": "לא הצלחתי להשלים את הבקשה שלך.",
-  "status.messaging.whatsappNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את WhatsApp Orchestrator ב-MyBot.",
+  "status.messaging.whatsappNoAgent":
+    "עדיין אין סוכן שיכול לענות כאן. ב-MyBot, יש לעבור אל חנות ← אפליקציות ← WhatsApp ולהוסיף את WhatsApp Orchestrator.",
   "status.messaging.whatsappApprovalMenu": "יש להשיב 1 לאישור או 2 לדחייה.",
+  "status.messaging.whatsappDenyMenu": "יש להשיב 2 לדחייה.",
   "status.messaging.whatsappStopMenu": "יש להשיב stop כדי לעצור.",
+  "status.messaging.whatsappQuotedMedia": "קובץ מצורף",
   "status.messaging.whatsappPairingCode":
     "המספר הזה עונה רק לאנשים שהבעלים שלו אישר. יש לתת לבעלים את הקוד הזה: {code}",
   "status.messaging.whatsappPairingApproved": "אפשר לשלוח עכשיו בקשות למספר הזה.",

@@ -40,6 +40,8 @@ const GROUPS = ["workspaces", "files", "chats", "downloads", "runtimes", "app"] 
 type StorageGroup = (typeof GROUPS)[number];
 const GROUP_OF: Record<StorageCategory, StorageGroup> = {
   workspaces: "workspaces",
+  // MyBot: shared files (upstream v0.99.0) count with the other files.
+  shared: "files",
   attachments: "files",
   generated: "files",
   chats: "chats",

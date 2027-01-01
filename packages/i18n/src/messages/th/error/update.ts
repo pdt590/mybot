@@ -7,9 +7,10 @@ export const messages = {
   "error.update.restartFailed": "MyBot ไม่สามารถรีสตาร์ตเพื่อติดตั้งอัปเดตได้",
   "error.update.downloadStalled": "การดาวน์โหลดอัปเดตหยุดตอบสนอง ลองอีกครั้ง",
   "error.update.downloadStopped": "การดาวน์โหลดอัปเดตหยุดลง ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง",
+  "error.update.downloadNotChecked": "MyBot ดาวน์โหลดอัปเดตแล้ว แต่ตรวจสอบไม่เสร็จ ลองอีกครั้ง",
   "error.update.installFailed": "ติดตั้งอัปเดตไม่สำเร็จ ปิดแล้วเปิด MyBot ใหม่ แล้วลองอีกครั้ง",
   "error.update.notInstalled": "การรีสตาร์ตครั้งล่าสุดไม่ได้ติดตั้งอัปเดต รีสตาร์ตเพื่อลองอีกครั้ง",
-  "error.update.notInstalledAgain": "อัปเดตไม่ได้ติดตั้งอีกครั้ง รีสตาร์ตเพื่อเปิดหน้าดาวน์โหลด แล้วติดตั้ง MyBot จากหน้านั้น",
+  "error.update.notInstalledAgain": "อัปเดตไม่ได้ติดตั้งอีกครั้ง ดาวน์โหลด MyBot จาก openbot.run/download แล้วติดตั้งด้วยตนเอง",
   "error.update.needsAdministrator":
     "MyBot ติดตั้งอัปเดตเองไม่ได้ เพราะ macOS ขอรหัสผ่านผู้ดูแลระบบเพื่อแทนที่ MyBot คลิก รีสตาร์ต บนคอมพิวเตอร์เครื่องนี้ แล้วใส่รหัสผ่าน",
   "error.update.downloadFailed": "ดาวน์โหลดอัปเดตไม่สำเร็จ ลองอีกครั้ง",
@@ -19,7 +20,9 @@ export const messages = {
   "error.update.checkStalled": "การตรวจหาอัปเดตหยุดตอบสนอง ลองอีกครั้ง",
   "error.update.checkOffline": "ไม่สามารถเชื่อมต่อบริการอัปเดตได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง",
   "error.update.checkUnavailable": "บริการอัปเดตไม่ตอบกลับ MyBot จะลองอีกครั้งเองในอีกไม่กี่นาที",
+  "error.update.checkUnavailableLater": "บริการอัปเดตไม่ตอบกลับ MyBot จะลองอีกครั้งเองในอีกประมาณหนึ่งชั่วโมง",
   "error.update.checkNoRelease": "ไม่พบอัปเดตที่เผยแพร่สำหรับแพลตฟอร์มนี้ MyBot จะลองอีกครั้งเองในอีกไม่กี่นาที",
+  "error.update.checkNoReleaseLater": "ไม่พบอัปเดตที่เผยแพร่สำหรับแพลตฟอร์มนี้ MyBot จะลองอีกครั้งเองในอีกประมาณหนึ่งชั่วโมง",
   "error.update.managedByNix": "Nix เป็นผู้ติดตั้งอัปเดตสำหรับ MyBot ชุดนี้ อัปเดตด้วย Nix",
   "error.update.managedByHost": "โฮสต์เป็นผู้ติดตั้งอัปเดตบน Mac เครื่องนี้ อัปเดตจะพร้อมอยู่จนกว่าการบำรุงรักษาของโฮสต์จะทำงาน",
   "error.update.siblingSession":

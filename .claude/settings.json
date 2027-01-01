@@ -32,6 +32,14 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$CLAUDE_ENV_FILE\" ] || echo 'unalias rm cp mv 2>/dev/null || true' >> \"$CLAUDE_ENV_FILE\""
+          }
+        ]
       }
     ]
   }

@@ -131,6 +131,9 @@ export const messages = {
   "provider.picker.customCounts": "{endpoints} · {agents}",
   "provider.picker.agentModel": "Ajanın modeli",
   "provider.picker.model": "Model",
+  "provider.picker.threadModel": "Mesaj dizisi modeli",
+  "provider.picker.threadOnly": "Yalnızca bu mesaj dizisi",
+  "provider.picker.sameAsAgent": "Ajanla aynı",
   "provider.picker.title": "Ajan için model seçin",
   "provider.picker.providers": "Model sağlayıcılar",
   "provider.picker.downloading": "İndiriliyor %{percent}",
@@ -152,7 +155,7 @@ export const messages = {
   "provider.picker.endpointModelsInCustom": "{name} özel uç noktalarınızı çalıştırıyor. Modelleri Özel sekmesinde.",
   "provider.picker.showCustomModels": "Modelleri göster",
   "provider.picker.museNoModels":
-    "Muse bu hesap için model göndermedi. Muse, bu ajanın çalıştığı ülkede kullanılamıyor olabilir. Başka bir sağlayıcıdan model seçin.",
+    "Muse Code bu hesap için model göndermedi. Muse Code, bu ajanın çalıştığı ülkede kullanılamıyor olabilir. Başka bir sağlayıcıdan model seçin.",
   "provider.picker.customEmpty":
     "OpenAI uyumlu bir uç nokta ekleyin: bu bilgisayardaki bir model sunucusu veya temel URL'si ve anahtarı olan herhangi bir hizmet.",
   "provider.picker.customPending":
@@ -165,6 +168,7 @@ export const messages = {
   "provider.picker.usageLimitResets": "{limit} · {time} tarihinde sıfırlanır",
   "provider.picker.usageLimitLabel": "{name}, kullanım sınırına ulaşıldı",
   "provider.picker.usageLimitResetsLabel": "{name}, kullanım sınırına ulaşıldı, {time} tarihinde sıfırlanır",
+  "provider.picker.thinking": "Düşünme",
   "provider.picker.effort": "Efor düzeyi",
   "provider.picker.effortLabel": "Ajanın akıl yürütme eforu",
   "provider.picker.effortFixed": "{effort}, {provider} tarafından sabit",
@@ -175,6 +179,15 @@ export const messages = {
   "provider.picker.standard": "Standart",
   "provider.picker.standardText": "Varsayılan hız",
   "provider.picker.ultrafast": "Ultra hızlı",
+  "provider.picker.daybreak": "Daybreak",
+  "provider.picker.daybreakStandard": "Standart",
+  "provider.picker.daybreakStandardText": "Varsayılan erişim",
+  "provider.picker.daybreakBlue": "Daybreak Blue",
+  "provider.picker.daybreakBlueShort": "Blue",
+  "provider.picker.daybreakBlueText": "Onaylı savunma güvenliği erişimi",
+  "provider.picker.daybreakRed": "Daybreak Red",
+  "provider.picker.daybreakRedShort": "Red",
+  "provider.picker.daybreakRedText": "Onaylı saldırı güvenliği erişimi",
   "provider.picker.ultrafastText": "En hızlı yanıtlar, çok daha fazla kullanım",
   "provider.picker.selectEffort": "Efor düzeyini seçin",
   "provider.picker.custom": "Kendi ayarım",
@@ -195,9 +208,9 @@ export const messages = {
   "provider.effort.ultra": "Ultra",
   "provider.effort.persistent": "Kalıcı",
 
-  "provider.museKey.title": "Muse için Meta API anahtarı",
+  "provider.museKey.title": "Muse Code için Meta API anahtarı",
   "provider.museKey.description":
-    "Ana makineye bir Meta API anahtarı kaydedin veya oturum açmak için Muse CLI'yi kullanın.",
+    "Ana makineye bir Meta API anahtarı kaydedin veya oturum açmak için Muse Code CLI'yi kullanın.",
   "provider.museKey.label": "Meta API anahtarı",
   "provider.geminiKey.title": "Gemini API anahtarı",
   "provider.geminiKey.description":
@@ -278,7 +291,6 @@ export const messages = {
   "provider.account.moreActions": "{name} için diğer eylemler",
   "provider.account.renameLabel": "{name} adı",
   "provider.account.signInAgain": "Tekrar oturum aç",
-  "provider.account.cancelSignIn": "Oturum açmayı iptal et",
   "provider.account.finishSignIn": "Oturum açma işlemini tarayıcıda tamamlayın.",
   "provider.account.remove": "Hesabı kaldır",
   "provider.account.disconnect": "Bağlantıyı kes",
@@ -311,6 +323,9 @@ export const messages = {
   "provider.account.poolChip": "Havuz",
   "provider.account.poolCount": "{accounts} havuzu",
   "provider.account.poolInUse": "{pool} · {name} kullanımda",
+  "provider.settings.defaultModel": "Varsayılan model",
+  "provider.settings.defaultModelHint": "Yeni ajanlar bu modelle başlar.",
+  "provider.settings.useRecommended": "Önerileni kullan",
   "provider.settings.accountsPooledDescription": "{count}/{max}. Ajanlar bu hesapları paylaşır.",
   "provider.settings.disconnectTitle": "{name} bağlantısı kesilsin mi?",
   "provider.settings.disconnectOthers": "Diğer {provider} hesapları, {provider} yeniden bağlanana kadar bekler.",
@@ -325,7 +340,7 @@ export const messages = {
     "Ya da bir Anthropic API anahtarı kullanın. Claude planı olmadan çalışır. Anthropic her isteği anahtara faturalandırır.",
   "provider.settings.claudePlanHint": "Claude girişi için Claude Code içeren bir Claude planı gerekir.",
   "provider.settings.museKeyInUse":
-    "Muse oturum açmanızı değil, bu anahtarı kullanır. Oturum açmanızı kullanmak için anahtarı kaldırın.",
+    "Muse Code oturum açmanızı değil, bu anahtarı kullanır. Oturum açmanızı kullanmak için anahtarı kaldırın.",
   "provider.settings.versionInstalledByUser": "{version} · senin yüklediğin",
   "provider.settings.versionDownloaded": "{version} · MyBot tarafından indirildi",
   "provider.settings.otherVersionInstalledByUser": "Kullanılmıyor: {version} · senin yüklediğin",
@@ -410,8 +425,7 @@ export const messages = {
   "provider.settings.deleteTitle": "{name} sil",
   "provider.settings.deleteOn":
     "{name} kapatılır ve MyBot'un indirdiği CLI silinir. Hesaplar, oturumlar ve ajanlar kalır.",
-  "provider.settings.deleteOff":
-    "MyBot'un {name} için indirdiği CLI silinir ({size}). Hesaplar, oturumlar ve ajanlar kalır.",
+  "provider.settings.deleteOff": "MyBot'un indirdiği CLI silinir ({size}). Hesaplar, oturumlar ve ajanlar kalır.",
   "provider.settings.removeDownloadFailed": "İndirme kaldırılamadı.",
   "provider.settings.disconnectLocalOnly":
     "MyBot bu bilgisayarda {provider} oturumunu kapatır. Terminalindeki {provider} CLI kendi oturumunu korur.",

@@ -135,6 +135,9 @@ export const messages = {
   "provider.picker.customCounts": "{endpoints} · {agents}",
   "provider.picker.agentModel": "Модель для агента",
   "provider.picker.model": "Модель",
+  "provider.picker.threadModel": "Модель ветки",
+  "provider.picker.threadOnly": "Только эта ветка",
+  "provider.picker.sameAsAgent": "Как у агента",
   "provider.picker.title": "Выберите модель агента",
   "provider.picker.providers": "Провайдеры моделей",
   "provider.picker.downloading": "Скачивание: {percent}",
@@ -156,7 +159,7 @@ export const messages = {
   "provider.picker.endpointModelsInCustom": "{name} запускает ваши эндпоинты. Их модели — на вкладке «Свой».",
   "provider.picker.showCustomModels": "Показать модели",
   "provider.picker.museNoModels":
-    "Muse не прислал моделей для этой учётной записи. Возможно, Muse недоступен в стране, где работает этот агент. Выберите модель другого провайдера.",
+    "Muse Code не прислал моделей для этой учётной записи. Возможно, Muse Code недоступен в стране, где работает этот агент. Выберите модель другого провайдера.",
   "provider.picker.customEmpty":
     "Добавьте совместимый с OpenAI эндпоинт: сервер моделей на этом компьютере или любой сервис с базовым URL и ключом.",
   "provider.picker.customPending":
@@ -169,6 +172,7 @@ export const messages = {
   "provider.picker.usageLimitResets": "{limit} · Сброс: {time}",
   "provider.picker.usageLimitLabel": "{name}, лимит использования исчерпан",
   "provider.picker.usageLimitResetsLabel": "{name}, лимит использования исчерпан, сброс: {time}",
+  "provider.picker.thinking": "Размышление",
   "provider.picker.effort": "Уровень усилий",
   "provider.picker.effortLabel": "Уровень усилий агента",
   "provider.picker.effortFixed": "{effort}, задаёт {provider}",
@@ -179,6 +183,15 @@ export const messages = {
   "provider.picker.standard": "Обычная",
   "provider.picker.standardText": "Скорость по умолчанию",
   "provider.picker.ultrafast": "Сверхбыстро",
+  "provider.picker.daybreak": "Daybreak",
+  "provider.picker.daybreakStandard": "Обычный",
+  "provider.picker.daybreakStandardText": "Доступ по умолчанию",
+  "provider.picker.daybreakBlue": "Daybreak Blue",
+  "provider.picker.daybreakBlueShort": "Blue",
+  "provider.picker.daybreakBlueText": "Одобренный доступ для оборонительной безопасности",
+  "provider.picker.daybreakRed": "Daybreak Red",
+  "provider.picker.daybreakRedShort": "Red",
+  "provider.picker.daybreakRedText": "Одобренный доступ для наступательной безопасности",
   "provider.picker.ultrafastText": "Самые быстрые ответы, намного больший расход",
   "provider.picker.selectEffort": "Выбрать уровень усилий",
   "provider.picker.custom": "Другой",
@@ -198,8 +211,8 @@ export const messages = {
   "provider.effort.max": "Максимум",
   "provider.effort.ultra": "Ультра",
   "provider.effort.persistent": "Непрерывный",
-  "provider.museKey.title": "Ключ API Meta для Muse",
-  "provider.museKey.description": "Сохраните ключ API Meta на хосте или войдите через CLI Muse.",
+  "provider.museKey.title": "Ключ API Meta для Muse Code",
+  "provider.museKey.description": "Сохраните ключ API Meta на хосте или войдите через CLI Muse Code.",
   "provider.museKey.label": "Ключ API Meta",
   "provider.geminiKey.title": "Ключ API Gemini",
   "provider.geminiKey.description":
@@ -284,7 +297,6 @@ export const messages = {
   "provider.account.moreActions": "Другие действия для {name}",
   "provider.account.renameLabel": "Имя: {name}",
   "provider.account.signInAgain": "Войти снова",
-  "provider.account.cancelSignIn": "Отменить вход",
   "provider.account.finishSignIn": "Завершите вход в браузере.",
   "provider.account.remove": "Удалить аккаунт",
   "provider.account.disconnect": "Отключить",
@@ -319,6 +331,9 @@ export const messages = {
   "provider.account.poolChip": "Пул",
   "provider.account.poolCount": "Пул: {accounts}",
   "provider.account.poolInUse": "{pool} · используется {name}",
+  "provider.settings.defaultModel": "Модель по умолчанию",
+  "provider.settings.defaultModelHint": "Новые агенты начинают с этой модели.",
+  "provider.settings.useRecommended": "Рекомендуемая",
   "provider.settings.accountsPooledDescription": "{count} из {max}. Агенты используют эти аккаунты вместе.",
   "provider.settings.disconnectTitle": "Отключить {name}?",
   "provider.settings.disconnectOthers": "Другие аккаунты {provider} ждут, пока вы снова не подключите {provider}.",
@@ -332,7 +347,8 @@ export const messages = {
   "provider.settings.claudeKeyAlternative":
     "Или используйте ключ API Anthropic. Он работает без тарифа Claude. Anthropic списывает оплату за каждый запрос с ключа.",
   "provider.settings.claudePlanHint": "Для входа в Claude нужен тариф Claude, который включает Claude Code.",
-  "provider.settings.museKeyInUse": "Muse использует этот ключ, а не ваш вход. Чтобы использовать вход, удалите ключ.",
+  "provider.settings.museKeyInUse":
+    "Muse Code использует этот ключ, а не ваш вход. Чтобы использовать вход, удалите ключ.",
   "provider.settings.versionInstalledByUser": "{version} · установлена вами",
   "provider.settings.versionDownloaded": "{version} · загружена MyBot",
   "provider.settings.otherVersionInstalledByUser": "Не используется: {version} · установлена вами",
@@ -418,8 +434,7 @@ export const messages = {
   "provider.settings.deleteTitle": "Удалить {name}",
   "provider.settings.deleteOn":
     "Выключает {name} и удаляет CLI, загруженный MyBot. Аккаунты, входы и агенты останутся.",
-  "provider.settings.deleteOff":
-    "Удаляет CLI, который MyBot загрузил для {name} ({size}). Аккаунты, входы и агенты останутся.",
+  "provider.settings.deleteOff": "Удаляет CLI, который MyBot загрузил ({size}). Аккаунты, входы и агенты останутся.",
   "provider.settings.removeDownloadFailed": "Не удалось удалить загрузку.",
   "provider.settings.disconnectLocalOnly":
     "MyBot выходит из {provider} на этом компьютере. {provider} CLI в терминале остаётся в своём аккаунте.",

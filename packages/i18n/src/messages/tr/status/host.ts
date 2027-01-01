@@ -2,6 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/status/host";
 
 export const messages = {
+  "status.host.sessionRecovery":
+    "MyBot kayıtlı oturumu okuyamıyor. İlk kullandığınız anahtarlık kilitli veya eksik olabilir. Yeniden oturum açmadan veya Kasayı sıfırlamadan önce anahtarlığa erişimi geri yükleyin ve sunucuyu yeniden başlatın.",
   "status.host.registered": "Bu MyBot, WebRTC üzerinden erişim için kaydedildi.",
   "status.host.keyRotated": "Sunucu anahtarı değiştirildi. Eşlenmiş cihazlar eşli kalır.",
   "status.host.identityUpdated": "Sunucunun kimliği yenilendi.",
@@ -14,6 +16,13 @@ export const messages = {
   "status.host.readyEmailOpen": "MyBot’a git",
   "status.host.readyEmailHelp": "Yardıma mı ihtiyacınız var? Bu e-postayı yanıtlayın.",
   "status.host.readyEmailFooter": "Özel bir sunucu sipariş ettiğiniz için bu e-postayı aldınız.",
+  "status.host.computerLinkEmailSubject": "MyBot'u bilgisayarınızda kurun",
+  "status.host.computerLinkEmailIntro": "Bu e-postayı bilgisayarınızda açın. Telefonunuz onu bekliyor.",
+  "status.host.computerLinkEmailStepInstall": "MyBot'u indirip yükleyin.",
+  "status.host.computerLinkEmailStepSignIn": "Bu e-posta adresiyle oturum açın.",
+  "status.host.computerLinkEmailStepPhone": "Telefonunuza dönün. Kendiliğinden bağlanır.",
+  "status.host.computerLinkEmailDownload": "MyBot'u indir",
+  "status.host.computerLinkEmailFooter": "Bu e-postayı, telefonunuzdaki MyBot uygulamasında istediğiniz için aldınız.",
   "status.host.signalLost": "Diğer cihazlar şu anda bu MyBot'a ulaşamıyor. Yeniden bağlanıyor.",
   "status.host.stopping": "Bu MyBot özel yapılıyor…",
   "status.host.private": "Bu MyBot özel.",

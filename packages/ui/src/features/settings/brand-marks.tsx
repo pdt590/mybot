@@ -7,48 +7,22 @@ import {
   STRIPE_MARK_PATH,
   TELEGRAM_MARK_PATH,
   WHATSAPP_MARK_PATH,
+  X_MARK_PATH,
 } from "@openbot/brand/connector-mark-shape";
 import type { JSX } from "@solidjs/web";
 
-export function GitHubMark(props: { class?: string | undefined }) {
-  return (
-    <svg class={props.class} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={GITHUB_MARK_PATH} />
-    </svg>
-  );
-}
+const brandMark = (path: string) => (props: { class?: string | undefined }) => (
+  <svg class={props.class} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d={path} />
+  </svg>
+);
 
-export function SlackMark(props: { class?: string | undefined }) {
-  return (
-    <svg class={props.class} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={SLACK_MARK_PATH} />
-    </svg>
-  );
-}
-
-export function DiscordMark(props: { class?: string | undefined }) {
-  return (
-    <svg class={props.class} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={DISCORD_MARK_PATH} />
-    </svg>
-  );
-}
-
-export function TelegramMark(props: { class?: string | undefined }) {
-  return (
-    <svg class={props.class} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={TELEGRAM_MARK_PATH} />
-    </svg>
-  );
-}
-
-export function WhatsAppMark(props: { class?: string | undefined }) {
-  return (
-    <svg class={props.class} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={WHATSAPP_MARK_PATH} />
-    </svg>
-  );
-}
+export const GitHubMark = brandMark(GITHUB_MARK_PATH);
+export const SlackMark = brandMark(SLACK_MARK_PATH);
+export const DiscordMark = brandMark(DISCORD_MARK_PATH);
+export const TelegramMark = brandMark(TELEGRAM_MARK_PATH);
+export const WhatsAppMark = brandMark(WHATSAPP_MARK_PATH);
+export const XMark = brandMark(X_MARK_PATH);
 
 /** MyBot: a plain chat bubble with a "Z" for an agent's own Zalo account. */
 export function ZaloMark(props: { class?: string | undefined }) {
@@ -58,17 +32,6 @@ export function ZaloMark(props: { class?: string | undefined }) {
         fill-rule="evenodd"
         d="M12 2.5c5.52 0 10 3.9 10 8.7s-4.48 8.7-10 8.7c-.9 0-1.77-.1-2.6-.3L4.6 21.5l1.2-3.7C3.47 16.2 2 13.86 2 11.2 2 6.4 6.48 2.5 12 2.5Zm-3.4 5.3v1.6h4.1l-4.3 5.1v1.3h6.6v-1.6h-4.2l4.3-5.1V7.8H8.6Z"
       />
-    </svg>
-  );
-}
-
-const X_MARK_PATH =
-  "m21.62 21.5-7.47-10.9 6.97-8.1H18.7l-5.62 6.54L8.6 2.5H2.48L9.68 13l-7.3 8.5H4.8l5.96-6.93 4.76 6.93zM7.8 4.03l10.93 15.94H16.3L5.38 4.03z";
-
-export function XMark(props: { class?: string | undefined }) {
-  return (
-    <svg class={props.class} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={X_MARK_PATH} />
     </svg>
   );
 }

@@ -2,6 +2,25 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/vault";
 
 export const messages = {
+  "vault.agents.all": "すべてのエージェント",
+  "vault.agents.some": "{total} 件中 {chosen} 件",
+  "vault.agents.choose": "{name} のエージェントを選択: {agents}",
+  "vault.agents.list": "{name} を使えるエージェント",
+  "vault.unreadableTitle": "MyBot は Vault を読み取れません",
+  "vault.unreadableDescription":
+    "Vault のファイルは残っていますが、MyBot は復号できません。システムのキーリングがロックされているか、変更されたときに起こることがあります。この Vault を保存しているコンピューターでキーリングのロックを解除してから、MyBot を終了してもう一度開いてください。それでも解決しない場合にだけ、Vault をリセットしてください。",
+  "vault.reset": "Vault をリセット",
+  "vault.resetTitle": "Vault をリセットしますか？",
+  "vault.resetDescription":
+    "リセットする前に、システムのキーリングのロックを解除してから、MyBot を終了してもう一度開いてください。リセットすると、Vault のファイルとその中のすべての項目が削除されます。この操作は元に戻せません。",
+  "vault.cardLimit.payment": "1 回の支払いの上限 (USD)",
+  "vault.cardLimit.day": "1 日の上限 (USD)",
+  "vault.cardLimit.overDay": "1 日の上限を超えています。",
+  "vault.cardLimit.underPayment": "この支払いの金額より少なくなっています。",
+  "vault.cardPayment.title": "{site} に {amount} を支払いますか?",
+  "vault.cardPayment.noAmount": "{site} に支払いますか?",
+  "vault.cardPayment.alwaysBody":
+    "エージェントはこれらの上限まで、{site} とその他の承認済みサイトで確認なしに {card} を使用します。その他の支払いは引き続きチャットで確認します。",
   "vault.near.tab": "暗号資産",
   "vault.near.name": "暗号資産ウォレット",
   "vault.near.open": "暗号資産ウォレットを開く",
@@ -108,7 +127,7 @@ export const messages = {
   "vault.near.disconnectTitle": "暗号資産ウォレットの接続を解除しますか?",
   "vault.near.disconnectDescription":
     "エージェントはこのウォレットから支払えなくなり、MyBot はこのウォレットの情報を消去します。資金は NEAR Intents 上のウォレットに残ります。",
-  "vault.near.payment": "{amount} {symbol}",
+  "vault.near.payment": "{amount} {symbol} を支払う",
   "vault.near.overLimit": "1 日の上限を超えています",
   "vault.near.approve": "承認",
   "vault.near.reject": "拒否",

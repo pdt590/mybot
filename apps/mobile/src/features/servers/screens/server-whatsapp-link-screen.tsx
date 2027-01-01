@@ -35,6 +35,8 @@ const LINK_POLL_MS = 1_000;
 const LINK_ERROR = {
   timeout: "mobile.server.connectors.whatsapp.failedTimeout",
   refused: "mobile.server.connectors.whatsapp.failedRefused",
+  // MyBot: new in upstream v0.99.0, without its own mobile text.
+  declined: "mobile.server.connectors.whatsapp.failedRefused",
   busy: "mobile.server.connectors.whatsapp.failedBusy",
   unavailable: "mobile.server.connectors.whatsapp.failedUnavailable",
 } as const satisfies Record<NonNullable<WhatsAppLinkState["error"]>, MobileTextKey>;

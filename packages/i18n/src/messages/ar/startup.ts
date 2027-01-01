@@ -21,6 +21,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "لم يُفتح أحدث إصدار من MyBot",
   "startup.newerDataLoopBody":
     "حفظ إصدار أحدث من MyBot بياناتك، ولا يستطيع هذا الإصدار ({version}) فتحها. توقف MyBot {loopVersion} قبل أن يُفتح عدة مرات متتالية، لذلك لن يُثبَّت مرة أخرى.\n\nثبّت إصدارًا أحدث من {loopVersion} عندما يتوفر. للحصول على المساعدة، افتح الدليل.\n\nلم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+  "startup.missingDataTitle": "يتعذّر على MyBot العثور على وكلائك ومحادثاتك",
+  "startup.missingDataBody":
+    "توجد على هذا الكمبيوتر مجلدات وكلاء من استخدام سابق لـ MyBot، لكن ملف بيانات MyBot مفقود. إذا تابعت، فسيبدأ MyBot من دون وكلاء أو محادثات. ستبقى مجلدات الوكلاء.\n\nإذا كانت لديك نسخة احتياطية، فأنهِ MyBot واستعد مجلد بيانات MyBot أولًا.",
+  "startup.missingDataStart": "البدء فارغًا",
   "startup.windowBlockedTitle": "تعذّر على MyBot فتح نافذته",
   "startup.windowBlockedBody":
     "من المحتمل أن برنامج الحماية على هذا الكمبيوتر أوقف نافذة MyBot. ثبّت أحدث إصدار من MyBot، ثم شغّله مرة أخرى. إذا لم يفتح MyBot بعد ذلك، فأضف MyBot.exe كتطبيق موثوق في برنامج الحماية. لا يحتوي التحكم الذكي في التطبيقات في أمان Windows على إعداد لذلك.\n\nلم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
@@ -48,6 +52,10 @@ export const messages = {
   "startup.recoveryQuit": "إنهاء",
   "startup.recoveryDiagnosticsSaved": "تم حفظ ملف التشخيص.",
   "startup.recoveryActionFailed": "تعذّر على MyBot تنفيذ هذا الإجراء.",
-  "startup.databaseCheckTitle": "جارٍ فحص قاعدة البيانات",
-  "startup.databaseCheckBody": "يفحص MyBot بياناتك قبل أن يفتح. مع قاعدة بيانات كبيرة، قد يستغرق ذلك بضع دقائق.",
+  "startup.databaseTitle": "جارٍ تجهيز بياناتك",
+  "startup.databaseBody": "سيفتح MyBot تلقائيًا عند الانتهاء.",
+  "startup.databaseReading": "جارٍ قراءة بياناتك",
+  "startup.databaseReadAmount": "{read} من {total}",
+  "startup.databaseUpdating": "جارٍ تحديث بياناتك لهذا الإصدار",
+  "startup.databaseChecking": "جارٍ التحقق من عدم تلف بياناتك",
 } as const satisfies PartialTranslation<typeof source>;

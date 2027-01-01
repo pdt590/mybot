@@ -13,11 +13,17 @@ import {
   type WebhookServerSettings,
   type WebhookServerStatus,
 } from "@openbot/contracts/ipc";
+import { parseRecord } from "@openbot/contracts/json-value";
 import {
   WEBHOOK_DELIVERY_BODY_BYTES_LIMIT,
   type WebhookDeliveryStatus,
 } from "@openbot/contracts/signal-protocol/messages";
 import {
+  NOTION_SIGNATURE_HEADER,
+  NOTION_VERIFY_BODY_BYTES_LIMIT,
+  NOTION_VERIFY_SIGNATURE,
+  NOTION_VERIFY_TOKEN_PATTERN,
+  NOTION_WEBHOOK_FORMAT,
   STANDARD_WEBHOOK_HEADER_SETS,
   STANDARD_WEBHOOK_SIGNATURE_PATTERN,
   STANDARD_WEBHOOKS_FORMAT,
@@ -52,6 +58,7 @@ const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 120;
 const RATE_KEYS_LIMIT = 10_000;
 const FORM_MEDIA_TYPE = "application/x-www-form-urlencoded";
+const STRUCTURED_JSON_MEDIA_TYPE_PATTERN = /^application\/[a-z0-9][a-z0-9!#$&^_.+-]*\+json$/u;
 const BEARER_PATTERN = /^Bearer\s+(\S+)$/iu;
 
 const configSchema = z.object({
@@ -126,15 +133,38 @@ export function localWebhookSignedHeaders(
       return null;
     return { timestamp, deliveryId, signature, ...(names.format ? { format: names.format } : {}) };
   }
+  if (pathToken === null && request.headers[NOTION_SIGNATURE_HEADER] !== undefined) {
+    const signature = header(request, NOTION_SIGNATURE_HEADER);
+    if (signature === null || !WEBHOOK_SIGNATURE_PATTERN.test(signature)) return null;
+    return unnumberedDelivery(signature, NOTION_WEBHOOK_FORMAT);
+  }
   const authorization = header(request, "authorization");
   const token = pathToken ?? (authorization === null ? null : (BEARER_PATTERN.exec(authorization)?.[1] ?? null));
   if (token === null || !WEBHOOK_URL_TOKEN_PATTERN.test(token)) return null;
-  return {
-    timestamp: String(Math.floor(Date.now() / 1000)),
-    deliveryId: randomUUID(),
-    signature: token,
-    format: URL_TOKEN_WEBHOOK_FORMAT,
-  };
+  return unnumberedDelivery(token, URL_TOKEN_WEBHOOK_FORMAT);
+}
+
+/** A delivery of a sender that gives no timestamp and no delivery ID. */
+function unnumberedDelivery(signature: string, format: WebhookSignatureFormat) {
+  return { timestamp: String(Math.floor(Date.now() / 1000)), deliveryId: randomUUID(), signature, format };
+}
+
+/** Notion first sends its verification token alone and unsigned, to prove that the address takes requests. */
+function isNotionVerificationBody(body: Uint8Array): boolean {
+  const value = parseRecord(Buffer.from(body).toString("utf8"));
+  const token = value?.verification_token;
+  return (
+    value !== null &&
+    Object.keys(value).length === 1 &&
+    typeof token === "string" &&
+    NOTION_VERIFY_TOKEN_PATTERN.test(token)
+  );
+}
+
+function isJsonMediaType(mediaType: string | undefined): boolean {
+  return (
+    mediaType === "application/json" || (mediaType !== undefined && STRUCTURED_JSON_MEDIA_TYPE_PATTERN.test(mediaType))
+  );
 }
 
 export function localWebhookBaseUrl(config: WebhookServerSettings): string {
@@ -387,14 +417,22 @@ export class LocalWebhookServer implements HostWebhookRelay {
     if (!Number.isFinite(declaredLength) || declaredLength > WEBHOOK_DELIVERY_BODY_BYTES_LIMIT) return 413;
     const mediaType = request.headers["content-type"]?.split(";", 1)[0]?.trim().toLowerCase();
     const form = mediaType === FORM_MEDIA_TYPE;
-    if (mediaType !== "application/json" && !form) return 415;
-    const signed = localWebhookSignedHeaders(request, pathToken);
+    if (!isJsonMediaType(mediaType) && !form) return 415;
+    let signed = localWebhookSignedHeaders(request, pathToken);
     if (form && signed?.format !== URL_TOKEN_WEBHOOK_FORMAT) return 415;
-    if (!signed) return 401;
+    const verification = !signed && pathToken === null && declaredLength <= NOTION_VERIFY_BODY_BYTES_LIMIT;
+    if (!signed && !verification) return 401;
     const handler = this.#handler;
     if (!handler) return 503;
     if (!this.#allow(`${routeId}:${request.socket.remoteAddress ?? ""}`, Date.now())) return 429;
-    const body = await readBodyWithin(request, WEBHOOK_DELIVERY_BODY_BYTES_LIMIT);
+    const body = await readBodyWithin(
+      request,
+      verification ? NOTION_VERIFY_BODY_BYTES_LIMIT : WEBHOOK_DELIVERY_BODY_BYTES_LIMIT,
+    );
+    if (!signed) {
+      if (!body || !isNotionVerificationBody(body)) return 401;
+      signed = unnumberedDelivery(NOTION_VERIFY_SIGNATURE, NOTION_WEBHOOK_FORMAT);
+    }
     if (!body) return 413;
     const answer = await Effect.runPromise(
       handler({ ...signed, routeId, body: new Uint8Array(body), ...(form ? { bodyType: WEBHOOK_FORM_BODY } : {}) }),

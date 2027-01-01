@@ -6,7 +6,7 @@ export const messages = {
   "startup.failedBody":
     "{message}\n\n로컬 데이터는 초기화되거나 덮어쓰이지 않았어요. 복구 방법은 문제 해결 가이드를 확인해 주세요.",
   "startup.damagedDataBody":
-    "이 컴퓨터의 MyBot 데이터가 손상되어 MyBot이 데이터를 열 수 없습니다. 로컬 데이터는 초기화되거나 덮어쓰이지 않았습니다.\n\nOpenBot 데이터 폴더를 삭제하지 마세요. 다시 시도하기 전에 폴더를 복사해 두세요. 여러 번 시도해도 MyBot이 열리지 않으면 복구 창이 표시됩니다. 그곳에서 진단 정보를 내보내고 보고서와 함께 파일을 보낼 수 있습니다.",
+    "이 컴퓨터의 MyBot 데이터가 손상되어 MyBot이 데이터를 열 수 없습니다. 로컬 데이터는 초기화되거나 덮어쓰이지 않았습니다.\n\nMyBot 데이터 폴더를 삭제하지 마세요. 다시 시도하기 전에 폴더를 복사해 두세요. 여러 번 시도해도 MyBot이 열리지 않으면 복구 창이 표시됩니다. 그곳에서 진단 정보를 내보내고 보고서와 함께 파일을 보낼 수 있습니다.",
   "startup.archiveChangedTitle": "MyBot 파일이 변경됨",
   "startup.archiveChangedBody":
     "다른 프로그램이 MyBot 파일 app.asar를 변경했습니다. MyBot은 지금 실행 중이지만 종료하면 다시 열리지 않습니다.\n\n복구하려면 MyBot을 다시 설치하세요. 로컬 데이터는 그대로 유지됩니다.",
@@ -22,6 +22,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "최신 MyBot이 열리지 않았습니다",
   "startup.newerDataLoopBody":
     "더 새로운 버전의 MyBot이 데이터를 저장했으며, 이 버전({version})으로는 열 수 없습니다. MyBot {loopVersion}이 열리기 전에 여러 번 연속으로 멈췄으므로 다시 설치하지 않습니다.\n\n{loopVersion}보다 새로운 버전이 나오면 설치하세요. 도움이 필요하면 가이드를 여세요.\n\n로컬 데이터는 초기화되거나 덮어쓰이지 않았습니다.",
+  "startup.missingDataTitle": "에이전트와 채팅을 찾을 수 없습니다",
+  "startup.missingDataBody":
+    "이 컴퓨터에 이전에 사용한 MyBot의 에이전트 폴더가 있지만 MyBot 데이터 파일이 없습니다. 계속하면 MyBot이 에이전트와 채팅 없이 시작됩니다. 에이전트 폴더는 유지됩니다.\n\n백업이 있으면 MyBot을 종료하고 먼저 MyBot 데이터 폴더를 복원하세요.",
+  "startup.missingDataStart": "빈 상태로 시작",
   "startup.windowBlockedTitle": "MyBot 창을 열지 못했습니다",
   "startup.windowBlockedBody":
     "이 컴퓨터의 보안 소프트웨어가 MyBot 창을 멈춘 것 같습니다. 최신 버전의 MyBot을 설치한 다음 다시 시작하세요. 그래도 열리지 않으면 보안 소프트웨어에서 MyBot.exe를 신뢰할 수 있는 애플리케이션으로 추가하세요. Windows 보안의 스마트 앱 컨트롤에는 이 설정이 없습니다.\n\n로컬 데이터는 초기화되거나 덮어쓰이지 않았습니다.",
@@ -45,7 +49,10 @@ export const messages = {
   "startup.recoveryQuit": "종료",
   "startup.recoveryDiagnosticsSaved": "진단 파일을 저장했습니다.",
   "startup.recoveryActionFailed": "MyBot이 이 작업을 하지 못했습니다.",
-  "startup.databaseCheckTitle": "데이터베이스 확인 중",
-  "startup.databaseCheckBody":
-    "MyBot이 열기 전에 데이터를 확인합니다. 데이터베이스가 크면 몇 분 정도 걸릴 수 있습니다.",
+  "startup.databaseTitle": "데이터 준비 중",
+  "startup.databaseBody": "완료되면 MyBot이 자동으로 열립니다.",
+  "startup.databaseReading": "데이터를 읽는 중",
+  "startup.databaseReadAmount": "{total} 중 {read}",
+  "startup.databaseUpdating": "이 버전에 맞게 데이터를 업데이트하는 중",
+  "startup.databaseChecking": "데이터가 손상되었는지 확인하는 중",
 } as const satisfies PartialTranslation<typeof source>;

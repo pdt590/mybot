@@ -2,6 +2,25 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/vault";
 
 export const messages = {
+  "vault.agents.all": "모든 에이전트",
+  "vault.agents.some": "{total}개 중 {chosen}개",
+  "vault.agents.choose": "{name}의 에이전트 선택: {agents}",
+  "vault.agents.list": "{name}을(를) 사용할 수 있는 에이전트",
+  "vault.unreadableTitle": "MyBot이 Vault를 읽을 수 없어요",
+  "vault.unreadableDescription":
+    "Vault 파일은 그대로 있지만 MyBot이 복호화할 수 없어요. 시스템 키링이 잠겨 있거나 변경되면 이런 일이 생길 수 있어요. 이 Vault를 보관하는 컴퓨터에서 키링의 잠금을 해제한 다음 MyBot을 종료하고 다시 여세요. 그래도 해결되지 않을 때만 Vault를 초기화하세요.",
+  "vault.reset": "Vault 초기화",
+  "vault.resetTitle": "Vault를 초기화할까요?",
+  "vault.resetDescription":
+    "초기화하기 전에 시스템 키링의 잠금을 해제한 다음 MyBot을 종료하고 다시 여세요. 초기화하면 Vault 파일과 그 안의 모든 항목이 삭제돼요. 이 작업은 되돌릴 수 없어요.",
+  "vault.cardLimit.payment": "결제당 한도(USD)",
+  "vault.cardLimit.day": "하루 한도(USD)",
+  "vault.cardLimit.overDay": "일일 한도보다 커요.",
+  "vault.cardLimit.underPayment": "이 결제 금액보다 작아요.",
+  "vault.cardPayment.title": "{site}에 {amount}을(를) 결제할까요?",
+  "vault.cardPayment.noAmount": "{site}에 결제할까요?",
+  "vault.cardPayment.alwaysBody":
+    "에이전트가 이 한도까지 {site}와(과) 승인된 다른 사이트에서 확인 없이 {card}을(를) 사용해요. 다른 결제는 계속 채팅에서 확인을 요청해요.",
   "vault.near.tab": "암호화폐",
   "vault.near.name": "암호화폐 지갑",
   "vault.near.open": "암호화폐 지갑 열기",
@@ -108,7 +127,7 @@ export const messages = {
   "vault.near.disconnectTitle": "암호화폐 지갑 연결을 해제할까요?",
   "vault.near.disconnectDescription":
     "에이전트가 더 이상 이 지갑으로 결제할 수 없고, MyBot은 이 지갑을 잊어요. 자금은 NEAR Intents의 지갑에 그대로 남아요.",
-  "vault.near.payment": "{amount} {symbol}",
+  "vault.near.payment": "{amount} {symbol} 결제",
   "vault.near.overLimit": "일일 한도 초과",
   "vault.near.approve": "승인",
   "vault.near.reject": "거절",

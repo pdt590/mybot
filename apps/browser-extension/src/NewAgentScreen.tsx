@@ -2,7 +2,6 @@ import type { AgentStatus, ClientAgentModelOption } from "@openbot/contracts/ipc
 import { resolveCreationModel } from "@openbot/ui/features/agents/agent-creation-model";
 import {
   createFirstAgentDraft,
-  FIRST_AGENT_SUGGESTIONS,
   type FirstAgentDraft,
   type FirstAgentHost,
   FirstAgentSetup,
@@ -36,6 +35,10 @@ export function NewAgentScreen(props: {
   let disposed = false;
   const modelOptions = createMemo(() => (state.models.length > 0 ? state.models : undefined));
   const agentStatus = createMemo(() => state.status ?? undefined);
+  const agentsWithColors = createMemo(() => {
+    const { agents, colors } = props.workspace.state;
+    return agents.map((agent) => ({ ...agent, avatarColor: colors[agent.id] ?? null }));
+  });
 
   onSettled(() => {
     void props.workspace
@@ -90,8 +93,8 @@ export function NewAgentScreen(props: {
     <div class="ext-form-screen ext-new-agent">
       <FirstAgentSetup
         value={state.draft}
+        agents={agentsWithColors()}
         host={props.host}
-        suggestions={FIRST_AGENT_SUGGESTIONS}
         mode="additional"
         submitting={state.busy}
         error={state.error}

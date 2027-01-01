@@ -81,6 +81,9 @@ export const messages = {
   "remoteDesktop.host.deny": "Отклонить",
   "remoteDesktop.host.startedTitle": "Удалённое управление началось",
   "remoteDesktop.host.startedBody": "{name} сейчас управляет этим компьютером.",
+  "remoteDesktop.host.publishedForPhoneTitle": "Ваш телефон может использовать этот компьютер",
+  "remoteDesktop.host.publishedForPhoneBody":
+    "MyBot опубликовал этот компьютер для телефона в вашем аккаунте. Чтобы остановить, выключите «Сделать этот сервер публичным» в разделе Параметры сервера > Участники.",
   "remoteDesktop.host.trayTooltip": "MyBot: удалённое управление включено",
   "remoteDesktop.host.trayControlledBy": "{name} управляет этим компьютером",
   "remoteDesktop.host.stopAll": "Остановить всё удалённое управление",

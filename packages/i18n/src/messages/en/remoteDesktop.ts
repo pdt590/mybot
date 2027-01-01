@@ -77,6 +77,9 @@ export const messages = defineMessages("remoteDesktop", {
   "remoteDesktop.host.deny": "Deny",
   "remoteDesktop.host.startedTitle": "Remote control started",
   "remoteDesktop.host.startedBody": "{name} controls this computer now.",
+  "remoteDesktop.host.publishedForPhoneTitle": "Your phone can use this computer",
+  "remoteDesktop.host.publishedForPhoneBody":
+    "MyBot published this computer for the phone on your account. To stop it, turn off Publish this server in Server settings > Members.",
   "remoteDesktop.host.trayTooltip": "MyBot: remote control is on",
   "remoteDesktop.host.trayControlledBy": "{name} controls this computer",
   "remoteDesktop.host.stopAll": "Stop all remote control",

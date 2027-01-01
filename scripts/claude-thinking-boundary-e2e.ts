@@ -9,7 +9,7 @@ import { isString } from "@openbot/contracts/runtime-values";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
-import type { ClaudeCliInfo } from "../src/backend/cli";
+import type { AgentCliInfo } from "../src/backend/cli";
 import {
   type AppServerNotification,
   type AppServerRequest,
@@ -256,7 +256,7 @@ class ClaudeStandIn extends EventEmitter<ClientEvents> implements AgentClient {
   readonly #real: InstanceType<typeof ClaudeAgentClient>;
   readonly readHistory: ReadProviderHistory;
 
-  constructor(cli: ClaudeCliInfo) {
+  constructor(cli: AgentCliInfo) {
     super();
     this.#real = new ClaudeAgentClient(cli);
     this.readHistory = this.#real.readHistory;

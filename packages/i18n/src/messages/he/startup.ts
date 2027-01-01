@@ -22,6 +22,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "הגרסה האחרונה של MyBot לא נפתחה",
   "startup.newerDataLoopBody":
     "גרסה חדשה יותר של MyBot שמרה את הנתונים שלך, והגרסה הזו ({version}) אינה יכולה לפתוח אותם. MyBot {loopVersion} נעצר לפני שנפתח כמה פעמים ברצף, ולכן הוא לא יותקן שוב.\n\nיש להתקין גרסה חדשה יותר מ-{loopVersion} כשתהיה זמינה. לקבלת עזרה, יש לפתוח את המדריך.\n\nהנתונים המקומיים שלך לא אופסו ולא נדרסו.",
+  "startup.missingDataTitle": "MyBot לא מוצא את הסוכנים והצ׳אטים שלך",
+  "startup.missingDataBody":
+    "במחשב הזה יש תיקיות סוכנים משימוש קודם ב-MyBot, אבל קובץ הנתונים של MyBot חסר. אם ממשיכים, MyBot ייפתח בלי סוכנים ובלי צ׳אטים. תיקיות הסוכנים יישארו.\n\nאם יש לך גיבוי, יש לצאת מ-MyBot ולשחזר קודם את תיקיית הנתונים של MyBot.",
+  "startup.missingDataStart": "התחלה ריקה",
   "startup.windowBlockedTitle": "MyBot לא הצליח לפתוח את החלון שלו",
   "startup.windowBlockedBody":
     "כנראה שתוכנת אבטחה במחשב הזה עצרה את החלון של MyBot. יש להתקין את הגרסה האחרונה של MyBot ולהפעיל אותו שוב. אם MyBot עדיין לא נפתח, יש להוסיף את MyBot.exe כאפליקציה מהימנה בתוכנת האבטחה. לבקרת אפליקציות חכמה באבטחת Windows אין הגדרה לכך.\n\nהנתונים המקומיים שלך לא אופסו ולא נדרסו.",
@@ -46,6 +50,10 @@ export const messages = {
   "startup.recoveryQuit": "יציאה",
   "startup.recoveryDiagnosticsSaved": "קובץ האבחון נשמר.",
   "startup.recoveryActionFailed": "MyBot לא הצליח לבצע את הפעולה הזו.",
-  "startup.databaseCheckTitle": "בודק את מסד הנתונים",
-  "startup.databaseCheckBody": "MyBot בודק את הנתונים שלך לפני שהוא נפתח. במסד נתונים גדול זה עלול להימשך כמה דקות.",
+  "startup.databaseTitle": "מכין את הנתונים שלך",
+  "startup.databaseBody": "MyBot ייפתח מעצמו בסיום.",
+  "startup.databaseReading": "קורא את הנתונים שלך",
+  "startup.databaseReadAmount": "{read} מתוך {total}",
+  "startup.databaseUpdating": "מעדכן את הנתונים שלך לגרסה הזו",
+  "startup.databaseChecking": "בודק אם הנתונים שלך ניזוקו",
 } as const satisfies PartialTranslation<typeof source>;

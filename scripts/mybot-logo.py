@@ -7,7 +7,7 @@ Usage (from the repository root, Python 3 with Pillow):
 The image should be square, at least 1024 x 1024 (1600 x 1600 is best), PNG or JPEG. A non-square
 image is cropped to its top-left square. The script writes:
 
-- build/icon-{production,dev,preview}.png and .ico, build/icon.ico, build/icon-production.icns,
+- build/icon-{production,dev,preview}.png, build/icon-production.ico, build/icon-production.icns,
   build/icon-*-macos-safe-area.png and every file in build/logo-colors/ (rounded corners)
 - packages/brand/src/mybot-logo-image.ts (the AppLogo image, 256 px WebP as a data URL)
 - packages/ui/src/assets/mybot-logo.png (the rail logo, 128 px)
@@ -51,8 +51,7 @@ def main() -> None:
     for variant in ("production", "dev", "preview"):
         full.save(BUILD / f"icon-{variant}.png")
         safe.save(BUILD / f"icon-{variant}-macos-safe-area.png")
-        full.save(BUILD / f"icon-{variant}.ico", sizes=ICO_SIZES)
-    full.save(BUILD / "icon.ico", sizes=[(256, 256)])
+    full.save(BUILD / "icon-production.ico", sizes=ICO_SIZES)
     safe.save(BUILD / "icon-production.icns")
     for path in glob.glob(str(BUILD / "logo-colors" / "icon-*.png")):
         (safe if path.endswith("-macos-safe-area.png") else full).save(path)
