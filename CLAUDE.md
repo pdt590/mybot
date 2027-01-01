@@ -89,6 +89,10 @@ Keep these hidden. Look for new upstream UI of the same kind and hide it too:
   "Pull up a chair." community card (`SidebarCommunityCard`, Discord and X) in `WorkspaceSidebar.tsx`
   and `WebWorkspace.tsx`. When upstream adds a new announcement, promo, community or "get the app"
   card, popup or dialog, remove its render site in the same way and leave a `MyBot:` comment.
+- The sidebar promo slot (`SidebarPromoSlot`: mobile app, Chrome extension, "Your Year" and star cards) is not
+  rendered in `WorkspaceSidebar.tsx`.
+- Links that the user opens never get upstream's `utm_source=openbot` tag (`link-source-preference.ts`), and
+  Settings has no switch for it.
 - The commercial license reminder (`LicenseReminder`) is not rendered in `AppView.tsx` and `WebWorkspace.tsx`.
 - Credits are off: `CREDITS_HIDDEN` in `credits-store.ts` and, on mobile, `MYBOT_CREDITS` in
   `apps/mobile/src/features/settings/api/credits.ts`.
@@ -104,6 +108,11 @@ Keep these hidden. Look for new upstream UI of the same kind and hide it too:
   invitation placeholder in `add-server-screen.tsx` is `mybot://join?…`.
 - Billing: the Settings tab, plans, license and Stripe checkout are hidden. `hostedServersAvailable` is
   always `false`, so the hosted pricing page, the "See plans" upsells and the storage offer never show.
+- The payment-due banner is not rendered in `WorkspaceShell.tsx` and `WebWorkspace.tsx`.
+- The agents' `show_setting` tool does not offer the hidden settings: plans, license, credits, referral, analytics and
+  mobile connect. They are in `MYBOT_HIDDEN_SETTINGS` in `src/backend/agent/setting-links.ts`. When upstream adds a
+  setting link to something that MyBot hides, add its ID there. In `WebWorkspace.tsx`, links to these billing and
+  referral settings open nothing.
 - The onboarding has no Terms/Privacy notice.
 - The Slack and Discord connectors are not in `connector-registry.ts`. They use the upstream `@OpenBot`
   apps.
